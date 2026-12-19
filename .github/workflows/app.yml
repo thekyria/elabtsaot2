@@ -22,6 +22,52 @@ on:
   workflow_dispatch:
 
 jobs:
+  linux:
+    name: Linux (Ubuntu, Qt 5)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            qtbase5-dev libqt5xmlpatterns5-dev libqt5svg5-dev libqt5opengl5-dev libqwt-qt5-dev \
+            libboost-dev libboost-timer-dev liblapack-dev libblas-dev
+
+      - name: Configure
+        run: |
+          # /usr/bin/qmake may be qtchooser or Qt 6, so use Qt 5's directly
+          QMAKE=/usr/lib/qt5/bin/qmake
+          "$QMAKE" -v
+          mkdir build
+          cd build
+          "$QMAKE" ../app/elab-tsaot2.pro CONFIG+=release CONFIG-=debug_and_release
+
+      - name: Build
+        run: make -C build -k -j"$(nproc)"
+
+      - name: Start-up check
+        # The app should start and keep running until the timeout stops it
+        # (exit code 124).
+        run: |
+          set +e
+          QT_QPA_PLATFORM=offscreen timeout 15 build/elab-tsaot2
+          code=$?
+          set -e
+          echo "exit code $code"
+          test "$code" -eq 124
+
+      - name: Build tests
+        run: |
+          mkdir build-tests
+          cd build-tests
+          /usr/lib/qt5/bin/qmake ../app/tests/tests.pro CONFIG+=release CONFIG-=debug_and_release
+          make -j"$(nproc)"
+
+      - name: Run tests
+        run: make -C build-tests check
+
   msys2:
     name: Windows (MSYS2 UCRT64, Qt 5)
     runs-on: windows-latest
@@ -59,6 +105,11 @@ jobs:
           cd build
           "$QMAKE" ../app/elab-tsaot2.pro CONFIG+=release CONFIG-=debug_and_release \
             BOOST_LIB_SUFFIX=$SUFFIX
+          cd ..
+          mkdir build-tests
+          cd build-tests
+          "$QMAKE" ../app/tests/tests.pro CONFIG+=release CONFIG-=debug_and_release \
+            BOOST_LIB_SUFFIX=$SUFFIX
 
       - name: Build
         run: mingw32-make -C build -k -j"$(nproc)"
@@ -75,6 +126,23 @@ jobs:
           set -e
           echo "exit code $code"
           test "$code" -eq 124
+
+      - name: Build tests
+        run: mingw32-make -C build-tests -j"$(nproc)"
+
+      - name: Run tests
+        # Not "make check": under MSYS2 its rule starts with a bare "cd",
+        # which changes to the home folder before running tst_core.exe. The
+        # results go to a file, as Qt Test's console output does not show
+        # in this shell; the exit code is the number of failed tests.
+        run: |
+          EXE=$(find build-tests -name 'tst_core.exe' | head -n 1)
+          set +e
+          "$EXE" -o tst_core.txt,txt
+          code=$?
+          set -e
+          cat tst_core.txt
+          exit $code
 
       - name: Package
         # A self-contained folder: the application, the Qt libraries and

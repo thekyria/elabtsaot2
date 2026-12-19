@@ -39,7 +39,8 @@ and set any of `QWT_PATH`, `BOOST_PATH`, `LAPACK_PATH` or `BOOST_LIB_SUFFIX`
 
 ```
 sudo apt install qtbase5-dev libqt5xmlpatterns5-dev libqt5svg5-dev \
-  libqwt-qt5-dev libboost-dev libboost-timer-dev liblapack-dev libblas-dev
+  libqt5opengl5-dev libqwt-qt5-dev libboost-dev libboost-timer-dev \
+  liblapack-dev libblas-dev
 ```
 
 ### Windows (MSYS2)
@@ -54,9 +55,9 @@ mingw32-make
 ```
 
 MSYS2 names the Boost libraries with a `-mt` tag, hence `BOOST_LIB_SUFFIX`.
-These are the steps the [Windows CI](.github/workflows/app.yml) runs on
-every push that touches the application; it builds the application, checks
-that it starts and packages it.
+These are the steps the Windows job in [CI](.github/workflows/app.yml) runs
+on every push that touches the application; it builds the application, checks
+that it starts and packages it. A Linux job builds it the same way on Ubuntu.
 
 ### Emulator hardware (CyUSB)
 
@@ -64,3 +65,20 @@ The link to the FPGA-based emulator goes through the CyUSB wrapper in
 [`cyusb/`](cyusb/). It is off by default, and the software engines work
 without it. To enable it, build on Windows with `qmake CONFIG+=cyusb`. The
 prebuilt `cyusb/lib/CyUSB.dll` is 32-bit, so this also needs a 32-bit build.
+
+## Tests
+
+`app/tests/` holds Qt Test tests for the application's core: power flow with
+both steady-state engines, and saving and reopening a power system as XML.
+They build the power systems in code, so they need no data files. Build and
+run them out of tree, with the same options as the application:
+
+```
+mkdir build-tests && cd build-tests
+qmake ../app/tests/tests.pro
+make
+make check
+```
+
+On Windows with MSYS2, run `tst_core.exe` from the build folder instead of
+`make check`, which fails there. Both CI jobs run the tests.
