@@ -17,7 +17,7 @@ isEmpty( BUILD_DIR ) {
 lessThan( QT_MAJOR_VERSION, 5 ) | greaterThan( QT_MAJOR_VERSION, 5 ) {
   error( "elab-tsaot2 needs Qt 5 (QtXmlPatterns is not available in Qt 6)." )
 }
-CONFIG += qt c++11
+CONFIG += qt c++17
 QT += core gui widgets xml xmlpatterns
 
 #------------------ Build ------------------

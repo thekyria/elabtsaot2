@@ -43,7 +43,7 @@ struct property_type {
 
 class compare_property_type { // simple comparison function
    public:
-      bool operator()(property_type const x, property_type const y) {
+      bool operator()(property_type const x, property_type const y) const {
         return (x.key-y.key)>0;
 //        return (x-y)>0; // for int it would return x>y
       }
