@@ -650,8 +650,8 @@ int io::exportPowersystem( string filename, Powersystem const* pws){
     fprintf(f, "\t\t<extId> %d </extId>\n", bus->extId);
     fprintf(f, "\t\t<name> %s </name>\n", bus->name.c_str());
     fprintf(f, "\t\t<type> %d </type>\n", bus->type);
-    fprintf(f, "\t\t<Gsh> %.12f </Gsh>\n", bus->Bsh);
-    fprintf(f, "\t\t<Bsh> %.12f </Bsh>\n", bus->Gsh);
+    fprintf(f, "\t\t<Gsh> %.12f </Gsh>\n", bus->Gsh);
+    fprintf(f, "\t\t<Bsh> %.12f </Bsh>\n", bus->Bsh);
     fprintf(f, "\t\t<baseKV> %.12f </baseKV>\n", bus->baseKV);
     fprintf(f, "\t\t<P> %.12f </P>\n", bus->P);
     fprintf(f, "\t\t<Q> %.12f </Q>\n", bus->Q);
