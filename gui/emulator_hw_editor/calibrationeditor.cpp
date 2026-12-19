@@ -48,7 +48,6 @@ using std::string;
 #include <iomanip>
 using std::vector;
 #include <stdio.h>
-#include <direct.h>
 
 #define CONSTRES 2200.0
 #define START_RESET_LOCATION 334

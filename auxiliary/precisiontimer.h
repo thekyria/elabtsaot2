@@ -12,7 +12,7 @@ EPFL
 #ifndef PRECISIONTIMER_H
 #define PRECISIONTIMER_H
 
-#include <windows.h> // Required for type LARGE_INTEGER
+#include <chrono> // std::chrono::steady_clock
 
 namespace elabtsaot{
 
@@ -30,17 +30,16 @@ namespace elabtsaot{
 */
 class PrecisionTimer {
  public:
-  PrecisionTimer() { QueryPerformanceFrequency(&lFreq); }
-  inline void Start() { QueryPerformanceCounter(&lStart); }
+  PrecisionTimer() : lStart(std::chrono::steady_clock::now()) {}
+  inline void Start() { lStart = std::chrono::steady_clock::now(); }
   //! Stops the counter and returns the result in seconds
   /*! \return seconds elapsed from last PrecisionTimer::Start() to this stop */
   inline double Stop() {
-    LARGE_INTEGER lEnd;
-    QueryPerformanceCounter(&lEnd);
-    return (double(lEnd.QuadPart - lStart.QuadPart) / lFreq.QuadPart);
+    return std::chrono::duration<double>(
+             std::chrono::steady_clock::now() - lStart ).count();
   }
  private:
-  LARGE_INTEGER lFreq, lStart;
+  std::chrono::steady_clock::time_point lStart;
 };
 
 } // end of namespace elabtsaot
