@@ -19,7 +19,7 @@ using namespace elabtsaot;
 
 #include <QFileDialog>
 #include <QFile>
-#include <QXmlInputSource>
+#include <QTextStream>
 #include <QXmlStreamReader>
 
 #include <libxml/parser.h>
@@ -131,13 +131,11 @@ int io::importPowersystem(string filename_, Powersystem* pws){
   }
 
   QFile xmlFile( filename );
-  QXmlInputSource source( &xmlFile );
-  QXmlSimpleReader reader;
   Powersystem tempws("xml import power system", 100, 50);
-  PowersystemXMLHandler* handler = new PowersystemXMLHandler( &tempws );
-  reader.setContentHandler( handler );
-  if ( !reader.parse( source )){
-    cout << "Error parsing xml file!" << endl;
+  PowersystemXMLHandler handler( &tempws );
+  if ( !handler.parse( &xmlFile ) ){
+    cout << "Error parsing xml file: "
+         << handler.errorString().toStdString() << endl;
     return 2;
   }
 
@@ -325,13 +323,11 @@ int io::importSchematic( string filename_, PwsSchematicModel* smd ){
   }
 
   QFile xmlFile( filename );
-  QXmlInputSource source( &xmlFile );
-  QXmlSimpleReader reader;
   PwsSchematicModel temp_smd;
-  SchematicXMLHandler* handler = new SchematicXMLHandler( &temp_smd );
-  reader.setContentHandler( handler );
-  if ( !reader.parse( source )){
-    cout << "Error parsing xml file!" << endl;
+  SchematicXMLHandler handler( &temp_smd );
+  if ( !handler.parse( &xmlFile ) ){
+    cout << "Error parsing xml file: "
+         << handler.errorString().toStdString() << endl;
     return 2;
   }
 
@@ -355,13 +351,11 @@ int io::importMapping( string filename_,
   }
 
   QFile xmlFile( filename );
-  QXmlInputSource source( &xmlFile );
-  QXmlSimpleReader reader;
   PwsMapperModel* temp_mmd = new PwsMapperModel( pws, emuhw );
-  MappingXMLHandler* handler = new MappingXMLHandler( temp_mmd );
-  reader.setContentHandler( handler );
-  if ( !reader.parse( source )){
-    cout << "Error parsing xml file!" << endl;
+  MappingXMLHandler handler( temp_mmd );
+  if ( !handler.parse( &xmlFile ) ){
+    cout << "Error parsing xml file: "
+         << handler.errorString().toStdString() << endl;
     return 2;
   }
 
@@ -424,13 +418,11 @@ int io::importScenarioSet(string filename_, ScenarioSet* scs){
   }
 
   QFile xmlFile( filename );
-  QXmlInputSource source( &xmlFile );
-  QXmlSimpleReader reader;
   ScenarioSet* temp_scs = new ScenarioSet();
-  ScenarioSetXMLHandler* handler = new ScenarioSetXMLHandler( temp_scs );
-  reader.setContentHandler( handler );
-  if ( !reader.parse( source ) ){
-    cout << "Error parsing xml file!" << endl;
+  ScenarioSetXMLHandler handler( temp_scs );
+  if ( !handler.parse( &xmlFile ) ){
+    cout << "Error parsing xml file: "
+         << handler.errorString().toStdString() << endl;
     return 2;
   }
 

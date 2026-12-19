@@ -12,7 +12,7 @@ EPFL
 #ifndef SCHEMATICXMLHANDLER_H
 #define SCHEMATICXMLHANDLER_H
 
-#include <QXmlDefaultHandler>
+#include "xmlstreamhandler.h"
 #include <QVector>
 class QString;
 
@@ -22,17 +22,15 @@ class PwsSchematicModel;
 class PwsSchematicModelElement;
 
 // This class provides the XML parser for importing schematics from XML files
-class SchematicXMLHandler : public QXmlDefaultHandler{
+class SchematicXMLHandler : public XmlStreamHandler{
 
  public:
 
   SchematicXMLHandler( PwsSchematicModel* smd );
   // Implementation of virtual functions
-  bool characters(QString const& ch);
-  bool startElement(QString const& namespaceURI, QString const& localName,
-                    QString const& qName, QXmlAttributes const& atts);
-  bool endElement(QString const& namespaceURI, QString const& localName,
-                  QString const& qName);
+  bool characters(QString const& ch) override;
+  bool startElement(QString const& qName) override;
+  bool endElement(QString const& qName) override;
 
   // Getters & setters
   int set_smd( PwsSchematicModel* smd );

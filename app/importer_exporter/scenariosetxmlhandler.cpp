@@ -162,10 +162,7 @@ bool ScenarioSetXMLHandler::characters(QString const& ch){
   return true;
 }
 
-bool ScenarioSetXMLHandler::startElement(QString const& namespaceURI,
-                                         QString const& localName,
-                                         QString const& qName,
-                                         QXmlAttributes const& atts){
+bool ScenarioSetXMLHandler::startElement(QString const& qName){
 
   _tags.append(qName);
   if ( qName == "scenario" ){
@@ -179,9 +176,7 @@ bool ScenarioSetXMLHandler::startElement(QString const& namespaceURI,
   return true;
 }
 
-bool ScenarioSetXMLHandler::endElement( QString const& namespaceURI,
-                                        QString const& localName,
-                                        QString const& qName ){
+bool ScenarioSetXMLHandler::endElement(QString const& qName){
   _tags.remove( _tags.size()-1 );
   int ans;
 

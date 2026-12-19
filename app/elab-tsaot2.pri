@@ -76,6 +76,7 @@ SOURCES += \
   $$ELABTSAOT2_ROOT/importer_exporter/mappingxmlhandler.cpp \
   $$ELABTSAOT2_ROOT/importer_exporter/scenariosetxmlhandler.cpp \
   $$ELABTSAOT2_ROOT/importer_exporter/calibrationxmlhandler.cpp \
+  $$ELABTSAOT2_ROOT/importer_exporter/xmlstreamhandler.cpp \
   \
   $$ELABTSAOT2_ROOT/ss_analysis/ssengine.cpp \
   $$ELABTSAOT2_ROOT/ss_analysis/ssutils.cpp \
@@ -195,6 +196,7 @@ HEADERS += \
   $$ELABTSAOT2_ROOT/importer_exporter/mappingxmlhandler.h \
   $$ELABTSAOT2_ROOT/importer_exporter/scenariosetxmlhandler.h \
   $$ELABTSAOT2_ROOT/importer_exporter/calibrationxmlhandler.h \
+  $$ELABTSAOT2_ROOT/importer_exporter/xmlstreamhandler.h \
   \
   $$ELABTSAOT2_ROOT/ss_analysis/ssengine.h \
   $$ELABTSAOT2_ROOT/ss_analysis/ssutils.h \

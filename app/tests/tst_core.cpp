@@ -11,6 +11,9 @@
 #include "scenarioset.h"
 #include "scenario.h"
 #include "event.h"
+#include "xmlstreamhandler.h"
+
+#include <QBuffer>
 
 #include <QTemporaryDir>
 #include <QtTest>
@@ -73,6 +76,25 @@ size_t elementCount(PwsModel const& mdl) {
          mdl.genElements_size() + mdl.loadElements_size();
 }
 
+// Records the calls XmlStreamHandler::parse makes, ignoring blank text
+class RecordingHandler : public XmlStreamHandler {
+ public:
+  QStringList calls;
+ protected:
+  bool startElement(QString const& qName) override {
+    calls << "start " + qName;
+    return true;
+  }
+  bool endElement(QString const& qName) override {
+    calls << "end " + qName;
+    return true;
+  }
+  bool characters(QString const& ch) override {
+    if (!ch.trimmed().isEmpty()) calls << "text " + ch.trimmed();
+    return true;
+  }
+};
+
 QByteArray readAll(QString const& path) {
   QFile file(path);
   if (!file.open(QIODevice::ReadOnly)) return QByteArray();
@@ -109,6 +131,7 @@ class TestCore : public QObject {
   void powerFlowEnginesAgree();
   void powersystemXmlRoundTrip();
   void powersystemXmlRejectsInvalidFile();
+  void xmlStreamHandlerEvents();
   void schematicXmlRoundTrip();
   void mappingXmlRoundTrip();
   void scenarioSetXmlRoundTrip();
@@ -297,6 +320,29 @@ void TestCore::powersystemXmlRejectsInvalidFile() {
 
   QCOMPARE(io::validateSchema(":/xml_schemas/powersystem.xsd",
                               dir.filePath("none.xml").toStdString()), 1);
+}
+
+void TestCore::xmlStreamHandlerEvents() {
+  QByteArray xml =
+      "<?xml version=\"1.0\"?>\n"
+      "<a xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n"
+      "  <b> 1.5 </b>\n"
+      "  <c><d>x &amp; y</d></c>\n"
+      "</a>\n";
+  QBuffer buffer(&xml);
+  RecordingHandler handler;
+  QVERIFY(handler.parse(&buffer));
+  QCOMPARE(handler.calls, QStringList() << "start a" << "start b" << "text 1.5"
+                                        << "end b" << "start c" << "start d"
+                                        << "text x & y" << "end d" << "end c"
+                                        << "end a");
+
+  QByteArray broken = "<a>\n  <b>1</c>\n</a>\n";
+  QBuffer brokenBuffer(&broken);
+  RecordingHandler brokenHandler;
+  QVERIFY(!brokenHandler.parse(&brokenBuffer));
+  QVERIFY2(brokenHandler.errorString().contains("line 2"),
+           qPrintable(brokenHandler.errorString()));
 }
 
 // The importers below have no field-by-field comparison: exporting what was
