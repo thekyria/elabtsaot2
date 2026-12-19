@@ -80,4 +80,5 @@ make
 make check
 ```
 
-Both CI jobs run them.
+On Windows with MSYS2, run `tst_core.exe` from the build folder instead of
+`make check`, which fails there. Both CI jobs run the tests.

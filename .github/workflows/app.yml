@@ -131,7 +131,11 @@ jobs:
         run: mingw32-make -C build-tests -j"$(nproc)"
 
       - name: Run tests
-        run: mingw32-make -C build-tests check
+        # Not "make check": under MSYS2 its rule starts with a bare "cd",
+        # which changes to the home folder before running tst_core.exe.
+        run: |
+          EXE=$(find build-tests -name 'tst_core.exe' | head -n 1)
+          "$EXE"
 
       - name: Package
         # A self-contained folder: the application, the Qt libraries and
