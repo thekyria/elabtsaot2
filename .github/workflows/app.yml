@@ -199,3 +199,74 @@ jobs:
           name: elab-tsaot2-windows-x64
           path: dist/
           if-no-files-found: error
+
+  msys2-qt6:
+    # Builds and tests on Qt 6; the Windows package above still uses Qt 5
+    name: Windows (MSYS2 UCRT64, Qt 6)
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          pacboy: >-
+            gcc:p
+            make:p
+            qt6-base:p
+            qt6-svg:p
+            qwt-qt6:p
+            boost:p
+            lapack:p
+            libxml2:p
+            pkgconf:p
+
+      - name: Configure
+        run: |
+          QMAKE=$(command -v qmake6 || command -v qmake-qt6)
+          "$QMAKE" -v
+          SUFFIX=
+          if ls "$MINGW_PREFIX"/lib/libboost_timer-mt.* >/dev/null 2>&1; then
+            SUFFIX=-mt
+          fi
+          mkdir build
+          cd build
+          "$QMAKE" ../app/elab-tsaot2.pro CONFIG+=release CONFIG-=debug_and_release \
+            BOOST_LIB_SUFFIX=$SUFFIX
+          cd ..
+          mkdir build-tests
+          cd build-tests
+          "$QMAKE" ../app/tests/tests.pro CONFIG+=release CONFIG-=debug_and_release \
+            BOOST_LIB_SUFFIX=$SUFFIX
+
+      - name: Build
+        run: mingw32-make -C build -k -j"$(nproc)"
+
+      - name: Start-up check
+        run: |
+          EXE=$(find build -name 'elab-tsaot2.exe' | head -n 1)
+          echo "Running $EXE"
+          set +e
+          QT_QPA_PLATFORM=offscreen timeout 15 "$EXE"
+          code=$?
+          set -e
+          echo "exit code $code"
+          test "$code" -eq 124
+
+      - name: Build tests
+        run: mingw32-make -C build-tests -j"$(nproc)"
+
+      - name: Run tests
+        # See the Qt 5 job for why this does not use "make check"
+        run: |
+          EXE=$(find build-tests -name 'tst_core.exe' | head -n 1)
+          set +e
+          "$EXE" -o tst_core.txt,txt
+          code=$?
+          set -e
+          cat tst_core.txt
+          exit $code

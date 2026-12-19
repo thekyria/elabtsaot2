@@ -21,7 +21,6 @@ using namespace elabtsaot;
 #include <QDebug>
 #include <QApplication>
 #include <QIcon>
-#include <QTime>
 
 int main(int argc, char *argv[]){
 
@@ -65,7 +64,6 @@ int main(int argc, char *argv[]){
 
   //! ----- Fire up a Qt application -----
   // Initialize resources
-  qsrand(QTime(0,0,0).secsTo(QTime::currentTime())); // RNG seed
   Q_INIT_RESOURCE(elab_tsaot2);
   // Set up app parameters
   QApplication app(argc, argv);

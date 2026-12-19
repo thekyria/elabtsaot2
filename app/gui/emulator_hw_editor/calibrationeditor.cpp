@@ -32,10 +32,9 @@ using namespace elabtsaot;
 #include <QRadioButton>
 #include <QProgressBar>
 #include <QPen>
-#include <QtAlgorithms>
+#include <algorithm>
 #include <QGroupBox>
 #include <QDir>
-#include <QtAlgorithms>
 
 
 #include <cstdlib>
@@ -61,7 +60,7 @@ CalibrationEditor::CalibrationEditor(Emulator* emu, Logger* log, QWidget* parent
   setChildrenCollapsible(false);
 
   QFont labfont( "Helvetica",10);
-  labfont.setWeight(75);
+  labfont.setWeight(QFont::Bold);
   int defaultpointsize;
   defaultpointsize=labfont.pointSize();
 
@@ -1358,7 +1357,7 @@ int CalibrationEditor::_ADCcalibration(int devId){
   _confVector.append(static_cast<uint32_t>(100));
   _confVector.append(static_cast<uint32_t>(1));
 
-  tempvector=_confVector.toStdVector();
+  tempvector.assign(_confVector.begin(), _confVector.end());
   //Write Calibration Configuration to FPGA
   _emu->usbWrite( devId, 0,tempvector);
   vector<uint32_t> data;
@@ -1393,7 +1392,7 @@ int CalibrationEditor::_ADCcalibration(int devId){
   }
   //Take groups of 15 uint32_t values(24 nodes) and convert them to double
   QVector<uint32_t> tempnodedata;
-  QVector<uint32_t> tempnodesdata = QVector<uint32_t>::fromStdVector(data);
+  QVector<uint32_t> tempnodesdata(data.begin(), data.end());
   for (int i=0;i<24;++i){
     tempnodedata.clear();
     tempnodedata=tempnodesdata.mid(1+i*16,15); //16 because we always have one empty line
@@ -1486,7 +1485,7 @@ int CalibrationEditor::_DACcalibration(int devId){
   _confVector.insert(_confVector.size(),24,static_cast<uint32_t>(10487040));  //Using the Default gain for ADCs
   //Corrected offset for ADC
   _offsetGainHandling(&encodedinput,0); //insert ADC offset in final ADC ramp setting around 2048 = 2.5V, 0 for ADC offset from store
-  qCopy(encodedinput.begin(),encodedinput.end(), std::back_inserter(_confVector));
+  std::copy(encodedinput.begin(),encodedinput.end(), std::back_inserter(_confVector));
   //Initial gain & offset correction - DAC...
   _confVector.insert(_confVector.size(),24,static_cast<uint32_t>(4195328)); // 01.00 0000 0000 = 1 Signed Ni=12 Npi=2
   _confVector.insert(_confVector.size(),24,static_cast<uint32_t>(0));  // 0000 0000 0000 = 0 = +-0V Signed Ni=12
@@ -1500,7 +1499,7 @@ int CalibrationEditor::_DACcalibration(int devId){
   _confVector.append(static_cast<uint32_t>(100));
   _confVector.append(static_cast<uint32_t>(1));
 
-  tempvector=_confVector.toStdVector();
+  tempvector.assign(_confVector.begin(), _confVector.end());
   //Write Calibration Configuration to FPGA
   _emu->usbWrite( devId, 0,tempvector);
   vector<uint32_t> data;
@@ -1535,7 +1534,7 @@ int CalibrationEditor::_DACcalibration(int devId){
   }
   //Take groups of 15 uint32_t values(24 nodes) and convert them to double
   QVector<uint32_t> tempnodedata;
-  QVector<uint32_t> tempnodesdata = QVector<uint32_t>::fromStdVector(data);
+  QVector<uint32_t> tempnodesdata(data.begin(), data.end());
   for (int i=0;i<24;++i){
     tempnodedata.clear();
     tempnodedata=tempnodesdata.mid(1+i*16,15);
@@ -1689,15 +1688,15 @@ int CalibrationEditor::_conversionResistorCalibration(int devId){
   _confVector.insert(_confVector.size(),24,static_cast<uint32_t>(10487040));  //Using the Default gain for ADCs
   //Corrected offset for ADC
   _offsetGainHandling(&encodedinput,0); //insert ADC offset in final ADC ramp setting around 2048 = 2.5V, 0 for ADC offset from store
-  qCopy(encodedinput.begin(),encodedinput.end(), std::back_inserter(_confVector));
+  std::copy(encodedinput.begin(),encodedinput.end(), std::back_inserter(_confVector));
 
   //Correction of gain for DAC
   _offsetGainHandling(&encodedinput,1); //insert DAC gain correction!, arround 1
-  qCopy(encodedinput.begin(),encodedinput.end(), std::back_inserter(_confVector));
+  std::copy(encodedinput.begin(),encodedinput.end(), std::back_inserter(_confVector));
 
   //Correction of offset for DAC
   _offsetGainHandling(&encodedinput,2); //insert DAC offset correction!, arround 0
-  qCopy(encodedinput.begin(),encodedinput.end(), std::back_inserter(_confVector));
+  std::copy(encodedinput.begin(),encodedinput.end(), std::back_inserter(_confVector));
 
   if(autocheckopt->isChecked()){//Running the default new hardcoded version
     _confVector.append(static_cast<uint32_t>(20));
@@ -1716,7 +1715,7 @@ int CalibrationEditor::_conversionResistorCalibration(int devId){
   _confVector.append(static_cast<uint32_t>(101));
   _confVector.append(static_cast<uint32_t>(1));
 
-  tempvector=_confVector.toStdVector();
+  tempvector.assign(_confVector.begin(), _confVector.end());
   //Write Calibration Configuration to FPGA
   _emu->usbWrite( devId, 0,tempvector);
   vector<uint32_t> data;
@@ -1798,7 +1797,7 @@ int CalibrationEditor::_conversionResistorCalibration(int devId){
     _P1Res.append(QVector<double>(3));
   }
   QVector<uint32_t> tempnodedata;
-  QVector<uint32_t> tempnodesdata = QVector<uint32_t>::fromStdVector(data);
+  QVector<uint32_t> tempnodesdata(data.begin(), data.end());
   double alpha;
   double beta;
   //Initialize the decoding vectors
@@ -2384,14 +2383,14 @@ int CalibrationEditor::_gridResistorCalibration(int devId, int testid ){
   _confVector.insert(_confVector.size(),24,static_cast<uint32_t>(10487040));  //Using the Default gain for ADCs
   //Corrected offset for ADC
   _offsetGainHandling(&encodedinput,0); //insert ADC offset in final ADC ramp setting around 2048 = 2.5V, 0 for ADC offset from store
-  qCopy(encodedinput.begin(),encodedinput.end(), std::back_inserter(_confVector));
+  std::copy(encodedinput.begin(),encodedinput.end(), std::back_inserter(_confVector));
   //Correction of gain for DAC
   _offsetGainHandling(&encodedinput,1); //insert DAC gain correction!, arround 1
-  qCopy(encodedinput.begin(),encodedinput.end(), std::back_inserter(_confVector));
+  std::copy(encodedinput.begin(),encodedinput.end(), std::back_inserter(_confVector));
 
   //Correction of offset for DAC
   _offsetGainHandling(&encodedinput,2); //insert DAC offset correction!, arround 0
-  qCopy(encodedinput.begin(),encodedinput.end(), std::back_inserter(_confVector));
+  std::copy(encodedinput.begin(),encodedinput.end(), std::back_inserter(_confVector));
 
   if (autocheckopt->isChecked()){//Running the default new hardcoded version
     _confVector.append(static_cast<uint32_t>(20));
@@ -2413,7 +2412,7 @@ int CalibrationEditor::_gridResistorCalibration(int devId, int testid ){
 
 
   //Setting the start of the calibration
-  tempvector=_confVector.toStdVector();
+  tempvector.assign(_confVector.begin(), _confVector.end());
   //Write Calibration Configuration to FPGA
   _emu->usbWrite( devId, 0,tempvector);
   vector<uint32_t> data;
@@ -2566,7 +2565,7 @@ int CalibrationEditor::_gridResistorCalibration(int devId, int testid ){
     P2res.append(QVector<double>(3));
   }
   QVector<uint32_t> tempnodedata;
-  QVector<uint32_t> tempnodesdata = QVector<uint32_t>::fromStdVector(data);
+  QVector<uint32_t> tempnodesdata(data.begin(), data.end());
   double alpha;
   double beta;
   //Initialize the decoding vectors

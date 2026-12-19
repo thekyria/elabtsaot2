@@ -20,6 +20,7 @@ using namespace elabtsaot;
 #include <QFileDialog>
 #include <QFile>
 #include <QTextStream>
+#include <QRegularExpression>
 #include <QXmlStreamReader>
 
 #include <libxml/parser.h>
@@ -53,7 +54,9 @@ int io::importProject(string filename_,
   if ( !file.open(QFile::ReadOnly | QFile::Text) ) // open() returns true if ok
     return 1;
   QTextStream fin(&file);
-  fin.setCodec("UTF-8");
+#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
+  fin.setCodec("UTF-8"); // Qt 6 reads UTF-8 by default
+#endif
 
   QString temp;
   QString tempBuffer;
@@ -377,7 +380,9 @@ int io::importEncoding(string filename_, size_t sliceId, Emulator& emu, bool for
   if (!file.open(QFile::ReadOnly | QFile::Text)) // open() returns true if ok
     return 1;
   QTextStream fin(&file);
-  fin.setCodec("UTF-8");
+#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
+  fin.setCodec("UTF-8"); // Qt 6 reads UTF-8 by default
+#endif
 
   QString temp;
   vector<uint32_t> tempEncoding;
@@ -440,10 +445,14 @@ int io::importTDResults( string filename_, TDResults* res ){
   if ( !file.open(QFile::ReadOnly | QFile::Text) ) // open() returns true if ok
     return 1;
   QTextStream fin(&file);
-  fin.setCodec("UTF-8");
+#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
+  fin.setCodec("UTF-8"); // Qt 6 reads UTF-8 by default
+#endif
 
   QString temp;
   QString tempBuffer;
+  // Fields in the format and data sections are separated by '$'
+  QRegularExpression const fieldSeparator("\\s*\\$\\s*");
   // Temp variables that correspond to a TDResults structure
   string sha1Digest;
   string title;
@@ -520,7 +529,7 @@ int io::importTDResults( string filename_, TDResults* res ){
       dataDelimeterRead = true;
     } else {
       // Parse format section proper
-      QStringList list = temp.split( QRegExp("\\s*\\$\\s*") );
+      QStringList list = temp.split( fieldSeparator );
       if ( list.size() < 7 )
         return 8; // inconsistent format-line format
       dataExists.push_back( true );
@@ -550,7 +559,7 @@ int io::importTDResults( string filename_, TDResults* res ){
       footerDelimeterRead = true;
     } else {
       // Parse data section proper
-      QStringList list = temp.split( QRegExp("\\s*\\$\\s*") );
+      QStringList list = temp.split( fieldSeparator );
       if ( list.size() < numberOfVariables )
         return 10; // malformed data format line
       bool ok = true;

@@ -321,8 +321,8 @@ isEmpty( QWT_PATH ) {
   CONFIG += qwt
   # MSYS2's qwt.prf adds an MSYS-style include path (/ucrt64/...) that the
   # native compiler cannot resolve, so add the real one
-  exists( $$[QT_INSTALL_HEADERS]/qwt-qt5/qwt.h ) {
-    INCLUDEPATH += $$[QT_INSTALL_HEADERS]/qwt-qt5
+  exists( $$[QT_INSTALL_HEADERS]/qwt-qt$${QT_MAJOR_VERSION}/qwt.h ) {
+    INCLUDEPATH += $$[QT_INSTALL_HEADERS]/qwt-qt$${QT_MAJOR_VERSION}
   }
 } else {
   DEFINES *= QWT_DLL
