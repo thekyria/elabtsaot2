@@ -329,6 +329,11 @@ isEmpty( QWT_PATH ) {
   # Use the qwt.prf feature file installed with Qwt (Linux distributions,
   # MSYS2)
   CONFIG += qwt
+  # MSYS2's qwt.prf adds an MSYS-style include path (/ucrt64/...) that the
+  # native compiler cannot resolve, so add the real one
+  exists( $$[QT_INSTALL_HEADERS]/qwt-qt5/qwt.h ) {
+    INCLUDEPATH += $$[QT_INSTALL_HEADERS]/qwt-qt5
+  }
 } else {
   DEFINES *= QWT_DLL
   QT *= svg
