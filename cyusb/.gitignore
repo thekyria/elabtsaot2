@@ -63,3 +63,17 @@ CTestTestfile.cmake
 _deps
 
 build/*
+
+# Visual Studio build output and caches
+[Dd]ebug/
+[Rr]elease/
+ipch/
+*.sdf
+*.suo
+*.ilk
+*.idb
+*.tlog
+*.lastbuildstate
+
+# C++Builder desktop state
+*.dsk

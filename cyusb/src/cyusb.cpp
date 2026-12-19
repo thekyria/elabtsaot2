@@ -8,7 +8,7 @@
 //   GetCyUSB     - Undecorated name, which can be easily used with GetProcAddress
 //                Win32 API function.
 //   _GetCyUSB@0  - Common name decoration for __stdcall functions in C language.
-#if CYUSBAPI_OPTION==1
+#if CYUSBAPI_OPTION==1 && defined(_M_IX86) // x86 only: x64 has no @N decoration
 #pragma comment(linker, "/export:GetCyUSB=_GetCyUSB@0")
 #endif
 
