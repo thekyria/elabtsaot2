@@ -132,10 +132,17 @@ jobs:
 
       - name: Run tests
         # Not "make check": under MSYS2 its rule starts with a bare "cd",
-        # which changes to the home folder before running tst_core.exe.
+        # which changes to the home folder before running tst_core.exe. The
+        # results go to a file, as Qt Test's console output does not show
+        # in this shell; the exit code is the number of failed tests.
         run: |
           EXE=$(find build-tests -name 'tst_core.exe' | head -n 1)
-          "$EXE"
+          set +e
+          "$EXE" -o tst_core.txt,txt
+          code=$?
+          set -e
+          cat tst_core.txt
+          exit $code
 
       - name: Package
         # A self-contained folder: the application, the Qt libraries and
