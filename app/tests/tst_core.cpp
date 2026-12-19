@@ -91,6 +91,7 @@ class TestCore : public QObject {
   void powerFlowPvBus();
   void powerFlowEnginesAgree();
   void powersystemXmlRoundTrip();
+  void powersystemXmlRejectsInvalidFile();
 };
 
 void TestCore::powerFlowTwoBus_data() {
@@ -231,6 +232,51 @@ void TestCore::powersystemXmlRoundTrip() {
   }
   QCOMPARE(back.getGenerator(size_t(0))->busExtId,
            pws.getGenerator(size_t(0))->busExtId);
+}
+
+void TestCore::powersystemXmlRejectsInvalidFile() {
+  Powersystem pws = threeBusSystem();
+  QCOMPARE(pws.validate(), 0);
+  QTemporaryDir dir;
+  QVERIFY(dir.isValid());
+  QString path = dir.filePath("pws.xml");
+  QCOMPARE(io::exportPowersystem(path.toStdString(), &pws), 0);
+
+  // The file as written passes the schema
+  QCOMPARE(io::validateSchema(":/xml_schemas/powersystem.xsd", path.toStdString()), 0);
+
+  // A non-numeric base frequency does not
+  QFile file(path);
+  QVERIFY(file.open(QIODevice::ReadOnly));
+  QByteArray xml = file.readAll();
+  file.close();
+  QByteArray broken = xml;
+  broken.replace("<baseFreq> 50.000000000000 </baseFreq>", "<baseFreq> fifty </baseFreq>");
+  QVERIFY(broken != xml);
+  QVERIFY(file.open(QIODevice::WriteOnly | QIODevice::Truncate));
+  file.write(broken);
+  file.close();
+  QCOMPARE(io::validateSchema(":/xml_schemas/powersystem.xsd", path.toStdString()), 1);
+  Powersystem back("unchanged", 1, 1);
+  QCOMPARE(io::importPowersystem(path.toStdString(), &back), 1);
+  QCOMPARE(back.name, std::string("unchanged"));
+
+  // Neither do a missing element, malformed XML or a missing file
+  QByteArray missing = xml;
+  missing.replace("<baseFreq> 50.000000000000 </baseFreq>", "");
+  QVERIFY(missing != xml);
+  QVERIFY(file.open(QIODevice::WriteOnly | QIODevice::Truncate));
+  file.write(missing);
+  file.close();
+  QCOMPARE(io::validateSchema(":/xml_schemas/powersystem.xsd", path.toStdString()), 1);
+
+  QVERIFY(file.open(QIODevice::WriteOnly | QIODevice::Truncate));
+  file.write(xml.left(xml.size() / 2));
+  file.close();
+  QCOMPARE(io::validateSchema(":/xml_schemas/powersystem.xsd", path.toStdString()), 1);
+
+  QCOMPARE(io::validateSchema(":/xml_schemas/powersystem.xsd",
+                              dir.filePath("none.xml").toStdString()), 1);
 }
 
 QTEST_GUILESS_MAIN(TestCore)

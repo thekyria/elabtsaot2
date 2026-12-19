@@ -16,11 +16,12 @@ Each part has its own CI workflow in `.github/workflows/`: `app.yml` and
 
 The application is built with qmake and needs:
 
-- Qt 5 with the Widgets, Xml, XmlPatterns and Svg modules (not Qt 6, which
-  dropped XmlPatterns)
+- Qt 5 with the Widgets, Xml and Svg modules (not yet Qt 6)
 - Qwt 6.1 or later, built for Qt 5
 - Boost (headers, plus the `timer` library)
 - LAPACK and BLAS
+- libxml2, found through pkg-config, to check imported XML files against
+  their schemas
 
 Build out of tree:
 
@@ -32,15 +33,16 @@ make
 
 Libraries are looked up in the compiler's default locations. To point at
 other locations, create `app/elabtsaot2local.pri` (it is not tracked by git)
-and set any of `QWT_PATH`, `BOOST_PATH`, `LAPACK_PATH` or `BOOST_LIB_SUFFIX`
-(for example `-mt`), as described in `app/elabtsaot2config.pri`.
+and set any of `QWT_PATH`, `BOOST_PATH`, `LAPACK_PATH`, `LIBXML2_PATH` or
+`BOOST_LIB_SUFFIX` (for example `-mt`), as described in
+`app/elabtsaot2config.pri`.
 
 ### Linux (Debian/Ubuntu)
 
 ```
-sudo apt install qtbase5-dev libqt5xmlpatterns5-dev libqt5svg5-dev \
-  libqt5opengl5-dev libqwt-qt5-dev libboost-dev libboost-timer-dev \
-  liblapack-dev libblas-dev
+sudo apt install qtbase5-dev libqt5svg5-dev libqt5opengl5-dev \
+  libqwt-qt5-dev libboost-dev libboost-timer-dev liblapack-dev libblas-dev \
+  libxml2-dev pkg-config
 ```
 
 ### Windows (MSYS2)
@@ -48,7 +50,7 @@ sudo apt install qtbase5-dev libqt5xmlpatterns5-dev libqt5svg5-dev \
 The original target. In an [MSYS2](https://www.msys2.org/) UCRT64 shell:
 
 ```
-pacman -S --needed mingw-w64-ucrt-x86_64-{gcc,make,qt5-base,qt5-xmlpatterns,qt5-svg,qwt-qt5,boost,lapack}
+pacman -S --needed mingw-w64-ucrt-x86_64-{gcc,make,pkgconf,qt5-base,qt5-svg,qwt-qt5,boost,lapack,libxml2}
 mkdir build && cd build
 qmake ../app/elab-tsaot2.pro CONFIG+=release CONFIG-=debug_and_release BOOST_LIB_SUFFIX=-mt
 mingw32-make
@@ -69,7 +71,8 @@ prebuilt `cyusb/lib/CyUSB.dll` is 32-bit, so this also needs a 32-bit build.
 ## Tests
 
 `app/tests/` holds Qt Test tests for the application's core: power flow with
-both steady-state engines, and saving and reopening a power system as XML.
+both steady-state engines, saving and reopening a power system as XML, and
+rejecting XML files that break the schema.
 They build the power systems in code, so they need no data files. Build and
 run them out of tree, with the same options as the application:
 
