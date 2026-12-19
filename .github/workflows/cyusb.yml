@@ -1,17 +1,22 @@
 name: cyusb
 
 # CI for the cyusb library in cyusb/. Runs only when it, the Cypress CyAPI
-# it builds against, or this workflow changes.
+# it builds against, the shared .clang-tidy or .editorconfig, or this
+# workflow changes.
 on:
   push:
     paths:
       - 'cyusb/**'
       - 'third_party/cypress-cyapi/**'
+      - '.clang-tidy'
+      - '.editorconfig'
       - '.github/workflows/cyusb.yml'
   pull_request:
     paths:
       - 'cyusb/**'
       - 'third_party/cypress-cyapi/**'
+      - '.clang-tidy'
+      - '.editorconfig'
       - '.github/workflows/cyusb.yml'
   workflow_dispatch:
 
@@ -107,15 +112,18 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y clang-tidy g++-mingw-w64-i686 g++-mingw-w64-x86-64
 
-      # Checks are configured in cyusb/.clang-tidy. The code is Windows-only, so
+      # Checks are configured in .clang-tidy at the repository root. The code is Windows-only, so
       # it is analysed against the MinGW-w64 headers for both targets.
       - name: Run clang-tidy
         run: |
           clang-tidy --version
           for target in i686-w64-mingw32 x86_64-w64-mingw32; do
             echo "== $target"
+            # Absolute include paths: the header filter matches the path a header
+            # was found at, so with -Iinclude include/cyusb.h went unchecked
             clang-tidy --quiet src/cyusb.cpp src/cyusb_imp.cpp test/main.cpp -- \
-              --target="$target" -std=c++11 -Iinclude -I../third_party/cypress-cyapi/include -Isrc -Wno-unknown-pragmas
+              --target="$target" -std=c++11 -I"$PWD/include" \
+              -I"$PWD/../third_party/cypress-cyapi/include" -I"$PWD/src" -Wno-unknown-pragmas
           done
 
   editorconfig:

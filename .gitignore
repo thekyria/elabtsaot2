@@ -2,6 +2,18 @@
 /app/.project
 /app/elab-tsaot2.pro.user
 /app/*.pro.user.2.7pre1
+CMakeLists.txt.user
+
+# Visual Studio and Visual Studio Code
+.vs/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/*.code-snippets
+.history/
+*.vsix
 
 # Machine-specific qmake settings (see app/elabtsaot2config.pri)
 /app/elabtsaot2local.pri
