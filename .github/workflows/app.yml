@@ -1,8 +1,24 @@
-name: Windows build
+name: App
 
+# The ELAB-TSAOT2 application in app/. It also builds when the CyUSB
+# header or the prebuilt DLL change, since CONFIG+=cyusb uses them.
 on:
   push:
+    paths:
+      - 'app/**'
+      - 'cyusb/include/**'
+      - 'cyusb/lib/**'
+      - 'LICENSE'
+      - 'README.md'
+      - '.github/workflows/app.yml'
   pull_request:
+    paths:
+      - 'app/**'
+      - 'cyusb/include/**'
+      - 'cyusb/lib/**'
+      - 'LICENSE'
+      - 'README.md'
+      - '.github/workflows/app.yml'
   workflow_dispatch:
 
 jobs:
@@ -41,7 +57,7 @@ jobs:
           fi
           mkdir build
           cd build
-          "$QMAKE" ../elab-tsaot2.pro CONFIG+=release CONFIG-=debug_and_release \
+          "$QMAKE" ../app/elab-tsaot2.pro CONFIG+=release CONFIG-=debug_and_release \
             BOOST_LIB_SUFFIX=$SUFFIX
 
       - name: Build

@@ -25,10 +25,13 @@ else()
   set(CYAPI_ARCH x86)
 endif()
 
+# Cypress's CyAPI lives with the other third-party code
+set(CYAPI_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../third_party/cypress-cyapi)
+
 add_library(CyAPI STATIC IMPORTED)
 set_target_properties(CyAPI PROPERTIES
-  IMPORTED_LOCATION ${CMAKE_CURRENT_SOURCE_DIR}/lib/cyapi/${CYAPI_ARCH}/CyAPI.lib
-  INTERFACE_INCLUDE_DIRECTORIES ${CMAKE_CURRENT_SOURCE_DIR}/inc/cyapi
+  IMPORTED_LOCATION ${CYAPI_DIR}/lib/${CYAPI_ARCH}/CyAPI.lib
+  INTERFACE_INCLUDE_DIRECTORIES ${CYAPI_DIR}/include
 )
 # CyAPI uses SetupAPI and device notifications. It was built with an older
 # MSVC, so VS2015+ needs legacy_stdio_definitions for its sprintf calls.
@@ -42,10 +45,10 @@ add_library(CyUSB SHARED
   src/cyusb.cpp
   src/cyusb_imp.cpp
   src/cyusb_imp.h
-  inc/cyusb.h
+  include/cyusb.h
 )
 target_include_directories(CyUSB
-  PUBLIC  ${CMAKE_CURRENT_SOURCE_DIR}/inc
+  PUBLIC  ${CMAKE_CURRENT_SOURCE_DIR}/include
   PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src
 )
 target_compile_definitions(CyUSB PRIVATE _CRT_SECURE_NO_WARNINGS)

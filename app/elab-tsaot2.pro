@@ -315,9 +315,9 @@ HEADERS += \
 # report that no USB support was built in.
 cyusb {
   !win32: error( "CONFIG+=cyusb is only supported on Windows." )
-  isEmpty( CYUSB_PATH ): CYUSB_PATH = $$ELABTSAOT2_ROOT/cyusb
+  isEmpty( CYUSB_PATH ): CYUSB_PATH = $$ELABTSAOT2_ROOT/../cyusb
   DEFINES += ELABTSAOT2_CYUSB
-  INCLUDEPATH += $$CYUSB_PATH/inc
+  INCLUDEPATH += $$CYUSB_PATH/include
   CONFIG( debug, debug|release ) {
     LIBS += -L$$CYUSB_PATH/lib -lCyUSBd
   } else {
