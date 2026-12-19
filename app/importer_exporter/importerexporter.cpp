@@ -929,7 +929,7 @@ int io::exportScenarioSet( string filename, ScenarioSet const* scs ){
   fprintf(f, "\n");
 
   // --------------- Output scenarioSet's general info ---------------
-  fprintf(f, "<extId> %d </extId>\n", scs->extId() );
+  fprintf(f, "<id> %d </id>\n", scs->extId() );
   fprintf(f, "<name> %s </name>\n", scs->name().c_str() );
   fprintf(f, "<description> %s </description>\n", scs->description().c_str() );
   fprintf(f, "\n");
