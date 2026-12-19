@@ -1,6 +1,17 @@
 # elabtsaot2
 The v2 of Elab-TSAOT, a Power System Transient Stability Analysis &amp; Optimization Tool written in C++
 
+## Layout
+
+- [`app/`](app/): the application (Qt, qmake)
+- [`cyusb/`](cyusb/): the CyUSB wrapper DLL that talks to the FPGA emulator
+  over USB (MSVC, CMake)
+- [`third_party/cypress-cyapi/`](third_party/cypress-cyapi/): Cypress's CyAPI,
+  which `cyusb/` builds on (under Cypress's own license)
+
+Each part has its own CI workflow in `.github/workflows/`: `app.yml` and
+`cyusb.yml`.
+
 ## Building
 
 The application is built with qmake and needs:
@@ -15,15 +26,14 @@ Build out of tree:
 
 ```
 mkdir build && cd build
-qmake ../elab-tsaot2.pro
+qmake ../app/elab-tsaot2.pro
 make
 ```
 
 Libraries are looked up in the compiler's default locations. To point at
-other locations, create `elabtsaot2local.pri` next to `elab-tsaot2.pro` (it is
-not tracked by git) and set any of `QWT_PATH`, `BOOST_PATH`, `LAPACK_PATH` or
-`BOOST_LIB_SUFFIX` (for example `-mt`), as described in
-`elabtsaot2config.pri`.
+other locations, create `app/elabtsaot2local.pri` (it is not tracked by git)
+and set any of `QWT_PATH`, `BOOST_PATH`, `LAPACK_PATH` or `BOOST_LIB_SUFFIX`
+(for example `-mt`), as described in `app/elabtsaot2config.pri`.
 
 ### Linux (Debian/Ubuntu)
 
@@ -39,13 +49,14 @@ The original target. In an [MSYS2](https://www.msys2.org/) UCRT64 shell:
 ```
 pacman -S --needed mingw-w64-ucrt-x86_64-{gcc,make,qt5-base,qt5-xmlpatterns,qt5-svg,qwt-qt5,boost,lapack}
 mkdir build && cd build
-qmake ../elab-tsaot2.pro CONFIG+=release CONFIG-=debug_and_release BOOST_LIB_SUFFIX=-mt
+qmake ../app/elab-tsaot2.pro CONFIG+=release CONFIG-=debug_and_release BOOST_LIB_SUFFIX=-mt
 mingw32-make
 ```
 
 MSYS2 names the Boost libraries with a `-mt` tag, hence `BOOST_LIB_SUFFIX`.
-These are the steps the [Windows CI](.github/workflows/windows.yml) runs on
-every push; it builds the application and checks that it starts.
+These are the steps the [Windows CI](.github/workflows/app.yml) runs on
+every push that touches the application; it builds the application, checks
+that it starts and packages it.
 
 ### Emulator hardware (CyUSB)
 

@@ -1,15 +1,22 @@
-/.project
-/elab-tsaot2.pro.user
-/elabtsaot2local.pri
-/*.pro.user.2.7pre1
+# Qt Creator and IDE files
+/app/.project
+/app/elab-tsaot2.pro.user
+/app/*.pro.user.2.7pre1
 
-# Build output from in-tree builds
+# Machine-specific qmake settings (see app/elabtsaot2config.pri)
+/app/elabtsaot2local.pri
+
+# Output of builds run inside the source tree
 /build*/
-/debug/
-/release/
-/Makefile*
-/.qmake.stash
-/elab-tsaot2
-/elab-tsaot2.exe
-/elab-tsaot2_nospies
-/elab-tsaot2_nospies.exe
+/app/build*/
+/app/debug/
+/app/release/
+/app/Makefile*
+/app/.qmake.stash
+/app/elab-tsaot2
+/app/elab-tsaot2.exe
+/app/elab-tsaot2_nospies
+/app/elab-tsaot2_nospies.exe
+
+# Windows package assembled by CI (.github/workflows/app.yml)
+/dist/

@@ -1,15 +1,17 @@
 name: cyusb
 
-# CI for the cyusb library in cyusb/. Runs only when it, or this workflow,
-# changes.
+# CI for the cyusb library in cyusb/. Runs only when it, the Cypress CyAPI
+# it builds against, or this workflow changes.
 on:
   push:
     paths:
       - 'cyusb/**'
+      - 'third_party/cypress-cyapi/**'
       - '.github/workflows/cyusb.yml'
   pull_request:
     paths:
       - 'cyusb/**'
+      - 'third_party/cypress-cyapi/**'
       - '.github/workflows/cyusb.yml'
   workflow_dispatch:
 
@@ -70,7 +72,7 @@ jobs:
             for f in src/cyusb.cpp src/cyusb_imp.cpp test/main.cpp; do
               echo "$cc $f"
               "$cc" -c -std=c++11 -Wall -Wextra -Werror -Wno-unknown-pragmas \
-                -Iinc -Iinc/cyapi -Isrc "$f" -o /dev/null
+                -Iinclude -I../third_party/cypress-cyapi/include -Isrc "$f" -o /dev/null
             done
           done
 
@@ -91,7 +93,7 @@ jobs:
         run: |
           cppcheck --version
           cppcheck --enable=warning,performance,portability --std=c++11 \
-            --platform=win32A -Iinc -Isrc --suppress=missingIncludeSystem \
+            --platform=win32A -Iinclude -Isrc --suppress=missingIncludeSystem \
             --error-exitcode=1 --quiet src test
 
   clang-tidy:
@@ -113,7 +115,7 @@ jobs:
           for target in i686-w64-mingw32 x86_64-w64-mingw32; do
             echo "== $target"
             clang-tidy --quiet src/cyusb.cpp src/cyusb_imp.cpp test/main.cpp -- \
-              --target="$target" -std=c++11 -Iinc -Iinc/cyapi -Isrc -Wno-unknown-pragmas
+              --target="$target" -std=c++11 -Iinclude -I../third_party/cypress-cyapi/include -Isrc -Wno-unknown-pragmas
           done
 
   editorconfig:

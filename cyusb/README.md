@@ -4,21 +4,17 @@ An API-wrapper to the Cypress CY7C68016 USB2.0 controller
 
 ## Third-party files
 
-The following come from Cypress Semiconductor's CyAPI (part of the EZ-USB
-development kit) and remain under Cypress's own license terms, not the MIT
-license of this repository:
-
-- `inc/cyapi/`
-- `lib/cyapi/`
-- `etc/cyapi/` (documentation and sample projects)
-
-The rest of `cyusb/` (`inc/cyusb.h`, `src/`, `test/` and the `CyUSB*`
-binaries in `lib/`) is covered by the repository's [LICENSE](../LICENSE).
+The wrapper builds on Cypress Semiconductor's CyAPI, kept in
+[`../third_party/cypress-cyapi/`](../third_party/cypress-cyapi/) under
+Cypress's own license terms. Everything in `cyusb/` (`include/cyusb.h`,
+`src/`, `test/` and the `CyUSB*` binaries in `lib/`) is covered by the
+repository's [LICENSE](../LICENSE).
 
 ## Building
 
 Windows only, with MSVC (Visual Studio 2015 or later) and CMake 3.15+.
-It links the prebuilt Cypress `CyAPI.lib` from `lib/cyapi/`. Run from this
+It links the prebuilt Cypress `CyAPI.lib` from
+`../third_party/cypress-cyapi/lib/`. Run from this
 `cyusb/` folder:
 
 ```bat
@@ -38,7 +34,7 @@ built from these sources, build with `-A Win32` and copy `CyUSB.dll` and
 ## CI
 
 `.github/workflows/cyusb.yml` runs on pushes and pull requests that touch
-`cyusb/`:
+`cyusb/` or `third_party/cypress-cyapi/`:
 
 - MSVC builds for Win32 and x64, Release and Debug, with warnings as errors.
   The built DLLs are attached to each run as artifacts; the Win32 Release one
@@ -46,5 +42,5 @@ built from these sources, build with `-A Win32` and copy `CyUSB.dll` and
   needs hardware.
 - A MinGW compile check (compile only; MinGW can't link `CyAPI.lib`).
 - cppcheck and clang-tidy (configured in `.clang-tidy`).
-- An EditorConfig check, skipping the Cypress third-party files.
+- An EditorConfig check.
 - A check that no build artifacts are committed outside `lib/`.

@@ -10,5 +10,6 @@ Checks: >-
   -bugprone-easily-swappable-parameters,
   -clang-analyzer-security.insecureAPI.strcpy
 WarningsAsErrors: '*'
-# Our own headers only; the Cypress headers in inc/cyapi/ are third-party.
-HeaderFilterRegex: '.*/(src|inc)/[^/]+\.h$'
+# Our own headers only. Anchored to cyusb/ so that the Cypress headers in
+# third_party/cypress-cyapi/include/ do not match.
+HeaderFilterRegex: '.*/cyusb/(src|include)/[^/]+\.h$'
