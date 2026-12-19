@@ -55,10 +55,7 @@ bool SchematicXMLHandler::characters(QString const& ch){
   return true;
 }
 
-bool SchematicXMLHandler::startElement(QString const& namespaceURI,
-                                       QString const& localName,
-                                       QString const& qName,
-                                       QXmlAttributes const& atts){
+bool SchematicXMLHandler::startElement(QString const& qName){
   _tags.append( qName );
   if ( qName == "element" ){
     _resetState();
@@ -68,9 +65,7 @@ bool SchematicXMLHandler::startElement(QString const& namespaceURI,
   return true;
 }
 
-bool SchematicXMLHandler::endElement(QString const& namespaceURI,
-                                     QString const& localName,
-                                     QString const& qName){
+bool SchematicXMLHandler::endElement(QString const& qName){
   _tags.remove(_tags.size()-1);
 
   if ( qName == "element" ){

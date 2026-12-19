@@ -16,8 +16,9 @@ isEmpty( BUILD_DIR ) {
 
 #------------------ General ------------------
 lessThan( QT_MAJOR_VERSION, 5 ) | greaterThan( QT_MAJOR_VERSION, 5 ) {
-  # The XML import still uses Qt 5's SAX classes (QXmlSimpleReader), which
-  # Qt 6 moved to its Core5Compat module
+  # Not yet ported to Qt 6: the code still uses QRegExp, qrand and
+  # QVector::fromStdVector, which Qt 6 removed, and has not been built
+  # against Qt 6
   error( "elab-tsaot2 needs Qt 5." )
 }
 CONFIG += qt c++17

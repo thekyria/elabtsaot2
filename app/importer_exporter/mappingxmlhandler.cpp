@@ -55,10 +55,7 @@ bool MappingXMLHandler::characters(QString const& ch){
   return true;
 }
 
-bool MappingXMLHandler::startElement(QString const& namespaceURI,
-                                     QString const& localName,
-                                     QString const& qName,
-                                     QXmlAttributes const& atts){
+bool MappingXMLHandler::startElement(QString const& qName){
   _tags.append( qName );
   if ( qName == "element" ){
     _resetState();
@@ -68,9 +65,7 @@ bool MappingXMLHandler::startElement(QString const& namespaceURI,
   return true;
 }
 
-bool MappingXMLHandler::endElement(QString const& namespaceURI,
-                                   QString const& localName,
-                                   QString const& qName){
+bool MappingXMLHandler::endElement(QString const& qName){
   _tags.remove(_tags.size()-1);
 
   if ( qName == "element" ){

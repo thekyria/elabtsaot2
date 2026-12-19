@@ -161,10 +161,7 @@ bool PowersystemXMLHandler::characters(QString const& ch){
   return true;
 }
 
-bool PowersystemXMLHandler::startElement(QString const& namespaceURI,
-                                         QString const& localName,
-                                         QString const& qName,
-                                         QXmlAttributes const& atts){
+bool PowersystemXMLHandler::startElement(QString const& qName){
   _tags.append(qName);
   // Parse whether a new net component is instantiated
   if(qName=="bus"){
@@ -183,9 +180,7 @@ bool PowersystemXMLHandler::startElement(QString const& namespaceURI,
   return true;
 }
 
-bool PowersystemXMLHandler::endElement(QString const& namespaceURI,
-                                       QString const& localName,
-                                       QString const& qName){
+bool PowersystemXMLHandler::endElement(QString const& qName){
   _tags.remove(_tags.size()-1);
 
   // Check if component instantiation has been finished

@@ -5,6 +5,15 @@
 #include "moteurrenard.h"
 #include "moteurlapack.h"
 #include "importerexporter.h"
+#include "pwsschematicmodel.h"
+#include "pwsmappermodel.h"
+#include "emulatorhw.h"
+#include "scenarioset.h"
+#include "scenario.h"
+#include "event.h"
+#include "xmlstreamhandler.h"
+
+#include <QBuffer>
 
 #include <QTemporaryDir>
 #include <QtTest>
@@ -62,6 +71,36 @@ Powersystem twoBusSystem() {
   return pws;
 }
 
+size_t elementCount(PwsModel const& mdl) {
+  return mdl.busElements_size() + mdl.branchElements_size() +
+         mdl.genElements_size() + mdl.loadElements_size();
+}
+
+// Records the calls XmlStreamHandler::parse makes, ignoring blank text
+class RecordingHandler : public XmlStreamHandler {
+ public:
+  QStringList calls;
+ protected:
+  bool startElement(QString const& qName) override {
+    calls << "start " + qName;
+    return true;
+  }
+  bool endElement(QString const& qName) override {
+    calls << "end " + qName;
+    return true;
+  }
+  bool characters(QString const& ch) override {
+    if (!ch.trimmed().isEmpty()) calls << "text " + ch.trimmed();
+    return true;
+  }
+};
+
+QByteArray readAll(QString const& path) {
+  QFile file(path);
+  if (!file.open(QIODevice::ReadOnly)) return QByteArray();
+  return file.readAll();
+}
+
 // A meshed three-bus system: slack bus 1 at 1.0 pu, PV bus 2 producing
 // 0.4 pu at 1.02 pu, and a load of 0.8 + j0.3 pu at bus 3.
 Powersystem threeBusSystem() {
@@ -92,6 +131,10 @@ class TestCore : public QObject {
   void powerFlowEnginesAgree();
   void powersystemXmlRoundTrip();
   void powersystemXmlRejectsInvalidFile();
+  void xmlStreamHandlerEvents();
+  void schematicXmlRoundTrip();
+  void mappingXmlRoundTrip();
+  void scenarioSetXmlRoundTrip();
 };
 
 void TestCore::powerFlowTwoBus_data() {
@@ -277,6 +320,104 @@ void TestCore::powersystemXmlRejectsInvalidFile() {
 
   QCOMPARE(io::validateSchema(":/xml_schemas/powersystem.xsd",
                               dir.filePath("none.xml").toStdString()), 1);
+}
+
+void TestCore::xmlStreamHandlerEvents() {
+  QByteArray xml =
+      "<?xml version=\"1.0\"?>\n"
+      "<a xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n"
+      "  <b> 1.5 </b>\n"
+      "  <c><d>x &amp; y</d></c>\n"
+      "</a>\n";
+  QBuffer buffer(&xml);
+  RecordingHandler handler;
+  QVERIFY(handler.parse(&buffer));
+  QCOMPARE(handler.calls, QStringList() << "start a" << "start b" << "text 1.5"
+                                        << "end b" << "start c" << "start d"
+                                        << "text x & y" << "end d" << "end c"
+                                        << "end a");
+
+  QByteArray broken = "<a>\n  <b>1</c>\n</a>\n";
+  QBuffer brokenBuffer(&broken);
+  RecordingHandler brokenHandler;
+  QVERIFY(!brokenHandler.parse(&brokenBuffer));
+  QVERIFY2(brokenHandler.errorString().contains("line 2"),
+           qPrintable(brokenHandler.errorString()));
+}
+
+// The importers below have no field-by-field comparison: exporting what was
+// imported must give the same file again.
+
+void TestCore::schematicXmlRoundTrip() {
+  Powersystem pws = threeBusSystem();
+  QCOMPARE(pws.validate(), 0);
+  PwsSchematicModel smd(&pws);
+  QCOMPARE(smd.init(), 0);
+  QVERIFY(elementCount(smd) > 0);
+
+  QTemporaryDir dir;
+  QVERIFY(dir.isValid());
+  QString first = dir.filePath("first.xml"), second = dir.filePath("second.xml");
+  QCOMPARE(io::exportSchematic(first.toStdString(), &smd), 0);
+  PwsSchematicModel back;
+  QCOMPARE(io::importSchematic(first.toStdString(), &back), 0);
+  QCOMPARE(elementCount(back), elementCount(smd));
+  QCOMPARE(io::exportSchematic(second.toStdString(), &back), 0);
+  QCOMPARE(readAll(second), readAll(first));
+}
+
+void TestCore::mappingXmlRoundTrip() {
+  Powersystem pws = threeBusSystem();
+  QCOMPARE(pws.validate(), 0);
+  EmulatorHw emuhw;
+  QCOMPARE(emuhw.init(1), 0);
+  PwsMapperModel mmd(&pws, &emuhw);
+  QCOMPARE(mmd.init(), 0);
+  QVERIFY(elementCount(mmd) > 0);
+  mmd.autoMapping();
+
+  QTemporaryDir dir;
+  QVERIFY(dir.isValid());
+  QString first = dir.filePath("first.xml"), second = dir.filePath("second.xml");
+  QCOMPARE(io::exportMapping(first.toStdString(), &mmd), 0);
+  QVERIFY(readAll(first).contains("<mapped> 1 </mapped>"));
+  PwsMapperModel back(&pws, &emuhw);
+  QCOMPARE(back.init(), 0);
+  QCOMPARE(io::importMapping(first.toStdString(), &back, &emuhw, &pws), 0);
+  QCOMPARE(io::exportMapping(second.toStdString(), &back), 0);
+  QCOMPARE(readAll(second), readAll(first));
+}
+
+void TestCore::scenarioSetXmlRoundTrip() {
+  ScenarioSet scs;
+  scs.set_id(7);
+  scs.set_name("faults");
+  scs.set_description("two scenarios");
+  Scenario a(1, "branch fault", "fault on branch 2, then trip");
+  a.set_startTime(0);
+  a.set_stopTime(2.5);
+  a.insertEvent(Event("fault", 0.1, EVENT_ELEMENT_TYPE_BRANCH, 2,
+                      EVENT_EVENTTYPE_BRFAULT, true, 0.5));
+  a.insertEvent(Event("trip", 0.2, EVENT_ELEMENT_TYPE_BRANCH, 2,
+                      EVENT_EVENTTYPE_BRTRIP, true));
+  Scenario b(2, "generator trip", "", false);
+  b.set_stopTime(5);
+  b.insertEvent(Event("trip", 1.0, EVENT_ELEMENT_TYPE_GEN, 1,
+                      EVENT_EVENTTYPE_GENTRIP, true));
+  scs.scenarios.push_back(a);
+  scs.scenarios.push_back(b);
+
+  QTemporaryDir dir;
+  QVERIFY(dir.isValid());
+  QString first = dir.filePath("first.xml"), second = dir.filePath("second.xml");
+  QCOMPARE(io::exportScenarioSet(first.toStdString(), &scs), 0);
+  ScenarioSet back;
+  QCOMPARE(io::importScenarioSet(first.toStdString(), &back), 0);
+  QCOMPARE(back.scenarios.size(), size_t(2));
+  QCOMPARE(back.scenarios[0].getEventSetSize(), size_t(2));
+  QCOMPARE(back.serialize(), scs.serialize());
+  QCOMPARE(io::exportScenarioSet(second.toStdString(), &back), 0);
+  QCOMPARE(readAll(second), readAll(first));
 }
 
 QTEST_GUILESS_MAIN(TestCore)

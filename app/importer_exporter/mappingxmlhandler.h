@@ -12,7 +12,7 @@ EPFL
 #ifndef MAPPINGXMLHANDLER_H
 #define MAPPINGXMLHANDLER_H
 
-#include <QXmlDefaultHandler>
+#include "xmlstreamhandler.h"
 #include <QVector>
 class QString;
 
@@ -22,17 +22,15 @@ class PwsMapperModel;
 class PwsMapperModelElement;
 
 // This class provides the XML parser for importing mappings from XML files
-class MappingXMLHandler : public QXmlDefaultHandler{
+class MappingXMLHandler : public XmlStreamHandler{
 
  public:
 
   MappingXMLHandler(PwsMapperModel* mmd=0);
   // Implementation of virtual functions
-  bool characters(QString const& ch);
-  bool startElement(QString const& namespaceURI, QString const& localName,
-                    QString const& qName, QXmlAttributes const& atts);
-  bool endElement(QString const& namespaceURI, QString const& localName,
-                  QString const& qName);
+  bool characters(QString const& ch) override;
+  bool startElement(QString const& qName) override;
+  bool endElement(QString const& qName) override;
 
   // Getters & setters
   int set_mmd( PwsMapperModel* mmd );

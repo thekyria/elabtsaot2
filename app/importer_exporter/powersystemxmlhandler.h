@@ -13,7 +13,7 @@ EPFL
 #ifndef POWERSYSTEMXMLHANDLER_H
 #define POWERSYSTEMXMLHANDLER_H
 
-#include <QXmlDefaultHandler>
+#include "xmlstreamhandler.h"
 #include <QVector>
 class QString;
 
@@ -26,18 +26,16 @@ class Generator;
 class Load;
 
 // This class provides the XML parser for importing powersystems from XML files
-class PowersystemXMLHandler : public QXmlDefaultHandler{
+class PowersystemXMLHandler : public XmlStreamHandler{
 
  public:
 
   // ------------ functions ------------
   PowersystemXMLHandler( Powersystem* p_ps );
   // Implementation of virtual functions
-  bool characters(QString const& ch);
-  bool startElement(QString const& namespaceURI, QString const& localName,
-                    QString const& qName, QXmlAttributes const& atts);
-  bool endElement(QString const& namespaceURI, QString const& localName,
-                  QString const& qName);
+  bool characters(QString const& ch) override;
+  bool startElement(QString const& qName) override;
+  bool endElement(QString const& qName) override;
 
   // Getters & setters
   int set_p_ps( Powersystem* p_ps );
