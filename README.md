@@ -54,9 +54,9 @@ mingw32-make
 ```
 
 MSYS2 names the Boost libraries with a `-mt` tag, hence `BOOST_LIB_SUFFIX`.
-These are the steps the [Windows CI](.github/workflows/app.yml) runs on
-every push that touches the application; it builds the application, checks
-that it starts and packages it.
+These are the steps the Windows job in [CI](.github/workflows/app.yml) runs
+on every push that touches the application; it builds the application, checks
+that it starts and packages it. A Linux job builds it the same way on Ubuntu.
 
 ### Emulator hardware (CyUSB)
 

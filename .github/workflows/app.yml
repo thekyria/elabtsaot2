@@ -22,6 +22,42 @@ on:
   workflow_dispatch:
 
 jobs:
+  linux:
+    name: Linux (Ubuntu, Qt 5)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            qtbase5-dev libqt5xmlpatterns5-dev libqt5svg5-dev libqwt-qt5-dev \
+            libboost-dev libboost-timer-dev liblapack-dev libblas-dev
+
+      - name: Configure
+        run: |
+          # /usr/bin/qmake may be qtchooser or Qt 6, so use Qt 5's directly
+          QMAKE=/usr/lib/qt5/bin/qmake
+          "$QMAKE" -v
+          mkdir build
+          cd build
+          "$QMAKE" ../app/elab-tsaot2.pro CONFIG+=release CONFIG-=debug_and_release
+
+      - name: Build
+        run: make -C build -k -j"$(nproc)"
+
+      - name: Start-up check
+        # The app should start and keep running until the timeout stops it
+        # (exit code 124).
+        run: |
+          set +e
+          QT_QPA_PLATFORM=offscreen timeout 15 build/elab-tsaot2
+          code=$?
+          set -e
+          echo "exit code $code"
+          test "$code" -eq 124
+
   msys2:
     name: Windows (MSYS2 UCRT64, Qt 5)
     runs-on: windows-latest
