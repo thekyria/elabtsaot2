@@ -71,7 +71,6 @@ SOURCES += \
   $$ELABTSAOT2_ROOT/powersystem/branch.cpp \
   $$ELABTSAOT2_ROOT/powersystem/pwsmodel/pwsmodel.cpp \
   $$ELABTSAOT2_ROOT/importer_exporter/importerexporter.cpp \
-  $$ELABTSAOT2_ROOT/importer_exporter/messagehandler.cpp \
   $$ELABTSAOT2_ROOT/importer_exporter/powersystemxmlhandler.cpp \
   $$ELABTSAOT2_ROOT/importer_exporter/schematicxmlhandler.cpp \
   $$ELABTSAOT2_ROOT/importer_exporter/mappingxmlhandler.cpp \
@@ -191,7 +190,6 @@ HEADERS += \
   $$ELABTSAOT2_ROOT/powersystem/pwsmodel/pwsmodel.h \
   $$ELABTSAOT2_ROOT/powersystem/pwsmodel/pwsmodelelement.h \
   $$ELABTSAOT2_ROOT/importer_exporter/importerexporter.h \
-  $$ELABTSAOT2_ROOT/importer_exporter/messagehandler.h \
   $$ELABTSAOT2_ROOT/importer_exporter/powersystemxmlhandler.h \
   $$ELABTSAOT2_ROOT/importer_exporter/schematicxmlhandler.h \
   $$ELABTSAOT2_ROOT/importer_exporter/mappingxmlhandler.h \
@@ -353,6 +351,16 @@ CONFIG( release, debug|release ) {
   LIBS += -L$$LAPACK_PATH/lib
 }
 LIBS += -llapack -lblas
+
+# libxml2 -----------------
+# Validates imported XML files against the schemas in resources/xml/schemas
+isEmpty( LIBXML2_PATH ) {
+  CONFIG += link_pkgconfig
+  PKGCONFIG += libxml-2.0
+} else {
+  INCLUDEPATH += $$LIBXML2_PATH/include/libxml2
+  LIBS += -L$$LIBXML2_PATH/lib -lxml2
+}
 
 
 #------------------  EXTRA CONFIGURATION ------------------

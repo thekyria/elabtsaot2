@@ -32,8 +32,9 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            qtbase5-dev libqt5xmlpatterns5-dev libqt5svg5-dev libqt5opengl5-dev libqwt-qt5-dev \
-            libboost-dev libboost-timer-dev liblapack-dev libblas-dev
+            qtbase5-dev libqt5svg5-dev libqt5opengl5-dev libqwt-qt5-dev \
+            libboost-dev libboost-timer-dev liblapack-dev libblas-dev \
+            libxml2-dev pkg-config
 
       - name: Configure
         run: |
@@ -85,12 +86,13 @@ jobs:
             gcc:p
             make:p
             qt5-base:p
-            qt5-xmlpatterns:p
             qt5-svg:p
             qt5-tools:p
             qwt-qt5:p
             boost:p
             lapack:p
+            libxml2:p
+            pkgconf:p
 
       - name: Configure
         run: |

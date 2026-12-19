@@ -2,7 +2,6 @@
 #include "importerexporter.h"
 using namespace elabtsaot;
 
-#include "messagehandler.h"
 #include "powersystemxmlhandler.h"
 #include "schematicxmlhandler.h"
 #include "mappingxmlhandler.h"
@@ -20,13 +19,16 @@ using namespace elabtsaot;
 
 #include <QFileDialog>
 #include <QFile>
-#include <QtXmlPatterns>
 #include <QXmlInputSource>
 #include <QXmlStreamReader>
 
+#include <libxml/parser.h>
+#include <libxml/xmlschemas.h>
 
 
 
+
+#include <cstring>
 #include <string>
 using std::string;
 #include <iostream>
@@ -1226,44 +1228,94 @@ int io::exportCalibrationValues(std::string filename_, CalibrationEditor* cal){
 
 }
 
+namespace {
+
+// Keeps the first error libxml2 reports. libxml2 2.12 made the error const.
+#if LIBXML_VERSION >= 21200
+void storeFirstError(void* userData, const xmlError* error){
+#else
+void storeFirstError(void* userData, xmlErrorPtr error){
+#endif
+  xmlError* first = static_cast<xmlError*>(userData);
+  if (first->code == XML_ERR_OK && error != NULL)
+    xmlCopyError(const_cast<xmlErrorPtr>(error), first);
+}
+
+void printError(xmlError const& error){
+  QString message = QString::fromUtf8(error.message ? error.message : "").trimmed();
+  cout << "Error '" << message.toStdString() << "' at line " << error.line;
+  if (error.int2 > 0)
+    cout << ", column " << error.int2;
+  cout << "." << endl;
+}
+
+bool readFile(QString const& path, QByteArray& data){
+  QFile file(path);
+  if (!file.open(QIODevice::ReadOnly))
+    return false;
+  data = file.readAll();
+  return true;
+}
+
+} // end of unnamed namespace
+
 int io::validateSchema(string xsdPath_, string xmlPath_){
   QString xsdPath(QString::fromStdString(xsdPath_));
   QString xmlPath(QString::fromStdString(xmlPath_));
 
-  // Setup schema object
-  QXmlSchema schema;
-  MessageHandler messenger;
-  schema.setMessageHandler(&messenger);
-
-  // Retrieve schema data
-  QFile xsdFile(xsdPath);
-  xsdFile.open(QIODevice::ReadOnly);
-  QByteArray const schemaData = xsdFile.readAll();
-
-  // Exec schema validation
-  schema.load(schemaData);
-  if( schema.isValid() ){
-    // XML instance validator setup
-    QXmlSchemaValidator validator(schema);
-    QFile xmlFile(xmlPath);
-    xmlFile.open(QIODevice::ReadOnly);
-    QByteArray const instanceData = xmlFile.readAll();
-    // Exec XML instance validator
-    if( validator.validate(instanceData) ){
-      cout << "XML instance validation was successful." << endl;
-      return 0;
-    }else{
-      cout << "XML instance is invalid." << endl;
-      cout << "Error '" << messenger.statusMessage().toStdString()
-           << "' at line " << messenger.line()
-           << ", column " << messenger.column() << "." << endl;
-      return 1;
-    }
-  }else{
-    cout << "XML schema is invalid." << endl;
-    cout << "Error '" << messenger.statusMessage().toStdString()
-         << "' at line " << messenger.line()
-         << ", column " << messenger.column() << "." << endl;
+  // Read both files through Qt, so that resource paths (":/...") and
+  // non-ASCII file names work
+  QByteArray schemaData, instanceData;
+  if (!readFile(xsdPath, schemaData)){
+    cout << "XML schema " << xsdPath_ << " cannot be read." << endl;
     return 1;
   }
+  if (!readFile(xmlPath, instanceData)){
+    cout << "XML file " << xmlPath_ << " cannot be read." << endl;
+    return 1;
+  }
+
+  xmlError error;
+  memset(&error, 0, sizeof(error));
+  xmlSetStructuredErrorFunc(&error, storeFirstError);
+
+  // Parse the schema
+  xmlSchemaPtr schema = NULL;
+  xmlSchemaParserCtxtPtr parserCtxt =
+      xmlSchemaNewMemParserCtxt(schemaData.constData(), schemaData.size());
+  if (parserCtxt){
+    schema = xmlSchemaParse(parserCtxt);
+    xmlSchemaFreeParserCtxt(parserCtxt);
+  }
+
+  int ans = 1;
+  if (schema == NULL){
+    cout << "XML schema is invalid." << endl;
+    printError(error);
+  } else {
+    // Parse and validate the XML instance; no network access
+    xmlDocPtr doc = xmlReadMemory(instanceData.constData(), instanceData.size(),
+                                  NULL, NULL, XML_PARSE_NONET);
+    int valid = -1;
+    if (doc){
+      xmlSchemaValidCtxtPtr validCtxt = xmlSchemaNewValidCtxt(schema);
+      if (validCtxt){
+        valid = xmlSchemaValidateDoc(validCtxt, doc);
+        xmlSchemaFreeValidCtxt(validCtxt);
+      }
+      xmlFreeDoc(doc);
+    }
+    if (valid == 0){
+      cout << "XML instance validation was successful." << endl;
+      ans = 0;
+    } else {
+      cout << "XML instance is invalid." << endl;
+      printError(error);
+    }
+    xmlSchemaFree(schema);
+  }
+
+  xmlSetStructuredErrorFunc(NULL, NULL);
+  xmlResetError(&error);
+  return ans;
 }
