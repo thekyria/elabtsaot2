@@ -41,7 +41,7 @@ class Scenario{
 
   int insertEvent(Event const& ev);
   int editEvent(unsigned id, Event const& ev);
-  int removeEvent(unsigned id);
+  int removeEvent(size_t id);
   Event getEvent(unsigned id) const;
   Event* getRawEvent(unsigned id);
   std::vector<Event> getEventSet() const;

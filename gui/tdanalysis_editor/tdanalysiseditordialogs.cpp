@@ -24,6 +24,7 @@ using namespace elabtsaot;
 #include <QTextEdit>
 
 #include <qwt_plot.h>
+#include <qwt_text.h>
 
 //#include <vector>
 using std::vector;
@@ -135,7 +136,7 @@ int TDAnalysisEditorDialogs::selectPlotDialog( vector<QwtPlot*> const& plots,
   for ( size_t k = 0 ; k != plots.size() ; ++k ){
     TDResultsPlotProperties plotTdrpp = plotPropertiesMap.at(plots.at(k));
     if ( plotTdrpp.variable == curveTdrpp.variable )
-      formName.addItem( plots[k]->title().text(), k );
+      formName.addItem( plots[k]->title().text(), static_cast<int>(k) );
   }
 
   // Buttons

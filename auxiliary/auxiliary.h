@@ -23,8 +23,7 @@ EPFL
 #include <boost/mpl/if.hpp>
 #include <boost/type_traits/is_floating_point.hpp>
 #include <boost/random.hpp>
-#include <windows.h> // required for winuser.h
-#include <winuser.h> // MSG, ::PeekMessage, ::TranslateMessage, ::DispatchMessage
+#include <chrono> // std::chrono::steady_clock
 #include <stdint.h>
 
 class QLayout;
@@ -115,26 +114,16 @@ std::basic_ostream<E,T>& operator<<(std::basic_ostream<E,T>& os, std::vector<VE>
   return os << s.str().c_str ();
 }
 
-// ----- Functions implemented inline -----
-//! MS Windows specific function to keep the calling process alive
-inline void stayAlive(){
-  MSG stMsg;
-  while (::PeekMessage(&stMsg, NULL, 0, 0, PM_REMOVE)) {
-    ::TranslateMessage(&stMsg);
-    ::DispatchMessage(&stMsg);
-  }
-}
+//! Keeps the GUI responsive during long computations by processing pending
+//! window events (implemented in auxiliary.cpp)
+void stayAlive();
 
+// ----- Functions implemented inline -----
+//! Busy-waits for the given number of microseconds
 inline void sleep(int microseconds) {
-    __int64 start, ticksPerSecond, tick;
-    QueryPerformanceCounter((LARGE_INTEGER *)&start);
-    QueryPerformanceFrequency((LARGE_INTEGER *)&ticksPerSecond);
-    double wait =   static_cast<double>(ticksPerSecond)
-                  * static_cast<double>(microseconds)/1000000.0;
-    __int64 stop = start + static_cast<__int64>(ceil(wait));
-    do {
-      QueryPerformanceCounter((LARGE_INTEGER *)&tick);
-    } while(tick<stop);
+  std::chrono::steady_clock::time_point const stop =
+      std::chrono::steady_clock::now() + std::chrono::microseconds(microseconds);
+  while (std::chrono::steady_clock::now() < stop) {}
 }
 
 /*! Returns a string binary representation of a decimal number

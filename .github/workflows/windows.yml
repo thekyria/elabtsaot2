@@ -1,0 +1,60 @@
+name: Windows build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  msys2:
+    name: Windows (MSYS2 UCRT64, Qt 5)
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          pacboy: >-
+            gcc:p
+            make:p
+            qt5-base:p
+            qt5-xmlpatterns:p
+            qt5-svg:p
+            qwt-qt5:p
+            boost:p
+            lapack:p
+
+      - name: Configure
+        run: |
+          QMAKE=$(command -v qmake-qt5 || command -v qmake)
+          "$QMAKE" -v
+          # MSYS2 may name the Boost libraries with a -mt tag
+          SUFFIX=
+          if ls "$MINGW_PREFIX"/lib/libboost_timer-mt.* >/dev/null 2>&1; then
+            SUFFIX=-mt
+          fi
+          mkdir build
+          cd build
+          "$QMAKE" ../elab-tsaot2.pro CONFIG+=release CONFIG-=debug_and_release \
+            BOOST_LIB_SUFFIX=$SUFFIX
+
+      - name: Build
+        run: mingw32-make -C build -k -j"$(nproc)"
+
+      - name: Start-up check
+        # The app should start and keep running until the timeout stops it
+        # (exit code 124). Software-only: no CyUSB in this build.
+        run: |
+          EXE=$(find build -name 'elab-tsaot2.exe' | head -n 1)
+          echo "Running $EXE"
+          set +e
+          QT_QPA_PLATFORM=offscreen timeout 15 "$EXE"
+          code=$?
+          set -e
+          echo "exit code $code"
+          test "$code" -eq 124

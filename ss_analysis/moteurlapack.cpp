@@ -11,10 +11,38 @@ using auxiliary::operator<<;
 #include <boost/numeric/ublas/io.hpp>
 #include <boost/numeric/ublas/matrix_proxy.hpp>
 using namespace ublas;
-#include <boost/numeric/bindings/traits/ublas_matrix.hpp>
-#include <boost/numeric/bindings/traits/ublas_vector2.hpp>
-#include <boost/numeric/bindings/lapack/gesv.hpp>
-namespace lapack = boost::numeric::bindings::lapack;
+#include <algorithm>                  // for std::max
+#include <vector>                     // for std::vector
+
+// LAPACK solver for a general real system A*X = B (Fortran symbol)
+extern "C" void dgesv_( int const* n, int const* nrhs, double* a,
+                        int const* lda, int* ipiv, double* b, int const* ldb,
+                        int* info );
+
+namespace {
+
+//! Solves A*x = b in place with LAPACK dgesv
+/*! A is overwritten with its LU factors and b with the solution x.
+  eturn LAPACK's info: 0 on success, > 0 if A is singular, < 0 on an
+          invalid argument (-1 also for mismatched dimensions) */
+int gesv( ublas::matrix<double,ublas::column_major>& A,
+          ublas::vector<double>& b ){
+  if ( A.size1() != A.size2() || b.size() != A.size1() )
+    return -1;
+  int n = static_cast<int>( A.size1() );
+  if ( n == 0 )
+    return 0;
+  int nrhs = 1;
+  int lda = std::max( 1, n );
+  int ldb = std::max( 1, n );
+  int info = 0;
+  std::vector<int> ipiv( n );
+  dgesv_( &n, &nrhs, &A.data()[0], &lda, &ipiv[0], &b.data()[0], &ldb,
+          &info );
+  return info;
+}
+
+} // end of anonymous namespace
 #include <boost/timer/timer.hpp>
 
 #include <complex>
@@ -194,7 +222,7 @@ int MoteurLapack::do_solvePowerFlow(Powersystem const& pws, vector<complex>& V) 
 
       // Compute update step
       vector<double> dx = -F;
-      int ans = lapack::gesv(J,dx);
+      int ans = gesv(J,dx);
       if (ans) return 1000+ans;
 
       // Update voltage
@@ -277,7 +305,7 @@ int MoteurLapack::do_solvePowerFlow(Powersystem const& pws, vector<complex>& V) 
 
     // Compute intermediate angle result
     vector<double> Vap(Pp);
-    int ans = lapack::gesv(Bp,Vap);
+    int ans = gesv(Bp,Vap);
     if (ans) return 1000+ans;
 
     // Update voltage angles

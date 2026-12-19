@@ -6,6 +6,7 @@ using namespace elabtsaot;
 #include "emulator.h"
 #include "importerexporter.h"
 #include <qwt_plot.h>
+#include <qwt_text.h>
 #include <qwt_plot_curve.h>
 #include <qwt_plot_item.h>
 #include <qwt_series_data.h>
@@ -14,7 +15,7 @@ using namespace elabtsaot;
 #include <qwt_plot_magnifier.h>
 #include <qwt_plot_panner.h>
 #include <qwt_plot_zoomer.h>
-#include <qwt_point_data.h>
+#include "qwtcompat.h"
 
 #include <QSpinBox>
 #include <QToolBar>
@@ -48,7 +49,6 @@ using std::string;
 #include <iomanip>
 using std::vector;
 #include <stdio.h>
-#include <direct.h>
 
 #define CONSTRES 2200.0
 #define START_RESET_LOCATION 334
@@ -2999,7 +2999,7 @@ void CalibrationEditor::_displayCurve(){
           for(int i=rawresults[realorimag].size()-24;i<rawresults[realorimag].size()  ;i++){
             temprawresults=rawresults[realorimag][i];
             QwtPlotCurve *curve = new QwtPlotCurve;
-            QwtPointArrayData *res1 = new QwtPointArrayData(temprawxresults,temprawresults);
+            CurveArrayData *res1 = new CurveArrayData(temprawxresults,temprawresults);
             curve->setData(res1);
             curve->setTitle(calibrationnamedata[realorimag][i]);
             curve->setPen(QPen(Qt::darkMagenta,1.5));
@@ -3010,7 +3010,7 @@ void CalibrationEditor::_displayCurve(){
         if (_options[2]=='6'){
           temprawresults=rawresults[realorimag][selection];
           QwtPlotCurve *curve = new QwtPlotCurve;
-          QwtPointArrayData *res1 = new QwtPointArrayData(temprawxresults,temprawresults);
+          CurveArrayData *res1 = new CurveArrayData(temprawxresults,temprawresults);
           curve->setData(res1);
           curve->setTitle(calibrationnamedata[realorimag][selection]);
           curve->setPen(QPen(Qt::darkMagenta,1.5));
@@ -3027,10 +3027,10 @@ void CalibrationEditor::_displayCurve(){
       plot->setTitle(calibrationnamedata[realorimag][selection]);
 
       //The expected curve
-      QwtPointArrayData *res1;
+      CurveArrayData *res1;
       QwtPlotCurve *curve = new QwtPlotCurve;
       if(id!=11){
-        res1 = new QwtPointArrayData(normxdata,normdata);
+        res1 = new CurveArrayData(normxdata,normdata);
         curve->setData(res1);
         curve->setTitle("Expected");
         curve->setPen(QPen(Qt::red,1.5));
@@ -3038,7 +3038,7 @@ void CalibrationEditor::_displayCurve(){
 
       //The least squares plot curve
       if(id!=11){
-        res1 = new QwtPointArrayData( lsqxdata,lsqdata);
+        res1 = new CurveArrayData( lsqxdata,lsqdata);
         QwtPlotCurve *curve2 = new QwtPlotCurve;
         curve2->setData(res1);
         curve2->setTitle("Least Squares");
@@ -3046,7 +3046,7 @@ void CalibrationEditor::_displayCurve(){
         curve2->attach(plot);}
 
       //The raw results curve
-      res1 = new QwtPointArrayData( temprawxresults,temprawresults);
+      res1 = new CurveArrayData( temprawxresults,temprawresults);
       QwtPlotCurve *curve3 = new QwtPlotCurve;
       curve3->setData(res1);
       curve3->setTitle("Raw Data");

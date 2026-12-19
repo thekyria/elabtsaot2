@@ -61,7 +61,7 @@ class SliceWidget : public QFrame{
 
   // slice related members
   Slice const* _slc;
-  unsigned int _rows, _cols;
+  size_t _rows, _cols;
   int _sliceIndex;
 
   // rendering related members

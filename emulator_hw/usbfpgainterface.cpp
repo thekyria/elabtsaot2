@@ -2,7 +2,9 @@
 #include "usbfpgainterface.h"
 using namespace elabtsaot;
 
+#ifdef ELABTSAOT2_CYUSB
 #include "cyusb.h"
+#endif // ELABTSAOT2_CYUSB
 
 //#include <vector>
 using std::vector;
@@ -22,9 +24,11 @@ using boost::bind;
 
 //#define VERBOSE_USB
 
-USBFPGAInterface::USBFPGAInterface(){
+USBFPGAInterface::USBFPGAInterface() : _dev(NULL) {
 
+#ifdef ELABTSAOT2_CYUSB
   _dev = ::GetCyUSB();
+#endif // ELABTSAOT2_CYUSB
 //  if(!_dev){
 //    cout << "CyUSB* _dev = ::GetCyUSB() failed ... " << endl;
 //  }
@@ -32,10 +36,21 @@ USBFPGAInterface::USBFPGAInterface(){
 }
 
 USBFPGAInterface::~USBFPGAInterface(){
-  _dev->destroy();
+#ifdef ELABTSAOT2_CYUSB
+  if ( _dev )
+    _dev->destroy();
+#endif // ELABTSAOT2_CYUSB
 }
 
 int USBFPGAInterface::init(){
+
+#ifndef ELABTSAOT2_CYUSB
+  std::cerr << "USB: built without CyUSB support (qmake CONFIG+=cyusb)"
+            << std::endl;
+  return 1;
+#else
+  if ( !_dev )
+    return 1;
 
   int ans;
   // _dev->init() resets the status of the CyUSB devices and initializes them to
@@ -170,17 +185,25 @@ int USBFPGAInterface::init(){
   delete [] serialNumber;
 
   return 0;
+#endif // ELABTSAOT2_CYUSB
 }
 
 int USBFPGAInterface::set_endpoint_timeout( size_t deviceId,
                                             size_t endpointId,
                                             unsigned long timeoutVal ){
+#ifndef ELABTSAOT2_CYUSB
+  return 1; // built without CyUSB support (qmake CONFIG+=cyusb)
+#else
   return _dev->set_endpoint_timeout( deviceId, endpointId, timeoutVal );
+#endif // ELABTSAOT2_CYUSB
 }
 
 int USBFPGAInterface::write( size_t devId,
                              unsigned int starting_cypress_address,
                              vector<uint32_t> data ){
+#ifndef ELABTSAOT2_CYUSB
+  return 1; // built without CyUSB support (qmake CONFIG+=cyusb)
+#else
 
   if ( devId >= devices.size() )
     // Trying to read from a non-existent device
@@ -254,12 +277,16 @@ int USBFPGAInterface::write( size_t devId,
   }
 
   return ans;
+#endif // ELABTSAOT2_CYUSB
 }
 
 int USBFPGAInterface::read( size_t devId,
                             unsigned int starting_cypress_address,
                             size_t words_to_read,
                             vector<uint32_t>& read_buffer ){
+#ifndef ELABTSAOT2_CYUSB
+  return 1; // built without CyUSB support (qmake CONFIG+=cyusb)
+#else
 
   if ( devId >= devices.size() )
     // Trying to read from a non-existent device
@@ -335,4 +362,5 @@ int USBFPGAInterface::read( size_t devId,
   }
 
   return ans;
+#endif // ELABTSAOT2_CYUSB
 }

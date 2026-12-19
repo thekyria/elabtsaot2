@@ -36,7 +36,7 @@ class ScenarioSet {
                                  double faultStop );
 
   // Setters & getter of private members
-  void set_id( size_t val );
+  void set_id( unsigned int val );
   void set_name( std::string const& val );
   void set_description( std::string const& val);
   unsigned int extId() const;
@@ -44,7 +44,7 @@ class ScenarioSet {
   std::string description() const;
 
   // Facilitator function
-  int deleteScenario( unsigned int sceId );
+  int deleteScenario( size_t sceId );
 
   std::vector<Scenario> scenarios;
 

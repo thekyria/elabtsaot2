@@ -19,7 +19,9 @@ using namespace elabtsaot;
 #include <QHBoxLayout>
 #include <QVBoxLayout>
 
+#include <QPen>
 #include <qwt_plot.h>
+#include <qwt_text.h>
 #include <qwt_plot_curve.h>
 #include <qwt_series_data.h>
 #include <qwt_legend.h>
@@ -28,7 +30,7 @@ using namespace elabtsaot;
 #include <qwt_plot_magnifier.h>
 #include <qwt_plot_panner.h>
 #include <qwt_plot_zoomer.h>
-#include <qwt_point_data.h>
+#include "qwtcompat.h"
 
 //#include <vector>
 using std::vector;
@@ -272,7 +274,7 @@ void ResultsVisualizationEditor::addCurveToNewPlotSlot(){
   QPen curvePen;
   curvePen.setColor(Qt::black);
   curve->setPen(curvePen);
-  QwtPointArrayData* curveData = new QwtPointArrayData( xs, ys );
+  CurveArrayData* curveData = new CurveArrayData( xs, ys );
   curve->setData(curveData);
   curve->attach( newPlot );
   newPlot->replot();
@@ -326,7 +328,7 @@ void ResultsVisualizationEditor::addCurveToExistingPlotSlot(){
   QPen curvePen;
   curvePen.setColor(QColor::fromHsv(qrand() % 256, 255, 190));
   curve->setPen(curvePen);
-  QwtPointArrayData* curveData = new QwtPointArrayData( xs, ys );
+  CurveArrayData* curveData = new CurveArrayData( xs, ys );
   curve->setData(curveData);
   curve->attach( plot );
   plot->replot();

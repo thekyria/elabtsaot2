@@ -3,8 +3,13 @@
 using namespace elabtsaot;
 
 #include <fstream> // ofstream;
+#include <QCoreApplication>
 #include <QLayout>
 #include <QWidget>
+
+void auxiliary::stayAlive(){
+  QCoreApplication::processEvents();
+}
 
 int auxiliary::log_vector( std::vector<uint32_t> const& vec,
                            int indexOffset,
