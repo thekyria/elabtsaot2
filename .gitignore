@@ -37,5 +37,44 @@ CMakeLists.txt.user
 /app/tests/tst_core
 /app/tests/tst_core.exe
 
+# cyusb build output (CMake, MSVC; see cyusb/README.md)
+/cyusb/build*/
+/cyusb/out/
+/cyusb/CMakeCache.txt
+/cyusb/CMakeFiles/
+/cyusb/CMakeScripts/
+/cyusb/cmake_install.cmake
+/cyusb/compile_commands.json
+/cyusb/CTestTestfile.cmake
+/cyusb/Testing/
+/cyusb/_deps/
+/cyusb/install_manifest.txt
+/cyusb/Makefile
+/cyusb/**/[Dd]ebug/
+/cyusb/**/[Rr]elease/
+/cyusb/**/ipch/
+/cyusb/**/*.o
+/cyusb/**/*.obj
+/cyusb/**/*.d
+/cyusb/**/*.gch
+/cyusb/**/*.pch
+/cyusb/**/*.a
+/cyusb/**/*.lib
+/cyusb/**/*.so
+/cyusb/**/*.dylib
+/cyusb/**/*.dll
+/cyusb/**/*.exe
+/cyusb/**/*.exp
+/cyusb/**/*.pdb
+/cyusb/**/*.ilk
+/cyusb/**/*.idb
+/cyusb/**/*.sdf
+/cyusb/**/*.suo
+/cyusb/**/*.tlog
+/cyusb/**/*.lastbuildstate
+/cyusb/**/*.dsk
+# ... except the prebuilt CyUSB binaries, which are tracked on purpose
+!/cyusb/lib/*
+
 # Windows package assembled by CI (.github/workflows/app.yml)
 /dist/
