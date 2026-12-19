@@ -15,11 +15,11 @@ isEmpty( BUILD_DIR ) {
 }
 
 #------------------ General ------------------
-lessThan( QT_MAJOR_VERSION, 5 ) | greaterThan( QT_MAJOR_VERSION, 5 ) {
-  # Not yet ported to Qt 6: the code still uses QRegExp, qrand and
-  # QVector::fromStdVector, which Qt 6 removed, and has not been built
-  # against Qt 6
-  error( "elab-tsaot2 needs Qt 5." )
+lessThan( QT_MAJOR_VERSION, 5 ) | greaterThan( QT_MAJOR_VERSION, 6 ) {
+  error( "elab-tsaot2 needs Qt 5 or Qt 6." )
+}
+equals( QT_MAJOR_VERSION, 5 ):lessThan( QT_MINOR_VERSION, 15 ) {
+  error( "elab-tsaot2 needs Qt 5.15 or later." )
 }
 CONFIG += qt c++17
 QT += core gui widgets xml

@@ -16,8 +16,9 @@ Each part has its own CI workflow in `.github/workflows/`: `app.yml` and
 
 The application is built with qmake and needs:
 
-- Qt 5 with the Widgets, Xml and Svg modules (not yet Qt 6)
-- Qwt 6.1 or later, built for Qt 5
+- Qt 5.15 or Qt 6, with the Widgets, Xml and Svg modules
+- Qwt built for the same Qt version: 6.1 or later for Qt 5, 6.2 or later
+  for Qt 6
 - Boost (headers, plus the `timer` library)
 - LAPACK and BLAS
 - libxml2, found through pkg-config, to check imported XML files against
@@ -60,6 +61,10 @@ MSYS2 names the Boost libraries with a `-mt` tag, hence `BOOST_LIB_SUFFIX`.
 These are the steps the Windows job in [CI](.github/workflows/app.yml) runs
 on every push that touches the application; it builds the application, checks
 that it starts and packages it. A Linux job builds it the same way on Ubuntu.
+
+For Qt 6, install `qt6-base`, `qt6-svg` and `qwt-qt6` instead of the Qt 5
+packages and run `qmake6`. A third CI job builds and tests this; the Windows
+package still uses Qt 5.
 
 ### Emulator hardware (CyUSB)
 

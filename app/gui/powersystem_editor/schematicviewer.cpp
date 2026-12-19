@@ -200,8 +200,11 @@ void SchematicViewer::mouseReleaseEvent(QMouseEvent* event){
 
 void SchematicViewer::wheelEvent(QWheelEvent* event){
 
-  // event->delta() is in [eightths of a degree]
-  int numDegrees = event->delta() / 8;
+  // angleDelta() is in [eighths of a degree]; the larger component gives
+  // the scroll direction
+  QPoint const angle = event->angleDelta();
+  bool const horizontal = qAbs(angle.x()) > qAbs(angle.y());
+  int numDegrees = (horizontal ? angle.x() : angle.y()) / 8;
   // normal mice have wheel steps of [15 degrees]
   int numSteps = numDegrees / 15;
 
@@ -214,10 +217,10 @@ void SchematicViewer::wheelEvent(QWheelEvent* event){
   case SCHVIEW_STATE_IDLE:
   case SCHVIEW_STATE_SELECT:
     // Pan view
-    if (event->orientation() == Qt::Horizontal){
+    if (horizontal){
       // Scroll horizontally
       _xref += numSteps * 5;
-    } else{ // (event->orientation() == Qt::Vertical)
+    } else{ // vertical
       // Scroll vertically
       _yref += numSteps * 5;
     }
@@ -583,7 +586,7 @@ void SchematicViewer::_drawBranch( QPainter& painter,
   QPoint P0( brCd.x1, brCd.y1 );
   QPoint P1( brCd.x2, brCd.y2 );
   painter.drawLine( P0, P1 );
-  painter.drawText( (P0+P1)/2 , QString(pBr->extId) );
+  painter.drawText( (P0+P1)/2 , QString::number(pBr->extId) );
 
   return;
 }

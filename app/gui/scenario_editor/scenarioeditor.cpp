@@ -314,10 +314,10 @@ void ScenarioEditor::checkPwsCompatibilitySlot(){
   for (int k=0;k<_rootItem->childCount();++k){
     if  (_scs->scenarios[k].checkPwsCompatibility(*_pws)){
       _rootItem->child(k)->setData( 4, Qt::DisplayRole, QVariant("Yes"));
-      _rootItem->child(k)->setBackgroundColor( 4, Qt::green);
+      _rootItem->child(k)->setBackground( 4, Qt::green);
     } else{
       _rootItem->child(k)->setData( 4, Qt::DisplayRole, QVariant("No"));
-      _rootItem->child(k)->setBackgroundColor( 4, Qt::red);
+      _rootItem->child(k)->setBackground( 4, Qt::red);
     }
   }
   scenariosTree->blockSignals(false);
@@ -331,10 +331,10 @@ void ScenarioEditor::checkCCTCompatibilitySlot(){
   for ( int k = 0 ; k != _rootItem->childCount() ; ++k ){
     if ( _scs->scenarios[k].checkCCTCompatibility() ){
       _rootItem->child(k)->setData( 5, Qt::DisplayRole, QVariant("True") );
-      _rootItem->child(k)->setBackgroundColor( 5, Qt::green );
+      _rootItem->child(k)->setBackground( 5, Qt::green );
     } else {
       _rootItem->child(k)->setData( 5, Qt::DisplayRole, QVariant("False") );
-      _rootItem->child(k)->setBackgroundColor( 5, Qt::red );
+      _rootItem->child(k)->setBackground( 5, Qt::red );
     }
   }
   scenariosTree->blockSignals( false );
@@ -348,10 +348,10 @@ void ScenarioEditor::checkTSACompatibilitySlot(){
   for ( int k = 0 ; k != _rootItem->childCount() ; ++k ){
     if ( _scs->scenarios[k].checkTSACompatibility() ){
       _rootItem->child(k)->setData( 6, Qt::DisplayRole, QVariant("True") );
-      _rootItem->child(k)->setBackgroundColor( 6, Qt::green );
+      _rootItem->child(k)->setBackground( 6, Qt::green );
     } else {
       _rootItem->child(k)->setData( 6, Qt::DisplayRole, QVariant("False") );
-      _rootItem->child(k)->setBackgroundColor( 6, Qt::red );
+      _rootItem->child(k)->setBackground( 6, Qt::red );
     }
   }
   scenariosTree->blockSignals( false );
@@ -767,28 +767,28 @@ void ScenarioEditor::_addScenarioItem( Scenario const& sce ){
   // Pws compatible
   if  ( sce.checkPwsCompatibility(*_pws)){
     sceItem->setData( 4, Qt::DisplayRole, QVariant("Yes"));
-    sceItem->setBackgroundColor( 4, Qt::green);
+    sceItem->setBackground( 4, Qt::green);
   } else{
     sceItem->setData( 4, Qt::DisplayRole, QVariant("No"));
-    sceItem->setBackgroundColor( 4, Qt::red);
+    sceItem->setBackground( 4, Qt::red);
   }
 
   // CCT compatible
   if ( sce.checkCCTCompatibility() ){
     sceItem->setData( 5, Qt::DisplayRole, QVariant("True") );
-    sceItem->setBackgroundColor( 5, Qt::green );
+    sceItem->setBackground( 5, Qt::green );
   } else {
     sceItem->setData( 5, Qt::DisplayRole, QVariant("False") );
-    sceItem->setBackgroundColor( 5, Qt::red );
+    sceItem->setBackground( 5, Qt::red );
   }
 
   // TSA compatible
   if ( sce.checkTSACompatibility() ){
     sceItem->setData( 6, Qt::DisplayRole, QVariant("True") );
-    sceItem->setBackgroundColor( 6, Qt::green );
+    sceItem->setBackground( 6, Qt::green );
   } else {
     sceItem->setData( 6, Qt::DisplayRole, QVariant("False") );
-    sceItem->setBackgroundColor( 6, Qt::red );
+    sceItem->setBackground( 6, Qt::red );
   }
 
   // Description

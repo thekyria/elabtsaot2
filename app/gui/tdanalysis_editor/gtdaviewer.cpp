@@ -231,8 +231,7 @@ void GTDAViewer::_drawCCTBrMarker( QPainter& painter,
   QPoint P0( brCd.x1, brCd.y1 );
   QPoint P1( brCd.x2, brCd.y2 );
   QPointF Pmin( (P0+P1)/2 + QPointF(15,0) );
-  QString CCTMinLabel;
-  CCTMinLabel.sprintf("%3.0f ms",cctMin*1000.0);
+  QString CCTMinLabel = QString::asprintf("%3.0f ms",cctMin*1000.0);
 //  QString CCTMinLabel = QString("%0 ms").arg(cctMin*1000.0);
   QPen* penMin = new QPen( QColor(0,255,0, 128) );
   painter.setPen( *penMin );
@@ -240,8 +239,7 @@ void GTDAViewer::_drawCCTBrMarker( QPainter& painter,
 
   // Draw CCT max marker
   QPointF Pmax( Pmin + QPointF(0,15) );
-  QString CCTMaxLabel;
-  CCTMaxLabel.sprintf("%3.0f ms",cctMax*1000.0);
+  QString CCTMaxLabel = QString::asprintf("%3.0f ms",cctMax*1000.0);
 //  QString CCTMaxLabel = QString("%0 ms").arg(cctMax*1000.0);
   QPen* penMax = new QPen( QColor(255,0,0, 128) );
   painter.setPen( *penMax );

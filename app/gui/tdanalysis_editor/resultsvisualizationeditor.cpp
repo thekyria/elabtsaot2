@@ -20,6 +20,7 @@ using namespace elabtsaot;
 #include <QVBoxLayout>
 
 #include <QPen>
+#include <QRandomGenerator>
 #include <qwt_plot.h>
 #include <qwt_text.h>
 #include <qwt_plot_curve.h>
@@ -267,8 +268,9 @@ void ResultsVisualizationEditor::addCurveToNewPlotSlot(){
   QwtPlot* newPlot = _addPlot ( name, tdrpp );
 
   // Add curve proper
-  QVector<double> xs = QVector<double>::fromStdVector( res.data().at(timePos) );
-  QVector<double> ys = QVector<double>::fromStdVector( res.data().at(pos) );
+  std::vector<std::vector<double> > const resData = res.data();
+  QVector<double> xs( resData.at(timePos).begin(), resData.at(timePos).end() );
+  QVector<double> ys( resData.at(pos).begin(), resData.at(pos).end() );
   QwtPlotCurve* curve = new QwtPlotCurve();
   curve->setTitle( QString::fromStdString(res.names().at(pos)) );
   QPen curvePen;
@@ -321,12 +323,13 @@ void ResultsVisualizationEditor::addCurveToExistingPlotSlot(){
   QwtPlot* plot = _plots.at(plotId);
 
   // Add curve proper
-  QVector<double> xs = QVector<double>::fromStdVector( res.data().at(timePos) );
-  QVector<double> ys = QVector<double>::fromStdVector( res.data().at(pos) );
+  std::vector<std::vector<double> > const resData = res.data();
+  QVector<double> xs( resData.at(timePos).begin(), resData.at(timePos).end() );
+  QVector<double> ys( resData.at(pos).begin(), resData.at(pos).end() );
   QwtPlotCurve* curve = new QwtPlotCurve();
   curve->setTitle( QString::fromStdString(res.names().at(pos)) );
   QPen curvePen;
-  curvePen.setColor(QColor::fromHsv(qrand() % 256, 255, 190));
+  curvePen.setColor(QColor::fromHsv(QRandomGenerator::global()->bounded(256), 255, 190));
   curve->setPen(curvePen);
   CurveArrayData* curveData = new CurveArrayData( xs, ys );
   curve->setData(curveData);

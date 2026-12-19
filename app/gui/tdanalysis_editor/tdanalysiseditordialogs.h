@@ -11,7 +11,8 @@ EPFL
 #ifndef TDANALYSISEDITORDIALOGS_H
 #define TDANALYSISEDITORDIALOGS_H
 
-class QStringList;
+#include <QStringList>
+
 class QString;
 class QwtPlot;
 

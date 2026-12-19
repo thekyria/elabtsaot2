@@ -248,10 +248,10 @@ void ResultsRequestEditor::checkStabilitySlot(){
     QTreeWidgetItem* treeItem = _rootItem->child(k);
     treeItem->setTextAlignment(7, Qt::AlignCenter);
     if ( tempPwsStable ){
-      treeItem->setBackgroundColor(7,Qt::green);
+      treeItem->setBackground(7,Qt::green);
       treeItem->setData(7,0,QVariant("STABLE"));
     } else {
-      treeItem->setBackgroundColor(7,Qt::red);
+      treeItem->setBackground(7,Qt::red);
       treeItem->setData(7,0,QVariant("UNSTABLE"));
     }
   }
@@ -314,11 +314,11 @@ void ResultsRequestEditor::CCTTestSlot(){
     QTreeWidgetItem* treeItem = _rootItem->child(k);
     // Lower CCT  boundary found
     treeItem->setTextAlignment(8,Qt::AlignCenter);
-//    treeItem->setBackgroundColor(8,Qt::lightGray);
+//    treeItem->setBackground(8,Qt::lightGray);
     treeItem->setData(8,0,QVariant(cctMin[k]));
     // Upper CCT boundary found
     treeItem->setTextAlignment(9,Qt::AlignCenter);
-//    treeItem->setBackgroundColor(9,Qt::lightGray);
+//    treeItem->setBackground(9,Qt::lightGray);
     treeItem->setData(9,0,QVariant(cctMax[k]));
   }
 }
@@ -328,7 +328,7 @@ void ResultsRequestEditor::TSATestSlot(){
   for ( int k = 0 ; k != _rootItem->childCount() ; ++k ){
     QTreeWidgetItem* treeItem = _rootItem->child(k);
     treeItem->setTextAlignment(10,Qt::AlignCenter);
-//    treeItem->setBackgroundColor(10,Qt::lightGray);
+//    treeItem->setBackground(10,Qt::lightGray);
     treeItem->setData(10,0,QVariant("##TSI##"));
   }
 
@@ -353,7 +353,7 @@ void ResultsRequestEditor::_addScenarioItem( Scenario const& sce ){
   sceItem->setIcon( 0, QIcon(":/images/scenario.png") );
 
   // ----- Status -----
-  sceItem->setBackgroundColor(1, sce.status() ? Qt::green : Qt::red );
+  sceItem->setBackground(1, sce.status() ? Qt::green : Qt::red );
   sceItem->setData(1,0,QVariant(sce.status() ? "ACTIVE" : "DISABLED") );
   // Alternatively
 //  QCheckBox* chk= new QCheckBox();
@@ -362,37 +362,37 @@ void ResultsRequestEditor::_addScenarioItem( Scenario const& sce ){
 
   // ----- Start time -----
   sceItem->setData( 2, Qt::DisplayRole, QVariant( sce.startTime() ) );
-  sceItem->setBackgroundColor(2, QColor(0xFFFFCC));
+  sceItem->setBackground(2, QColor(0xFFFFCC));
 
   // ----- Stop time -----
   sceItem->setData( 3, Qt::DisplayRole, QVariant( sce.stopTime() ) );
-  sceItem->setBackgroundColor(3, QColor(0xFFFFCC) );
+  sceItem->setBackground(3, QColor(0xFFFFCC) );
 
   // ----- Engine compatible -----
   if ( _tde->isEngineCompatible( sce ) ){
-    sceItem->setBackgroundColor( 4, Qt::green );
+    sceItem->setBackground( 4, Qt::green );
     sceItem->setData( 4, Qt::DisplayRole, QVariant("Yes") );
   } else {
-    sceItem->setBackgroundColor( 4, Qt::red );
+    sceItem->setBackground( 4, Qt::red );
     sceItem->setData( 4, Qt::DisplayRole, QVariant("No") );
   }
 
   // ----- CCT compatible -----
   if ( sce.checkCCTCompatibility() ){
     sceItem->setData( 5, Qt::DisplayRole, QVariant("True") );
-    sceItem->setBackgroundColor( 5, Qt::green );
+    sceItem->setBackground( 5, Qt::green );
   } else {
     sceItem->setData( 5, Qt::DisplayRole, QVariant("False") );
-    sceItem->setBackgroundColor( 5, Qt::red );
+    sceItem->setBackground( 5, Qt::red );
   }
 
   // ----- TSA compatible -----
   if ( sce.checkTSACompatibility() ){
     sceItem->setData( 6, Qt::DisplayRole, QVariant("True") );
-    sceItem->setBackgroundColor( 6, Qt::green );
+    sceItem->setBackground( 6, Qt::green );
   } else {
     sceItem->setData( 6, Qt::DisplayRole, QVariant("False") );
-    sceItem->setBackgroundColor( 6, Qt::red );
+    sceItem->setBackground( 6, Qt::red );
   }
 
   scenariosTree->blockSignals(false); // Un-block signals from scenariosTree
