@@ -1,0 +1,237 @@
+// Tests for the non-GUI core: power flow and power system XML import/export.
+// The power systems are built in code, so the tests need no data files.
+
+#include "powersystem.h"
+#include "moteurrenard.h"
+#include "moteurlapack.h"
+#include "importerexporter.h"
+
+#include <QTemporaryDir>
+#include <QtTest>
+
+#include <cmath>
+#include <complex>
+#include <memory>
+
+using namespace elabtsaot;
+typedef std::complex<double> cplx;
+
+namespace {
+
+const double kTol = 1e-6;
+
+std::unique_ptr<SSEngine> makeEngine(QString const& name) {
+  if (name == "renard") return std::unique_ptr<SSEngine>(new MoteurRenard());
+  return std::unique_ptr<SSEngine>(new MoteurLapack());
+}
+
+Bus makeBus(unsigned int extId, int type, double P, double Q, double V) {
+  Bus bus;
+  bus.extId = extId;
+  bus.name = "bus" + std::to_string(extId);
+  bus.type = type;
+  bus.P = P;
+  bus.Q = Q;
+  bus.V = V;
+  return bus;
+}
+
+Branch makeBranch(unsigned int extId, int from, int to, double R, double X,
+                  double B) {
+  Branch br;
+  br.extId = extId;
+  br.fromBusExtId = from;
+  br.toBusExtId = to;
+  br.R = R;
+  br.X = X;
+  br.Bfrom = B / 2;
+  br.Bto = B / 2;
+  return br;
+}
+
+// Slack bus 1 feeding a load of 0.5 + j0.2 pu at bus 2 over one line.
+Powersystem twoBusSystem() {
+  Powersystem pws("two bus", 100, 50);
+  pws.addBus(makeBus(1, BUSTYPE_SLACK, 0, 0, 1.0));
+  pws.addBus(makeBus(2, BUSTYPE_PQ, -0.5, -0.2, 1.0));
+  pws.addBranch(makeBranch(1, 1, 2, 0.01, 0.1, 0));
+  Load load;
+  load.extId = 1;
+  load.busExtId = 2;
+  pws.addLoad(load);
+  return pws;
+}
+
+// A meshed three-bus system: slack bus 1 at 1.0 pu, PV bus 2 producing
+// 0.4 pu at 1.02 pu, and a load of 0.8 + j0.3 pu at bus 3.
+Powersystem threeBusSystem() {
+  Powersystem pws("three bus", 100, 50);
+  pws.addBus(makeBus(1, BUSTYPE_SLACK, 0, 0, 1.0));
+  pws.addBus(makeBus(2, BUSTYPE_PV, 0.4, 0, 1.02));
+  pws.addBus(makeBus(3, BUSTYPE_PQ, -0.8, -0.3, 1.0));
+  pws.addBranch(makeBranch(1, 1, 2, 0.02, 0.06, 0.06));
+  pws.addBranch(makeBranch(2, 1, 3, 0.08, 0.24, 0.05));
+  pws.addBranch(makeBranch(3, 2, 3, 0.06, 0.18, 0.04));
+  Generator gen;
+  gen.extId = 1;
+  gen.busExtId = 2;
+  pws.addGen(gen);
+  return pws;
+}
+
+}  // namespace
+
+class TestCore : public QObject {
+  Q_OBJECT
+
+ private slots:
+  void powerFlowTwoBus_data();
+  void powerFlowTwoBus();
+  void powerFlowPvBus_data();
+  void powerFlowPvBus();
+  void powerFlowEnginesAgree();
+  void powersystemXmlRoundTrip();
+};
+
+void TestCore::powerFlowTwoBus_data() {
+  QTest::addColumn<QString>("engine");
+  QTest::newRow("renard") << "renard";
+  QTest::newRow("lapack") << "lapack";
+}
+
+void TestCore::powerFlowTwoBus() {
+  QFETCH(QString, engine);
+  Powersystem pws = twoBusSystem();
+  QCOMPARE(pws.validate(), 0);
+  QCOMPARE(makeEngine(engine)->solvePowerFlow(pws), 0);
+  QCOMPARE(pws.status(), static_cast<int>(PWSSTATUS_PF));
+
+  Bus const* slack = pws.getBus(size_t(0));
+  Bus const* load = pws.getBus(size_t(1));
+  QVERIFY(std::abs(slack->V - 1.0) < kTol);
+  QVERIFY(std::abs(slack->theta) < kTol);
+  QVERIFY(std::abs(load->P - -0.5) < kTol);
+  QVERIFY(std::abs(load->Q - -0.2) < kTol);
+  QVERIFY(load->V < 1.0);
+  QVERIFY(load->theta < 0.0);
+
+  // Check the solution against the line equations directly
+  cplx V1 = std::polar(slack->V, slack->theta);
+  cplx V2 = std::polar(load->V, load->theta);
+  cplx I12 = (V1 - V2) / cplx(0.01, 0.1);
+  cplx S1 = V1 * std::conj(I12);
+  cplx S2 = V2 * std::conj(-I12);
+  QVERIFY(std::abs(S2 - cplx(-0.5, -0.2)) < kTol);
+  QVERIFY(std::abs(S1 - cplx(slack->P, slack->Q)) < kTol);
+  // The slack bus covers the load plus the line losses R*|I|^2
+  QVERIFY(std::abs(slack->P + load->P - 0.01 * std::norm(I12)) < kTol);
+
+  // The load takes the solved bus power
+  Load const* pLoad = pws.getLoad(size_t(0));
+  QVERIFY(std::abs(pLoad->Pdemand - 0.5) < kTol);
+  QVERIFY(std::abs(pLoad->Qdemand - 0.2) < kTol);
+}
+
+void TestCore::powerFlowPvBus_data() {
+  powerFlowTwoBus_data();
+}
+
+void TestCore::powerFlowPvBus() {
+  QFETCH(QString, engine);
+  Powersystem pws = threeBusSystem();
+  QCOMPARE(pws.validate(), 0);
+  QCOMPARE(makeEngine(engine)->solvePowerFlow(pws), 0);
+
+  Bus const* slack = pws.getBus(size_t(0));
+  Bus const* pv = pws.getBus(size_t(1));
+  Bus const* pq = pws.getBus(size_t(2));
+  QVERIFY(std::abs(slack->V - 1.0) < kTol);
+  QVERIFY(std::abs(slack->theta) < kTol);
+  // A PV bus keeps its active power and voltage magnitude setpoints
+  QVERIFY(std::abs(pv->P - 0.4) < kTol);
+  QVERIFY2(std::abs(pv->V - 1.02) < kTol,
+           qPrintable(QString("PV bus |V| = %1, expected 1.02").arg(pv->V, 0, 'f', 6)));
+  QVERIFY(std::abs(pq->P - -0.8) < kTol);
+  QVERIFY(std::abs(pq->Q - -0.3) < kTol);
+  // Losses are positive and small
+  double losses = slack->P + pv->P + pq->P;
+  QVERIFY(losses > 0 && losses < 0.1);
+  // The generator takes the solved bus power
+  QVERIFY(std::abs(pws.getGenerator(size_t(0))->Pgen - 0.4) < kTol);
+}
+
+void TestCore::powerFlowEnginesAgree() {
+  Powersystem a = threeBusSystem();
+  Powersystem b = threeBusSystem();
+  QCOMPARE(a.validate(), 0);
+  QCOMPARE(b.validate(), 0);
+  QCOMPARE(MoteurRenard().solvePowerFlow(a), 0);
+  QCOMPARE(MoteurLapack().solvePowerFlow(b), 0);
+  for (size_t k = 0; k != a.getBusCount(); ++k) {
+    QVERIFY(std::abs(a.getBus(k)->V - b.getBus(k)->V) < kTol);
+    QVERIFY(std::abs(a.getBus(k)->theta - b.getBus(k)->theta) < kTol);
+  }
+}
+
+void TestCore::powersystemXmlRoundTrip() {
+  Powersystem pws = threeBusSystem();
+  // Distinct values for every bus field, so that a swapped field shows
+  Bus* bus = pws.getBus(size_t(2));
+  bus->Gsh = 0.011;
+  bus->Bsh = 0.022;
+  bus->baseKV = 132;
+  bus->theta = -0.05;
+  pws.getBranch(size_t(0))->Xratio = 0.98;
+  pws.getBranch(size_t(0))->Xshift = 0.01;
+  pws.getBranch(size_t(1))->status = false;
+  QCOMPARE(pws.validate(), 0);
+
+  QTemporaryDir dir;
+  QVERIFY(dir.isValid());
+  std::string path = dir.filePath("pws.xml").toStdString();
+  QCOMPARE(io::exportPowersystem(path, &pws), 0);
+
+  Powersystem back("empty", 1, 1);
+  QCOMPARE(io::importPowersystem(path, &back), 0);
+
+  QCOMPARE(back.name, pws.name);
+  QCOMPARE(back.baseS, pws.baseS);
+  QCOMPARE(back.baseF, pws.baseF);
+  QCOMPARE(back.getBusCount(), pws.getBusCount());
+  QCOMPARE(back.getBranchCount(), pws.getBranchCount());
+  QCOMPARE(back.getGenCount(), pws.getGenCount());
+  QCOMPARE(back.getLoadCount(), pws.getLoadCount());
+  for (size_t k = 0; k != pws.getBusCount(); ++k) {
+    Bus const* x = pws.getBus(k);
+    Bus const* y = back.getBus(k);
+    QCOMPARE(y->extId, x->extId);
+    QCOMPARE(y->name, x->name);
+    QCOMPARE(y->type, x->type);
+    QCOMPARE(y->Gsh, x->Gsh);
+    QCOMPARE(y->Bsh, x->Bsh);
+    QCOMPARE(y->baseKV, x->baseKV);
+    QCOMPARE(y->P, x->P);
+    QCOMPARE(y->Q, x->Q);
+    QCOMPARE(y->V, x->V);
+    QCOMPARE(y->theta, x->theta);
+  }
+  for (size_t k = 0; k != pws.getBranchCount(); ++k) {
+    Branch const* x = pws.getBranch(k);
+    Branch const* y = back.getBranch(k);
+    QCOMPARE(y->extId, x->extId);
+    QCOMPARE(y->status, x->status);
+    QCOMPARE(y->fromBusExtId, x->fromBusExtId);
+    QCOMPARE(y->toBusExtId, x->toBusExtId);
+    QCOMPARE(y->R, x->R);
+    QCOMPARE(y->X, x->X);
+    QCOMPARE(y->Bfrom, x->Bfrom);
+    QCOMPARE(y->Bto, x->Bto);
+    QCOMPARE(y->Xratio, x->Xratio);
+    QCOMPARE(y->Xshift, x->Xshift);
+  }
+  QCOMPARE(back.getGenerator(size_t(0))->busExtId,
+           pws.getGenerator(size_t(0))->busExtId);
+}
+
+QTEST_GUILESS_MAIN(TestCore)
+#include "tst_core.moc"

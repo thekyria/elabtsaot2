@@ -58,6 +58,16 @@ jobs:
           echo "exit code $code"
           test "$code" -eq 124
 
+      - name: Build tests
+        run: |
+          mkdir build-tests
+          cd build-tests
+          /usr/lib/qt5/bin/qmake ../app/tests/tests.pro CONFIG+=release CONFIG-=debug_and_release
+          make -j"$(nproc)"
+
+      - name: Run tests
+        run: make -C build-tests check
+
   msys2:
     name: Windows (MSYS2 UCRT64, Qt 5)
     runs-on: windows-latest
@@ -95,6 +105,11 @@ jobs:
           cd build
           "$QMAKE" ../app/elab-tsaot2.pro CONFIG+=release CONFIG-=debug_and_release \
             BOOST_LIB_SUFFIX=$SUFFIX
+          cd ..
+          mkdir build-tests
+          cd build-tests
+          "$QMAKE" ../app/tests/tests.pro CONFIG+=release CONFIG-=debug_and_release \
+            BOOST_LIB_SUFFIX=$SUFFIX
 
       - name: Build
         run: mingw32-make -C build -k -j"$(nproc)"
@@ -111,6 +126,12 @@ jobs:
           set -e
           echo "exit code $code"
           test "$code" -eq 124
+
+      - name: Build tests
+        run: mingw32-make -C build-tests -j"$(nproc)"
+
+      - name: Run tests
+        run: mingw32-make -C build-tests check
 
       - name: Package
         # A self-contained folder: the application, the Qt libraries and

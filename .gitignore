@@ -17,6 +17,13 @@
 /app/elab-tsaot2.exe
 /app/elab-tsaot2_nospies
 /app/elab-tsaot2_nospies.exe
+/app/tests/debug/
+/app/tests/release/
+/app/tests/Makefile*
+/app/tests/.qmake.stash
+/app/tests/target_wrapper.*
+/app/tests/tst_core
+/app/tests/tst_core.exe
 
 # Windows package assembled by CI (.github/workflows/app.yml)
 /dist/

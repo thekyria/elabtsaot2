@@ -65,3 +65,19 @@ The link to the FPGA-based emulator goes through the CyUSB wrapper in
 [`cyusb/`](cyusb/). It is off by default, and the software engines work
 without it. To enable it, build on Windows with `qmake CONFIG+=cyusb`. The
 prebuilt `cyusb/lib/CyUSB.dll` is 32-bit, so this also needs a 32-bit build.
+
+## Tests
+
+`app/tests/` holds Qt Test tests for the application's core: power flow with
+both steady-state engines, and saving and reopening a power system as XML.
+They build the power systems in code, so they need no data files. Build and
+run them out of tree, with the same options as the application:
+
+```
+mkdir build-tests && cd build-tests
+qmake ../app/tests/tests.pro
+make
+make check
+```
+
+Both CI jobs run them.
