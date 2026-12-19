@@ -108,7 +108,7 @@ jobs:
           }
           Write-Host "Still running after 15 s: OK"
 
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v7
         with:
           name: elab-tsaot2-windows-x64
           path: dist/
