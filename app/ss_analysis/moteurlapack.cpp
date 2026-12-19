@@ -73,7 +73,7 @@ MoteurLapack::MoteurLapack(Logger* log):
   tempPt.key = SSEMLP_PROPERTY_FLATSTART;
   tempPt.dataType = PROPERTYT_DTYPE_BOOL;
   tempPt.name = "Flat start";
-  tempPt.description = "Start power flow computation from a flat point, ie. |V|=1 ang(V)=0 for all buses";
+  tempPt.description = "Start power flow computation from a flat point, ie. ang(V)=0 at all buses and |V|=1 at PQ buses";
   tempPt.defaultValue = true;
   _properties[tempPt] = tempPt.defaultValue;
 
@@ -135,9 +135,11 @@ int MoteurLapack::do_solvePowerFlow(Powersystem const& pws, vector<complex>& V) 
   for (size_t k=0;k!=N;++k){
     Bus const* bus = pws.getBus(k);
     if (flatStart){
-      V(k) = complex(1,0);
+      // Flat angles, and |V|=1 except at PV and slack buses, which keep
+      // their voltage setpoint: Newton-Raphson never updates their |V|
       Va(k) = 0;
-      Vm(k) = 1;
+      Vm(k) = (bus->type==BUSTYPE_PQ) ? 1. : bus->V;
+      V(k) = complex(Vm(k),0);
     } else {
       V(k) = polar(bus->V,bus->theta);
       Va(k) = bus->theta;
