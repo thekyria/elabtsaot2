@@ -20,7 +20,7 @@ void CYUSBAPI CyUSB_impl::destroy(){
   _rdComBuf.clear();
   _wrComBuf.clear();
   _toSendData.clear();
-  _GPIFCount.clear();
+  _gpifCount.clear();
 
   delete this;
 
@@ -50,14 +50,14 @@ int CYUSBAPI CyUSB_impl::init(){
   _rdComBuf.clear();
   _wrComBuf.clear();
   _toSendData.clear();
-  _GPIFCount.clear();
+  _gpifCount.clear();
 
   UCHAR deviceCount = _dev.at(0)->DeviceCount();
   // Resize auxiliary members according to deviceCount
   _rdComBuf.resize( deviceCount );
   _wrComBuf.resize( deviceCount );
   _toSendData.resize( deviceCount, vector<unsigned short>(SIZETOSENDDATA) );
-  _GPIFCount.resize( deviceCount, 0 );
+  _gpifCount.resize( deviceCount, 0 );
 
   for ( UCHAR k = 0 ; k < deviceCount ; ++k ){
     // Create CCyUSBDevice for each one of the devices
@@ -69,7 +69,7 @@ int CYUSBAPI CyUSB_impl::init(){
     if ( !_dev.at(k)->Open( k ) )
       // Device k could not be opened properly
       return 1;
-    
+
     if ( _dev.at(k)->EndPointCount() != 5 ){
       return 2;
     }
@@ -85,7 +85,7 @@ int CYUSBAPI CyUSB_impl::deviceCount(int* ans){
     return 1;
 
   *ans = static_cast<int>( _dev.at(0)->DeviceCount() );
-  
+
   return 0;
 }
 
@@ -139,7 +139,7 @@ int CYUSBAPI CyUSB_impl::deviceName(int devId, char* ans){
     return 2;
   if ( !_dev.at(devId)->IsOpen() )
     return 3;
-  
+
   char* temp = (char*) _dev.at(devId)->DeviceName;
   strcpy(ans, temp); // safer MSVC alternative strcpy_s
 
@@ -170,7 +170,7 @@ int CYUSBAPI CyUSB_impl::friendlyName(int devId, char* ans){
     return 2;
   if ( !_dev.at(devId)->IsOpen() )
     return 3;
-    
+
   char* temp = (char*) _dev.at(devId)->FriendlyName;
   strcpy(ans, temp); // safer MSVC alternative strcpy_s
 
@@ -501,13 +501,13 @@ int CYUSBAPI CyUSB_impl::addReadCommand(int devId, unsigned short word_count, un
     return 4;
   if ( _rdComBuf[devId].size()+2 > SIZEBUFFERREAD )
     return 5;
-  if ( _GPIFCount[devId]+word_count+2 > MAXGPIFCOUNTER )
+  if ( _gpifCount[devId]+word_count+2 > MAXGPIFCOUNTER )
     return 6;
 
   // Add read command proper
   _rdComBuf[devId].push_back( word_count );
   _rdComBuf[devId].push_back( start_address );
-  _GPIFCount[devId] += word_count+2;
+  _gpifCount[devId] += word_count+2;
 
   return 0;
 }
@@ -534,7 +534,7 @@ int CYUSBAPI CyUSB_impl::sendData(int devId,
     _toSendData[devId][k] = 0;
 
   if ( _rdComBuf[devId].size() > 0 ) {
-    _toSendData[devId][pos++] = _rdComBuf[devId].size();
+    _toSendData[devId][pos++] = static_cast<unsigned short>( _rdComBuf[devId].size() );
     _toSendData[devId][pos++] = 0xFFFF;
 
     for ( unsigned int k = 0 ; k != _rdComBuf[devId].size() ; ++k ){
@@ -547,33 +547,33 @@ int CYUSBAPI CyUSB_impl::sendData(int devId,
   }
 
   if( _rdComBuf[devId].size() > 0 )
-    outlen = 4 + 2*_rdComBuf[devId].size();
+    outlen = 4 + 2*static_cast<long>( _rdComBuf[devId].size() );
   else
     outlen = 0;
-  outlen += 2*_wrComBuf[devId].size();
+  outlen += 2*static_cast<long>( _wrComBuf[devId].size() );
 
   unsigned short* temp_out = new unsigned short[outlen/2];
-  for ( unsigned int k = 0 ; k != outlen/2 ; ++k )
+  for ( long k = 0 ; k != outlen/2 ; ++k )
     temp_out[k] = _toSendData[devId][k];
   //copy(_toSendData[devId].begin(), _toSendData[devId].begin()+outlen, temp_out);
-  _outEndpoint[devId]->XferData((UCHAR*) temp_out, outlen );
+  _outEndpoint[devId]->XferData( reinterpret_cast<UCHAR*>(temp_out), outlen );
   delete[] temp_out;
 
   // If a read command has already been issued
   if( _rdComBuf[devId].size() > 0 ){
     // Each command consists of two entries in the _rdComBuf[devId], so:
-    unsigned int numberOfReadCommands = _rdComBuf[devId].size()/2;
-    inlen = 2*_GPIFCount[devId];
-    _inEndpoint[devId]->XferData((UCHAR *) _inData,inlen);
+    size_t numberOfReadCommands = _rdComBuf[devId].size()/2;
+    inlen = 2*static_cast<long>( _gpifCount[devId] );
+    _inEndpoint[devId]->XferData( reinterpret_cast<UCHAR*>(_inData), inlen );
 
     // apo prin SortInData ////////////
-    int	CurrentPos=0;
-    for ( unsigned int k = 0; k < numberOfReadCommands ; ++k ){
+    int CurrentPos = 0;
+    for ( size_t k = 0; k < numberOfReadCommands ; ++k ){
       int word_count = _rdComBuf[devId][2*k];
-	    CurrentPos += 2;
-	    for ( int m = 0; m < word_count ; ++m ) {
-	      p_readData[(readData_dim1*k)+m] = _inData[CurrentPos++];
-	    }
+      CurrentPos += 2;
+      for ( int m = 0; m < word_count ; ++m ) {
+        p_readData[(readData_dim1*k)+m] = _inData[CurrentPos++];
+      }
     }
     ////////////////////////////////////
     ans = 0;
@@ -581,7 +581,7 @@ int CYUSBAPI CyUSB_impl::sendData(int devId,
 
   _wrComBuf[devId].clear();
   _rdComBuf[devId].clear();
-  _GPIFCount[devId]=0;
+  _gpifCount[devId]=0;
 
   return ans;
 }
@@ -599,7 +599,7 @@ int CYUSBAPI CyUSB_impl::_checkChange(){
 
   CCyUSBDevice* tempdev = new CCyUSBDevice();
   for ( unsigned int k = 0 ; k != _dev.size() ; ++k ){
-    tempdev->Open(k);
+    tempdev->Open( static_cast<UCHAR>(k) ); // k < deviceCount, a UCHAR
     if ( _dev[k]->VendorID != tempdev->VendorID ){
       delete tempdev;
       return 30;

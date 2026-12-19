@@ -1,0 +1,14 @@
+# Used by the cyusb clang-tidy CI job (see .github/workflows/cyusb.yml).
+# - easily-swappable-parameters: the public API takes (devId, epId, ...)
+#   ints by design.
+# - insecureAPI.strcpy: deviceName()/friendlyName() copy into a caller
+#   buffer whose size the API doesn't pass, so there is no bounded form.
+Checks: >-
+  -*,
+  bugprone-*,
+  clang-analyzer-*,
+  -bugprone-easily-swappable-parameters,
+  -clang-analyzer-security.insecureAPI.strcpy
+WarningsAsErrors: '*'
+# Our own headers only; the Cypress headers in inc/cyapi/ are third-party.
+HeaderFilterRegex: '.*/(src|inc)/[^/]+\.h$'

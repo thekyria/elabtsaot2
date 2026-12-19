@@ -1,0 +1,149 @@
+name: cyusb
+
+# CI for the cyusb library in cyusb/. Runs only when it, or this workflow,
+# changes.
+on:
+  push:
+    paths:
+      - 'cyusb/**'
+      - '.github/workflows/cyusb.yml'
+  pull_request:
+    paths:
+      - 'cyusb/**'
+      - '.github/workflows/cyusb.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: cyusb
+
+jobs:
+  msvc:
+    name: cyusb MSVC ${{ matrix.arch }} ${{ matrix.config }}
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [Win32, x64]
+        config: [Release, Debug]
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Configure
+        run: cmake -S . -B build -A ${{ matrix.arch }} -DCYUSB_WARNINGS_AS_ERRORS=ON
+
+      - name: Build
+        run: cmake --build build --config ${{ matrix.config }}
+
+      # cyusb_test is interactive and needs a real device, so it is built
+      # but not run.
+      - uses: actions/upload-artifact@v7
+        with:
+          name: cyusb-${{ matrix.arch }}-${{ matrix.config }}
+          path: |
+            cyusb/build/bin/${{ matrix.config }}/
+            cyusb/build/lib/${{ matrix.config }}/
+          if-no-files-found: error
+
+  mingw:
+    name: cyusb MinGW compile check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install MinGW-w64
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y g++-mingw-w64-i686 g++-mingw-w64-x86-64
+
+      # Compile only: MinGW can't link the MSVC-built CyAPI.lib.
+      - name: Compile
+        run: |
+          for cc in i686-w64-mingw32-g++ x86_64-w64-mingw32-g++; do
+            for f in src/cyusb.cpp src/cyusb_imp.cpp test/main.cpp; do
+              echo "$cc $f"
+              "$cc" -c -std=c++11 -Wall -Wextra -Werror -Wno-unknown-pragmas \
+                -Iinc -Iinc/cyapi -Isrc "$f" -o /dev/null
+            done
+          done
+
+  cppcheck:
+    name: cyusb cppcheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install cppcheck
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cppcheck
+
+      # Fails on warning, performance and portability findings; style
+      # findings are not checked.
+      - name: Run cppcheck
+        run: |
+          cppcheck --version
+          cppcheck --enable=warning,performance,portability --std=c++11 \
+            --platform=win32A -Iinc -Isrc --suppress=missingIncludeSystem \
+            --error-exitcode=1 --quiet src test
+
+  clang-tidy:
+    name: cyusb clang-tidy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install clang-tidy and MinGW-w64 headers
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang-tidy g++-mingw-w64-i686 g++-mingw-w64-x86-64
+
+      # Checks are configured in cyusb/.clang-tidy. The code is Windows-only, so
+      # it is analysed against the MinGW-w64 headers for both targets.
+      - name: Run clang-tidy
+        run: |
+          clang-tidy --version
+          for target in i686-w64-mingw32 x86_64-w64-mingw32; do
+            echo "== $target"
+            clang-tidy --quiet src/cyusb.cpp src/cyusb_imp.cpp test/main.cpp -- \
+              --target="$target" -std=c++11 -Iinc -Iinc/cyapi -Isrc -Wno-unknown-pragmas
+          done
+
+  editorconfig:
+    name: cyusb EditorConfig
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      # Exclusions (third-party files) are in cyusb/.editorconfig-checker.json.
+      - uses: editorconfig-checker/action-editorconfig-checker@main
+
+      - name: Run editorconfig-checker
+        run: editorconfig-checker
+
+  artifacts:
+    name: cyusb no committed build artifacts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      # lib/ holds the intended prebuilt binaries; anything that looks like
+      # build output elsewhere fails the job.
+      - name: Check tracked files
+        run: |
+          bad=$(git ls-files | grep -v '^lib/' | grep -iE \
+            '\.(obj|o|exe|dll|lib|exp|pdb|ilk|idb|pch|ipch|sdf|suo|tlog|lastbuildstate|dsk)$|(^|/)(ipch|debug|release|x86|x64)/' \
+            || true)
+          if [ -n "$bad" ]; then
+            echo "Build artifacts are committed outside lib/:"
+            echo "$bad"
+            exit 1
+          fi
+          echo "No build artifacts found."

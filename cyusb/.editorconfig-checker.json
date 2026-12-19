@@ -1,0 +1,11 @@
+{
+  "Exclude": [
+    "^inc/cyapi/",
+    "^lib/",
+    "^etc/",
+    "^LICENSE$"
+  ],
+  "Disable": {
+    "IndentSize": true
+  }
+}

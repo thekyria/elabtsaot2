@@ -88,7 +88,7 @@ class CyUSB_impl : public CyUSB {
   vector< vector<unsigned short> > _wrComBuf; // queued write commands
   vector< vector<unsigned short> > _toSendData; // outgoing packet buffer
   unsigned short _inData[SIZEINDATA];         // incoming data buffer
-  vector<unsigned int> _GPIFCount;            // words to read back per device
+  vector<unsigned int> _gpifCount;            // words to read back per device
   vector<CCyUSBEndPoint*> _inEndpoint;        // EndPoints[4] per device
   vector<CCyUSBEndPoint*> _outEndpoint;       // EndPoints[3] per device
 
