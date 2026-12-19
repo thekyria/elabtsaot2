@@ -1,0 +1,58 @@
+cmake_minimum_required(VERSION 3.15)
+
+# CMP0091 (3.15+) lets CMAKE_MSVC_RUNTIME_LIBRARY pick the CRT.
+project(cyusb VERSION 1.0.0 LANGUAGES CXX)
+
+if(NOT MSVC)
+  message(FATAL_ERROR
+    "cyusb links the prebuilt Cypress CyAPI.lib, which needs the MSVC toolchain on Windows.")
+endif()
+
+option(CYUSB_BUILD_TEST "Build the interactive hardware test (cyusb_test)" ON)
+
+# CyAPI.lib was built against the static CRT (LIBCMT), so match it.
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded")
+
+# Keep the DLL next to the test executable so it runs from the build tree.
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
+set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
+set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
+
+if(CMAKE_SIZEOF_VOID_P EQUAL 8)
+  set(CYAPI_ARCH x64)
+else()
+  set(CYAPI_ARCH x86)
+endif()
+
+add_library(CyAPI STATIC IMPORTED)
+set_target_properties(CyAPI PROPERTIES
+  IMPORTED_LOCATION ${CMAKE_CURRENT_SOURCE_DIR}/lib/cyapi/${CYAPI_ARCH}/CyAPI.lib
+  INTERFACE_INCLUDE_DIRECTORIES ${CMAKE_CURRENT_SOURCE_DIR}/inc/cyapi
+)
+# CyAPI uses SetupAPI and device notifications. It was built with an older
+# MSVC, so VS2015+ needs legacy_stdio_definitions for its sprintf calls.
+set(CYAPI_DEPS setupapi user32)
+if(MSVC_VERSION GREATER_EQUAL 1900)
+  list(APPEND CYAPI_DEPS legacy_stdio_definitions)
+endif()
+set_property(TARGET CyAPI PROPERTY INTERFACE_LINK_LIBRARIES ${CYAPI_DEPS})
+
+add_library(CyUSB SHARED
+  src/cyusb.cpp
+  src/cyusb_imp.cpp
+  src/cyusb_imp.h
+  inc/cyusb.h
+)
+target_include_directories(CyUSB
+  PUBLIC  ${CMAKE_CURRENT_SOURCE_DIR}/inc
+  PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src
+)
+target_compile_definitions(CyUSB PRIVATE _CRT_SECURE_NO_WARNINGS)
+target_link_libraries(CyUSB PRIVATE CyAPI)
+# Same names as the prebuilt binaries in lib/: CyUSB.dll and CyUSBd.dll
+set_target_properties(CyUSB PROPERTIES DEBUG_POSTFIX d)
+
+if(CYUSB_BUILD_TEST)
+  add_executable(cyusb_test test/main.cpp)
+  target_link_libraries(cyusb_test PRIVATE CyUSB)
+endif()

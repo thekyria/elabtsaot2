@@ -93,7 +93,7 @@ int CYUSBAPI CyUSB_impl::isHighSpeed(int devId, bool* ans){
 
   if ( _dev.size() == 0 )
     return 1;
-  if ( devId >= _dev.at(0)->DeviceCount() )
+  if ( devId < 0 || devId >= static_cast<int>(_dev.size()) )
     return 2;
   if ( !_dev.at(devId)->IsOpen() )
     return 3;
@@ -107,7 +107,7 @@ int CYUSBAPI CyUSB_impl::USBVersion(int devId, int* ans){
 
   if ( _dev.size() == 0 )
     return 1;
-  if ( devId >= _dev.at(0)->DeviceCount() )
+  if ( devId < 0 || devId >= static_cast<int>(_dev.size()) )
     return 2;
   if ( !_dev.at(devId)->IsOpen() )
     return 3;
@@ -121,7 +121,7 @@ int CYUSBAPI CyUSB_impl::deviceClass(int devId, int* ans){
 
   if ( _dev.size() == 0 )
     return 1;
-  if ( devId >= _dev.at(0)->DeviceCount() )
+  if ( devId < 0 || devId >= static_cast<int>(_dev.size()) )
     return 2;
   if ( !_dev.at(devId)->IsOpen() )
     return 3;
@@ -135,7 +135,7 @@ int CYUSBAPI CyUSB_impl::deviceName(int devId, char* ans){
 
   if ( _dev.size() == 0 )
     return 1;
-  if ( devId >= _dev.at(0)->DeviceCount() )
+  if ( devId < 0 || devId >= static_cast<int>(_dev.size()) )
     return 2;
   if ( !_dev.at(devId)->IsOpen() )
     return 3;
@@ -150,7 +150,7 @@ int CYUSBAPI CyUSB_impl::deviceProtocol(int devId, int* ans){
 
   if ( _dev.size() == 0 )
     return 1;
-  if ( devId >= _dev.at(0)->DeviceCount() )
+  if ( devId < 0 || devId >= static_cast<int>(_dev.size()) )
     return 2;
   if ( !_dev.at(devId)->IsOpen() )
     return 3;
@@ -166,7 +166,7 @@ int CYUSBAPI CyUSB_impl::friendlyName(int devId, char* ans){
 
   if ( _dev.size() == 0 )
     return 1;
-  if ( devId >= _dev.at(0)->DeviceCount() )
+  if ( devId < 0 || devId >= static_cast<int>(_dev.size()) )
     return 2;
   if ( !_dev.at(devId)->IsOpen() )
     return 3;
@@ -183,7 +183,7 @@ int CYUSBAPI CyUSB_impl::isOpen(int devId, bool* ans){
 
   if ( _dev.size() == 0 )
     return 1;
-  if ( devId >= _dev.at(0)->DeviceCount() )
+  if ( devId < 0 || devId >= static_cast<int>(_dev.size()) )
     return 2;
 
   *ans =  _dev.at(devId)->IsOpen();
@@ -195,7 +195,7 @@ int CYUSBAPI CyUSB_impl::manufacturer(int devId, wchar_t* ans){
 
   if ( _dev.size() == 0 )
     return 1;
-  if ( devId >= _dev.at(0)->DeviceCount() )
+  if ( devId < 0 || devId >= static_cast<int>(_dev.size()) )
     return 2;
   if ( !_dev.at(devId)->IsOpen() )
     return 3;
@@ -210,7 +210,7 @@ int CYUSBAPI CyUSB_impl::maxPower(int devId, int* ans){
 
   if ( _dev.size() == 0 )
     return 1;
-  if ( devId >= _dev.at(0)->DeviceCount() )
+  if ( devId < 0 || devId >= static_cast<int>(_dev.size()) )
     return 2;
   if ( !_dev.at(devId)->IsOpen() )
     return 3;
@@ -224,7 +224,7 @@ int CYUSBAPI CyUSB_impl::powerState(int devId, int* ans){
 
   if ( _dev.size() == 0 )
     return 1;
-  if ( devId >= _dev.at(0)->DeviceCount() )
+  if ( devId < 0 || devId >= static_cast<int>(_dev.size()) )
     return 2;
   if ( !_dev.at(devId)->IsOpen() )
     return 3;
@@ -238,7 +238,7 @@ int CYUSBAPI CyUSB_impl::product(int devId, wchar_t* ans){
 
   if ( _dev.size() == 0 )
     return 1;
-  if ( devId >= _dev.at(0)->DeviceCount() )
+  if ( devId < 0 || devId >= static_cast<int>(_dev.size()) )
     return 2;
   if ( !_dev.at(devId)->IsOpen() )
     return 3;
@@ -253,7 +253,7 @@ int CYUSBAPI CyUSB_impl::productId(int devId, int* ans){
 
   if ( _dev.size() == 0 )
     return 1;
-  if ( devId >= _dev.at(0)->DeviceCount() )
+  if ( devId < 0 || devId >= static_cast<int>(_dev.size()) )
     return 2;
   if ( !_dev.at(devId)->IsOpen() )
     return 3;
@@ -267,7 +267,7 @@ int CYUSBAPI CyUSB_impl::serialNumber(int devId, wchar_t* ans){
 
   if ( _dev.size() == 0 )
     return 1;
-  if ( devId >= _dev.at(0)->DeviceCount() )
+  if ( devId < 0 || devId >= static_cast<int>(_dev.size()) )
     return 2;
   if ( !_dev.at(devId)->IsOpen() )
     return 3;
@@ -282,7 +282,7 @@ int CYUSBAPI CyUSB_impl::languageId(int devId, int* ans){
 
   if ( _dev.size() == 0 )
     return 1;
-  if ( devId >= _dev.at(0)->DeviceCount() )
+  if ( devId < 0 || devId >= static_cast<int>(_dev.size()) )
     return 2;
   if ( !_dev.at(devId)->IsOpen() )
     return 3;
@@ -296,7 +296,7 @@ int CYUSBAPI CyUSB_impl::USBAddress(int devId, int* ans){
 
   if ( _dev.size() == 0 )
     return 1;
-  if ( devId >= _dev.at(0)->DeviceCount() )
+  if ( devId < 0 || devId >= static_cast<int>(_dev.size()) )
     return 2;
   if ( !_dev.at(devId)->IsOpen() )
     return 3;
@@ -310,7 +310,7 @@ int CYUSBAPI CyUSB_impl::USBControlerDriver(int devId, unsigned long* ans){
 
   if ( _dev.size() == 0 )
     return 1;
-  if ( devId >= _dev.at(0)->DeviceCount() )
+  if ( devId < 0 || devId >= static_cast<int>(_dev.size()) )
     return 2;
   if ( !_dev.at(devId)->IsOpen() )
     return 3;
@@ -324,7 +324,7 @@ int CYUSBAPI CyUSB_impl::vendorId(int devId, int* ans){
 
   if ( _dev.size() == 0 )
     return 1;
-  if ( devId >= _dev.at(0)->DeviceCount() )
+  if ( devId < 0 || devId >= static_cast<int>(_dev.size()) )
     return 2;
   if ( !_dev.at(devId)->IsOpen() )
     return 3;
@@ -338,7 +338,7 @@ int CYUSBAPI CyUSB_impl::endpointCount(int devId, int* ans){
 
   if ( _dev.size() == 0 )
     return 1;
-  if ( devId >= _dev.at(0)->DeviceCount() )
+  if ( devId < 0 || devId >= static_cast<int>(_dev.size()) )
     return 2;
   if ( !_dev.at(devId)->IsOpen() )
     return 3;
@@ -352,11 +352,11 @@ int CYUSBAPI CyUSB_impl::endpoint_address(int devId, int epId, int* ans){
 
   if ( _dev.size() == 0 )
     return 1;
-  if ( devId >= _dev.at(0)->DeviceCount() )
+  if ( devId < 0 || devId >= static_cast<int>(_dev.size()) )
     return 2;
   if ( !_dev.at(devId)->IsOpen() )
     return 3;
-  if ( epId >= _dev.at(devId)->EndPointCount() )
+  if ( epId < 0 || epId >= _dev.at(devId)->EndPointCount() )
     return 4;
 
   *ans = static_cast<int>( _dev[devId]->EndPoints[epId]->Address );
@@ -368,11 +368,11 @@ int CYUSBAPI CyUSB_impl::endpoint_attributes(int devId, int epId, int* ans){
 
   if ( _dev.size() == 0 )
     return 1;
-  if ( devId >= _dev.at(0)->DeviceCount() )
+  if ( devId < 0 || devId >= static_cast<int>(_dev.size()) )
     return 2;
   if ( !_dev.at(devId)->IsOpen() )
     return 3;
-  if ( epId >= _dev.at(devId)->EndPointCount() )
+  if ( epId < 0 || epId >= _dev.at(devId)->EndPointCount() )
     return 4;
 
   *ans = static_cast<int>( _dev[devId]->EndPoints[epId]->Attributes );
@@ -384,11 +384,11 @@ int CYUSBAPI CyUSB_impl::endpoint_isIn(int devId, int epId, bool* ans){
 
   if ( _dev.size() == 0 )
     return 1;
-  if ( devId >= _dev.at(0)->DeviceCount() )
+  if ( devId < 0 || devId >= static_cast<int>(_dev.size()) )
     return 2;
   if ( !_dev.at(devId)->IsOpen() )
     return 3;
-  if ( epId >= _dev.at(devId)->EndPointCount() )
+  if ( epId < 0 || epId >= _dev.at(devId)->EndPointCount() )
     return 4;
 
   *ans = _dev[devId]->EndPoints[epId]->bIn;
@@ -400,11 +400,11 @@ int CYUSBAPI CyUSB_impl::endpoint_maxPacketSize(int devId, int epId, int* ans){
 
   if ( _dev.size() == 0 )
     return 1;
-  if ( devId >= _dev.at(0)->DeviceCount() )
+  if ( devId < 0 || devId >= static_cast<int>(_dev.size()) )
     return 2;
   if ( !_dev.at(devId)->IsOpen() )
     return 3;
-  if ( epId >= _dev.at(devId)->EndPointCount() )
+  if ( epId < 0 || epId >= _dev.at(devId)->EndPointCount() )
     return 4;
 
   *ans = static_cast<int>( _dev[devId]->EndPoints[epId]->MaxPktSize );
@@ -416,11 +416,11 @@ int CYUSBAPI CyUSB_impl::endpoint_lastErrorCode(int devId, int epId, unsigned lo
 
   if ( _dev.size() == 0 )
     return 1;
-  if ( devId >= _dev.at(0)->DeviceCount() )
+  if ( devId < 0 || devId >= static_cast<int>(_dev.size()) )
     return 2;
   if ( !_dev.at(devId)->IsOpen() )
     return 3;
-  if ( epId >= _dev.at(devId)->EndPointCount() )
+  if ( epId < 0 || epId >= _dev.at(devId)->EndPointCount() )
     return 4;
 
   *ans = static_cast<unsigned long>( _dev[devId]->EndPoints[epId]->NtStatus );
@@ -432,11 +432,11 @@ int CYUSBAPI CyUSB_impl::endpoint_timeout(int devId, int epId, unsigned long* an
 
   if ( _dev.size() == 0 )
     return 1;
-  if ( devId >= _dev.at(0)->DeviceCount() )
+  if ( devId < 0 || devId >= static_cast<int>(_dev.size()) )
     return 2;
   if ( !_dev.at(devId)->IsOpen() )
     return 3;
-  if ( epId >= _dev.at(devId)->EndPointCount() )
+  if ( epId < 0 || epId >= _dev.at(devId)->EndPointCount() )
     return 4;
 
   *ans = static_cast<unsigned long>( _dev[devId]->EndPoints[epId]->TimeOut );
@@ -448,11 +448,11 @@ int CYUSBAPI CyUSB_impl::set_endpoint_timeout(int devId, int epId, unsigned long
 
   if ( _dev.size() == 0 )
     return 1;
-  if ( devId >= _dev.at(0)->DeviceCount() )
+  if ( devId < 0 || devId >= static_cast<int>(_dev.size()) )
     return 2;
   if ( !_dev.at(devId)->IsOpen() )
     return 3;
-  if ( epId >= _dev.at(devId)->EndPointCount() )
+  if ( epId < 0 || epId >= _dev.at(devId)->EndPointCount() )
     return 4;
 
   _dev[devId]->EndPoints[epId]->TimeOut = static_cast<ULONG>(val);
@@ -467,7 +467,7 @@ int CYUSBAPI CyUSB_impl::addWriteCommand(int devId,
 
   if ( _dev.size() == 0 )
     return 1;
-  if ( devId >= _dev.at(0)->DeviceCount() )
+  if ( devId < 0 || devId >= static_cast<int>(_dev.size()) )
     return 2;
   if ( !_dev.at(devId)->IsOpen() )
     return 3;
@@ -491,7 +491,7 @@ int CYUSBAPI CyUSB_impl::addReadCommand(int devId, unsigned short word_count, un
 
   if ( _dev.size() == 0 )
     return 1;
-  if ( devId >= _dev.at(0)->DeviceCount() )
+  if ( devId < 0 || devId >= static_cast<int>(_dev.size()) )
     return 2;
   if ( !_dev.at(devId)->IsOpen() )
     return 3;
@@ -518,9 +518,12 @@ int CYUSBAPI CyUSB_impl::sendData(int devId,
 
   if ( _dev.size() == 0 )
     return 1;
-  if ( devId >= _dev.at(0)->DeviceCount() )
+  if ( devId < 0 || devId >= static_cast<int>(_dev.size()) )
     return 2;
   if ( !_dev.at(devId)->IsOpen() )
+    return 3;
+  if ( devId >= static_cast<int>(_outEndpoint.size()) )
+    // Device opened but init() stopped before setting up its endpoints
     return 3;
 
   int ans = 0;
@@ -554,7 +557,7 @@ int CYUSBAPI CyUSB_impl::sendData(int devId,
     temp_out[k] = _toSendData[devId][k];
   //copy(_toSendData[devId].begin(), _toSendData[devId].begin()+outlen, temp_out);
   _outEndpoint[devId]->XferData((UCHAR*) temp_out, outlen );
-  delete temp_out;
+  delete[] temp_out;
 
   // If a read command has already been issued
   if( _rdComBuf[devId].size() > 0 ){
@@ -590,7 +593,7 @@ int CYUSBAPI CyUSB_impl::_checkChange(){
     return 1;
 
   UCHAR deviceCount = _dev.at(0)->DeviceCount();
-  if ( _dev.size() == deviceCount )
+  if ( _dev.size() != deviceCount )
     // Device count and instantiated CCyUSBDevice number does not match!
     return 2;
 

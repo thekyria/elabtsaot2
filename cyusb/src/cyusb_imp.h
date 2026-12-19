@@ -1,0 +1,97 @@
+#ifndef CYUSB_IMP_H
+#define CYUSB_IMP_H
+
+// Implementation of the CyUSB interface on top of Cypress CyAPI.
+//
+// This header was missing from the repository and was reconstructed from
+// src/cyusb_imp.cpp. The member layout and the constant values below were
+// read back from the prebuilt lib/CyUSB.dll (x86), so they match the
+// original build, except that SIZETOSENDDATA and SIZEINDATA were enlarged:
+// the original sizes (0xFFFF and 0x8000) could overflow when the command
+// buffers or the GPIF read count were near their limits.
+
+#include <windows.h>
+#include "CyAPI.h"
+
+#include "cyusb.h"
+
+#include <cstring> // strcpy
+#include <cwchar>  // wcscpy
+#include <vector>
+using std::vector;
+
+// Max 16-bit words queued per device in the write command buffer
+#define SIZEBUFFERWRITE 0x8000
+// Max 16-bit words queued per device in the read command buffer
+#define SIZEBUFFERREAD  0x8000
+// Max 16-bit words a single sendData() may read back over GPIF
+#define MAXGPIFCOUNTER  0xFFFF
+// Size, in 16-bit words, of the per-device outgoing packet buffer:
+// 2 header words + a full read buffer + a full write buffer
+#define SIZETOSENDDATA  (2 + SIZEBUFFERREAD + SIZEBUFFERWRITE)
+// Size, in 16-bit words, of the shared incoming data buffer:
+// sendData() reads back up to MAXGPIFCOUNTER words
+#define SIZEINDATA      MAXGPIFCOUNTER
+
+class CyUSB_impl : public CyUSB {
+
+ public:
+
+  virtual ~CyUSB_impl() {}
+
+  // Creation/destruction
+  virtual void CYUSBAPI destroy();
+  virtual int CYUSBAPI init();
+
+  // Information
+  virtual int CYUSBAPI deviceCount(int* ans);
+  // --- Device specific ---
+  virtual int CYUSBAPI isHighSpeed(int devId, bool* ans);
+  virtual int CYUSBAPI USBVersion(int devId, int* ans);
+  virtual int CYUSBAPI deviceClass(int devId, int* ans);
+  virtual int CYUSBAPI deviceName(int devId, char* ans);
+  virtual int CYUSBAPI deviceProtocol(int devId, int* ans);
+  virtual int CYUSBAPI friendlyName(int devId, char* ans);
+  virtual int CYUSBAPI isOpen(int devId, bool* ans);
+  virtual int CYUSBAPI manufacturer(int devId, wchar_t* ans);
+  virtual int CYUSBAPI maxPower(int devId, int* ans);
+  virtual int CYUSBAPI powerState(int devId, int* ans);
+  virtual int CYUSBAPI product(int devId, wchar_t* ans);
+  virtual int CYUSBAPI productId(int devId, int* ans);
+  virtual int CYUSBAPI serialNumber(int devId, wchar_t* ans);
+  virtual int CYUSBAPI languageId(int devId, int* ans);
+  virtual int CYUSBAPI USBAddress(int devId, int* ans);
+  virtual int CYUSBAPI USBControlerDriver(int devId, unsigned long* ans);
+  virtual int CYUSBAPI vendorId(int devId, int* ans);
+  // --- Endpoint specific ---
+  virtual int CYUSBAPI endpointCount(int devId, int* ans);
+  virtual int CYUSBAPI endpoint_address(int devId, int epId, int* ans);
+  virtual int CYUSBAPI endpoint_attributes(int devId, int epId, int* ans);
+  virtual int CYUSBAPI endpoint_isIn(int devId, int epId, bool* ans);
+  virtual int CYUSBAPI endpoint_maxPacketSize(int devId, int epId, int* ans);
+  virtual int CYUSBAPI endpoint_lastErrorCode(int devId, int epId, unsigned long* ans);
+  virtual int CYUSBAPI endpoint_timeout(int devId, int epId, unsigned long* ans);
+  virtual int CYUSBAPI set_endpoint_timeout(int devId, int epId, unsigned long val);
+
+  // Read/write
+  virtual int CYUSBAPI addWriteCommand(int devId, unsigned short word_count, unsigned short start_address, unsigned short* p_data);
+  virtual int CYUSBAPI addReadCommand(int devId, unsigned short word_count, unsigned short start_address);
+  virtual int CYUSBAPI sendData(int devId, unsigned short* p_readData, unsigned short readData_dim1);
+
+ private:
+
+  // Returns 0 if the connected devices match _dev, non-zero otherwise
+  int CYUSBAPI _checkChange();
+
+  vector<CCyUSBDevice*> _dev;                 // one per connected device
+  vector< vector<unsigned short> > _rdComBuf; // queued read commands
+  vector< vector<unsigned short> > _wrComBuf; // queued write commands
+  vector< vector<unsigned short> > _toSendData; // outgoing packet buffer
+  unsigned short _inData[SIZEINDATA];         // incoming data buffer
+  vector<unsigned int> _GPIFCount;            // words to read back per device
+  vector<CCyUSBEndPoint*> _inEndpoint;        // EndPoints[4] per device
+  vector<CCyUSBEndPoint*> _outEndpoint;       // EndPoints[3] per device
+
+};
+
+#endif // CYUSB_IMP_H
