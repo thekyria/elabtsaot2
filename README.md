@@ -39,7 +39,8 @@ and set any of `QWT_PATH`, `BOOST_PATH`, `LAPACK_PATH` or `BOOST_LIB_SUFFIX`
 
 ```
 sudo apt install qtbase5-dev libqt5xmlpatterns5-dev libqt5svg5-dev \
-  libqwt-qt5-dev libboost-dev libboost-timer-dev liblapack-dev libblas-dev
+  libqt5opengl5-dev libqwt-qt5-dev libboost-dev libboost-timer-dev \
+  liblapack-dev libblas-dev
 ```
 
 ### Windows (MSYS2)
