@@ -25,6 +25,7 @@ jobs:
             qt5-base:p
             qt5-xmlpatterns:p
             qt5-svg:p
+            qt5-tools:p
             qwt-qt5:p
             boost:p
             lapack:p
@@ -58,3 +59,56 @@ jobs:
           set -e
           echo "exit code $code"
           test "$code" -eq 124
+
+      - name: Package
+        # A self-contained folder: the application, the Qt libraries and
+        # plugins (windeployqt), and every other DLL it needs from MSYS2.
+        run: |
+          PKG=dist/elab-tsaot2
+          mkdir -p "$PKG"
+          cp "$(find build -name 'elab-tsaot2.exe' | head -n 1)" "$PKG/"
+          cp LICENSE README.md "$PKG/"
+          # Qwt is not a Qt module, so name the Qt modules it uses as well
+          WINDEPLOYQT=$(command -v windeployqt-qt5 || command -v windeployqt)
+          "$WINDEPLOYQT" --release --no-translations --no-system-d3d-compiler \
+            --no-opengl-sw --printsupport --opengl --svg "$PKG/elab-tsaot2.exe"
+          # Copy the remaining MSYS2 DLLs, repeating until none is missing
+          while :; do
+            added=0
+            for f in $(find "$PKG" -iname '*.exe' -o -iname '*.dll'); do
+              for dep in $(ldd "$f" | awk '{print $3}' | grep -i "^$MINGW_PREFIX/bin/"); do
+                if [ ! -e "$PKG/$(basename "$dep")" ]; then
+                  cp "$dep" "$PKG/"
+                  echo "added $(basename "$dep")"
+                  added=1
+                fi
+              done
+            done
+            [ "$added" -eq 0 ] && break
+          done
+          find "$PKG" -type f | sort
+          du -sh "$PKG"
+
+      - name: Packaged start-up check
+        # Outside MSYS2 and with a bare PATH, so that the application can only
+        # use the DLLs in the package. Uses the normal Windows platform plugin.
+        shell: pwsh
+        run: |
+          $env:PATH = "$env:SystemRoot\System32;$env:SystemRoot"
+          $p = Start-Process -FilePath dist\elab-tsaot2\elab-tsaot2.exe -PassThru `
+                 -RedirectStandardOutput out.txt -RedirectStandardError err.txt
+          Start-Sleep -Seconds 15
+          $alive = -not $p.HasExited
+          if ($alive) { Stop-Process -Id $p.Id -Force }
+          Get-Content out.txt, err.txt
+          if (-not $alive) {
+            Write-Error ("Exited early with code 0x{0:X8}" -f $p.ExitCode)
+            exit 1
+          }
+          Write-Host "Still running after 15 s: OK"
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: elab-tsaot2-windows-x64
+          path: dist/
+          if-no-files-found: error
