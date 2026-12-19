@@ -1,22 +1,33 @@
 
 #------------------ Paths and additional configs ------------------
-include( ./elabtsaot2local.pri )
-
-#------------------ Qwt ------------------
-QWT_VER_MAJ = 6
-QWT_VER_MIN = 1
-QWT_VER_PAT = 0-rc3
-QWT_VERSION = $${QWT_VER_MAJ}.$${QWT_VER_MIN}.$${QWT_VER_PAT}
+# Machine-specific settings can go in elabtsaot2local.pri (not in git), for
+# example QWT_PATH, BOOST_PATH, LAPACK_PATH or BOOST_LIB_SUFFIX. Without it,
+# the libraries are looked up in the compiler's default locations.
+exists( $$PWD/elabtsaot2local.pri ) {
+  include( $$PWD/elabtsaot2local.pri )
+}
+isEmpty( ELABTSAOT2_ROOT ) {
+  ELABTSAOT2_ROOT = $$PWD
+}
+isEmpty( BUILD_DIR ) {
+  BUILD_DIR = $$OUT_PWD
+}
 
 #------------------ General ------------------
-CONFIG += qt
-QT += core gui xml xmlpatterns
+lessThan( QT_MAJOR_VERSION, 5 ) | greaterThan( QT_MAJOR_VERSION, 5 ) {
+  error( "elab-tsaot2 needs Qt 5 (QtXmlPatterns is not available in Qt 6)." )
+}
+CONFIG += qt c++11
+QT += core gui widgets xml xmlpatterns
 
 #------------------ Build ------------------
-QMAKE_LFLAGS *= -Wl,-enable-stdcall-fixup \
-                -Wl,-enable-auto-import \
-                -Wl,-enable-runtime-pseudo-reloc
-				
+# Lets a MinGW build link against the MSVC-built, __stdcall CyUSB.dll
+win32-g++ {
+  QMAKE_LFLAGS *= -Wl,-enable-stdcall-fixup \
+                  -Wl,-enable-auto-import \
+                  -Wl,-enable-runtime-pseudo-reloc
+}
+
 #------------------ Target ------------------
 BUILD_SUFFIX =
 TARGET = elab-tsaot2
@@ -31,10 +42,8 @@ TEMPLATE = app
 
 CONFIG( debug, debug|release ) {
   DEBUGORRELEASE = debug
-#  QMAKE_CXXFLAGS_DEBUG += -O0
 } else {
   DEBUGORRELEASE = release
-#  QMAKE_CXXFLAGS_RELEASE += -O3
 }
 OBJECTS_DIR = $${BUILD_DIR}/$${DEBUGORRELEASE}/.obj$${BUILD_SUFFIX}
 MOC_DIR = $${BUILD_DIR}/$${DEBUGORRELEASE}/.moc$${BUILD_SUFFIX}

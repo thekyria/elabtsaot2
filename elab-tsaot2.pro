@@ -41,9 +41,6 @@ INCLUDEPATH += \
   $$ELABTSAOT2_ROOT/gui/scenario_editor \
   $$ELABTSAOT2_ROOT/gui/tdanalysis_editor \
   $$ELABTSAOT2_ROOT/gui/console \
-  $$CYUSB_PATH/include \
-  $$BOOST_PATH/ \
-  $$BOOST_NUMERIC_BINDINGS_PATH/ \
 
 
 DEPENDPATH += \
@@ -307,64 +304,60 @@ HEADERS += \
 
 
 #------------------ LIBRARIES ------------------
+# Each library below is found in the compiler's default locations, unless
+# its *_PATH variable is set (see elabtsaot2config.pri).
+
 # CyUSB ------------------
-CONFIG( debug, debug|release ) {
-  LIBS += -L$$CYUSB_PATH/lib \
-          -lCyUSBd
-} else {
-  LIBS += -L$$CYUSB_PATH/lib \
-          -lCyUSB
+# The link to the emulator hardware. Off by default: build with
+# "qmake CONFIG+=cyusb" to enable it. Needs Windows and a 32-bit build, as
+# cyusb/lib/CyUSB.dll is a 32-bit DLL. Without it, the hardware calls
+# report that no USB support was built in.
+cyusb {
+  !win32: error( "CONFIG+=cyusb is only supported on Windows." )
+  isEmpty( CYUSB_PATH ): CYUSB_PATH = $$ELABTSAOT2_ROOT/cyusb
+  DEFINES += ELABTSAOT2_CYUSB
+  INCLUDEPATH += $$CYUSB_PATH/inc
+  CONFIG( debug, debug|release ) {
+    LIBS += -L$$CYUSB_PATH/lib -lCyUSBd
+  } else {
+    LIBS += -L$$CYUSB_PATH/lib -lCyUSB
+  }
 }
 
 # Qwt ------------------
-QWT_CONFIG += QwtDll QwtPlot QwtWidgets QwtSvg QwtOpenGL
-# Taken from qwt.prf
-contains(QWT_CONFIG, QwtDll) {
+isEmpty( QWT_PATH ) {
+  # Use the qwt.prf feature file installed with Qwt (Linux distributions,
+  # MSYS2)
+  CONFIG += qwt
+} else {
   DEFINES *= QWT_DLL
-}
-contains(QWT_CONFIG, QwtSvg) {
-  QT      *= svg
-} else {
-  DEFINES *= QWT_NO_SVG
-}
-# Update include file
-INCLUDEPATH += $$QWT_PATH/qwt-$$QWT_VERSION/include
-# Link against the libraries proper
-CONFIG( debug, debug|release ) {
-  LIBS += -L$$QWT_PATH/qwt-$$QWT_VERSION/lib/ \
-          -lqwtd
-} else {
-  LIBS += -L$$QWT_PATH/qwt-$$QWT_VERSION/lib/ \
-          -lqwt
+  QT *= svg
+  INCLUDEPATH += $$QWT_PATH/include
+  CONFIG( debug, debug|release ) {
+    LIBS += -L$$QWT_PATH/lib -lqwtd
+  } else {
+    LIBS += -L$$QWT_PATH/lib -lqwt
+  }
 }
 
 # Boost -----------------
-CONFIG( debug, debug|release ) {
-  LIBS += -L$$BOOST_PATH/lib \
-          -lboost_timerd \
-          -lboost_systemd \
-          -lboost_chronod
-
-} else {
+# BOOST_LIB_SUFFIX covers library name tags, e.g. "-mt" on MSYS2
+!isEmpty( BOOST_PATH ) {
+  INCLUDEPATH += $$BOOST_PATH
+  LIBS += -L$$BOOST_PATH/lib
+}
+LIBS += -lboost_timer$${BOOST_LIB_SUFFIX}
+CONFIG( release, debug|release ) {
   DEFINES += NDEBUG
   DEFINES += BOOST_UBLAS_NDEBUG
   DEFINES += BOOST_UBLAS_CHECK_FALSE
-  LIBS += -L$$BOOST_PATH/lib \
-          -lboost_timer \
-          -lboost_system \
-          -lboost_chrono
 }
 
 # LAPACK -----------------
-CONFIG( debug, debug|release ) {
-  LIBS += -L$$LAPACK_PATH/lib \
-          -llibblas \
-          -lliblapack
-} else {
-  LIBS += -L$$LAPACK_PATH/lib \
-          -llibblas \
-          -lliblapack
+!isEmpty( LAPACK_PATH ) {
+  LIBS += -L$$LAPACK_PATH/lib
 }
+LIBS += -llapack -lblas
 
 
 #------------------  EXTRA CONFIGURATION ------------------
