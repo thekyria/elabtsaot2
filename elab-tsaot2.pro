@@ -249,6 +249,7 @@ HEADERS += \
   $$ELABTSAOT2_ROOT/gui/mainwindow.h \
   $$ELABTSAOT2_ROOT/gui/sidepane.h \
   $$ELABTSAOT2_ROOT/gui/auxiliary/guiauxiliary.h \
+  $$ELABTSAOT2_ROOT/gui/auxiliary/qwtcompat.h \
   $$ELABTSAOT2_ROOT/gui/auxiliary/propertydialog.h \
   $$ELABTSAOT2_ROOT/gui/console/console.h \
   $$ELABTSAOT2_ROOT/gui/console/qdebugstream.h \

@@ -44,7 +44,7 @@ jobs:
             BOOST_LIB_SUFFIX=$SUFFIX
 
       - name: Build
-        run: mingw32-make -C build -j"$(nproc)"
+        run: mingw32-make -C build -k -j"$(nproc)"
 
       - name: Start-up check
         # The app should start and keep running until the timeout stops it

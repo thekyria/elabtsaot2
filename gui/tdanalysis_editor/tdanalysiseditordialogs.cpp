@@ -24,6 +24,7 @@ using namespace elabtsaot;
 #include <QTextEdit>
 
 #include <qwt_plot.h>
+#include <qwt_text.h>
 
 //#include <vector>
 using std::vector;
