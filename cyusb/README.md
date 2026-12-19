@@ -41,6 +41,7 @@ built from these sources, build with `-A Win32` and copy `CyUSB.dll` and
   can replace `lib/CyUSB.dll`. `cyusb_test` is built but not run, since it
   needs hardware.
 - A MinGW compile check (compile only; MinGW can't link `CyAPI.lib`).
-- cppcheck and clang-tidy (configured in `.clang-tidy`).
+- cppcheck and clang-tidy (configured in the repository's top-level
+  [`.clang-tidy`](../.clang-tidy), shared with `app/`).
 - An EditorConfig check.
 - A check that no build artifacts are committed outside `lib/`.

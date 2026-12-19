@@ -31,26 +31,10 @@
 *.out
 *.app
 
-# Visual Studio 2019 cache/options directory
-.vs/
+# Visual Studio output directory
 out/
 
-# vscode
-.vscode/*
-!.vscode/settings.json
-!.vscode/tasks.json
-!.vscode/launch.json
-!.vscode/extensions.json
-!.vscode/*.code-snippets
-
-# Local History for Visual Studio Code
-.history/
-
-# Built Visual Studio Code Extensions
-*.vsix
-
 # CMake
-CMakeLists.txt.user
 CMakeCache.txt
 CMakeFiles
 CMakeScripts

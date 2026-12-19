@@ -21,3 +21,10 @@ indent_size = 2
 
 [*.yml]
 indent_size = 2
+
+# The C++ code in app/ and cyusb/, and its build files, use 2-space indents
+[*.{c,cpp,h}]
+indent_size = 2
+
+[{CMakeLists.txt,*.pro,*.pri}]
+indent_size = 2
