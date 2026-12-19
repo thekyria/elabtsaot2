@@ -9,6 +9,7 @@ if(NOT MSVC)
 endif()
 
 option(CYUSB_BUILD_TEST "Build the interactive hardware test (cyusb_test)" ON)
+option(CYUSB_WARNINGS_AS_ERRORS "Treat compiler warnings as errors (/WX)" OFF)
 
 # CyAPI.lib was built against the static CRT (LIBCMT), so match it.
 set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded")
@@ -56,3 +57,13 @@ if(CYUSB_BUILD_TEST)
   add_executable(cyusb_test test/main.cpp)
   target_link_libraries(cyusb_test PRIVATE CyUSB)
 endif()
+
+# Warning level for our own code. The CyAPI headers come in through an
+# imported target, so CMake treats them as system headers and keeps their
+# warnings out.
+foreach(target CyUSB cyusb_test)
+  if(TARGET ${target})
+    target_compile_options(${target} PRIVATE /W4
+      $<$<BOOL:${CYUSB_WARNINGS_AS_ERRORS}>:/WX>)
+  endif()
+endforeach()

@@ -1,0 +1,8 @@
+# cyusb's code uses 2-space indents; the rest follows the repository's
+# top-level .editorconfig.
+
+[*.{c,cpp,h}]
+indent_size = 2
+
+[CMakeLists.txt]
+indent_size = 2

@@ -26,7 +26,7 @@ int read_test( CyUSB* pusb, int devId,
                const unsigned int& words_to_read,
                vector<uint32_t>& read_buffer );
 
-int main(int argc, char *argv[]){
+int main(){
   string line;
   cout << "CyUSB library test module" << endl;
   getline(cin, line);
@@ -35,6 +35,7 @@ int main(int argc, char *argv[]){
 
   if(!pusb){
     cout << "CyUSB* pusb = ::GetCyUSB() failed ... " << endl;
+    return 1;
   }
   cout << "CyUSB* pusb = ::GetCyUSB() successful ... " << endl;
 
@@ -63,7 +64,7 @@ int main(int argc, char *argv[]){
   serialNumber = new wchar_t[256];
 
   // Iterate through all devices
-  for ( unsigned int k = 0 ; k != deviceCount ; ++k ){
+  for ( int k = 0 ; k != deviceCount ; ++k ){
     cout << "------------- For device #" << k << endl;
 
     int USBVersion = 0;
@@ -75,7 +76,7 @@ int main(int argc, char *argv[]){
     ans = pusb->deviceClass(k, &deviceClass);
     cout << "deviceClass() = " << deviceClass << " ";
     cout << "(ans = " << ans << ")" << endl;
-      
+
     ans = pusb->deviceName(k, deviceName);
     cout << "deviceName() = " << deviceName << " ";
     cout << "(ans = " << ans << ")" << endl;
@@ -147,7 +148,7 @@ int main(int argc, char *argv[]){
     cout << "(ans = " << ans << ")" << endl;
 
     // Iterate through all endpoint of the device k
-    for ( unsigned int m = 0 ; m != endpointCount ; ++m ){
+    for ( int m = 0 ; m != endpointCount ; ++m ){
       cout << " For endpoint #" << m << endl;
 
       int ep_address = 0;
@@ -189,7 +190,7 @@ int main(int argc, char *argv[]){
     cout << "--- Testing write command ---" << endl;
     int st_address = 2;
     vector<uint32_t> wr_data;
-    wr_data.push_back(23); wr_data.push_back(23); wr_data.push_back(23); wr_data.push_back(23); 
+    wr_data.push_back(23); wr_data.push_back(23); wr_data.push_back(23); wr_data.push_back(23);
     write_test(pusb, k, st_address, wr_data);
 
     // Test read
@@ -233,10 +234,10 @@ int write_test(CyUSB* pusb, int devId,
                unsigned int starting_cypress_address,
                const vector<uint32_t>& data ){
 
-  unsigned short __rddata[4096];     // Internal read buffer
-  unsigned short __wrdata[4096];     // Internal write buffer
+  unsigned short rddata[4096];     // Internal read buffer
+  unsigned short wrdata[4096];     // Internal write buffer
 
-  unsigned short words_to_write = 2 * data.size();
+  unsigned short words_to_write = static_cast<unsigned short>( 2 * data.size() );
 
   if (VERBOSE){
     cout << "Data to write: " << endl;
@@ -257,23 +258,23 @@ int write_test(CyUSB* pusb, int devId,
   for (unsigned int k = 0 ; k != data.size() ; ++k ){
     MSB = static_cast<unsigned short>( (data[k]>>16) & mask16 );
     LSB = static_cast<unsigned short>( data[k] & mask16 );
-    __wrdata[2*k + 0] = MSB;
-    __wrdata[2*k + 1] = LSB;
+    wrdata[2*k + 0] = MSB;
+    wrdata[2*k + 1] = LSB;
   }
   if (VERBOSE)
     for (unsigned int k = 0 ; k != 2*data.size() ; ++k)
       cout << "Internal write buffer data " << k << ": "
-            << __wrdata[k] << endl;
+            << wrdata[k] << endl;
 
   // Build write packet
   int addToWrBufResult;
   unsigned short start_address = static_cast<unsigned short>(2*starting_cypress_address);
-  addToWrBufResult = pusb->addWriteCommand( devId, words_to_write, start_address, __wrdata );
+  addToWrBufResult = pusb->addWriteCommand( devId, words_to_write, start_address, wrdata );
   if (VERBOSE)
     cout << "Building write packet ... " << addToWrBufResult << endl;
 
   // Send write packet
-  int sendDataResult = pusb->sendData( devId, __rddata, 4096 );
+  int sendDataResult = pusb->sendData( devId, rddata, 4096 );
   if (VERBOSE)
     cout << "Sending write packet ..." << sendDataResult << endl;
 
@@ -285,12 +286,12 @@ int read_test( CyUSB* pusb, int devId,
                const unsigned int& words_to_read,
                vector<uint32_t>& read_buffer ){
 
-  unsigned short __rddata[4096];     // Internal read buffer
+  unsigned short rddata[4096];     // Internal read buffer
 
   // --- low 16-bit nibbles ---
   // Build read packet (low 16-bit nibbles)
   int addToRdBufResult;
-  addToRdBufResult = pusb->addReadCommand( devId, 
+  addToRdBufResult = pusb->addReadCommand( devId,
         static_cast<unsigned short>(words_to_read),
         static_cast<unsigned short>(starting_cypress_address) );
 
@@ -298,7 +299,7 @@ int read_test( CyUSB* pusb, int devId,
     cout << "Building read packet (low 16-bit nibbles) ... "
          << addToRdBufResult << endl;
   // Send read packet (low 16-bit nibbles)
-  int sendDataResult = pusb->sendData( devId, __rddata, 4096 );
+  int sendDataResult = pusb->sendData( devId, rddata, 4096 );
 
   if (VERBOSE){
     cout << "Size: " << words_to_read << endl;
@@ -310,13 +311,13 @@ int read_test( CyUSB* pusb, int devId,
          << sendDataResult << endl;
     for ( unsigned int k = 0 ; k != words_to_read ; ++k )
     cout << "Internal read buffer data (low 16-bit nibbles) " << k << ": "
-        << __rddata[k] << endl;
+        << rddata[k] << endl;
   }
 
   // Fill output read_buffer with low 16-bit nibbles
   read_buffer.clear();
   for (unsigned int k = 0 ; k != words_to_read ; ++k)
-    read_buffer.push_back( (uint32_t) __rddata[k] );
+    read_buffer.push_back( (uint32_t) rddata[k] );
 
   // --- High 16-bit nibbles ---
   // Build read packet (high 16-bit nibbles)
@@ -327,19 +328,19 @@ int read_test( CyUSB* pusb, int devId,
     cout << "Building read packet (high 16-bit nibbles) ... "
          <<addToRdBufResult << endl;
   // Send read packet (high 16-bit nibbles)
-  sendDataResult = pusb->sendData( devId, __rddata, 4096);
+  sendDataResult = pusb->sendData( devId, rddata, 4096);
 
   if (VERBOSE){
     cout << "Sending read packet (high 16-bit nibbles) ..."
          << sendDataResult << endl;
     for ( unsigned int k = 0 ; k != words_to_read ; ++k )
     cout << "Internal read buffer data (high 16-bit nibbles) " << k << ": "
-         << __rddata[k] << endl;
+         << rddata[k] << endl;
   }
 
     // Fill output read_buffer with high 16-bit nibbles
   for (unsigned int k = 0 ; k != words_to_read ; ++k)
-    read_buffer[k] |= (uint32_t) (__rddata[k] << 16);
+    read_buffer[k] |= (uint32_t) (rddata[k] << 16);
 
   return 0;
 }
