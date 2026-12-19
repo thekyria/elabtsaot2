@@ -13,6 +13,7 @@ EPFL
 #define ENCODER_H
 
 #include <vector>
+#include <cstddef>
 #include <stdint.h>
 
 namespace elabtsaot{

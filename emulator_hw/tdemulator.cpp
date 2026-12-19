@@ -2065,8 +2065,8 @@ int TDEmulator::_encodeScenarioBase( Scenario const& sce_,
       return 15;
 
     // Retrieve the branch incident to the fault bus that has the largest x val
-    set<unsigned int> incidentBrExtIds = _pws->getBusBrMap(el_intId);
-    set<unsigned int>::const_iterator it;
+    set<size_t> incidentBrExtIds = _pws->getBusBrMap(el_intId);
+    set<size_t>::const_iterator it;
     double maxBrX = -1;
     unsigned int maxBrX_brExtId;
     Branch const* pBr;
@@ -2796,7 +2796,7 @@ int TDEmulator::_encodeMultiCCT( vector<Scenario> const& scenarios,
     }
 
     // Encode scenario proper
-    unsigned int sliceId_;
+    size_t sliceId_;
     unsigned int stopStartIter_, dampIter_, switchConf_;
     bool refittingPerformed_;
     int ans = _encodeScenarioBase(scenarios[k],
