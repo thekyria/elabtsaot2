@@ -22,7 +22,8 @@ int CalibrationXMLHandler::importfile(){
   bool ansBool = _xmlfile->open(QIODevice::ReadOnly);
   if(!ansBool) return 1;
 
-  ansBool = _doc.setContent(_xmlfile);
+  // Qt 6.8 returns a ParseResult here, which converts to bool explicitly
+  ansBool = static_cast<bool>(_doc.setContent(_xmlfile));
   if(!ansBool) { _xmlfile->close(); return 2; }
 
   _xmlfile->close();
