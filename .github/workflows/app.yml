@@ -134,8 +134,8 @@ jobs:
       - name: Start-up check
         # The app should start and keep running until the timeout stops it
         # (exit code 124). There is no emulator board on the runner, so this
-        # checks that CyUSB.dll loads and that its initialisation copes with
-        # no device.
+        # checks that CyUSB.dll loads and that its initialisation runs and
+        # copes with no device.
         run: |
           EXE=$(find build -name 'elab-tsaot2.exe' | head -n 1)
           echo "Running $EXE"
@@ -146,8 +146,10 @@ jobs:
           cat startup.txt
           echo "exit code $code"
           test "$code" -eq 124
-          if grep -q "built without CyUSB support" startup.txt; then
-            echo "The app was built without CyUSB"
+          # USB messages go to stderr, which is not lost when timeout stops
+          # the app
+          if ! grep -q "^USB: CyUSB" startup.txt; then
+            echo "No CyUSB initialisation message: was the app built with CyUSB?"
             exit 1
           fi
 

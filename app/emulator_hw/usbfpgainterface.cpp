@@ -49,8 +49,10 @@ int USBFPGAInterface::init(){
             << std::endl;
   return 1;
 #else
-  if ( !_dev )
+  if ( !_dev ){
+    std::cerr << "USB: CyUSB.dll did not provide an interface" << std::endl;
     return 1;
+  }
 
   int ans;
   // _dev->init() resets the status of the CyUSB devices and initializes them to
@@ -58,14 +60,19 @@ int USBFPGAInterface::init(){
   // - endpoint[3] is set as the outEndpoint - for writing to the dev
   // - endpoint[4] is set as the inEndpoint - for reading from the dev
   ans = _dev->init();
-  if ( ans )
+  if ( ans ){
+    std::cerr << "USB: CyUSB initialisation failed (" << ans << ")" << std::endl;
     return 1;
+  }
 
   // Get device count
   int deviceCount = 0;
   ans = _dev->deviceCount( &deviceCount );
-  if ( ans || deviceCount < 0 )
+  if ( ans || deviceCount < 0 ){
+    std::cerr << "USB: CyUSB could not count devices (" << ans << ")" << std::endl;
     return 2;
+  }
+  std::cerr << "USB: CyUSB found " << deviceCount << " device(s)" << std::endl;
   devices.resize( deviceCount );
 
   // --- Fill in all other values ---
