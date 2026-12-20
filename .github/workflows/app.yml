@@ -153,11 +153,19 @@ jobs:
           mkdir -p "$PKG"
           cp "$(find build -name 'elab-tsaot2.exe' | head -n 1)" "$PKG/"
           cp LICENSE README.md "$PKG/"
-          # Qwt is not a Qt module, so name the Qt modules it uses as well
+          # Qwt is not a Qt module, so name the Qt modules it uses as well.
+          # The app does not use the network: the "generic" plugin (TUIO
+          # touch input) would bring in Qt6Network, and with it the tls and
+          # networkinformation plugins.
           WINDEPLOYQT=$(command -v windeployqt6 || command -v windeployqt-qt6)
           "$WINDEPLOYQT" --release --no-translations --no-system-d3d-compiler \
             --no-opengl-sw --printsupport --opengl --openglwidgets --svg \
+            --skip-plugin-types generic,networkinformation,tls \
             "$PKG/elab-tsaot2.exe"
+          if [ -e "$PKG/Qt6Network.dll" ]; then
+            echo "Qt6Network.dll is in the package, but the app does not use it"
+            exit 1
+          fi
           # Copy the remaining MSYS2 DLLs, repeating until none is missing
           while :; do
             added=0
