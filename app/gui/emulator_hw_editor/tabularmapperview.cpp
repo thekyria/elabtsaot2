@@ -24,23 +24,23 @@ TabularMapperView::TabularMapperView(int type,
   switch( type ){
 
   case PWSMODELELEMENTTYPE_BUS:
-    text = new QLabel( "Buses" );
+    text->setText( "Buses" );
     break;
 
   case PWSMODELELEMENTTYPE_BR:
-    text = new QLabel( "Branches" );
+    text->setText( "Branches" );
     break;
 
   case PWSMODELELEMENTTYPE_GEN:
-    text = new QLabel( "Generators" );
+    text->setText( "Generators" );
     break;
 
   case PWSMODELELEMENTTYPE_LOAD:
-    text = new QLabel( "Loads" );
+    text->setText( "Loads" );
     break;
 
   default:
-    text = new QLabel( "Error!" );
+    text->setText( "Error!" );
     break;
   }
   text->setFixedHeight(10);

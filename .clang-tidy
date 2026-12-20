@@ -1,5 +1,6 @@
 # clang-tidy settings for the C++ code in app/ and cyusb/. CI runs them on
-# cyusb (see .github/workflows/cyusb.yml); app/ is not checked in CI yet.
+# cyusb (see .github/workflows/cyusb.yml) and on app/, where app/.clang-tidy
+# turns off checks the old code fails in bulk.
 # - easily-swappable-parameters: the public API takes (devId, epId, ...)
 #   ints by design.
 # - insecureAPI.strcpy: deviceName()/friendlyName() copy into a caller
