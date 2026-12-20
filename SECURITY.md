@@ -1,0 +1,47 @@
+# Security Policy
+
+## Supported Versions
+
+There are no releases yet. Only the current `master` receives fixes.
+
+## Reporting a Vulnerability
+
+Please do not open a public issue for a security problem. Report it
+privately through
+[GitHub Security Advisories](https://github.com/thekyria/elabtsaot2/security/advisories/new).
+
+Include:
+
+- what the problem is and what an attacker could do with it
+- the commit, platform and Qt version you used
+- steps or a file that reproduces it
+
+## Response
+
+This is a personal project maintained on a best-effort basis. Expect an
+acknowledgement within 14 days. How fast a fix follows depends on severity
+and on the maintainer's time; there are no guaranteed timelines.
+
+## Scope
+
+ELAB-TSAOT2 is a desktop application with no network access. The main
+concerns are:
+
+- the files it reads: power systems, schematics, mappings, scenarios and
+  calibration data in XML or CSV, which may come from someone else. A file
+  that crashes the application or corrupts memory is in scope.
+- the files it writes when exporting
+- loading `CyUSB.dll`, and the CyUSB wrapper in `cyusb/`
+
+Cypress's CyAPI in `third_party/cypress-cyapi/` is vendored as is; problems
+in it are in scope only where this project can work around them.
+
+## Security Measures
+
+On every push and pull request, CI runs:
+
+- clang-tidy on `app/` and `cyusb/`, and cppcheck on `cyusb/`
+- gitleaks on the new commits, plus a weekly scan of the whole history
+- the application's tests on Linux and Windows
+
+Dependabot keeps the GitHub Actions up to date.

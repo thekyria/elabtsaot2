@@ -1,0 +1,16 @@
+version: 2
+
+updates:
+  # Keep the GitHub Actions in .github/workflows/ up to date.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    labels:
+      - "dependencies"
+    # One pull request for all Actions bumps.
+    groups:
+      github-actions:
+        patterns:
+          - "*"
