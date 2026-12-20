@@ -80,7 +80,7 @@ void SchematicMover::mousePressEvent(QMouseEvent* event){
 
   repaint();
 
-  return QFrame::mousePressEvent(event);
+  return QFrame::mousePressEvent(event); // NOLINT(bugprone-parent-virtual-call): replaces, not extends, SchematicViewer's handler
 }
 
 void SchematicMover::mouseMoveEvent(QMouseEvent* event){
@@ -194,7 +194,7 @@ void SchematicMover::mouseMoveEvent(QMouseEvent* event){
 
   repaint();
 
-  return QFrame::mouseMoveEvent(event);
+  return QFrame::mouseMoveEvent(event); // NOLINT(bugprone-parent-virtual-call): replaces, not extends, SchematicViewer's handler
 }
 
 void SchematicMover::mouseReleaseEvent(QMouseEvent* event){
@@ -234,7 +234,7 @@ void SchematicMover::mouseReleaseEvent(QMouseEvent* event){
 
   repaint();
 
-  return QFrame::mouseReleaseEvent(event);
+  return QFrame::mouseReleaseEvent(event); // NOLINT(bugprone-parent-virtual-call): replaces, not extends, SchematicViewer's handler
 }
 
 void SchematicMover::wheelEvent(QWheelEvent* event){
@@ -286,5 +286,5 @@ void SchematicMover::wheelEvent(QWheelEvent* event){
   event->accept();
   repaint();
 
-  return QFrame::wheelEvent(event);
+  return QFrame::wheelEvent(event); // NOLINT(bugprone-parent-virtual-call): replaces, not extends, SchematicViewer's handler
 }

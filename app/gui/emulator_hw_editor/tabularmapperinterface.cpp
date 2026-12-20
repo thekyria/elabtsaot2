@@ -30,11 +30,8 @@ int TabularMapperInterface::rowCount(QModelIndex const& index) const{
 int TabularMapperInterface::columnCount(QModelIndex const& index) const{
   switch( _type ){
   case PWSMODELELEMENTTYPE_BUS: // Buses
-    return 6;
   case PWSMODELELEMENTTYPE_BR: // Branches
-    return 6;
   case PWSMODELELEMENTTYPE_GEN: // Generators
-    return 6;
   case PWSMODELELEMENTTYPE_LOAD: // Loads
     return 6;
   default:
@@ -131,73 +128,9 @@ bool TabularMapperInterface::setData( QModelIndex const& index,
   if( !index.isValid() || role!=Qt::EditRole )
     return false;
 
-  QVariant v = value;
-  switch( _type ){
-
-  case PWSMODELELEMENTTYPE_BUS:{ // Buses
-    switch(index.column()){
-    case 0:
-    case 1:
-    case 2:
-    case 3:
-    case 4:
-    case 5:
-      break;
-    default:
-      break;
-    }
-    break;
-  }
-
-  case PWSMODELELEMENTTYPE_BR:{ // Branches
-    switch(index.column()){
-    case 0:
-    case 1:
-    case 2:
-    case 3:
-    case 4:
-    case 5:
-      break;
-    default:
-      break;
-    }
-    break;
-  }
-
-  case PWSMODELELEMENTTYPE_GEN:{ // Generators
-    switch(index.column()){
-    case 0:
-    case 1:
-    case 2:
-    case 3:
-    case 4:
-    case 5:
-      break;
-    default:
-      break;
-    }
-    break;
-  }
-
-  case PWSMODELELEMENTTYPE_LOAD:{ // Loads
-    switch(index.column()){
-    case 0:
-    case 1:
-    case 2:
-    case 3:
-    case 4:
-    case 5:
-      break;
-    default:
-      break;
-    }
-    break;
-  }
-
-  default:{ // Any other
-    break;
-  }
-  } // end of switch( _type )
+  // Editing is not implemented: the switch over _type that was here did
+  // nothing for any element type or column
+  Q_UNUSED(value)
 
   emit dataChanged(index,index);
 
@@ -216,48 +149,9 @@ QVariant TabularMapperInterface::headerData(int section,
 
   switch( _type ){
 
-  case PWSMODELELEMENTTYPE_BUS:{ // Buses
-    switch(section){
-    case  0: return "type";
-    case  1: return "extId";
-    case  2: return "mapped";
-    case  3: return "tab";
-    case  4: return "row";
-    case  5: return "col";
-    default:
-      break;
-    }
-    break;
-  }
-
-  case PWSMODELELEMENTTYPE_BR:{ // Branches
-    switch(section){
-    case  0: return "type";
-    case  1: return "extId";
-    case  2: return "mapped";
-    case  3: return "tab";
-    case  4: return "row";
-    case  5: return "col";
-    default:
-      break;
-    }
-    break;
-  }
-
-  case PWSMODELELEMENTTYPE_GEN:{ // Generators
-    switch(section){
-    case  0: return "type";
-    case  1: return "extId";
-    case  2: return "mapped";
-    case  3: return "tab";
-    case  4: return "row";
-    case  5: return "col";
-    default:
-      break;
-    }
-    break;
-  }
-
+  case PWSMODELELEMENTTYPE_BUS: // Buses
+  case PWSMODELELEMENTTYPE_BR: // Branches
+  case PWSMODELELEMENTTYPE_GEN: // Generators
   case PWSMODELELEMENTTYPE_LOAD:{ // Loads
     switch(section){
     case  0: return "type";

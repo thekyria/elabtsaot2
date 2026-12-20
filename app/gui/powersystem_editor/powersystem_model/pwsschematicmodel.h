@@ -21,7 +21,7 @@ namespace elabtsaot{
 
 class Powersystem;
 
-class PwsSchematicModel : public PwsModel{
+class PwsSchematicModel final : public PwsModel{
 
  public:
 

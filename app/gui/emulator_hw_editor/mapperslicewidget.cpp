@@ -615,13 +615,12 @@ void MapperSliceWidget::mousePressEvent(QMouseEvent *event){
     }
 
   } else if ( QLineF(point_rel,point_embr_UR).length() <= 10 ){
-    if (    yblock == static_cast<int>(_rows)-1
-         && xblock == static_cast<int>(_cols)-1 ){
-      // Top-right-most atom embr EMBRPOS_UR
-      // This embr is floating! Do nothing
-    } else if (    yblock == static_cast<int>(_rows)-2
-                && xblock == static_cast<int>(_cols)-1 ){
-      // TODO check what is going on here!!
+    if (    (    yblock == static_cast<int>(_rows)-1
+              && xblock == static_cast<int>(_cols)-1 )
+         || (    yblock == static_cast<int>(_rows)-2
+              && xblock == static_cast<int>(_cols)-1 ) ){
+      // Top-right-most atom embr EMBRPOS_UR: this embr is floating! Do nothing
+      // Second from top, last column: TODO check what is going on here!!
     } else if ( xblock == static_cast<int>(_cols)-1 ){
       // Last-column atom embr EMBRPOS_UR
       // This embr is an interslice one; so check whether we are not at the top
@@ -683,13 +682,9 @@ void MapperSliceWidget::mousePressEvent(QMouseEvent *event){
 
   } else if (    point_rel.x() >= -5 && point_rel.x() <= 5
             && point_rel.y() <= -5 ) {
-    if ( xblock == 0 ){
-      // First-column atom embr EMBRPOS_D (actually EMBRPOS_D embrs can exist
-      // only on bottom-row atoms and are interslice)
-      // This embr does not physically exist!
-    }else if ( xblock == static_cast<int>(_cols)-1 ){
-      // Last-column atom embr EMBRPOS_D (actually EMBRPOS_D embrs can exist
-      // only on bottom-row atoms and are interslice)
+    if ( xblock == 0 || xblock == static_cast<int>(_cols)-1 ){
+      // First- or last-column atom embr EMBRPOS_D (actually EMBRPOS_D embrs
+      // can exist only on bottom-row atoms and are interslice)
       // This embr does not physically exist!
     } else {
       // Normal embr EMBRPOS_D (actually EMBRPOS_D embrs can exist only on

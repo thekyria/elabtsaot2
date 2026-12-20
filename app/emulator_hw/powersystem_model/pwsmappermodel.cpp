@@ -1536,9 +1536,11 @@ void PwsMapperModel::_hintBus( int mdlId ){
       bool onRow = (cdBr->row%2 == 0);
       bool onCol = (cdBr->col%2 == 0);
 
-      if ( onTab & onRow & onCol ){
-        // Invalid position for a branch! It would be allowed only to node
-        // elements (buses, generators and loads)
+      if ( (onTab & onRow & onCol) || (!onTab & !onRow & !onCol) ){
+        // Invalid position for a branch! All-even positions are allowed only
+        // to node elements (buses, generators and loads), and all-odd
+        // (intertab) branches are not possible on the current version of the
+        // emulator hardware (Nov 2011)
         cout << "Branch with extId " << cd->extId
              << "mapped at invalid position: "
              << cd->tab << "," << cd->row << "," << cd->col << endl;
@@ -1580,14 +1582,6 @@ void PwsMapperModel::_hintBus( int mdlId ){
         _mask[cdBr->tab-1][cdBr->row-1][cdBr->col] = MAPHINT_ACTIVEVALID;
         _mask[cdBr->tab+1][cdBr->row+1][cdBr->col] = MAPHINT_ACTIVEVALID;
 
-      } else if ( !onTab & !onRow & !onCol ){
-        // Intertab branch
-        // Warning! No such intertab branch is possible on the current version
-        // of the emulator hardware! Nov 2011
-        cout << "Branch with extId " << cd->extId
-             << "mapped at invalid position: "
-             << cd->tab << "," << cd->row << "," << cd->col << endl;
-        return;
       }
 
       _andMask();
@@ -1610,9 +1604,11 @@ void PwsMapperModel::_hintBus( int mdlId ){
       bool onRow = (cdBr->row%2 == 0);
       bool onCol = (cdBr->col%2 == 0);
 
-      if ( onTab & onRow & onCol ){
-        // Invalid position for a branch! It would be allowed only to node
-        // elements (buses, generators and loads)
+      if ( (onTab & onRow & onCol) || (!onTab & !onRow & !onCol) ){
+        // Invalid position for a branch! All-even positions are allowed only
+        // to node elements (buses, generators and loads), and all-odd
+        // (intertab) branches are not possible on the current version of the
+        // emulator hardware (Nov 2011)
         cout << "Branch with extId " << cd->extId
              << "mapped at invalid position: "
              << cd->tab << "," << cd->row << "," << cd->col << endl;
@@ -1654,14 +1650,6 @@ void PwsMapperModel::_hintBus( int mdlId ){
         _mask[cdBr->tab-1][cdBr->row-1][cdBr->col] = MAPHINT_INACTIVE;
         _mask[cdBr->tab+1][cdBr->row+1][cdBr->col] = MAPHINT_INACTIVE;
 
-      } else if ( !onTab & !onRow & !onCol ){
-        // Intertab branch
-        // Warning! No such intertab branch is possible on the current version
-        // of the emulator hardware! Nov 2011
-        cout << "Branch with extId " << cd->extId
-             << "mapped at invalid position: "
-             << cd->tab << "," << cd->row << "," << cd->col << endl;
-        return;
       }
 
       _andMask();

@@ -646,13 +646,9 @@ int Emulator::autoAssignSlicesToDevices(){
       // First 4 slices
       if (k<MAX_SLICE_COUNT){
         // OLD names/product labels ("Emulator 1-4")
-        if ( !_usb->devices[m].deviceName.compare( SLICE_NAMES_OLD[k] ) ){
-          // name of device m matches the expected name (OLD) for slice k
-          assignSliceToDevice( k, m );
-          sliceAssigned = true;
-          break;
-        } else if ( !_usb->devices[m].product.compare( SLICE_PRODUCT_OLD[k] ) ){
-          // product label of device m matches the expected product label (OLD)
+        if (    !_usb->devices[m].deviceName.compare( SLICE_NAMES_OLD[k] )
+             || !_usb->devices[m].product.compare( SLICE_PRODUCT_OLD[k] ) ){
+          // name or product label of device m matches the expected one (OLD)
           // for slice k
           assignSliceToDevice( k, m );
           sliceAssigned = true;
@@ -660,13 +656,9 @@ int Emulator::autoAssignSlicesToDevices(){
         }
 
         // NEW names/product labels ("Emulator 5-8")
-        if ( !_usb->devices[m].deviceName.compare( SLICE_NAMES_NEW[k] ) ){
-          // name of device m matches the expected name (NEW) for slice k
-          assignSliceToDevice( k, m );
-          sliceAssigned = true;
-          break;
-        } else if ( !_usb->devices[m].product.compare( SLICE_PRODUCT_NEW[k] ) ){
-          // product label of device m matches the expected product label (NEW)
+        if (    !_usb->devices[m].deviceName.compare( SLICE_NAMES_NEW[k] )
+             || !_usb->devices[m].product.compare( SLICE_PRODUCT_NEW[k] ) ){
+          // name or product label of device m matches the expected one (NEW)
           // for slice k
           assignSliceToDevice( k, m );
           sliceAssigned = true;
@@ -676,13 +668,9 @@ int Emulator::autoAssignSlicesToDevices(){
 
       // Following 4 slices (can only be matched against NEW names/product labels)
       else if ( MAX_SLICE_COUNT <= k && k < 2*MAX_SLICE_COUNT ){
-        if ( !_usb->devices[m].deviceName.compare( SLICE_NAMES_NEW[k-MAX_SLICE_COUNT] ) ){
-          // name of device m matches the expected name (NEW) for slice k
-          assignSliceToDevice( k, m );
-          sliceAssigned = true;
-          break;
-        } else if ( !_usb->devices[m].product.compare( SLICE_PRODUCT_NEW[k-MAX_SLICE_COUNT] ) ){
-          // product label of device m matches the expected product label (NEW)
+        if (    !_usb->devices[m].deviceName.compare( SLICE_NAMES_NEW[k-MAX_SLICE_COUNT] )
+             || !_usb->devices[m].product.compare( SLICE_PRODUCT_NEW[k-MAX_SLICE_COUNT] ) ){
+          // name or product label of device m matches the expected one (NEW)
           // for slice k
           assignSliceToDevice( k, m );
           sliceAssigned = true;
@@ -950,11 +938,9 @@ int Emulator::validateFitting(EmulatorOpType opType){
   // TODO REALLY IMPLEMENT validateFitting()
   switch (opType){
   case EMU_OPTYPE_GPF:
-    /* TODO: GPF */ break;
   case EMU_OPTYPE_DCPF:
-    /* TODO: DCPF */ break;
   case EMU_OPTYPE_TD:
-    /* TODO: TD */ break;
+    /* TODO: validate the fitting for each operation type */ break;
   }
 
   // If the function executed properly, the state of Emulator changes

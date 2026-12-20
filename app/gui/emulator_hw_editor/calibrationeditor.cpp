@@ -2021,12 +2021,9 @@ int CalibrationEditor::_conversionResistorCalibration(int devId){
       lsqdata.push_back(alpha*k+beta);
     //At this point we have both the ideal and the least squares line,
     //so we can calculate the gain an offset
-    if (_options[3]=='6')
+    if (_options[3]=='6' || _options[3]=='0')
       _calibrationNameData[1].push_back(QString("Conversion resistor imag of node %0").arg(i+1));
-    else
-      if (_options[3]=='0')
-        _calibrationNameData[1].push_back(QString("Conversion resistor imag of node %0").arg(i+1));
-      else if(_options[3]=='1'){
+    else if(_options[3]=='1'){
         _calibrationNameData[1].push_back(QString("Debug Conversion resistor imag of node %0").arg(i+1));
       }
     _calibrationId[1].push_back(9);
@@ -3085,12 +3082,7 @@ void CalibrationEditor::_displayCurve(){
       curve3->setPen(QPen(Qt::darkMagenta,1.5));
       curve3->attach(plot);
       plot->replot();
-      if (id==11){
-        offsetlabel->setText(QString ("Offset: %0").arg(calibrationoffsetdata[realorimag][selection]));
-        gainlabel->setText(QString ("Gain: %0").arg(calibrationgaindata[realorimag][selection]));
-        resistorlabel->clear();
-      }
-      else if (id==10){
+      if (id==11 || id==10){
         offsetlabel->setText(QString ("Offset: %0").arg(calibrationoffsetdata[realorimag][selection]));
         gainlabel->setText(QString ("Gain: %0").arg(calibrationgaindata[realorimag][selection]));
         resistorlabel->clear();

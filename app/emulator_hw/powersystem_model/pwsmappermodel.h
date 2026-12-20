@@ -31,7 +31,7 @@ enum MapHint{
   MAPHINT_MAPPED = 3
 };
 
-class PwsMapperModel : public PwsModel{
+class PwsMapperModel final : public PwsModel{
 
  public:
 

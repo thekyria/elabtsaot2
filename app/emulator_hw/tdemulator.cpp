@@ -2997,9 +2997,6 @@ int TDEmulator::_getStartCode( TDResultIdentifier const& tdri,
       else return 14;  // gen Pacc for gens in iloadpipe does not need a TD run
       break;
     case TDRESULTS_VOLTAGE_REAL:
-      if ( isInGenPipeline ) startCodeBase = 1135;
-      else startCodeBase = 1175;
-      break;
     case TDRESULTS_VOLTAGE_IMAG:
       if ( isInGenPipeline ) startCodeBase = 1135;
       else startCodeBase = 1175;
@@ -3223,9 +3220,6 @@ int TDEmulator::_getStartCode( TDResultIdentifier const& tdri,
       else return 14;  // gen Pacc for gens in iloadpipe does not need a TD run
       break;
     case TDRESULTS_VOLTAGE_REAL:
-      if ( isInGenPipeline ) startCodeBase = 1135;
-      else startCodeBase = 1175;
-      break;
     case TDRESULTS_VOLTAGE_IMAG:
       if ( isInGenPipeline ) startCodeBase = 1135;
       else startCodeBase = 1175;

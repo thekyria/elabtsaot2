@@ -98,8 +98,6 @@ bool Simulator_sw::do_isEngineCompatible(Scenario const& sce) const{
     case EVENT_ELEMENT_TYPE_BRANCH:
       switch (ev.event_type()){
       case EVENT_EVENTTYPE_BRFAULT:
-        evCompatible = true;
-        break;
       case EVENT_EVENTTYPE_BRTRIP:
         evCompatible = true;
         break;

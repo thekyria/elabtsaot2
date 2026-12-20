@@ -389,13 +389,9 @@ void FitterSliceWidget::mousePressEvent(QMouseEvent* event){
 //      int embrElm = (((7<<3) & emulator_elm) >> 3);   // extracting yyy
       switch ( embrPos ){
       case EMBRPOS_U:
-        // All atoms have embr at pos EMBRPOS_U
-        break;
       case EMBRPOS_UR:
-        // All atoms have embr at pos EMBRPOS_UR
-        break;
       case EMBRPOS_R:
-        // All atoms have embr at pos EMBRPOS_R
+        // All atoms have embrs at pos EMBRPOS_U, EMBRPOS_UR and EMBRPOS_R
         break;
       case EMBRPOS_D:
         // Only atoms in the bottom row and not in the first or last column have
