@@ -71,6 +71,24 @@ jobs:
       - name: Run tests
         run: make -C build-tests check
 
+      # The CMake build, side by side with qmake until it replaces it
+      - name: CMake build
+        run: |
+          cmake -S app -B build-cmake -DCMAKE_BUILD_TYPE=Release -DELABTSAOT2_QT_VERSION=5
+          cmake --build build-cmake --parallel
+
+      - name: CMake start-up check
+        run: |
+          set +e
+          QT_QPA_PLATFORM=offscreen timeout 15 build-cmake/elab-tsaot2
+          code=$?
+          set -e
+          echo "exit code $code"
+          test "$code" -eq 124
+
+      - name: CMake tests
+        run: ctest --test-dir build-cmake --output-on-failure
+
   clang-tidy:
     name: clang-tidy (Ubuntu, Qt 5)
     runs-on: ubuntu-24.04
@@ -132,6 +150,8 @@ jobs:
           pacboy: >-
             gcc:p
             make:p
+            cmake:p
+            ninja:p
             qt6-base:p
             qt6-svg:p
             qwt-qt6:p
@@ -203,6 +223,33 @@ jobs:
           set -e
           cat tst_core.txt
           exit $code
+
+      # The CMake build, side by side with qmake until it replaces it. Also
+      # with CyUSB; the tests link it too, so CyUSB.dll goes next to both.
+      - name: CMake build
+        run: |
+          cmake -S app -B build-cmake -G Ninja -DCMAKE_BUILD_TYPE=Release \
+            -DELABTSAOT2_QT_VERSION=6 \
+            -DELABTSAOT2_CYUSB=ON -DCYUSB_PATH="$(cygpath -m "$PWD/cyusb-x64")"
+          cmake --build build-cmake
+          cp cyusb-x64/lib/CyUSB.dll build-cmake/
+
+      - name: CMake start-up check
+        run: |
+          set +e
+          QT_QPA_PLATFORM=offscreen timeout 15 build-cmake/elab-tsaot2.exe > startup-cmake.txt 2>&1
+          code=$?
+          set -e
+          cat startup-cmake.txt
+          echo "exit code $code"
+          test "$code" -eq 124
+          if ! grep -q "^USB: CyUSB" startup-cmake.txt; then
+            echo "No CyUSB initialisation message: was the app built with CyUSB?"
+            exit 1
+          fi
+
+      - name: CMake tests
+        run: ctest --test-dir build-cmake --output-on-failure
 
       - name: Package
         # A self-contained folder: the application, the Qt libraries and
@@ -284,6 +331,8 @@ jobs:
           pacboy: >-
             gcc:p
             make:p
+            cmake:p
+            ninja:p
             qt5-base:p
             qt5-svg:p
             qwt-qt5:p
@@ -337,3 +386,22 @@ jobs:
           set -e
           cat tst_core.txt
           exit $code
+
+      # The CMake build, side by side with qmake until it replaces it
+      - name: CMake build
+        run: |
+          cmake -S app -B build-cmake -G Ninja -DCMAKE_BUILD_TYPE=Release \
+            -DELABTSAOT2_QT_VERSION=5
+          cmake --build build-cmake
+
+      - name: CMake start-up check
+        run: |
+          set +e
+          QT_QPA_PLATFORM=offscreen timeout 15 build-cmake/elab-tsaot2.exe
+          code=$?
+          set -e
+          echo "exit code $code"
+          test "$code" -eq 124
+
+      - name: CMake tests
+        run: ctest --test-dir build-cmake --output-on-failure
