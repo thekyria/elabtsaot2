@@ -716,7 +716,8 @@ int Emulator::validateSliceDeviceAssignement(){
 
   map<size_t,int>::iterator it;
   for ( size_t k  = 0 ; k != _emuhw->sliceSet.size() ; ++k ){
-    if ( (it = _sliceDeviceMap.find(k)) == _sliceDeviceMap.end() )
+    it = _sliceDeviceMap.find(k);
+    if ( it == _sliceDeviceMap.end() )
       // Slice k is unmapped
       return 1;
     if ( (*it).second < 0 || (*it).second >= static_cast<int>(_usb->devices.size()) )

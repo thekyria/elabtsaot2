@@ -10,6 +10,7 @@ on:
       - 'third_party/cypress-cyapi/**'
       - 'LICENSE'
       - 'README.md'
+      - '.clang-tidy'
       - '.github/workflows/app.yml'
   pull_request:
     paths:
@@ -18,6 +19,7 @@ on:
       - 'third_party/cypress-cyapi/**'
       - 'LICENSE'
       - 'README.md'
+      - '.clang-tidy'
       - '.github/workflows/app.yml'
   workflow_dispatch:
 
@@ -68,6 +70,38 @@ jobs:
 
       - name: Run tests
         run: make -C build-tests check
+
+  clang-tidy:
+    name: clang-tidy (Ubuntu, Qt 5)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            qtbase5-dev libqt5svg5-dev libqt5opengl5-dev libqwt-qt5-dev \
+            libboost-dev libboost-timer-dev liblapack-dev libblas-dev \
+            libxml2-dev pkg-config bear clang-tidy
+          clang-tidy --version
+
+      - name: Build with a compile database
+        # qmake writes no compile_commands.json, so bear records it from the
+        # build. The build also generates the moc and ui headers.
+        run: |
+          mkdir build
+          cd build
+          /usr/lib/qt5/bin/qmake ../app/elab-tsaot2.pro CONFIG+=release CONFIG-=debug_and_release
+          bear -- make -j"$(nproc)"
+
+      - name: Run clang-tidy
+        # Settings: .clang-tidy, and app/.clang-tidy on top of it. Only app/
+        # sources, not the generated moc files in build/.
+        run: |
+          python3 -c 'import json, sys; print("\n".join(sorted(e["file"] for e in json.load(open("build/compile_commands.json")) if e["file"].startswith(sys.argv[1]))))' "$PWD/app/" > tidy-files.txt
+          echo "$(wc -l < tidy-files.txt) files"
+          xargs -a tidy-files.txt -P"$(nproc)" -n4 clang-tidy -p build --quiet
 
   msys2:
     name: Windows (MSYS2 UCRT64, Qt 6)

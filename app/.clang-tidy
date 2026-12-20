@@ -1,0 +1,28 @@
+# clang-tidy settings for app/: the root .clang-tidy, minus checks that the
+# 2015 code base fails in bulk. CI (.github/workflows/app.yml) runs clang-tidy
+# on app/ with these settings, so new findings of every other check fail it.
+# Counts are from clang-tidy 18 when these were turned off; re-enable a check
+# once its findings are fixed.
+# - narrowing-conversions (520): int/size_t/double mixes throughout.
+# - switch-missing-default-case (75)
+# - deadcode.DeadStores (42)
+# - reserved-identifier (22): include guards like _FOO_H.
+# - branch-clone (19)
+# - optin.cplusplus.VirtualCall (18): virtual calls in constructors.
+# - macro-parentheses (13)
+# - implicit-widening-of-multiplication-result (9)
+# - parent-virtual-call (8): the schematic editors call QFrame's mouse and
+#   wheel handlers past SchematicViewer's; changing that needs GUI testing.
+# - security.FloatLoopCounter (2): the schematic grid loop.
+InheritParentConfig: true
+Checks: >-
+  -bugprone-narrowing-conversions,
+  -bugprone-switch-missing-default-case,
+  -clang-analyzer-deadcode.DeadStores,
+  -bugprone-reserved-identifier,
+  -bugprone-branch-clone,
+  -clang-analyzer-optin.cplusplus.VirtualCall,
+  -bugprone-macro-parentheses,
+  -bugprone-implicit-widening-of-multiplication-result,
+  -bugprone-parent-virtual-call,
+  -clang-analyzer-security.FloatLoopCounter

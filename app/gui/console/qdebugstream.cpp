@@ -22,7 +22,7 @@ std::streambuf::int_type QDebugStream::overflow(int_type v) {
     log_window->append(m_string.c_str());
     m_string.erase(m_string.begin(), m_string.end());
   } else
-    m_string += v;
+    m_string += static_cast<char>(v);
 
   return v;
 }
