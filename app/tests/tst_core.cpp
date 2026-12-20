@@ -432,11 +432,16 @@ void TestCore::exportsHandleBadAndLongPaths() {
   QVERIFY(io::exportPowersystem(missing, &pws) != 0);
   QVERIFY(io::exportScenarioSet(missing, nullptr) != 0);
 
-  // Paths longer than the 200-byte buffer the exporters used to copy into
-  QString sub = QString(120, QChar('d'));
+  // A 230-character path: longer than the 200-byte buffer the exporters
+  // used to copy into, shorter than Windows' 260-character MAX_PATH
+  int const fileLength = 60;
+  int const subLength = 230 - int(dir.path().size()) - fileLength - 6;
+  QVERIFY(subLength > 0);
+  QString sub = QString(subLength, QChar('d'));
   QVERIFY(QDir(dir.path()).mkdir(sub));
-  QString path = dir.filePath(sub + "/" + QString(100, QChar('f')) + ".xml");
-  QVERIFY(path.size() > 220);
+  QString path =
+      dir.filePath(sub + "/" + QString(fileLength, QChar('f')) + ".xml");
+  QCOMPARE(path.size(), 230);
   QCOMPARE(io::exportPowersystem(path.toStdString(), &pws), 0);
   Powersystem back("empty", 1, 1);
   QCOMPARE(io::importPowersystem(path.toStdString(), &back), 0);
