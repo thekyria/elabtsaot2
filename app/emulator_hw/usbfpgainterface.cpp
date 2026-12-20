@@ -49,8 +49,10 @@ int USBFPGAInterface::init(){
             << std::endl;
   return 1;
 #else
-  if ( !_dev )
+  if ( !_dev ){
+    std::cerr << "USB: CyUSB.dll did not provide an interface" << std::endl;
     return 1;
+  }
 
   int ans;
   // _dev->init() resets the status of the CyUSB devices and initializes them to
@@ -58,12 +60,19 @@ int USBFPGAInterface::init(){
   // - endpoint[3] is set as the outEndpoint - for writing to the dev
   // - endpoint[4] is set as the inEndpoint - for reading from the dev
   ans = _dev->init();
-  if ( ans )
+  if ( ans ){
+    std::cerr << "USB: CyUSB initialisation failed (" << ans << ")" << std::endl;
     return 1;
+  }
 
   // Get device count
-  int deviceCount;
+  int deviceCount = 0;
   ans = _dev->deviceCount( &deviceCount );
+  if ( ans || deviceCount < 0 ){
+    std::cerr << "USB: CyUSB could not count devices (" << ans << ")" << std::endl;
+    return 2;
+  }
+  std::cerr << "USB: CyUSB found " << deviceCount << " device(s)" << std::endl;
   devices.resize( deviceCount );
 
   // --- Fill in all other values ---
@@ -94,6 +103,7 @@ int USBFPGAInterface::init(){
     ans = _dev->deviceClass(k, &deviceClass);
     devices[k].deviceClass = deviceClass;
 
+    deviceName[0] = '\0'; // stays empty if the call fails
     ans = _dev->deviceName(k, deviceName);
     devices[k].deviceName = deviceName;
 
@@ -101,6 +111,7 @@ int USBFPGAInterface::init(){
     ans = _dev->deviceProtocol(k, &deviceProtocol);
     devices[k].deviceProtocol = deviceProtocol;
 
+    friendlyName[0] = '\0';
     ans = _dev->friendlyName(k, friendlyName);
     devices[k].friendlyName = friendlyName;
 
@@ -108,6 +119,7 @@ int USBFPGAInterface::init(){
     ans = _dev->isOpen(k, &isOpen);
     devices[k].isOpen = isOpen;
 
+    manufacturer[0] = L'\0';
     ans = _dev->manufacturer(k, manufacturer);
     devices[k].manufacturer = manufacturer;
 
@@ -119,6 +131,7 @@ int USBFPGAInterface::init(){
     ans = _dev->powerState(k, &powerState);
     devices[k].powerState = powerState;
 
+    product[0] = L'\0';
     ans = _dev->product(k, product);
     devices[k].product = product;
 
@@ -126,6 +139,7 @@ int USBFPGAInterface::init(){
     ans = _dev->productId(k, &productId);
     devices[k].productId = productId;
 
+    serialNumber[0] = L'\0';
     ans = _dev->serialNumber(k, serialNumber);
     devices[k].serialNumber = serialNumber;
 
@@ -143,10 +157,12 @@ int USBFPGAInterface::init(){
 
     int vendorId = 0;
     ans = _dev->vendorId(k, &vendorId);
-    devices[k].USBAddress = USBAddress;
+    devices[k].vendorId = vendorId;
 
     int endpointCount = 0;
     ans = _dev->endpointCount(k, &endpointCount);
+    if ( ans || endpointCount < 0 )
+      endpointCount = 0;
     devices[k].endpoints.resize(endpointCount);
 
     // Iterate through all endpoint of the device k
@@ -208,6 +224,9 @@ int USBFPGAInterface::write( size_t devId,
   if ( devId >= devices.size() )
     // Trying to read from a non-existent device
     return 1;
+  if ( devices[devId].endpoints.size() < 5 )
+    // Not an emulator board: endpoints 3 (out) and 4 (in) are needed
+    return 14;
 
   int ans = 0;
   unsigned short __rddata[4096];          // Internal read buffer
@@ -224,6 +243,7 @@ int USBFPGAInterface::write( size_t devId,
   // The minus two ( - 2 ) comes from the analysis of Fabrizio regarding the
   // maximization of the effective bandwidth of the communication
   int maxPacketSize = devices[devId].endpoints[3].maxPacketSize - 2;
+  if ( maxPacketSize < 2 ) return 14; // no usable packet size
   // Alternative way to get maxPacketSize:
 //  int maxPacketSize = 0;
 //  int ans = _dev->endpoint_maxPacketSize( devId, 3, &maxPacketSize);
@@ -291,6 +311,9 @@ int USBFPGAInterface::read( size_t devId,
   if ( devId >= devices.size() )
     // Trying to read from a non-existent device
     return 1;
+  if ( devices[devId].endpoints.size() < 5 )
+    // Not an emulator board: endpoints 3 (out) and 4 (in) are needed
+    return 14;
 
   int ans = 0;
   unsigned short __rddata[4096];          // Internal read buffer
@@ -309,6 +332,7 @@ int USBFPGAInterface::read( size_t devId,
   // The minus two ( - 2 ) comes from the analysis of Fabrizio regarding the
   // maximization of the effective bandwidth of the communication
   int maxPacketSize = devices[devId].endpoints[4].maxPacketSize - 2;
+  if ( maxPacketSize < 1 ) return 14; // no usable packet size
   // Alternative way to get maxPacketSize:
 //  int maxPacketSize = 0;
 //  int ans = _dev->endpoint_maxPacketSize( devId, 4, &maxPacketSize);

@@ -69,8 +69,15 @@ For Qt 5, install `qt5-base`, `qt5-svg` and `qwt-qt5` instead and run
 
 The link to the FPGA-based emulator goes through the CyUSB wrapper in
 [`cyusb/`](cyusb/). It is off by default, and the software engines work
-without it. To enable it, build on Windows with `qmake CONFIG+=cyusb`. The
-prebuilt `cyusb/lib/CyUSB.dll` is 32-bit, so this also needs a 32-bit build.
+without it. To enable it, build on Windows with `qmake CONFIG+=cyusb`.
+
+The prebuilt `cyusb/lib/CyUSB.dll` is 32-bit, so it only suits a 32-bit build.
+For a 64-bit build, as with MSYS2 UCRT64, build a 64-bit `CyUSB.dll` from
+`cyusb/` with MSVC (`cmake -A x64`, see [`cyusb/README.md`](cyusb/README.md)),
+put `CyUSB.dll` and `CyUSB.lib` in a `lib/` folder next to a copy of
+`cyusb/include/`, and pass that folder as `CYUSB_PATH`. The Windows package
+that CI builds is made this way and includes `CyUSB.dll`. The Cypress USB
+driver must be installed for the emulator board to be found.
 
 ## Tests
 

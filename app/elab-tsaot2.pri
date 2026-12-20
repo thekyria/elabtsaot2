@@ -299,9 +299,11 @@ HEADERS += \
 
 # CyUSB ------------------
 # The link to the emulator hardware. Off by default: build with
-# "qmake CONFIG+=cyusb" to enable it. Needs Windows and a 32-bit build, as
-# cyusb/lib/CyUSB.dll is a 32-bit DLL. Without it, the hardware calls
-# report that no USB support was built in.
+# "qmake CONFIG+=cyusb" to enable it. Needs Windows. cyusb/lib/CyUSB.dll is
+# a 32-bit DLL; for a 64-bit build, set CYUSB_PATH to a folder with include/
+# and a 64-bit lib/CyUSB.dll and CyUSB.lib built from cyusb/ (see README).
+# Without CONFIG+=cyusb, the hardware calls report that no USB support was
+# built in.
 cyusb {
   !win32: error( "CONFIG+=cyusb is only supported on Windows." )
   isEmpty( CYUSB_PATH ): CYUSB_PATH = $$ELABTSAOT2_ROOT/../cyusb

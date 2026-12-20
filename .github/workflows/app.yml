@@ -1,21 +1,21 @@
 name: App
 
-# The ELAB-TSAOT2 application in app/. It also builds when the CyUSB
-# header or the prebuilt DLL change, since CONFIG+=cyusb uses them.
+# The ELAB-TSAOT2 application in app/. It also builds when cyusb/ or the
+# Cypress CyAPI change, since the Windows package builds and ships CyUSB.dll.
 on:
   push:
     paths:
       - 'app/**'
-      - 'cyusb/include/**'
-      - 'cyusb/lib/**'
+      - 'cyusb/**'
+      - 'third_party/cypress-cyapi/**'
       - 'LICENSE'
       - 'README.md'
       - '.github/workflows/app.yml'
   pull_request:
     paths:
       - 'app/**'
-      - 'cyusb/include/**'
-      - 'cyusb/lib/**'
+      - 'cyusb/**'
+      - 'third_party/cypress-cyapi/**'
       - 'LICENSE'
       - 'README.md'
       - '.github/workflows/app.yml'
@@ -78,6 +78,19 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
+      - name: Build CyUSB (64-bit, MSVC)
+        # The link to the emulator hardware. cyusb/lib holds 32-bit DLLs, so
+        # build a 64-bit one for this 64-bit app. Its C++ interface works
+        # from MinGW, as both compilers use the same x64 calling convention
+        # and vtable layout for it.
+        shell: pwsh
+        run: |
+          cmake -S cyusb -B cyusb-build -A x64
+          cmake --build cyusb-build --config Release --target CyUSB
+          New-Item -ItemType Directory -Force cyusb-x64/lib | Out-Null
+          Copy-Item cyusb-build/bin/Release/CyUSB.dll, cyusb-build/lib/Release/CyUSB.lib cyusb-x64/lib/
+          Copy-Item -Recurse cyusb/include cyusb-x64/include
+
       - uses: msys2/setup-msys2@v2
         with:
           msystem: UCRT64
@@ -105,7 +118,7 @@ jobs:
           mkdir build
           cd build
           "$QMAKE" ../app/elab-tsaot2.pro CONFIG+=release CONFIG-=debug_and_release \
-            BOOST_LIB_SUFFIX=$SUFFIX
+            BOOST_LIB_SUFFIX=$SUFFIX CONFIG+=cyusb CYUSB_PATH="$(cygpath -m "$PWD/../cyusb-x64")"
           cd ..
           mkdir build-tests
           cd build-tests
@@ -113,20 +126,32 @@ jobs:
             BOOST_LIB_SUFFIX=$SUFFIX
 
       - name: Build
-        run: mingw32-make -C build -k -j"$(nproc)"
+        run: |
+          mingw32-make -C build -k -j"$(nproc)"
+          # Put CyUSB.dll next to the executable, where Windows looks first
+          cp cyusb-x64/lib/CyUSB.dll "$(dirname "$(find build -name 'elab-tsaot2.exe' | head -n 1)")/"
 
       - name: Start-up check
         # The app should start and keep running until the timeout stops it
-        # (exit code 124). Software-only: no CyUSB in this build.
+        # (exit code 124). There is no emulator board on the runner, so this
+        # checks that CyUSB.dll loads and that its initialisation runs and
+        # copes with no device.
         run: |
           EXE=$(find build -name 'elab-tsaot2.exe' | head -n 1)
           echo "Running $EXE"
           set +e
-          QT_QPA_PLATFORM=offscreen timeout 15 "$EXE"
+          QT_QPA_PLATFORM=offscreen timeout 15 "$EXE" > startup.txt 2>&1
           code=$?
           set -e
+          cat startup.txt
           echo "exit code $code"
           test "$code" -eq 124
+          # USB messages go to stderr, which is not lost when timeout stops
+          # the app
+          if ! grep -q "^USB: CyUSB" startup.txt; then
+            echo "No CyUSB initialisation message: was the app built with CyUSB?"
+            exit 1
+          fi
 
       - name: Build tests
         run: mingw32-make -C build-tests -j"$(nproc)"
@@ -152,6 +177,7 @@ jobs:
           PKG=dist/elab-tsaot2
           mkdir -p "$PKG"
           cp "$(find build -name 'elab-tsaot2.exe' | head -n 1)" "$PKG/"
+          cp cyusb-x64/lib/CyUSB.dll "$PKG/"
           cp LICENSE README.md "$PKG/"
           # Qwt is not a Qt module, so name the Qt modules it uses as well.
           # The app does not use the network: the "generic" plugin (TUIO

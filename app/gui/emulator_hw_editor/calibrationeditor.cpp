@@ -643,7 +643,10 @@ void CalibrationEditor::startCalibrationSlot(){
       //Reseting before test
       tempvector.clear();
       tempvector.push_back(2222);
-      _emu->usbWrite( devId, START_RESET_LOCATION,tempvector);
+      if ( _emu->usbWrite( devId, START_RESET_LOCATION,tempvector) ){
+        cout<<"Emulator board "<<devId<<" failed to respond, please do a hardware reset"<<endl;
+        return;
+      }
       if (chk0->isChecked()){
         cout<<"Running ADC calibration..."<<endl;
         int ans = _ADCcalibration(devId);
@@ -694,6 +697,11 @@ void CalibrationEditor::startCalibrationSlot(){
       if (chk3->isChecked()){
         cout<<"Running Internal resistor calibration..."<<endl;
         int ans =_gridResistorCalibration(devId,0);
+        if (ans==1){
+          cout<<"Emulator board "<<_emu->getUSBDevices().at(devId).deviceName<<" failed to respond, please do a hardware reset"<<endl;
+          _softReset();
+          return;
+        }
         if (ans==3)
           cout<<"I noticed some misbehaving Internal resistors, I will continue, be careful where you map. Run 'check cells' function"<<endl;
       }
@@ -702,6 +710,11 @@ void CalibrationEditor::startCalibrationSlot(){
       if (chk4->isChecked()){
         cout<<"Running P0Chip1-2 resistor calibration..."<<endl;
         int ans =_gridResistorCalibration(devId,1);
+        if (ans==1){
+          cout<<"Emulator board "<<_emu->getUSBDevices().at(devId).deviceName<<" failed to respond, please do a hardware reset"<<endl;
+          _softReset();
+          return;
+        }
         if (ans==3)
           cout<<"I noticed some misbehaving P0Chip1-2 resistors, I will continue, be careful where you map. Run 'check cells' function"<<endl;
       }
@@ -710,6 +723,11 @@ void CalibrationEditor::startCalibrationSlot(){
       if (chk5->isChecked()){
         cout<<"Running P1Chip1-2 resistor calibration..."<<endl;
         int ans =_gridResistorCalibration(devId,2);
+        if (ans==1){
+          cout<<"Emulator board "<<_emu->getUSBDevices().at(devId).deviceName<<" failed to respond, please do a hardware reset"<<endl;
+          _softReset();
+          return;
+        }
         if (ans==3)
           cout<<"I noticed some misbehaving P1Chip1-2 resistors, I will continue, be careful where you map. Run 'check cells' function"<<endl;
       }
@@ -718,6 +736,11 @@ void CalibrationEditor::startCalibrationSlot(){
       if (chk6->isChecked()){
         cout<<"Running P2Chip1-2 resistor calibration..."<<endl;
         int ans = _gridResistorCalibration(devId,3);
+        if (ans==1){
+          cout<<"Emulator board "<<_emu->getUSBDevices().at(devId).deviceName<<" failed to respond, please do a hardware reset"<<endl;
+          _softReset();
+          return;
+        }
         if (ans==3)
           cout<<"I noticed some misbehaving P2Chip1-2 resistors, I will continue, be careful where you map. Run 'check cells' function"<<endl;
       }
@@ -726,6 +749,11 @@ void CalibrationEditor::startCalibrationSlot(){
       if (chk7->isChecked()){
         cout<<"Running P3Chip1-2 resistor calibration..."<<endl;
         int ans =_gridResistorCalibration(devId,4);
+        if (ans==1){
+          cout<<"Emulator board "<<_emu->getUSBDevices().at(devId).deviceName<<" failed to respond, please do a hardware reset"<<endl;
+          _softReset();
+          return;
+        }
         if (ans==3)
           cout<<"I noticed some misbehaving P3Chip1-2 resistors, I will continue, be careful where you map. Run 'check cells' function"<<endl;
       }
@@ -734,6 +762,11 @@ void CalibrationEditor::startCalibrationSlot(){
       if (chk8->isChecked()){
         cout<<"Running P0P2Chip3 resistor calibration..."<<endl;
         int ans =_gridResistorCalibration(devId,5);
+        if (ans==1){
+          cout<<"Emulator board "<<_emu->getUSBDevices().at(devId).deviceName<<" failed to respond, please do a hardware reset"<<endl;
+          _softReset();
+          return;
+        }
         if (ans==3)
           cout<<"I noticed some misbehaving P0P2Chip3 resistors, I will continue, be careful where you map. Run 'check cells' function"<<endl;
       }
@@ -742,6 +775,11 @@ void CalibrationEditor::startCalibrationSlot(){
       if (chk9->isChecked()){
         cout<<"Running P1P3Chip3 resistor calibration..."<<endl;
         int ans =_gridResistorCalibration(devId,6);
+        if (ans==1){
+          cout<<"Emulator board "<<_emu->getUSBDevices().at(devId).deviceName<<" failed to respond, please do a hardware reset"<<endl;
+          _softReset();
+          return;
+        }
         if (ans==3)
           cout<<"I noticed some misbehaving P1P3Chip3 resistors, I will continue, be careful where you map. Run 'check cells' function"<<endl;
       }
@@ -750,6 +788,11 @@ void CalibrationEditor::startCalibrationSlot(){
       if (chk10->isChecked()){
         cout<<"Running P1P3EXT resistor calibration..."<<endl;
         int ans =_gridResistorCalibration(devId,8);
+        if (ans==1){
+          cout<<"Emulator board "<<_emu->getUSBDevices().at(devId).deviceName<<" failed to respond, please do a hardware reset"<<endl;
+          _softReset();
+          return;
+        }
         if (ans==3)
           cout<<"I noticed some misbehaving P1P3EXT resistors, I will continue, be careful where you map. Run 'check cells' function"<<endl;
       }
@@ -758,6 +801,11 @@ void CalibrationEditor::startCalibrationSlot(){
       if (chk11->isChecked()){
         cout<<"Running P0P2EXT resistor calibration..."<<endl;
         int ans =_gridResistorCalibration(devId,7);
+        if (ans==1){
+          cout<<"Emulator board "<<_emu->getUSBDevices().at(devId).deviceName<<" failed to respond, please do a hardware reset"<<endl;
+          _softReset();
+          return;
+        }
         if (ans==3)
           cout<<"I noticed some misbehaving P0P2EXT resistors, I will continue, be careful where you map. Run 'check cells' function"<<endl;
       }
@@ -1307,7 +1355,7 @@ int CalibrationEditor::_ADCcalibration(int devId){
   //Reset Prior the test
   tempvector.clear();
   tempvector.push_back(2222);
-  _emu->usbWrite( devId, START_RESET_LOCATION,tempvector);
+  if ( _emu->usbWrite( devId, START_RESET_LOCATION,tempvector) ) return 1; // board not responding
 
   //Setting the configuration file of calibration
   _confVector.clear();
@@ -1359,18 +1407,18 @@ int CalibrationEditor::_ADCcalibration(int devId){
 
   tempvector.assign(_confVector.begin(), _confVector.end());
   //Write Calibration Configuration to FPGA
-  _emu->usbWrite( devId, 0,tempvector);
+  if ( _emu->usbWrite( devId, 0,tempvector) ) return 1; // board not responding
   vector<uint32_t> data;
   //Setting the start of the calibration
   tempvector.clear();
   tempvector.push_back(1111);
-  _emu->usbWrite( devId, START_RESET_LOCATION,tempvector);
+  if ( _emu->usbWrite( devId, START_RESET_LOCATION,tempvector) ) return 1; // board not responding
 
   //Read the configuration details for confirmation
   long int watchdog_timer=0;
   while (1){
     ++watchdog_timer;
-    _emu->usbRead( devId, STOP_LOCATION,1,data);
+    if ( _emu->usbRead( devId, STOP_LOCATION,1,data) ) return 1; // board not responding
     if (data.at(0)==4444)
       break;
     if (watchdog_timer>30)
@@ -1380,7 +1428,7 @@ int CalibrationEditor::_ADCcalibration(int devId){
 
 
   //Read the results from FPGA memory,first and last possition is empty
-  _emu->usbRead( devId, START_OF_RESULTS,385,data);
+  if ( _emu->usbRead( devId, START_OF_RESULTS,385,data) ) return 1; // board not responding
 
 
   //Initialize the decoding vectors
@@ -1447,7 +1495,7 @@ int CalibrationEditor::_DACcalibration(int devId){
   //Reset Prior the test
   tempvector.clear();
   tempvector.push_back(2222);
-  _emu->usbWrite( devId, START_RESET_LOCATION,tempvector);
+  if ( _emu->usbWrite( devId, START_RESET_LOCATION,tempvector) ) return 1; // board not responding
 
   //Setting the configuration file of calibration
   _confVector.clear();
@@ -1501,18 +1549,18 @@ int CalibrationEditor::_DACcalibration(int devId){
 
   tempvector.assign(_confVector.begin(), _confVector.end());
   //Write Calibration Configuration to FPGA
-  _emu->usbWrite( devId, 0,tempvector);
+  if ( _emu->usbWrite( devId, 0,tempvector) ) return 1; // board not responding
   vector<uint32_t> data;
   //Setting the start of the calibration
   tempvector.clear();
   tempvector.push_back(1111);
-  _emu->usbWrite( devId, START_RESET_LOCATION,tempvector);
+  if ( _emu->usbWrite( devId, START_RESET_LOCATION,tempvector) ) return 1; // board not responding
 
   //Read the configuration details for confirmation
   long int watchdog_timer=0;
   while (1){
     ++watchdog_timer;
-    _emu->usbRead( devId, STOP_LOCATION,1,data);
+    if ( _emu->usbRead( devId, STOP_LOCATION,1,data) ) return 1; // board not responding
     if (data.at(0)==4444)
       break;
     if (watchdog_timer>30)
@@ -1522,7 +1570,7 @@ int CalibrationEditor::_DACcalibration(int devId){
 
 
   //Read the results from FPGA memory,first and last possition is empty
-  _emu->usbRead( devId, START_OF_RESULTS,385,data);
+  if ( _emu->usbRead( devId, START_OF_RESULTS,385,data) ) return 1; // board not responding
 
 
   //Initialize the decoding vectors
@@ -1628,7 +1676,7 @@ int CalibrationEditor::_conversionResistorCalibration(int devId){
   //Reset Prior the test
   tempvector.clear();
   tempvector.push_back(2222);
-  _emu->usbWrite( devId, START_RESET_LOCATION,tempvector);
+  if ( _emu->usbWrite( devId, START_RESET_LOCATION,tempvector) ) return 1; // board not responding
   _confVector.clear();
   _confVector.append(static_cast<uint32_t>(0));
   _confVector.insert(_confVector.size(),3,static_cast<uint32_t>(0));
@@ -1717,16 +1765,16 @@ int CalibrationEditor::_conversionResistorCalibration(int devId){
 
   tempvector.assign(_confVector.begin(), _confVector.end());
   //Write Calibration Configuration to FPGA
-  _emu->usbWrite( devId, 0,tempvector);
+  if ( _emu->usbWrite( devId, 0,tempvector) ) return 1; // board not responding
   vector<uint32_t> data;
   //Setting the start of the calibration
   tempvector.clear();
   tempvector.push_back(1111);
-  _emu->usbWrite( devId, START_RESET_LOCATION,tempvector);
+  if ( _emu->usbWrite( devId, START_RESET_LOCATION,tempvector) ) return 1; // board not responding
   long int watchdog_timer=0;
   while (1){
     ++watchdog_timer;
-    _emu->usbRead( devId, STOP_LOCATION,1,data);
+    if ( _emu->usbRead( devId, STOP_LOCATION,1,data) ) return 1; // board not responding
     if (data.at(0)==4444)
       break;
     if (watchdog_timer>30)
@@ -1736,10 +1784,10 @@ int CalibrationEditor::_conversionResistorCalibration(int devId){
 
   //Read the results from FPGA memory,first and last possition is empty
   vector<uint32_t> data1, data2, data3, data4;
-  _emu->usbRead( devId,  START_OF_RESULTS , 400 , data1 );
-  _emu->usbRead( devId,  START_OF_RESULTS+400 , 400 , data2 );
-  _emu->usbRead( devId, START_OF_RESULTS+800 , 400 , data3 );
-  _emu->usbRead( devId, START_OF_RESULTS+1200 ,  312 , data4 );
+  if ( _emu->usbRead( devId,  START_OF_RESULTS , 400 , data1 ) ) return 1; // board not responding
+  if ( _emu->usbRead( devId,  START_OF_RESULTS+400 , 400 , data2 ) ) return 1; // board not responding
+  if ( _emu->usbRead( devId, START_OF_RESULTS+800 , 400 , data3 ) ) return 1; // board not responding
+  if ( _emu->usbRead( devId, START_OF_RESULTS+1200 ,  312 , data4 ) ) return 1; // board not responding
   data.clear();
   data.insert(data.end(), data1.begin(), data1.end());
   data.insert(data.end(), data2.begin(), data2.end());
@@ -2032,7 +2080,7 @@ int CalibrationEditor::_gridResistorCalibration(int devId, int testid ){
   //Reset Prior the test
   tempvector.clear();
   tempvector.push_back(2222);
-  _emu->usbWrite( devId, START_RESET_LOCATION,tempvector);
+  if ( _emu->usbWrite( devId, START_RESET_LOCATION,tempvector) ) return 1; // board not responding
 
   //Need to set the test 7 test 8 of the ext resitor manually because there the data is inputed as one 32bit word
   int defaultresistor;
@@ -2414,7 +2462,7 @@ int CalibrationEditor::_gridResistorCalibration(int devId, int testid ){
   //Setting the start of the calibration
   tempvector.assign(_confVector.begin(), _confVector.end());
   //Write Calibration Configuration to FPGA
-  _emu->usbWrite( devId, 0,tempvector);
+  if ( _emu->usbWrite( devId, 0,tempvector) ) return 1; // board not responding
   vector<uint32_t> data;
 
 
@@ -2422,11 +2470,11 @@ int CalibrationEditor::_gridResistorCalibration(int devId, int testid ){
   if (testid!=1&&testid!=4&&testid!=6){//not P0CHIP1-2 test and P3Chip1-2 and P1P3CHIP3, old way of testing
     tempvector.clear();
     tempvector.push_back(1111);
-    _emu->usbWrite( devId, START_RESET_LOCATION,tempvector);
+    if ( _emu->usbWrite( devId, START_RESET_LOCATION,tempvector) ) return 1; // board not responding
     long int watchdog_timer=0;
     while (1){
       ++watchdog_timer;
-      _emu->usbRead( devId, STOP_LOCATION,1,data);
+      if ( _emu->usbRead( devId, STOP_LOCATION,1,data) ) return 1; // board not responding
       if (data.at(0)==4444)
         break;
       if (watchdog_timer>30)
@@ -2436,11 +2484,11 @@ int CalibrationEditor::_gridResistorCalibration(int devId, int testid ){
   else{
     tempvector.clear();
     tempvector.push_back(1200+intcount);
-    _emu->usbWrite( devId, START_RESET_LOCATION,tempvector);
+    if ( _emu->usbWrite( devId, START_RESET_LOCATION,tempvector) ) return 1; // board not responding
     long int watchdog_timer=0;
     while (1){
       ++watchdog_timer;
-      _emu->usbRead( devId, STOP_LOCATION,1,data);
+      if ( _emu->usbRead( devId, STOP_LOCATION,1,data) ) return 1; // board not responding
       if (data.at(0)==4444)
         break;
       if (watchdog_timer>30)
@@ -2448,7 +2496,7 @@ int CalibrationEditor::_gridResistorCalibration(int devId, int testid ){
     }
     tempvector.clear();
     tempvector.push_back(2222);
-    _emu->usbWrite( devId, START_RESET_LOCATION,tempvector);
+    if ( _emu->usbWrite( devId, START_RESET_LOCATION,tempvector) ) return 1; // board not responding
 
     intcount++;
     int switchgroup=1;//1-12
@@ -2477,14 +2525,14 @@ int CalibrationEditor::_gridResistorCalibration(int devId, int testid ){
           tempvector[switchgroup-1]=static_cast<uint32_t>(4282375439u);
       }
 
-      _emu->usbWrite( devId, 217,tempvector);
+      if ( _emu->usbWrite( devId, 217,tempvector) ) return 1; // board not responding
       tempvector.clear();
       tempvector.push_back(1200+intcount);
-      _emu->usbWrite( devId, START_RESET_LOCATION,tempvector);
+      if ( _emu->usbWrite( devId, START_RESET_LOCATION,tempvector) ) return 1; // board not responding
       long int watchdog_timer=0;
       while (1){
         ++watchdog_timer;
-        _emu->usbRead( devId, STOP_LOCATION,1,data);
+        if ( _emu->usbRead( devId, STOP_LOCATION,1,data) ) return 1; // board not responding
         if (data.at(0)==4444)
           break;
         if (watchdog_timer>30)
@@ -2493,7 +2541,7 @@ int CalibrationEditor::_gridResistorCalibration(int devId, int testid ){
 
       tempvector.clear();
       tempvector.push_back(2222);
-      _emu->usbWrite( devId, START_RESET_LOCATION,tempvector);
+      if ( _emu->usbWrite( devId, START_RESET_LOCATION,tempvector) ) return 1; // board not responding
       intcount++;
       if ((intcount % 2 !=0)&&(intcount<25))//increase every two tests
         switchgroup++;
@@ -2503,10 +2551,10 @@ int CalibrationEditor::_gridResistorCalibration(int devId, int testid ){
 
   //Read the results from FPGA memory,first and last possition is empty
   vector<uint32_t> data1, data2, data3, data4;
-  _emu->usbRead( devId,  START_OF_RESULTS , 400 , data1 );
-  _emu->usbRead( devId,  START_OF_RESULTS+400 , 400 , data2 );
-  _emu->usbRead( devId, START_OF_RESULTS+800 , 400 , data3 );
-  _emu->usbRead( devId, START_OF_RESULTS+1200 ,  312 , data4 );
+  if ( _emu->usbRead( devId,  START_OF_RESULTS , 400 , data1 ) ) return 1; // board not responding
+  if ( _emu->usbRead( devId,  START_OF_RESULTS+400 , 400 , data2 ) ) return 1; // board not responding
+  if ( _emu->usbRead( devId, START_OF_RESULTS+800 , 400 , data3 ) ) return 1; // board not responding
+  if ( _emu->usbRead( devId, START_OF_RESULTS+1200 ,  312 , data4 ) ) return 1; // board not responding
   data.clear();
   data.insert(data.end(), data1.begin(), data1.end());
   data.insert(data.end(), data2.begin(), data2.end());
@@ -3525,5 +3573,6 @@ void CalibrationEditor::_softReset(){
   tempvector.clear();
   tempvector.push_back(2222);
   for (size_t i=0;i<_emu->getUSBDevicesCount();i++)
-    _emu->usbWrite( i, START_RESET_LOCATION,tempvector);
+    if ( _emu->usbWrite( i, START_RESET_LOCATION,tempvector) )
+      cout<<"Could not reset emulator board "<<i<<endl;
 }
