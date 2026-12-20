@@ -2,7 +2,8 @@
 
 ## Supported Versions
 
-There are no releases yet. Only the current `master` receives fixes.
+Fixes go into `master` and the next release. Older releases are not
+patched.
 
 ## Reporting a Vulnerability
 

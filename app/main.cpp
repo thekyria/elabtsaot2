@@ -24,7 +24,7 @@ using namespace elabtsaot;
 
 int main(int argc, char *argv[]){
 
-  int ans;
+  int ans = 0;
   // ----- Initialize backend components -----
   qDebug() << "Creating powersystem ... ";
   Powersystem* pws( new Powersystem("unnamed power system", 100, 50) );

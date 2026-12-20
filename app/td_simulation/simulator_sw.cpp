@@ -16,6 +16,7 @@ using auxiliary::operator <<;
 
 //#include <vector>
 using std::vector;
+#include <cmath>
 #include <iomanip>
 #include <iostream>
 using std::cout;
@@ -90,19 +91,21 @@ bool Simulator_sw::do_isEngineCompatible(Scenario const& sce) const{
       case EVENT_EVENTTYPE_BUSFAULT:
         evCompatible = true;
         break;
+      default:
+        break;
       }
       break;
 
     case EVENT_ELEMENT_TYPE_BRANCH:
       switch (ev.event_type()){
       case EVENT_EVENTTYPE_BRFAULT:
-        evCompatible = true;
-        break;
       case EVENT_EVENTTYPE_BRTRIP:
         evCompatible = true;
         break;
       case EVENT_EVENTTYPE_BRSHORT:
         evCompatible = false;
+        break;
+      default:
         break;
       }
       break;
@@ -111,6 +114,8 @@ bool Simulator_sw::do_isEngineCompatible(Scenario const& sce) const{
     case EVENT_ELEMENT_TYPE_LOAD:
     case EVENT_ELEMENT_TYPE_OTHER:
       evCompatible = false;
+      break;
+    default:
       break;
     }
 
@@ -213,10 +218,10 @@ int Simulator_sw::do_simulate( Scenario const& sce, TDResults& res){
       // Initialize dynamic variables
       complex Sgen(gen->Pgen,gen->Qgen);
       complex Vbus_ = Vbus(busIntId);
-      double delta;  // = gen->deltass();
-      double omega;
-      double EQDm_1; // = gen->Ess();
-      double Pel_;
+      double delta = NAN;  // = gen->deltass();
+      double omega = NAN;
+      double EQDm_1 = NAN; // = gen->Ess();
+      double Pel_ = NAN;
       _init0p0(Sgen, Vbus_, gen->ra, gen->xd_1, baseF,
                delta, omega, EQDm_1, Pel_);
 
@@ -231,12 +236,12 @@ int Simulator_sw::do_simulate( Scenario const& sce, TDResults& res){
       // Initialize dynamic variables
       complex Sgen(gen->Pgen,gen->Qgen);
       complex Vbus_ = Vbus(busIntId);
-      double delta;
-      double omega;
-      double Eq_1;
-      double Ed_1;
-      double Efd_;
-      double Pel_;
+      double delta = NAN;
+      double omega = NAN;
+      double Eq_1 = NAN;
+      double Ed_1 = NAN;
+      double Efd_ = NAN;
+      double Pel_ = NAN;
       _init1p1(Sgen, Vbus_, gen->ra, gen->xq, gen->xd, gen->xq_1, gen->xd_1, baseF,
                delta, omega, Eq_1, Ed_1, Efd_, Pel_);
 
@@ -249,6 +254,8 @@ int Simulator_sw::do_simulate( Scenario const& sce, TDResults& res){
       Pel[i] = Pel_;
 
       break;}
+    default:
+      break;
     }
   }
 
@@ -487,18 +494,15 @@ void Simulator_sw::_augmentYForLoads(ublas::matrix<complex,ublas::column_major>&
     complex S0 = complex(load->Pdemand,load->Qdemand);
     double P0 = S0.real();
     double Q0 = S0.imag();
-    double f0 = _pwsLocal.baseF;
 
     // Current state
     double P = P0 * std::pow(Vm/Vm0, load->Vexpa); // *(1+load->kpf*(f-f0))
     double Q = Q0 * std::pow(Vm/Vm0, load->Vexpb); // *(1+load->kpf*(f-f0))
     complex S(P,Q);
     complex I = std::conj(S/V);
-    double Im = std::abs(I);
 
     // Compute resulting Y
     complex Y = I/V;
-    double Ym = std::abs(Y);
 
     complex Ytemp;
     switch ( load->type() ){
@@ -510,6 +514,8 @@ void Simulator_sw::_augmentYForLoads(ublas::matrix<complex,ublas::column_major>&
       break;
     case LOADTYPE_CONSTZ:
       Ytemp = std::conj(S0)/std::abs(V0)/std::abs(V0);
+      break;
+    default:
       break;
     }
     augY.at_element(busIntId,busIntId) += Y;
@@ -557,6 +563,8 @@ ublas::vector<complex> Simulator_sw::_calculateNortonCurrents(vector<vector<doub
       double Ed_1 = Xgen[i][3];
       IN_1(busIntId) += _calculateNortonCurrent_1p1(Eq_1, Ed_1, delta, gen->ra, gen->xq_1);
       break;}
+    default:
+      break;
     }
   }
   return IN_1;
@@ -584,6 +592,8 @@ vector<double> Simulator_sw::_calculateGeneratorPowers(ublas::vector<complex> co
       complex Iqd = _calculateCurrent_1p1(Vbus_, Xgen[i][0], Xgen[i][2], Xgen[i][3], gen->ra, gen->xd_1, gen->xq_1);
       Pel[i] = _calculateActivePower_1p1(Vbus_, Xgen[i][0], Iqd);;
       break;}
+    default:
+      break;
     }
   }
   return Pel;
@@ -757,8 +767,8 @@ vector<vector<double> > Simulator_sw::_calculateGeneratorDynamics(
       double delta = Xgen[i][0];
       double omega = Xgen[i][1];
       double EQDm_1 = Xgen[i][2];
-      double ddelta; // difference in delta; output variable
-      double domega; // difference in omega; output variable
+      double ddelta = NAN; // difference in delta; output variable
+      double domega = NAN; // difference in omega; output variable
       _dynamics_0p0(Vbus_, EQDm_1, delta, omega,
                     gen->Pgen, gen->M, gen->D, gen->ra, gen->xd_1,
                     ddelta, domega);
@@ -772,10 +782,10 @@ vector<vector<double> > Simulator_sw::_calculateGeneratorDynamics(
       double omega = Xgen[i][1];
       double Eq_1 = Xgen[i][2];
       double Ed_1 = Xgen[i][3];
-      double ddelta; // difference in delta; output variable
-      double domega; // difference in omega; output variable
-      double dEq_1;  // difference in Eq_1; output variable
-      double dEd_1;  // difference in Ed_1; output variable
+      double ddelta = NAN; // difference in delta; output variable
+      double domega = NAN; // difference in omega; output variable
+      double dEq_1 = NAN;  // difference in Eq_1; output variable
+      double dEd_1 = NAN;  // difference in Ed_1; output variable
       _dynamics_1p1(Vbus_, delta, omega, Eq_1, Ed_1, Efd[i],
                     gen->Pgen, gen->M, gen->D, gen->ra, gen->xd, gen->xq, gen->xd_1, gen->xq_1, gen->Td0_1, gen->Tq0_1,
                     ddelta, domega, dEq_1, dEd_1);
@@ -784,6 +794,8 @@ vector<vector<double> > Simulator_sw::_calculateGeneratorDynamics(
       dXgen[i][2] = dEq_1;
       dXgen[i][3] = dEd_1;
       break;}
+    default:
+      break;
     }
   }
   return dXgen;
@@ -838,6 +850,8 @@ vector<vector<double> > Simulator_sw::_rungeKutta(ublas::matrix<complex,ublas::c
       XgenNew[k][2] = Xgen[k][2] + stepSize*RKcoef_a[1][0]*Kgen1[k][2];
       XgenNew[k][3] = Xgen[k][3] + stepSize*RKcoef_a[1][0]*Kgen1[k][3];
       break;
+    default:
+      break;
     }
   }
 
@@ -858,6 +872,8 @@ vector<vector<double> > Simulator_sw::_rungeKutta(ublas::matrix<complex,ublas::c
       XgenNew[k][1] = Xgen[k][1] + stepSize*(RKcoef_a[2][0]*Kgen1[k][1] + RKcoef_a[2][1]*Kgen2[k][1]);
       XgenNew[k][2] = Xgen[k][2] + stepSize*(RKcoef_a[2][0]*Kgen1[k][2] + RKcoef_a[2][1]*Kgen2[k][2]);
       XgenNew[k][3] = Xgen[k][3] + stepSize*(RKcoef_a[2][0]*Kgen1[k][3] + RKcoef_a[2][1]*Kgen2[k][3]);
+      break;
+    default:
       break;
     }
   }
@@ -880,6 +896,8 @@ vector<vector<double> > Simulator_sw::_rungeKutta(ublas::matrix<complex,ublas::c
       XgenNew[k][2] = Xgen[k][2] + stepSize*(RKcoef_a[3][0]*Kgen1[k][2] + RKcoef_a[3][1]*Kgen2[k][2] + RKcoef_a[3][2]*Kgen3[k][2]);
       XgenNew[k][3] = Xgen[k][3] + stepSize*(RKcoef_a[3][0]*Kgen1[k][3] + RKcoef_a[3][1]*Kgen2[k][3] + RKcoef_a[3][2]*Kgen3[k][3]);
       break;
+    default:
+      break;
     }
   }
 
@@ -900,6 +918,8 @@ vector<vector<double> > Simulator_sw::_rungeKutta(ublas::matrix<complex,ublas::c
       XgenNew[k][1] = Xgen[k][1] + stepSize*(  RKcoef_b[0]*Kgen1[k][1] + RKcoef_b[1]*Kgen2[k][1] + RKcoef_b[2]*Kgen3[k][1] + RKcoef_b[3]*Kgen4[k][1] );
       XgenNew[k][2] = Xgen[k][2] + stepSize*(  RKcoef_b[0]*Kgen1[k][2] + RKcoef_b[1]*Kgen2[k][2] + RKcoef_b[2]*Kgen3[k][2] + RKcoef_b[3]*Kgen4[k][2] );
       XgenNew[k][3] = Xgen[k][3] + stepSize*(  RKcoef_b[0]*Kgen1[k][3] + RKcoef_b[1]*Kgen2[k][3] + RKcoef_b[2]*Kgen3[k][3] + RKcoef_b[3]*Kgen4[k][3] );
+      break;
+    default:
       break;
     }
   }
@@ -946,6 +966,8 @@ void Simulator_sw::_storeTDResults(vector<double> const& time_store,
         for (size_t k(0); k!=Ibus_store[busIntId].size(); ++k)
           temp.push_back(Ibus_store[busIntId][k].imag());
         break;
+      default:
+        break;
       }
       break;}
 
@@ -973,6 +995,8 @@ void Simulator_sw::_storeTDResults(vector<double> const& time_store,
       case TDRESULTS_VOLTAGE_D_TR:
         temp = ed_tr_store[genIntId];
         break;
+      default:
+        break;
       }
       break;}
 
@@ -980,13 +1004,15 @@ void Simulator_sw::_storeTDResults(vector<double> const& time_store,
       if (tdri.variable==TDRESULTS_TIME)
         temp = time_store;
       break;
+    default:
+      break;
     }
     res.set_data(i,temp);
   }
 }
 
 void Simulator_sw::_parseBusFault(Event &event){
-  int busExtId = event.element_extId();
+  int busExtId = static_cast<int>(event.element_extId());
   int busIntId = _pwsLocal.getBus_intId(busExtId);
   Bus* bus = _pwsLocal.getBus(busIntId);
 
@@ -997,8 +1023,8 @@ void Simulator_sw::_parseBusFault(Event &event){
       _busintid.push_back(busIntId);
       _oldgsh.push_back(bus->Gsh);
       _oldbsh.push_back(bus->Bsh);
-      double gsh;
-      double bsh;
+      double gsh = NAN;
+      double bsh = NAN;
       gsh=1/event.double_arg_1();
       bsh=-1/event.double_arg_2();
       bus->Gsh = gsh;
@@ -1011,19 +1037,21 @@ void Simulator_sw::_parseBusFault(Event &event){
         if (busIntId==_busintid[i]){
           bus->Gsh = _oldgsh[i];
           bus->Bsh = _oldbsh[i];
-          _busintid.erase(_busintid.begin()+i);
-          _oldgsh.erase(_oldgsh.begin()+i);
-          _oldbsh.erase(_oldbsh.begin()+i);
+          _busintid.erase(_busintid.begin()+static_cast<std::ptrdiff_t>(i));
+          _oldgsh.erase(_oldgsh.begin()+static_cast<std::ptrdiff_t>(i));
+          _oldbsh.erase(_oldbsh.begin()+static_cast<std::ptrdiff_t>(i));
         }
       }
     }
+    break;
+  default:
     break;
   }
 }
 
 int Simulator_sw::_parseBrFault(Event &event){
 
-  Branch* branchofevent;
+  Branch* branchofevent = nullptr;
   int ans=_pwsLocal.getBranch(event.element_extId(),branchofevent);
   if (ans) return 1;
 
@@ -1036,15 +1064,15 @@ int Simulator_sw::_parseBrFault(Event &event){
       // Storing the old and putting fault -
       if (DOUBLE_EQ(event.double_arg(),0)){
         // - on the from bus of line
-        Bus* busofevent; // the bus of fault
+        Bus* busofevent = nullptr; // the bus of fault
         int ans=_pwsLocal.getBus(branchofevent->fromBusExtId,busofevent);
         if (ans) return 2;
 
         _br_frombus_intid.push_back(_pwsLocal.getBus_intId(branchofevent->fromBusExtId));
         _br_frombus_oldgsh.push_back(busofevent->Gsh);
         _br_frombus_oldbsh.push_back(busofevent->Bsh);
-        double gsh;
-        double bsh;
+        double gsh = NAN;
+        double bsh = NAN;
         gsh=1/event.double_arg_1();
         bsh=-1/event.double_arg_2();
         busofevent->Gsh = gsh;
@@ -1053,7 +1081,7 @@ int Simulator_sw::_parseBrFault(Event &event){
 
       // - on the to bus of line
       else if(DOUBLE_EQ(event.double_arg(),1)){
-        Bus* busofevent;//the bus of fault
+        Bus* busofevent = nullptr;//the bus of fault
         int ans=_pwsLocal.getBus(branchofevent->toBusExtId,busofevent);
         if (ans) return 3;
 
@@ -1103,7 +1131,7 @@ int Simulator_sw::_parseBrFault(Event &event){
         newfromline->extId = maxextidfrombr+1;
         newfromline->status = true;
         newfromline->fromBusExtId = branchofevent->fromBusExtId;
-        newfromline->toBusExtId = maxextid+1;//the fault bus extid
+        newfromline->toBusExtId = static_cast<int>(maxextid+1);//the fault bus extid
         newfromline->R = branchofevent->R*loc;
         newfromline->X = branchofevent->X*loc;
         newfromline->Bfrom = branchofevent->Bfrom*loc;
@@ -1127,7 +1155,7 @@ int Simulator_sw::_parseBrFault(Event &event){
         newtoline->extId = maxextidtobr+2;
         newtoline->status = true;
         newtoline->toBusExtId = branchofevent->toBusExtId;
-        newtoline->fromBusExtId = maxextid+1;
+        newtoline->fromBusExtId = static_cast<int>(maxextid+1);
         newtoline->R = branchofevent->R*(1-loc);
         newtoline->X = branchofevent->X*(1-loc);
         newtoline->Bfrom = branchofevent->Bfrom*(1-loc);
@@ -1150,7 +1178,7 @@ int Simulator_sw::_parseBrFault(Event &event){
       //Restore the saved data -
       if (DOUBLE_EQ(event.double_arg(),0)){
         // - on the from bus of line
-        Bus* busofevent; // the bus of fault
+        Bus* busofevent = nullptr; // the bus of fault
         int ans = _pwsLocal.getBus(branchofevent->fromBusExtId,busofevent);
         if ( ans ) return 7;
 
@@ -1158,16 +1186,16 @@ int Simulator_sw::_parseBrFault(Event &event){
           if(_pwsLocal.getBus_intId(branchofevent->fromBusExtId)==_br_frombus_intid[i]){
             busofevent->Gsh = _br_frombus_oldgsh[i];
             busofevent->Bsh = _br_frombus_oldbsh[i];
-            _br_frombus_intid.erase(_br_frombus_intid.begin()+i);
-            _br_frombus_oldgsh.erase(_br_frombus_oldgsh.begin()+i);
-            _br_frombus_oldbsh.erase(_br_frombus_oldbsh.begin()+i);
+            _br_frombus_intid.erase(_br_frombus_intid.begin()+static_cast<std::ptrdiff_t>(i));
+            _br_frombus_oldgsh.erase(_br_frombus_oldgsh.begin()+static_cast<std::ptrdiff_t>(i));
+            _br_frombus_oldbsh.erase(_br_frombus_oldbsh.begin()+static_cast<std::ptrdiff_t>(i));
           }
         }
       }
 
       else if(DOUBLE_EQ(event.double_arg(),1)){
         // - on the to bus of line
-        Bus* busofevent; // the bus of fault
+        Bus* busofevent = nullptr; // the bus of fault
         int ans=_pwsLocal.getBus(branchofevent->toBusExtId,busofevent);
         if (ans) return 8;
 
@@ -1175,9 +1203,9 @@ int Simulator_sw::_parseBrFault(Event &event){
           if(_pwsLocal.getBus_intId(branchofevent->toBusExtId)==_br_tobus_intid[i]){
             busofevent->Gsh = _br_tobus_oldgsh[i];
             busofevent->Bsh = _br_tobus_oldbsh[i];
-            _br_tobus_intid.erase(_br_tobus_intid.begin()+i);
-            _br_tobus_oldgsh.erase(_br_tobus_oldgsh.begin()+i);
-            _br_tobus_oldbsh.erase(_br_tobus_oldbsh.begin()+i);
+            _br_tobus_intid.erase(_br_tobus_intid.begin()+static_cast<std::ptrdiff_t>(i));
+            _br_tobus_oldgsh.erase(_br_tobus_oldgsh.begin()+static_cast<std::ptrdiff_t>(i));
+            _br_tobus_oldbsh.erase(_br_tobus_oldbsh.begin()+static_cast<std::ptrdiff_t>(i));
           }
         }
       }
@@ -1186,7 +1214,7 @@ int Simulator_sw::_parseBrFault(Event &event){
         // - at an other location of line between two buses
         // Search to find the fault bus that corresponds to the branch that had
         // a fault
-        Bus* busofevent;
+        Bus* busofevent = nullptr;
         for (size_t i=0;i<_br_branchoffault_extid.size();++i){
           // We found the line in the two vectors that corresponds to the
           // particular branch
@@ -1199,8 +1227,8 @@ int Simulator_sw::_parseBrFault(Event &event){
             if (ans) return 10;
 
             // Remove the fault entry
-            _br_branchoffault_extid.erase(_br_branchoffault_extid.begin()+i);
-            _br_faultbus_extid.erase(_br_faultbus_extid.begin()+i);
+            _br_branchoffault_extid.erase(_br_branchoffault_extid.begin()+static_cast<std::ptrdiff_t>(i));
+            _br_faultbus_extid.erase(_br_faultbus_extid.begin()+static_cast<std::ptrdiff_t>(i));
 
             branchofevent->status = true;
           }
@@ -1212,7 +1240,7 @@ int Simulator_sw::_parseBrFault(Event &event){
   // 1: trip
   else if (event.event_type()==EVENT_EVENTTYPE_BRTRIP){
     if (event.bool_arg()){
-      Bus* busofevent;
+      Bus* busofevent = nullptr;
       // Search to find if the trip is in an already faulty branch
       for (size_t i=0;i<_br_branchoffault_extid.size();++i){
         if (_br_branchoffault_extid[i]==branchofevent->extId){
@@ -1227,8 +1255,8 @@ int Simulator_sw::_parseBrFault(Event &event){
           if(ans) return 12;
 
           // Remove the fault entry
-          _br_branchoffault_extid.erase(_br_branchoffault_extid.begin()+i);
-          _br_faultbus_extid.erase(_br_faultbus_extid.begin()+i);
+          _br_branchoffault_extid.erase(_br_branchoffault_extid.begin()+static_cast<std::ptrdiff_t>(i));
+          _br_faultbus_extid.erase(_br_faultbus_extid.begin()+static_cast<std::ptrdiff_t>(i));
         }
       }
 

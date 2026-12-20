@@ -52,19 +52,19 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
   QPointF embrQ; // ending drawing point of the emulator branch
   QPointF embrOffsetX = QPointF( 5, 0 );
   QPointF embrOffsetY = QPointF( 0, -5 );
-  int ndm_tab, ndm_row, ndm_col; // NoDe Mapping tab/row/column index
-  int brm_tab, brm_row, brm_col; // BRanch Mapping tab/row/column index
+  int ndm_tab = 0, ndm_row = 0, ndm_col = 0; // NoDe Mapping tab/row/column index
+  int brm_tab = 0, brm_row = 0, brm_col = 0; // BRanch Mapping tab/row/column index
   vector< pair<int,unsigned int> > elementsMapped;
   QString label;
   // ----
   ndm_tab = 2*_sliceIndex;
   for(size_t k = 0; k != _rows; ++k){
-    ndm_row = 2*k;
+    ndm_row = static_cast<int>(2*k);
     for(size_t m = 0; m != _cols; ++m){
-      ndm_col = 2*m;
+      ndm_col = static_cast<int>(2*m);
 
       // ----- Draw node -----
-      nodeOrigin[k][m] = QPointF( (m+1)*_step, (_rows - k)*_step );
+      nodeOrigin[k][m] = QPointF( static_cast<float>(m+1)*_step, static_cast<float>(_rows - k)*_step );
 
       label.clear();
       elementsMapped = _mmd->elementsMapped( ndm_tab, ndm_row, ndm_col);
@@ -72,7 +72,7 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
         switch ( elementsMapped.at(n).first ){
 
         case PWSMODELELEMENTTYPE_BUS:{
-          Bus const* pBus;
+          Bus const* pBus = nullptr;
           if (!_pws->getBus(elementsMapped.at(n).second, pBus)){
             label.append( "BUS " );
             label.append( QString::number( pBus->extId ) );
@@ -92,7 +92,7 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
 //          break;
 
         case PWSMODELELEMENTTYPE_GEN:{
-          Generator const* pGen;
+          Generator const* pGen = nullptr;
           if (!_pws->getGenerator( elementsMapped.at(n).second, pGen)){
             label.append( "GEN " );
             label.append( QString::number( pGen->extId ) );
@@ -101,13 +101,15 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
           break; }
 
         case PWSMODELELEMENTTYPE_LOAD:{
-          Load const* pLoad;
+          Load const* pLoad = nullptr;
           if (!_pws->getLoad( elementsMapped.at(n).second, pLoad)){
             label.append( "LOAD " );
             label.append( QString::number(pLoad->extId) );
             label.append( " " );
           }
           break; }
+        default:
+          break;
         }
       }
       _drawNode( painter, nodeOrigin[k][m], k, m,
@@ -137,7 +139,7 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
             }
             label.clear();
             for ( size_t k = 0 ; k != elementsMapped.size() ; ++k ){
-              Branch const* pBr;
+              Branch const* pBr = nullptr;
               if (!_pws->getBranch( elementsMapped.at(k).second, pBr)){
                 label.append( "BR " );
                 label.append( QString::number( pBr->extId ) );
@@ -169,7 +171,7 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
           }
           label.clear();
           for ( size_t k = 0 ; k != elementsMapped.size() ; ++k ){
-            Branch const* pBr;
+            Branch const* pBr = nullptr;
             if (!_pws->getBranch( elementsMapped.at(k).second, pBr)){
               label.append( "BR " );
               label.append( QString::number(pBr->extId) );
@@ -207,7 +209,7 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
             }
             label.clear();
             for ( size_t k = 0 ; k != elementsMapped.size() ; ++k ){
-              Branch const* pBr;
+              Branch const* pBr = nullptr;
               if (!_pws->getBranch( elementsMapped.at(k).second, pBr)){
                 label.append( "BR " );
                 label.append( QString::number(pBr->extId) );
@@ -240,7 +242,7 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
             }
             label.clear();
             for ( size_t k = 0 ; k != elementsMapped.size() ; ++k ){
-              Branch const* pBr;
+              Branch const* pBr = nullptr;
               if (!_pws->getBranch(elementsMapped.at(k).second, pBr)){
                 label.append( "BR " );
                 label.append( QString::number(pBr->extId) );
@@ -271,7 +273,7 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
           }
           label.clear();
           for ( size_t k = 0 ; k != elementsMapped.size() ; ++k ){
-            Branch const* pBr;
+            Branch const* pBr = nullptr;
             if (!_pws->getBranch( elementsMapped.at(k).second, pBr)){
               label.append( "BR " );
               label.append( QString::number(pBr->extId) );
@@ -310,7 +312,7 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
             }
             label.clear();
             for ( size_t k = 0 ; k != elementsMapped.size() ; ++k ){
-              Branch const *pBr;
+              Branch const *pBr = nullptr;
               if (!_pws->getBranch( elementsMapped.at(k).second, pBr)){
                 label.append( "BR " );
                 label.append( QString::number(pBr->extId) );
@@ -341,7 +343,7 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
           }
           label.clear();
           for ( size_t k = 0 ; k != elementsMapped.size() ; ++k ){
-            Branch const* pBr;
+            Branch const* pBr = nullptr;
             if (!_pws->getBranch( elementsMapped.at(k).second, pBr)){
               label.append( "BR " );
               label.append( QString::number(pBr->extId) );
@@ -388,7 +390,7 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
             }
             label.clear();
             for ( size_t k = 0 ; k != elementsMapped.size() ; ++k ){
-              Branch const* pBr;
+              Branch const* pBr = nullptr;
               if (!_pws->getBranch( elementsMapped.at(k).second, pBr)){
                 label.append( "BR " );
                 label.append( QString::number(pBr->extId) );
@@ -419,7 +421,7 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
           }
           label.clear();
           for ( size_t k = 0 ; k != elementsMapped.size() ; ++k ){
-            Branch const* pBr;
+            Branch const* pBr = nullptr;
             if (!_pws->getBranch( elementsMapped.at(k).second, pBr)){
               label.append( "BR " );
               label.append( QString::number(pBr->extId) );
@@ -466,7 +468,7 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
             }
             label.clear();
             for ( size_t k = 0 ; k != elementsMapped.size() ; ++k ){
-              Branch const* pBr;
+              Branch const* pBr = nullptr;
               if (!_pws->getBranch( elementsMapped.at(k).second, pBr)){
                 label.append( "BR " );
                 label.append( QString::number(pBr->extId) );
@@ -497,7 +499,7 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
           }
           label.clear();
           for ( size_t k = 0 ; k != elementsMapped.size() ; ++k ){
-            Branch const* pBr;
+            Branch const* pBr = nullptr;
             if (!_pws->getBranch( elementsMapped.at(k).second, pBr)){
               label.append( "BR " );
               label.append( QString::number(pBr->extId) );
@@ -554,8 +556,8 @@ void MapperSliceWidget::mousePressEvent(QMouseEvent *event){
   */
 
   // Get which block was clicked
-  int xblock = floor((_xclick + 5)/_step) - 1;
-  int yblock = (_rows - 1) - floor((_yclick - 5) / _step);
+  int xblock = static_cast<int>(floor((_xclick + 5)/_step) - 1);
+  int yblock = static_cast<int>(static_cast<double>(_rows - 1) - floor((_yclick - 5) / _step));
   if ( yblock >= -1 && yblock <= static_cast<int>(_rows)-1 )
     if ( xblock == -1)
       xblock = 0;
@@ -572,8 +574,8 @@ void MapperSliceWidget::mousePressEvent(QMouseEvent *event){
 
   // Get block relative coordinates; origin at node center, x increasing to
   // EMBRPOS_R and y increasing to EMBRPOS_U
-  float xrel = _xclick - (xblock+1)*_step;
-  float yrel = - (_yclick - (_rows-yblock)*_step);
+  float xrel = _xclick - static_cast<float>(xblock+1)*_step;
+  float yrel = - (_yclick - static_cast<float>(_rows-yblock)*_step);
 
   // Find out what was clicked (if anything), in mapper coordinates (like hints)
   int mapper_tab = -1;
@@ -613,13 +615,12 @@ void MapperSliceWidget::mousePressEvent(QMouseEvent *event){
     }
 
   } else if ( QLineF(point_rel,point_embr_UR).length() <= 10 ){
-    if (    yblock == static_cast<int>(_rows)-1
-         && xblock == static_cast<int>(_cols)-1 ){
-      // Top-right-most atom embr EMBRPOS_UR
-      // This embr is floating! Do nothing
-    } else if (    yblock == static_cast<int>(_rows)-2
-                && xblock == static_cast<int>(_cols)-1 ){
-      // TODO check what is going on here!!
+    if (    (    yblock == static_cast<int>(_rows)-1
+              && xblock == static_cast<int>(_cols)-1 )
+         || (    yblock == static_cast<int>(_rows)-2
+              && xblock == static_cast<int>(_cols)-1 ) ){
+      // Top-right-most atom embr EMBRPOS_UR: this embr is floating! Do nothing
+      // Second from top, last column: TODO check what is going on here!!
     } else if ( xblock == static_cast<int>(_cols)-1 ){
       // Last-column atom embr EMBRPOS_UR
       // This embr is an interslice one; so check whether we are not at the top
@@ -681,13 +682,9 @@ void MapperSliceWidget::mousePressEvent(QMouseEvent *event){
 
   } else if (    point_rel.x() >= -5 && point_rel.x() <= 5
             && point_rel.y() <= -5 ) {
-    if ( xblock == 0 ){
-      // First-column atom embr EMBRPOS_D (actually EMBRPOS_D embrs can exist
-      // only on bottom-row atoms and are interslice)
-      // This embr does not physically exist!
-    }else if ( xblock == static_cast<int>(_cols)-1 ){
-      // Last-column atom embr EMBRPOS_D (actually EMBRPOS_D embrs can exist
-      // only on bottom-row atoms and are interslice)
+    if ( xblock == 0 || xblock == static_cast<int>(_cols)-1 ){
+      // First- or last-column atom embr EMBRPOS_D (actually EMBRPOS_D embrs
+      // can exist only on bottom-row atoms and are interslice)
       // This embr does not physically exist!
     } else {
       // Normal embr EMBRPOS_D (actually EMBRPOS_D embrs can exist only on

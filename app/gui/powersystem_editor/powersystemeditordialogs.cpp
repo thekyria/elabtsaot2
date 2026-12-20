@@ -31,7 +31,7 @@ int pwsEditorDialogs::busDialog(Bus *bus){
   QLabel labelExtId("Id:");
   QSpinBox formExtId;
   formExtId.setMaximum( RAND_MAX );
-  formExtId.setValue( bus->extId );
+  formExtId.setValue( static_cast<int>(bus->extId) );
   layoutExtId.addWidget( &labelExtId );
   layoutExtId.addWidget( &formExtId );
   layoutMain.addLayout( &layoutExtId );
@@ -116,7 +116,7 @@ int pwsEditorDialogs::branchDialog(Branch *branch){
   QLabel labelExtId("Id:");
   QSpinBox formExtId;
   formExtId.setMaximum( RAND_MAX );
-  formExtId.setValue( branch->extId );
+  formExtId.setValue( static_cast<int>(branch->extId) );
   layoutExtId.addWidget( &labelExtId );
   layoutExtId.addWidget( &formExtId );
   layoutMain.addLayout( &layoutExtId );
@@ -253,7 +253,7 @@ int pwsEditorDialogs::genDialog(Generator *gen){
   QLabel labelExtId("extId:");
   QSpinBox formExtId;
   formExtId.setMaximum( RAND_MAX );
-  formExtId.setValue( gen->extId );
+  formExtId.setValue( static_cast<int>(gen->extId) );
   layoutExtIdBus.addWidget( &labelExtId );
   layoutExtIdBus.addWidget( &formExtId );
   QLabel labelBus("busExtId:");
@@ -450,7 +450,7 @@ int pwsEditorDialogs::loadDialog(Load *load){
   QLabel labelExtId("Id:");
   QSpinBox formExtId;
   formExtId.setMaximum( RAND_MAX );
-  formExtId.setValue( load->extId );
+  formExtId.setValue( static_cast<int>(load->extId) );
   layoutExtId.addWidget( &labelExtId );
   layoutExtId.addWidget( &formExtId );
   layoutMain.addLayout( &layoutExtId );

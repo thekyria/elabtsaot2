@@ -69,7 +69,7 @@ int PwsMapperModel::init(){
 
   // ----- Initialize mmd model according to pws -----
   clear();
-  size_t k, n;
+  size_t k = 0, n = 0;
   int ans = 0;
   n = _pws->getBusCount();
   for ( k = 0 ; k != n ; ++k ){
@@ -146,21 +146,21 @@ int PwsMapperModel::copy(PwsMapperModel& other){
 
 int PwsMapperModel::validate(){
 
-  size_t k; // counter
+  size_t k = 0; // counter
 
   size_t tabs = _emuhw->sliceSet.size();
   if ( tabs == 0 )
     // The emulator has an invalid structure
     return 1;
 
-  size_t rows, cols;
+  size_t rows = 0, cols = 0;
   _emuhw->sliceSet[0].ana.size(rows,cols); // sliceSet[0] guaranteed to exist
   if ( rows == 0 || cols == 0 )
     // The emulator has invalid structure!
     return 1;
 
   // ------- Check that all buses are mapped to node valid positions -------
-  PwsMapperModelElement const* cdBus;
+  PwsMapperModelElement const* cdBus = nullptr;
   for ( k = 0 ; k != _busElements.size() ; ++k ){
     cdBus = elementByIndex( PWSMODELELEMENTTYPE_BUS, k );
 
@@ -179,8 +179,8 @@ int PwsMapperModel::validate(){
 
   // ------- Check that all generators are mapped on the same node as -------
   // ------- their buses                                              -------
-  PwsMapperModelElement const* cdGen;
-  Generator const* pGen;
+  PwsMapperModelElement const* cdGen = nullptr;
+  Generator const* pGen = nullptr;
   for ( k = 0 ; k != _genElements.size() ; ++k ){
 
     // Retrieve generator component element
@@ -208,8 +208,8 @@ int PwsMapperModel::validate(){
 
   // ------- Check that all loads are mapped on the same node as -------
   // ------- their buses                                         -------
-  PwsMapperModelElement const* cdLoad;
-  Load const* pLoad;
+  PwsMapperModelElement const* cdLoad = nullptr;
+  Load const* pLoad = nullptr;
   for ( k = 0 ; k != _loadElements.size() ; ++k ){
 
     // Retrieve load component element
@@ -237,11 +237,11 @@ int PwsMapperModel::validate(){
 
   // ------- Check that all branches are mapped to positions adjacent to -------
   // ------- their end buses                                             -------
-  PwsMapperModelElement const* cdBr;
-  PwsMapperModelElement const* cdBusF;
-  PwsMapperModelElement const* cdBusT;
-  Branch const* pBr;
-  bool onTab, onRow, onCol;
+  PwsMapperModelElement const* cdBr = nullptr;
+  PwsMapperModelElement const* cdBusF = nullptr;
+  PwsMapperModelElement const* cdBusT = nullptr;
+  Branch const* pBr = nullptr;
+  bool onTab = false, onRow = false, onCol = false;
   for ( k = 0 ; k != _branchElements.size() ; ++k ){
 
     // Retrieve branch component
@@ -436,13 +436,13 @@ int PwsMapperModel::autoMapping(){
 
   // --------------------------------------------------------------------------
 
-  size_t k;               // counter
-  PwsMapperModelElement const* cd;
+  size_t k = 0;               // counter
+  PwsMapperModelElement const* cd = nullptr;
   size_t unmapped = 0;    // number of still unplaced bus/branch elements
-  size_t available_positions;     // number of available mapping positions
+  size_t available_positions = 0;     // number of available mapping positions
                                         // for the currently selected (hinted)
                                         // component
-  size_t min_available_positions; // minimum number of av. map positions
+  size_t min_available_positions = 0; // minimum number of av. map positions
 
   int curr_type = -1;         // component type of the currently selected comp
   int curr_extId = -1;        // ext id of the currently selected comp
@@ -478,26 +478,26 @@ int PwsMapperModel::autoMapping(){
     for ( k = 0 ; k != busElements_size() ; ++k ){
       cd = elementByIndex( PWSMODELELEMENTTYPE_BUS, k );
       if ( !cd->mapped ){
-        _hintBus( k );
+        _hintBus( static_cast<int>(k) );
         available_positions = _countAvailablePositions();
         if ( available_positions < min_available_positions ){
           min_available_positions = available_positions;
           curr_type = PWSMODELELEMENTTYPE_BUS;
-          curr_extId = cd->extId;
-          curr_mdlId = k;
+          curr_extId = static_cast<int>(cd->extId);
+          curr_mdlId = static_cast<int>(k);
         }
       }
     }
     for ( k = 0 ; k != branchElements_size() ; ++k ){
       cd = elementByIndex( PWSMODELELEMENTTYPE_BR, k );
       if ( !cd->mapped ){
-        _hintBranch( k );
+        _hintBranch( static_cast<int>(k) );
         available_positions = _countAvailablePositions();
         if ( available_positions < min_available_positions ){
           min_available_positions = available_positions;
           curr_type = PWSMODELELEMENTTYPE_BR;
-          curr_extId = cd->extId;
-          curr_mdlId = k;
+          curr_extId = static_cast<int>(cd->extId);
+          curr_mdlId = static_cast<int>(k);
         }
       }
     }
@@ -523,7 +523,7 @@ int PwsMapperModel::autoMapping(){
         // Kapoion lako exei i fava!
         return 2;
       last_type = temp_vec_pair.at(0).first;
-      last_extId = temp_vec_pair.at(0).second;
+      last_extId = static_cast<int>(temp_vec_pair.at(0).second);
       last_choice = log_choice.top();
 
       // Remove the component
@@ -538,7 +538,7 @@ int PwsMapperModel::autoMapping(){
       // OR there are still available mapping positions for current component
       // So place the current component
 
-      int posId;
+      int posId = 0;
       if ( curr_type == last_type && curr_extId == last_extId ){
         // The component has previously been removed, so map it to its next
         // available position
@@ -564,9 +564,9 @@ int PwsMapperModel::autoMapping(){
   // remaining components
 
   // Map all generators on the same node as their buses
-  PwsMapperModelElement const* cdBus;
-  PwsMapperModelElement const* cdGen;
-  Generator const* pGen;
+  PwsMapperModelElement const* cdBus = nullptr;
+  PwsMapperModelElement const* cdGen = nullptr;
+  Generator const* pGen = nullptr;
   for ( k = 0 ; k != genElements_size() ; ++k ){
 
     // Retrieve generator component element
@@ -585,8 +585,8 @@ int PwsMapperModel::autoMapping(){
   }
 
   // Map all loads on the same node as their buses
-  PwsMapperModelElement const* cdLoad;
-  Load const* pLoad;
+  PwsMapperModelElement const* cdLoad = nullptr;
+  Load const* pLoad = nullptr;
   for ( k = 0 ; k != loadElements_size() ; ++k ){
 
     // Retrieve generator component element
@@ -618,7 +618,7 @@ int PwsMapperModel::resetMapping(){
     for ( size_t k = 0 ; k != 2*_tabs-1 ; ++k ){
       for ( size_t m = 0 ; m != 2*_rows-1 ; ++m ){
         for ( size_t n = 0 ; n != 2*_cols-1 ; ++n ){
-          ans |= unmapComponent( k, m, n );
+          ans |= unmapComponent( static_cast<int>(k), static_cast<int>(m), static_cast<int>(n) );
         }
       }
     }
@@ -670,6 +670,8 @@ void PwsMapperModel::hintComponent(int type, int mdlId){
 
   case PWSMODELELEMENTTYPE_LOAD:
     _hintLoad( mdlId );
+    break;
+  default:
     break;
   }
 }
@@ -726,6 +728,8 @@ int PwsMapperModel::mapComponent( int type, unsigned int extId,
     if (mdlId >= static_cast<int>(loadElements_size()) )
       // Invalid input argument!
       return 3;
+    break;
+  default:
     break;
   }
 
@@ -797,7 +801,7 @@ int PwsMapperModel::unmapComponent( int mapper_tab,
 
   // Unmap all components currently mapped at the specified position
   vector< pair<int,unsigned int> > comps;
-  PwsMapperModelElement* cd;
+  PwsMapperModelElement* cd = nullptr;
   comps = elementsMapped(mapper_tab,mapper_row,mapper_col);
   for ( size_t k = 0 ; k != comps.size() ; ++k ){
     cd = element(comps.at(k).first, comps.at(k).second);
@@ -814,7 +818,7 @@ int PwsMapperModel::addElement( int type, unsigned int extId,
                                 bool overwrite, int* mdlId ){
 
   std::auto_ptr<PwsMapperModelElement>
-      cd ( new PwsMapperModelElement(type, extId) );
+      cd ( new PwsMapperModelElement(type, static_cast<int>(extId)) );
 
   int tempMdlId = getElement_mdlId( cd->type, cd->extId );
 
@@ -856,22 +860,22 @@ int PwsMapperModel::addElement( int type, unsigned int extId,
 
     case PWSMODELELEMENTTYPE_BUS: // Buses
       _busElements.push_back( cd );
-      tempMdlId = _busElements.size()-1;
+      tempMdlId = static_cast<int>(_busElements.size()-1);
       break;
 
     case PWSMODELELEMENTTYPE_BR: // Branches
       _branchElements.push_back( cd );
-      tempMdlId = _branchElements.size()-1;
+      tempMdlId = static_cast<int>(_branchElements.size()-1);
       break;
 
     case PWSMODELELEMENTTYPE_GEN: // Generators
       _genElements.push_back( cd );
-      tempMdlId = _genElements.size()-1;
+      tempMdlId = static_cast<int>(_genElements.size()-1);
       break;
 
     case PWSMODELELEMENTTYPE_LOAD: // Loads
       _loadElements.push_back( cd );
-      tempMdlId = _loadElements.size()-1;
+      tempMdlId = static_cast<int>(_loadElements.size()-1);
       break;
 
     default: // Any other
@@ -903,7 +907,7 @@ int PwsMapperModel::addBusElement( Bus bus, bool overwrite, int* mdlId ){
 int PwsMapperModel::addBranchElement( Branch br, bool overwrite, int* mdlId ){
 
   // Add branch to model
-  int tempMdlId;
+  int tempMdlId = 0;
   int ans = addElement( PWSMODELELEMENTTYPE_BR, br.extId, overwrite, &tempMdlId );
   if ( ans ){
 //    cout << "Error adding branch component (" << br.extId << ")!" << endl;
@@ -918,7 +922,7 @@ int PwsMapperModel::addBranchElement( Branch br, bool overwrite, int* mdlId ){
 int PwsMapperModel::addGenElement( Generator gen, bool overwrite, int* mdlId ){
 
   // Add gen to model
-  int tempMdlId;
+  int tempMdlId = 0;
   int ans = addElement(PWSMODELELEMENTTYPE_GEN, gen.extId, overwrite, &tempMdlId);
   if ( ans ){
 //    cout << "Error adding gen component (" << gen.extId() << ")!" << endl;
@@ -933,7 +937,7 @@ int PwsMapperModel::addGenElement( Generator gen, bool overwrite, int* mdlId ){
 int PwsMapperModel::addLoadElement( Load load, bool overwrite, int* mdlId ){
 
   // Add load to model
-  int tempMdlId;
+  int tempMdlId = 0;
   int ans = addElement( PWSMODELELEMENTTYPE_LOAD, load.extId, overwrite, &tempMdlId );
   if ( ans ){
 //    cout << "Error adding load component (" << load.extId() << ")!" << endl;
@@ -956,7 +960,7 @@ PwsMapperModel::element( int type, unsigned int extId, int* mdlId ){
         if ( mdlId )
           // If output argument mdlId has been initialized (asked for) then
           // return the mmd component model (internal) index of the found comp
-          *mdlId = k;
+          *mdlId = static_cast<int>(k);
         return dynamic_cast<PwsMapperModelElement*>(&_busElements[k]);
       }
     }
@@ -968,7 +972,7 @@ PwsMapperModel::element( int type, unsigned int extId, int* mdlId ){
         if ( mdlId )
           // If output argument mdlId has been initialized (asked for) then
           // return the mmd component model (internal) index of the found comp
-          *mdlId = k;
+          *mdlId = static_cast<int>(k);
         return dynamic_cast<PwsMapperModelElement*>(&_branchElements[k]);
       }
     }
@@ -980,7 +984,7 @@ PwsMapperModel::element( int type, unsigned int extId, int* mdlId ){
         if ( mdlId )
           // If output argument mdlId has been initialized (asked for) then
           // return the mmd component model (internal) index of the found comp
-          *mdlId = k;
+          *mdlId = static_cast<int>(k);
         return dynamic_cast<PwsMapperModelElement*>(&_genElements[k]);
       }
     }
@@ -992,7 +996,7 @@ PwsMapperModel::element( int type, unsigned int extId, int* mdlId ){
         if ( mdlId )
           // If output argument mdlId has been initialized (asked for) then
           // return the mmd component model (internal) index of the found comp
-          *mdlId = k;
+          *mdlId = static_cast<int>(k);
         return dynamic_cast<PwsMapperModelElement*>(&_loadElements[k]);
       }
     }
@@ -1026,7 +1030,7 @@ PwsMapperModel::element( int type, unsigned int extId, int* mdlId ) const{
         if ( mdlId )
           // If output argument mdlId has been initialized (asked for) then
           // return the mmd component model (internal) index of the found comp
-          *mdlId = k;
+          *mdlId = static_cast<int>(k);
         return dynamic_cast<PwsMapperModelElement const*>(&_busElements[k]);
       }
     }
@@ -1038,7 +1042,7 @@ PwsMapperModel::element( int type, unsigned int extId, int* mdlId ) const{
         if ( mdlId )
           // If output argument mdlId has been initialized (asked for) then
           // return the mmd component model (internal) index of the found comp
-          *mdlId = k;
+          *mdlId = static_cast<int>(k);
         return dynamic_cast<PwsMapperModelElement const*>(&_branchElements[k]);
       }
     }
@@ -1050,7 +1054,7 @@ PwsMapperModel::element( int type, unsigned int extId, int* mdlId ) const{
         if ( mdlId )
           // If output argument mdlId has been initialized (asked for) then
           // return the mmd component model (internal) index of the found comp
-          *mdlId = k;
+          *mdlId = static_cast<int>(k);
         return dynamic_cast<PwsMapperModelElement const*>(&_genElements[k]);
       }
     }
@@ -1062,7 +1066,7 @@ PwsMapperModel::element( int type, unsigned int extId, int* mdlId ) const{
         if ( mdlId )
           // If output argument mdlId has been initialized (asked for) then
           // return the mmd component model (internal) index of the found comp
-          *mdlId = k;
+          *mdlId = static_cast<int>(k);
         return dynamic_cast<PwsMapperModelElement const*>(&_loadElements[k]);
       }
     }
@@ -1176,7 +1180,7 @@ PwsMapperModel::elementsMapped( int mapper_tab,
                                 int mapper_col ) const{
   vector< pair<int,unsigned int> > ans;
 
-  PwsMapperModelElement const* el;
+  PwsMapperModelElement const* el = nullptr;
   for( size_t k = 0 ; k != _busElements.size() ; ++k ){
     el = dynamic_cast<PwsMapperModelElement const*>(&_busElements[k]);
     if(    el->mapped
@@ -1224,7 +1228,7 @@ int PwsMapperModel::getElementMapping( int type,
                                        unsigned int extId,
                                        MappingPosition* pos,
                                        size_t* embr_pos ) const{
-  int tab, row, col;
+  int tab = 0, row = 0, col = 0;
   int ans = getElementMapping( type, extId, &tab, &row, &col, embr_pos );
   if ( ans ) return ans;
 
@@ -1402,7 +1406,7 @@ void PwsMapperModel::display_mask() const{
 void PwsMapperModel::_hintBus( int mdlId ){
 
   // Retrieve bus component element
-  PwsMapperModelElement const* cd;
+  PwsMapperModelElement const* cd = nullptr;
   cd = elementByIndex(PWSMODELELEMENTTYPE_BUS,mdlId);
 
   // Check if component is already mapped
@@ -1418,8 +1422,8 @@ void PwsMapperModel::_hintBus( int mdlId ){
   size_t busIntId = static_cast<size_t>(_pws->getBus_intId(cd->extId));
   set<size_t> busGensIntIds = _pws->getBusGenMap(busIntId);
   if ( busGensIntIds.size() > 0 ){
-    PwsMapperModelElement const* cdGen;
-    unsigned int genExtId;
+    PwsMapperModelElement const* cdGen = nullptr;
+    unsigned int genExtId = 0;
     vector<int> busPos = vector<int>(3, -1);
     bool busPosIsSet = false;
     for ( set<size_t>::iterator i = busGensIntIds.begin() ;
@@ -1457,8 +1461,8 @@ void PwsMapperModel::_hintBus( int mdlId ){
   // problem! and the bus cannot be hinted!
   set<size_t> busLoadsIntIds = _pws->getBusLoadMap(busIntId);
   if ( busLoadsIntIds.size() > 0 ){
-    PwsMapperModelElement const* cdLoad;
-    unsigned int loadExtId;
+    PwsMapperModelElement const* cdLoad = nullptr;
+    unsigned int loadExtId = 0;
     vector<int> busPos = vector<int>(3, -1);
     bool busPosIsSet = false;
     for ( set<size_t>::iterator i = busLoadsIntIds.begin() ;
@@ -1507,7 +1511,7 @@ void PwsMapperModel::_hintBus( int mdlId ){
   for ( size_t i = 0; i < _tabs; ++i ){
     for ( size_t j = 0; j < _rows; ++j ){
       for ( size_t k = 0; k < _cols; ++k ){
-        if ( elementsMapped(2*i,2*j,2*k).size() != 0 )
+        if ( elementsMapped(static_cast<int>(2*i),static_cast<int>(2*j),static_cast<int>(2*k)).size() != 0 )
           _mask[2*i][2*j][2*k] = MAPHINT_INACTIVE;
       }
     }
@@ -1516,8 +1520,8 @@ void PwsMapperModel::_hintBus( int mdlId ){
 
   // For every branch ending to that bus apply restrictions in case it is mapped
   set<size_t> busBrIntIds = _pws->getBusBrMap(busIntId);
-  PwsMapperModelElement const* cdBr;
-  unsigned int brExtId;
+  PwsMapperModelElement const* cdBr = nullptr;
+  unsigned int brExtId = 0;
   for ( set<size_t>::iterator i = busBrIntIds.begin() ;
         i != busBrIntIds.end() ; ++i ){
     // In the following normally branch should be present so getBr_extId returns
@@ -1532,9 +1536,11 @@ void PwsMapperModel::_hintBus( int mdlId ){
       bool onRow = (cdBr->row%2 == 0);
       bool onCol = (cdBr->col%2 == 0);
 
-      if ( onTab & onRow & onCol ){
-        // Invalid position for a branch! It would be allowed only to node
-        // elements (buses, generators and loads)
+      if ( (onTab & onRow & onCol) || (!onTab & !onRow & !onCol) ){
+        // Invalid position for a branch! All-even positions are allowed only
+        // to node elements (buses, generators and loads), and all-odd
+        // (intertab) branches are not possible on the current version of the
+        // emulator hardware (Nov 2011)
         cout << "Branch with extId " << cd->extId
              << "mapped at invalid position: "
              << cd->tab << "," << cd->row << "," << cd->col << endl;
@@ -1576,14 +1582,6 @@ void PwsMapperModel::_hintBus( int mdlId ){
         _mask[cdBr->tab-1][cdBr->row-1][cdBr->col] = MAPHINT_ACTIVEVALID;
         _mask[cdBr->tab+1][cdBr->row+1][cdBr->col] = MAPHINT_ACTIVEVALID;
 
-      } else if ( !onTab & !onRow & !onCol ){
-        // Intertab branch
-        // Warning! No such intertab branch is possible on the current version
-        // of the emulator hardware! Nov 2011
-        cout << "Branch with extId " << cd->extId
-             << "mapped at invalid position: "
-             << cd->tab << "," << cd->row << "," << cd->col << endl;
-        return;
       }
 
       _andMask();
@@ -1592,7 +1590,7 @@ void PwsMapperModel::_hintBus( int mdlId ){
 
   // For every branch not ending to the bus apply restrictions in case it is
   // mapped
-  int brIntId;
+  int brIntId = 0;
   for ( size_t k = 0 ; k != branchElements_size() ; ++k ) {
     cdBr = elementByIndex(PWSMODELELEMENTTYPE_BR,k);
     brIntId = _pws->getBr_intId( cdBr->extId );
@@ -1606,9 +1604,11 @@ void PwsMapperModel::_hintBus( int mdlId ){
       bool onRow = (cdBr->row%2 == 0);
       bool onCol = (cdBr->col%2 == 0);
 
-      if ( onTab & onRow & onCol ){
-        // Invalid position for a branch! It would be allowed only to node
-        // elements (buses, generators and loads)
+      if ( (onTab & onRow & onCol) || (!onTab & !onRow & !onCol) ){
+        // Invalid position for a branch! All-even positions are allowed only
+        // to node elements (buses, generators and loads), and all-odd
+        // (intertab) branches are not possible on the current version of the
+        // emulator hardware (Nov 2011)
         cout << "Branch with extId " << cd->extId
              << "mapped at invalid position: "
              << cd->tab << "," << cd->row << "," << cd->col << endl;
@@ -1650,14 +1650,6 @@ void PwsMapperModel::_hintBus( int mdlId ){
         _mask[cdBr->tab-1][cdBr->row-1][cdBr->col] = MAPHINT_INACTIVE;
         _mask[cdBr->tab+1][cdBr->row+1][cdBr->col] = MAPHINT_INACTIVE;
 
-      } else if ( !onTab & !onRow & !onCol ){
-        // Intertab branch
-        // Warning! No such intertab branch is possible on the current version
-        // of the emulator hardware! Nov 2011
-        cout << "Branch with extId " << cd->extId
-             << "mapped at invalid position: "
-             << cd->tab << "," << cd->row << "," << cd->col << endl;
-        return;
       }
 
       _andMask();
@@ -1673,7 +1665,7 @@ void PwsMapperModel::_hintBus( int mdlId ){
       for ( size_t m = 0 ; m != _rows ; ++m ) {
         for ( size_t n = 0 ; n != _cols ; ++n ) {
           vector<pair<int,unsigned int> > comps;
-          comps = elementsMapped( k, m, n );
+          comps = elementsMapped( static_cast<int>(k), static_cast<int>(m), static_cast<int>(n) );
           for ( size_t p = 0 ; p != comps.size() ; ++p ) {
             if  ( comps.at(p).first == PWSMODELELEMENTTYPE_GEN )
               ++slice_gens;
@@ -1699,9 +1691,9 @@ void PwsMapperModel::_hintBus( int mdlId ){
 void PwsMapperModel::_hintBranch( int mdlId ){
 
   // Retrieve branch component element
-  PwsMapperModelElement const* cd;
+  PwsMapperModelElement const* cd = nullptr;
   cd = elementByIndex(PWSMODELELEMENTTYPE_BR,mdlId);
-  Branch const* pBr;
+  Branch const* pBr = nullptr;
   if ( _pws->getBranch( cd->extId, pBr ) ){
     cout << "Branch with mdlId: " << mdlId << " and extId: " << cd->extId
          << " cannot be properly retrieved! " << endl;
@@ -1709,9 +1701,9 @@ void PwsMapperModel::_hintBranch( int mdlId ){
   }
 
   // Retrieve from bus and to bus component elements
-  PwsMapperModelElement const* cdBusF;
+  PwsMapperModelElement const* cdBusF = nullptr;
   cdBusF = element(PWSMODELELEMENTTYPE_BUS, pBr->fromBusExtId );
-  PwsMapperModelElement const* cdBusT;
+  PwsMapperModelElement const* cdBusT = nullptr;
   cdBusT = element(PWSMODELELEMENTTYPE_BUS, pBr->toBusExtId );
 
   // Check whether component is already mapped
@@ -1726,7 +1718,7 @@ void PwsMapperModel::_hintBranch( int mdlId ){
       for ( size_t k = 0 ; k != 2*_cols-1 ; ++k ){
         if ( i%2 || j%2 || k%2 ){
           // 'odd' mapping positions are available to branches
-          if ( elementsMapped(i,j,k).size() == 0 )
+          if ( elementsMapped(static_cast<int>(i),static_cast<int>(j),static_cast<int>(k)).size() == 0 )
             _hints[i][j][k] = MAPHINT_ACTIVEVALID;
           else
             // unless they are already occupied (by another branch)
@@ -1866,7 +1858,7 @@ void PwsMapperModel::_hintBranch( int mdlId ){
 
   // For all buses that are mapped, invalidate incident positions unless the bus
   // is an end of the branch in question
-  PwsMapperModelElement const* cdBus;
+  PwsMapperModelElement const* cdBus = nullptr;
   for ( size_t k = 0 ; k != busElements_size() ; ++k ){
     cdBus = elementByIndex(PWSMODELELEMENTTYPE_BUS,k);
     if (    cdBus->mapped
@@ -1936,9 +1928,9 @@ void PwsMapperModel::_hintBranch( int mdlId ){
 void PwsMapperModel::_hintGenerator( int mdlId ){
 
   // Retrieve generator component element
-  PwsMapperModelElement const* cd;
+  PwsMapperModelElement const* cd = nullptr;
   cd = elementByIndex(PWSMODELELEMENTTYPE_GEN,mdlId);
-  Generator const* pGen;
+  Generator const* pGen = nullptr;
   if ( _pws->getGenerator( cd->extId, pGen ) ){
     cout << "Generator with mdlId: " << mdlId << " and extId: " << cd->extId
          << " cannot be properly retrieved! " << endl;
@@ -1946,7 +1938,7 @@ void PwsMapperModel::_hintGenerator( int mdlId ){
   }
 
   // Retrieve generator bus component element
-  PwsMapperModelElement const* cdBus;
+  PwsMapperModelElement const* cdBus = nullptr;
   cdBus = element(PWSMODELELEMENTTYPE_BUS, pGen->busExtId);
 
   // Check if component is already mapped
@@ -1963,7 +1955,7 @@ void PwsMapperModel::_hintGenerator( int mdlId ){
   for ( size_t i = 0 ; i != _tabs ; ++i ){
     for ( size_t j = 0 ; j != _rows ; ++j ){
       for ( size_t k = 0 ; k != _cols ; ++k ){
-        if( elementsMapped(2*i,2*j,2*k).size()!=0 )
+        if( elementsMapped(static_cast<int>(2*i),static_cast<int>(2*j),static_cast<int>(2*k)).size()!=0 )
           _hints[2*i][2*j][2*k] = MAPHINT_INACTIVE;
         else
           _hints[2*i][2*j][2*k] = MAPHINT_ACTIVEVALID;
@@ -1977,9 +1969,9 @@ void PwsMapperModel::_hintGenerator( int mdlId ){
 void PwsMapperModel::_hintLoad( int mdlId ){
 
   // Retrieve load component element
-  PwsMapperModelElement const* cd;
+  PwsMapperModelElement const* cd = nullptr;
   cd = elementByIndex(PWSMODELELEMENTTYPE_LOAD,mdlId);
-  Load const* pLoad;
+  Load const* pLoad = nullptr;
   if ( _pws->getLoad( cd->extId, pLoad ) ){
     cout << "Load with mdlId: " << mdlId << " and extId: " << cd->extId
          << " cannot be properly retrieved! " << endl;
@@ -1987,7 +1979,7 @@ void PwsMapperModel::_hintLoad( int mdlId ){
   }
 
   // Retrieve generator bus component element
-  PwsMapperModelElement const* cdBus;
+  PwsMapperModelElement const* cdBus = nullptr;
   cdBus = element(PWSMODELELEMENTTYPE_BUS, pLoad->busExtId );
 
   // Check if component is already mapped
@@ -2005,7 +1997,7 @@ void PwsMapperModel::_hintLoad( int mdlId ){
     for(unsigned j=0; j<_rows; j++){
       for(unsigned k=0; k<_cols; k++){
         int& hint = _hints[size_t(2)*i][size_t(2)*j][size_t(2)*k];
-        if( elementsMapped(2*i,2*j,2*k).size()!=0 )
+        if( elementsMapped(static_cast<int>(2*i),static_cast<int>(2*j),static_cast<int>(2*k)).size()!=0 )
           hint = MAPHINT_INACTIVE;
         else
           hint = MAPHINT_ACTIVEVALID;
@@ -2080,9 +2072,9 @@ MappingPosition PwsMapperModel::_getAvailablePosition( int nth_pos ){
         if ( _hints[i][j][k] == MAPHINT_ACTIVEVALID ){
           --nth_pos;
           if ( nth_pos < 0 ){
-            ans.tab = i;
-            ans.row = j;
-            ans.col = k;
+            ans.tab = static_cast<int>(i);
+            ans.row = static_cast<int>(j);
+            ans.col = static_cast<int>(k);
             goto label_return;
           }
         }

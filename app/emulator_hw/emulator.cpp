@@ -20,6 +20,7 @@ using std::polar;
 //#include <map>
 using std::map;
 using std::pair;
+#include <cmath>
 #include <iostream>
 using std::cout;
 using std::endl;
@@ -165,7 +166,7 @@ int Emulator::preconditionEmulator(EmulatorOpType opType){
   PrecisionTimer timer; // counts in seconds
   timer.Start();
 
-  int ans;
+  int ans = 0;
   // --------------- Map & fit & encode pws ---------------
   switch (_state){
   case EMU_STATE_START:
@@ -334,7 +335,7 @@ int Emulator::nodeSetGPF(size_t id_tab, size_t id_ver, size_t id_hor, Bus bus){
     // Connect analog node as current source
     double Vmax = std::min(Vmaxreal,Vmaximag);
     double seriesR = Vmax/(_maxIpu*_ratioI);
-    ans = slc->ana.nodeCurrentSource(id_ver,id_hor, seriesR, -1);
+    slc->ana.nodeCurrentSource(id_ver,id_hor, seriesR, -1); // result ignored: check below is disabled
 //    if (ans) return 23;
   }
 
@@ -389,7 +390,7 @@ int Emulator::nodeSetDCPF(size_t id_tab, size_t id_ver, size_t id_hor, Bus bus){
     slc->dig.injectionTypes[id_ver][id_hor] = NODE_IINJECTION;
     slc->dig.IInjections[id_ver][id_hor] = bus.P; // Ideally i would like to have bus.P*_ratioI here
                                                   // but Guillaume is expecting value in [pu]
-    ans = slc->ana.nodeCurrentSource(id_ver,id_hor, seriesR, -1);
+    slc->ana.nodeCurrentSource(id_ver,id_hor, seriesR, -1); // result ignored: check below is disabled
 //    if (ans) return 23;
   }
 
@@ -404,11 +405,10 @@ int Emulator::nodeSetDCPF(size_t id_tab, size_t id_ver, size_t id_hor, Bus bus){
 }
 
 int Emulator::nodeSetTD(size_t id_tab, size_t id_ver, size_t id_hor, Generator const& gen){
-  int ans = 0;
   Slice* slc = &_emuhw->sliceSet[id_tab];
 
   // Disconnect everything from the node
-  ans |= slc->dig.remove(id_ver,id_hor);
+  slc->dig.remove(id_ver,id_hor);
   slc->ana.nodeDisconnect(id_ver,id_hor);
 
   double Vmaxreal = slc->ana.real_voltage_ref.out_max()- slc->ana.real_voltage_ref.out();
@@ -568,7 +568,7 @@ int Emulator::assignSliceToDevice( size_t sliceId, int devId ){
     _state = EMU_STATE_USBINIT;
 
   // De-assign the selected device from the slice it was assigned to
-  size_t oldSliceId;
+  size_t oldSliceId = 0;
   bool deviceAssigned = false; // whether the device was assigned to another slice
   for ( map<size_t,int>::iterator it = _sliceDeviceMap.begin() ;
         it != _sliceDeviceMap.end() ; ++it ){
@@ -630,7 +630,7 @@ int Emulator::autoAssignSlicesToDevices(){
   if (ans) return 1;
 
   // Clear current assignment
-  ans = clearSliceDeviceMap();
+  clearSliceDeviceMap();
 
   // Sets number of slices
   size_t deviceCount = _usb->devices.size();
@@ -647,29 +647,21 @@ int Emulator::autoAssignSlicesToDevices(){
       // First 4 slices
       if (k<MAX_SLICE_COUNT){
         // OLD names/product labels ("Emulator 1-4")
-        if ( !_usb->devices[m].deviceName.compare( SLICE_NAMES_OLD[k] ) ){
-          // name of device m matches the expected name (OLD) for slice k
-          assignSliceToDevice( k, m );
-          sliceAssigned = true;
-          break;
-        } else if ( !_usb->devices[m].product.compare( SLICE_PRODUCT_OLD[k] ) ){
-          // product label of device m matches the expected product label (OLD)
+        if (    !_usb->devices[m].deviceName.compare( SLICE_NAMES_OLD[k] )
+             || !_usb->devices[m].product.compare( SLICE_PRODUCT_OLD[k] ) ){
+          // name or product label of device m matches the expected one (OLD)
           // for slice k
-          assignSliceToDevice( k, m );
+          assignSliceToDevice( k, static_cast<int>(m) );
           sliceAssigned = true;
           break;
         }
 
         // NEW names/product labels ("Emulator 5-8")
-        if ( !_usb->devices[m].deviceName.compare( SLICE_NAMES_NEW[k] ) ){
-          // name of device m matches the expected name (NEW) for slice k
-          assignSliceToDevice( k, m );
-          sliceAssigned = true;
-          break;
-        } else if ( !_usb->devices[m].product.compare( SLICE_PRODUCT_NEW[k] ) ){
-          // product label of device m matches the expected product label (NEW)
+        if (    !_usb->devices[m].deviceName.compare( SLICE_NAMES_NEW[k] )
+             || !_usb->devices[m].product.compare( SLICE_PRODUCT_NEW[k] ) ){
+          // name or product label of device m matches the expected one (NEW)
           // for slice k
-          assignSliceToDevice( k, m );
+          assignSliceToDevice( k, static_cast<int>(m) );
           sliceAssigned = true;
           break;
         }
@@ -677,15 +669,11 @@ int Emulator::autoAssignSlicesToDevices(){
 
       // Following 4 slices (can only be matched against NEW names/product labels)
       else if ( MAX_SLICE_COUNT <= k && k < 2*MAX_SLICE_COUNT ){
-        if ( !_usb->devices[m].deviceName.compare( SLICE_NAMES_NEW[k-MAX_SLICE_COUNT] ) ){
-          // name of device m matches the expected name (NEW) for slice k
-          assignSliceToDevice( k, m );
-          sliceAssigned = true;
-          break;
-        } else if ( !_usb->devices[m].product.compare( SLICE_PRODUCT_NEW[k-MAX_SLICE_COUNT] ) ){
-          // product label of device m matches the expected product label (NEW)
+        if (    !_usb->devices[m].deviceName.compare( SLICE_NAMES_NEW[k-MAX_SLICE_COUNT] )
+             || !_usb->devices[m].product.compare( SLICE_PRODUCT_NEW[k-MAX_SLICE_COUNT] ) ){
+          // name or product label of device m matches the expected one (NEW)
           // for slice k
-          assignSliceToDevice( k, m );
+          assignSliceToDevice( k, static_cast<int>(m) );
           sliceAssigned = true;
           break;
         }
@@ -799,7 +787,7 @@ void Emulator::set_ratioV(double val){
 void Emulator::set_maxIpu(double val){ _maxIpu = val; }
 
 void Emulator::autoRatioZ(EmulatorOpType opType){
-  double maxFlownetZ;
+  double maxFlownetZ = NAN;
   switch (opType){
   case EMU_OPTYPE_GPF:
   case EMU_OPTYPE_TD:
@@ -920,6 +908,7 @@ int Emulator::autoFitting(EmulatorOpType opType, vector<string>* outputMsg){
     break;
   case EMU_OPTYPE_DCPF:
     ans = _fitBusesDCPF(outputMsg);
+    if (ans) return ans;
     break;
   case EMU_OPTYPE_TD:
     // ----- Fit generators -----
@@ -950,11 +939,9 @@ int Emulator::validateFitting(EmulatorOpType opType){
   // TODO REALLY IMPLEMENT validateFitting()
   switch (opType){
   case EMU_OPTYPE_GPF:
-    /* TODO: GPF */ break;
   case EMU_OPTYPE_DCPF:
-    /* TODO: DCPF */ break;
   case EMU_OPTYPE_TD:
-    /* TODO: TD */ break;
+    /* TODO: validate the fitting for each operation type */ break;
   }
 
   // If the function executed properly, the state of Emulator changes
@@ -1007,7 +994,7 @@ int Emulator::writeEncoding(bool verify, bool force){
   if (_state<EMU_STATE_PWSENCODED)
     return -1;
 
-  int ans;
+  int ans = 0;
   for( size_t k = 0 ; k != _emuhw->sliceSet.size(); ++k ){
     // Limit checking
     int devId = _sliceDeviceMap.at(k);
@@ -1135,10 +1122,10 @@ int Emulator::_endCalibrationMode(size_t devId){
 }
 
 int Emulator::_fitBranches(EmulatorOpType opType, vector<string>* outputMsg){
-  size_t fit_embrpos;
-  size_t fit_tab;     // tab where the component is to be fitted to
-  size_t fit_row;     // row where the component is to be fitted to
-  size_t fit_col;     // column where the component is to be fitted to
+  size_t fit_embrpos = 0;
+  size_t fit_tab = 0;     // tab where the component is to be fitted to
+  size_t fit_row = 0;     // row where the component is to be fitted to
+  size_t fit_col = 0;     // column where the component is to be fitted to
   for (size_t k=0; k!=_mmd->branchElements_size(); ++k){
     PwsMapperModelElement const* cdBr=_mmd->elementByIndex(PWSMODELELEMENTTYPE_BR,k);
     if (!cdBr->mapped )
@@ -1150,7 +1137,7 @@ int Emulator::_fitBranches(EmulatorOpType opType, vector<string>* outputMsg){
     bool onTab = (cdBr->tab%2 == 0);
     bool onRow = (cdBr->row%2 == 0);
     bool onCol = (cdBr->col%2 == 0);
-    size_t rows, cols;
+    size_t rows = 0, cols = 0;
     _emuhw->sliceSet[0].ana.size( rows, cols);
 
     if ( onTab & onRow & !onCol ){
@@ -1247,7 +1234,7 @@ int Emulator::_fitBranches(EmulatorOpType opType, vector<string>* outputMsg){
     }
 
     // Retrieve branch to be fitted
-    Branch const* pBr;
+    Branch const* pBr = nullptr;
     int ans = _pws->getBranch( cdBr->extId, pBr );
     if (ans) return 45;
 
@@ -1280,7 +1267,7 @@ int Emulator::_fitBusesGPF(vector<string>* outputMsg){
     size_t fit_col = static_cast<size_t>(cdBus->col) / 2;
 
     // Retrieve bus to be fitted
-    Bus const* pBus;
+    Bus const* pBus = nullptr;
     int ans = _pws->getBus(cdBus->extId,pBus);
     if (ans) return 61;
 
@@ -1369,7 +1356,7 @@ int Emulator::_fitGeneratorsTD(vector<string>* outputMsg){
     size_t fit_col = static_cast<size_t>(cdGen->col) / 2;
 
     // Retrieve generator to be fitted
-    Generator const* pGen;
+    Generator const* pGen = nullptr;
     int ans = _pws->getGenerator( cdGen->extId, pGen );
     if (ans) return 51;
 
@@ -1396,7 +1383,7 @@ int Emulator::_fitLoadsTD(vector<string>* outputMsg){
     size_t fit_col = static_cast<size_t>(cdLoad->col) / 2;
 
     // Retrieve load to be fitted
-    Load const* pLoad;
+    Load const* pLoad = nullptr;
     int ans = _pws->getLoad( cdLoad->extId, pLoad );
     if (ans)
       // Load with ext id cdLoad->extId cannot be retrieved!
@@ -1428,9 +1415,9 @@ int Emulator::_verifyEncoding(){
     // Verify data written
     int ans = _usb->read( devId,  1 , encoding[k].size(), temp );
     if (ans)
-      return k;
+      return static_cast<int>(k);
     if ( temp.size() != encoding[k].size() )
-      return (k+10);
+      return static_cast<int>(k+10);
     for ( size_t m = 0; m != temp.size(); ++m ){
 
       // Prevision for stop code 'hole' in encoding
@@ -1439,7 +1426,7 @@ int Emulator::_verifyEncoding(){
 
       // Verify written conf against theoretically calculated one
       if ( temp[m] != encoding[k][m] )
-        return (k+100);
+        return static_cast<int>(k+100);
     }
   }
 

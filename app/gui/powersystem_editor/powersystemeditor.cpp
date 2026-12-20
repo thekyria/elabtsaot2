@@ -157,7 +157,7 @@ int PowersystemEditor::init(){
 
   // Update other models associated with the powersyste
   if (_pwsModel0)
-    ans = _pwsModel0->init();
+    _pwsModel0->init();
 
   // Update the GUI
   updt();
@@ -227,11 +227,11 @@ void PowersystemEditor::removeSelectedElements(){
   QVector< pair<int,int> > selectedElements = _sch->selected();
 
   // --- Remove selected elements from the powersystem and the component model ---
-  int type;
-  unsigned int extId;
+  int type = 0;
+  unsigned int extId = 0;
   for(unsigned int k = 0 ; static_cast<int>(k)!=selectedElements.size() ; ++k){
-    type = selectedElements.at(k).first;
-    extId = selectedElements.at(k).second;
+    type = selectedElements.at(static_cast<int>(k)).first;
+    extId = selectedElements.at(static_cast<int>(k)).second;
     switch ( type ){
     case PWSMODELELEMENTTYPE_BUS:
       _pws->deleteBus( extId , true );
@@ -244,6 +244,8 @@ void PowersystemEditor::removeSelectedElements(){
       break;
     case PWSMODELELEMENTTYPE_LOAD:
       _pws->deleteLoad( extId );
+      break;
+    default:
       break;
     }
 
@@ -279,7 +281,7 @@ void PowersystemEditor::editElement(){
 
     int type = selectedElements.at(0).first;
     unsigned int extId = selectedElements.at(0).second;
-    int ans;
+    int ans = 0;
     switch ( type ){
     case PWSMODELELEMENTTYPE_BUS:{
       Bus* pBus = 0;
@@ -333,6 +335,8 @@ void PowersystemEditor::editElement(){
         return;
       break; }
 
+    default:
+      break;
     }
   }
 

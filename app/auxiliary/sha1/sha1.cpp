@@ -24,7 +24,7 @@ void SHA1::Reset() {
 }
 
 bool SHA1::Result(unsigned *message_digest_array) {
-    int i;                                  // Counter
+    int i = 0;                                  // Counter
 
     if (Corrupted) {
         return false;
@@ -130,10 +130,10 @@ void SHA1::ProcessMessageBlock() {
                                 0x8F1BBCDC,
                                 0xCA62C1D6
                             };
-    int         t;                          // Loop counter
-    unsigned    temp;                       // Temporary word value
+    int         t = 0;                          // Loop counter
+    unsigned    temp = 0;                       // Temporary word value
     unsigned    W[80];                      // Word sequence
-    unsigned    A, B, C, D, E;              // Word buffers
+    unsigned    A = 0, B = 0, C = 0, D = 0, E = 0;              // Word buffers
 
     /*
      *  Initialize the first 16 words in the array W

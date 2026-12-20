@@ -37,7 +37,9 @@ class CalibrationEditor : public QSplitter{
 
   // ------------------------- Functions -------------------------
   CalibrationEditor(Emulator* emu, Logger* log, QWidget* parent=0);
-  ~CalibrationEditor();
+  ~CalibrationEditor() override;
+  CalibrationEditor(CalibrationEditor const&) = delete;
+  CalibrationEditor& operator=(CalibrationEditor const&) = delete;
 
   int init();
   void updt();
@@ -96,8 +98,8 @@ class CalibrationEditor : public QSplitter{
   QVector<int> _dacCodeSecond;
   QVector<uint32_t> _confVector;
   QByteArray _options;
-  int _conversionResCodeReal;
-  int _conversionResCodeImag;
+  int _conversionResCodeReal{};
+  int _conversionResCodeImag{};
 
   // 24 first positions are the ADC/DAC values
   QVector<QVector<QString> > _calibrationNameData;
@@ -135,7 +137,7 @@ class CalibrationEditor : public QSplitter{
 };
 
 struct deviceCalibrationData{
-  int devId;
+  int devId{};
   QString deviceName;
   QVector<QVector<QString> > nameData;
   QVector<QVector<double> > offsetData;

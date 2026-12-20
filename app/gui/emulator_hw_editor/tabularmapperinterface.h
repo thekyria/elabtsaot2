@@ -30,17 +30,17 @@ class TabularMapperInterface : public QAbstractTableModel{
   TabularMapperInterface(int type, PwsMapperModel const* mmd,
                          QObject* parent = 0);
   //! Number of components in the set
-  int rowCount(QModelIndex const& index) const;
+  int rowCount(QModelIndex const& index) const override;
   //! Number of attributes in each component
-  int columnCount(QModelIndex const& index) const;
+  int columnCount(QModelIndex const& index) const override;
   //! Retrieve a single attribute of one component
-  QVariant data(QModelIndex const& index, int role) const;
+  QVariant data(QModelIndex const& index, int role) const override;
   //! Set a single attribute of one component
-  bool setData(QModelIndex const& index, QVariant const& value, int role);
+  bool setData(QModelIndex const& index, QVariant const& value, int role) override;
   //! The header titles of component's attributes
-  QVariant headerData(int section, Qt::Orientation orientation, int role) const;
+  QVariant headerData(int section, Qt::Orientation orientation, int role) const override;
   //! All matrices are editable
-  Qt::ItemFlags flags(QModelIndex const& index) const;
+  Qt::ItemFlags flags(QModelIndex const& index) const override;
   //virtual bool insertRow(int row, QModelIndex const& index);
   //virtual bool removeRow(int row);
   //! Inform model that data has changed

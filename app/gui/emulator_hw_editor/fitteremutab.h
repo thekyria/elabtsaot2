@@ -41,11 +41,11 @@ class FitterEmuTab : public QSplitter {
   Emulator* _emu;
 
   // Global emulator parameters pane
-  QGroupBox* globalParamsBox;
+  QGroupBox* globalParamsBox{};
 
-  QDoubleSpinBox* ratioZForm;
-  QDoubleSpinBox* ratioVForm;
-  QDoubleSpinBox* ratioIForm;
+  QDoubleSpinBox* ratioZForm{};
+  QDoubleSpinBox* ratioVForm{};
+  QDoubleSpinBox* ratioIForm{};
 
 };
 

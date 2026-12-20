@@ -37,8 +37,8 @@ using namespace elabtsaot;
 #include <QDir>
 
 
-#include <cstdlib>
 #include <cmath>
+#include <cstdlib>
 #include <iostream>
 using std::cout;
 using std::endl;
@@ -61,7 +61,7 @@ CalibrationEditor::CalibrationEditor(Emulator* emu, Logger* log, QWidget* parent
 
   QFont labfont( "Helvetica",10);
   labfont.setWeight(QFont::Bold);
-  int defaultpointsize;
+  int defaultpointsize = 0;
   defaultpointsize=labfont.pointSize();
 
   //Defining Layout, three main columns
@@ -246,10 +246,10 @@ CalibrationEditor::CalibrationEditor(Emulator* emu, Logger* log, QWidget* parent
   labfont.setPointSize(11);
   devIdLab->setFont(labfont);
   labfont.setPointSize(defaultpointsize);
-  QCheckBox *devid0;
-  QCheckBox *devid1;
-  QCheckBox *devid2;
-  QCheckBox *devid3;
+  QCheckBox *devid0 = nullptr;
+  QCheckBox *devid1 = nullptr;
+  QCheckBox *devid2 = nullptr;
+  QCheckBox *devid3 = nullptr;
   devid0 = new QCheckBox ("Device 0");
   devid1 = new QCheckBox ("Device 1");
   devid2 = new QCheckBox ("Device 2");
@@ -287,9 +287,9 @@ CalibrationEditor::CalibrationEditor(Emulator* emu, Logger* log, QWidget* parent
   col1->addWidget(ramptitle);
   col1->addWidget(autocheckopt);
 
-  QLabel *first_value_label;
-  QLabel *second_value_label;
-  QLabel *num_of_values;
+  QLabel *first_value_label = nullptr;
+  QLabel *second_value_label = nullptr;
+  QLabel *num_of_values = nullptr;
   first_value_label = new QLabel;
   first_value_label->setText("First tested: ");
   second_value_label = new QLabel;
@@ -464,18 +464,6 @@ CalibrationEditor::CalibrationEditor(Emulator* emu, Logger* log, QWidget* parent
   zoomer->setEnabled(true);
 
 
-  double offsetvalue;
-  double gainvalue;
-  double res1;
-  double res2;
-  double res3;
-  double res4;
-  offsetvalue=0;
-  gainvalue=0;
-  res1=0.00 ;
-  res2=0.00;
-  res3=0.00;
-  res4=0.00;
   offsetlabel = new QLabel;
   //  offsetlabel->setText(QString ("Offset: %0").arg(offsetvalue));
   //  offsetlabel->setFont(labfont);
@@ -574,14 +562,14 @@ int CalibrationEditor::init(){
     References_Imag->at(i)->setDisabled(true);
   }
   for (size_t i=0;i<_emu->getUSBDevicesCount();++i){
-    devices_set->at(i)->setChecked(true);
-    devices_set->at(i)->setText(QString::fromStdWString(_emu->getUSBDevices().at(i).product));
-    devices_set_labels->at(i)->setText(QString::fromStdWString(_emu->getUSBDevices().at(i).product));
-    References_Real->at(i)->setEnabled(true);
-    References_Imag->at(i)->setEnabled(true);
+    devices_set->at(static_cast<int>(i))->setChecked(true);
+    devices_set->at(static_cast<int>(i))->setText(QString::fromStdWString(_emu->getUSBDevices().at(i).product));
+    devices_set_labels->at(static_cast<int>(i))->setText(QString::fromStdWString(_emu->getUSBDevices().at(i).product));
+    References_Real->at(static_cast<int>(i))->setEnabled(true);
+    References_Imag->at(static_cast<int>(i))->setEnabled(true);
     //Initialize the storing of all active devices
     deviceCalibrationData* dd = new deviceCalibrationData;
-    dd->devId = i;
+    dd->devId = static_cast<int>(i);
     dd->deviceName = QString::fromStdWString(_emu->getUSBDevices().at(i).product);
     _master_store.append(dd);
   }
@@ -598,8 +586,8 @@ void CalibrationEditor::updt(){
   for (size_t i(0); i<_cal_emuhw->sliceSet.size(); ++i){
     int devId = _emu->sliceDeviceMap(i);
     if (devId<0) continue;
-    References_Real->at(devId)->setValue(_emu->emuhw()->sliceSet[i].ana.real_voltage_ref.tap());
-    References_Imag->at(devId)->setValue(_emu->emuhw()->sliceSet[i].ana.imag_voltage_ref.tap());
+    References_Real->at(devId)->setValue(static_cast<int>(_emu->emuhw()->sliceSet[i].ana.real_voltage_ref.tap()));
+    References_Imag->at(devId)->setValue(static_cast<int>(_emu->emuhw()->sliceSet[i].ana.imag_voltage_ref.tap()));
   }
 }
 
@@ -814,14 +802,14 @@ void CalibrationEditor::startCalibrationSlot(){
 
 
       //Saving device data
-      _master_store.at(i)->nameData=_calibrationNameData;
-      _master_store.at(i)->offsetData=_calibrationOffsetData;
-      _master_store.at(i)->gainData=_calibrationGainData;
-      _master_store.at(i)->id=_calibrationId;
-      _master_store.at(i)->rab=_calibrationRab;
-      _master_store.at(i)->rw=_calibrationRw;
-      _master_store.at(i)->rawResults=_rawResults;
-      _master_store.at(i)->lsqResults=_lsqResults;
+      _master_store.at(static_cast<int>(i))->nameData=_calibrationNameData;
+      _master_store.at(static_cast<int>(i))->offsetData=_calibrationOffsetData;
+      _master_store.at(static_cast<int>(i))->gainData=_calibrationGainData;
+      _master_store.at(static_cast<int>(i))->id=_calibrationId;
+      _master_store.at(static_cast<int>(i))->rab=_calibrationRab;
+      _master_store.at(static_cast<int>(i))->rw=_calibrationRw;
+      _master_store.at(static_cast<int>(i))->rawResults=_rawResults;
+      _master_store.at(static_cast<int>(i))->lsqResults=_lsqResults;
       _softReset();//erasing the temp vector of device
       _log->notifyProgress(100);
     }
@@ -899,7 +887,7 @@ void CalibrationEditor::displayCalibrationDataSlot(){
 
   QSpinBox *dev = new QSpinBox;
   dev->setMinimum(0);
-  dev->setMaximum(_emu->getUSBDevicesCount()-1);
+  dev->setMaximum(static_cast<int>(_emu->getUSBDevicesCount()-1));
   QLabel *devlabel = new QLabel;
   devlabel->setText("Device data to display");
   QHBoxLayout *devlayout = new QHBoxLayout;
@@ -1062,14 +1050,14 @@ void CalibrationEditor::checkCellSlot(){
   for (size_t devId=0;devId<_emu->getUSBDevicesCount();++devId){
     cout<<endl<<"Cell check of device "<<devId<<endl;
     //Reinitialize
-    QVector <QVector<QString> > calibrationnamedata = _master_store.at(devId)->nameData;
-    QVector <QVector<double> > calibrationoffsetdata = _master_store.at(devId)->offsetData;
-    QVector <QVector<double> > calibrationgaindata = _master_store.at(devId)->gainData;
-    QVector <QVector<int> > calibrationid = _master_store.at(devId)->id;
-    QVector <QVector<double> > calibrationrab = _master_store.at(devId)->rab;
-    QVector <QVector<double> > calibrationrw = _master_store.at(devId)->rw;
-    QVector <QVector <QVector<double> > > rawresults = _master_store.at(devId)->rawResults;
-    QVector <QVector <QVector<double> > > lsqresults = _master_store.at(devId)->lsqResults;
+    QVector <QVector<QString> > calibrationnamedata = _master_store.at(static_cast<int>(devId))->nameData;
+    QVector <QVector<double> > calibrationoffsetdata = _master_store.at(static_cast<int>(devId))->offsetData;
+    QVector <QVector<double> > calibrationgaindata = _master_store.at(static_cast<int>(devId))->gainData;
+    QVector <QVector<int> > calibrationid = _master_store.at(static_cast<int>(devId))->id;
+    QVector <QVector<double> > calibrationrab = _master_store.at(static_cast<int>(devId))->rab;
+    QVector <QVector<double> > calibrationrw = _master_store.at(static_cast<int>(devId))->rw;
+    QVector <QVector <QVector<double> > > rawresults = _master_store.at(static_cast<int>(devId))->rawResults;
+    QVector <QVector <QVector<double> > > lsqresults = _master_store.at(static_cast<int>(devId))->lsqResults;
 
     if (calibrationnamedata.size()==0){
       cout<<"None test was run"<<endl;
@@ -1228,9 +1216,9 @@ void CalibrationEditor::potTestSlot(){
   for (size_t devId=0;devId<_emu->getUSBDevicesCount();++devId){
     cout<<endl<<"Potentiometer test of dev "<<devId<<endl;
     //Reinitialize
-    QVector <QVector<QString> > calibrationnamedata = _master_store.at(devId)->nameData;
-    QVector <QVector<double> > calibrationrab = _master_store.at(devId)->rab;
-    QVector <QVector<double> > calibrationrw = _master_store.at(devId)->rw;
+    QVector <QVector<QString> > calibrationnamedata = _master_store.at(static_cast<int>(devId))->nameData;
+    QVector <QVector<double> > calibrationrab = _master_store.at(static_cast<int>(devId))->rab;
+    QVector <QVector<double> > calibrationrw = _master_store.at(static_cast<int>(devId))->rw;
     if (calibrationnamedata.size()==0){
       cout<<"None test was run"<<endl;
       return;
@@ -1257,16 +1245,16 @@ void CalibrationEditor::potTestErrorSlot(){
   for (size_t devId=0;devId<_emu->getUSBDevicesCount();++devId){
     cout<<endl<<"Potentiometer error of dev "<<devId<<endl;
     //Reinitialize
-    QVector <QVector<QString> > calibrationnamedata = _master_store.at(devId)->nameData;
-    QVector <QVector<double> > calibrationrab = _master_store.at(devId)->rab;
-    QVector <QVector<double> > calibrationrw = _master_store.at(devId)->rw;
+    QVector <QVector<QString> > calibrationnamedata = _master_store.at(static_cast<int>(devId))->nameData;
+    QVector <QVector<double> > calibrationrab = _master_store.at(static_cast<int>(devId))->rab;
+    QVector <QVector<double> > calibrationrw = _master_store.at(static_cast<int>(devId))->rw;
     if (calibrationnamedata.size()==0){
       cout<<"None test was run"<<endl;
       return;
     }
     //Calculate the relative error
     //Relative error at rw
-    double tempres;
+    double tempres = NAN;
     double sumtempres=0;
     for (int k=0;k!=calibrationrw[0].size();++k){
       //Real
@@ -1447,8 +1435,8 @@ int CalibrationEditor::_adcCalibration(int devId){
     _resultsHandling(tempnodedata,i,&decodedresultsreal,&decodedresultsimag,15);
   }
 
-  double meanreal;
-  double meanimag;
+  double meanreal = NAN;
+  double meanimag = NAN;
   for (int i=0;i<24;++i){
     //Store the raw results before calculating gain/offset
     _rawResults[0].append(decodedresultsreal[i]);
@@ -1470,7 +1458,7 @@ int CalibrationEditor::_adcCalibration(int devId){
     _calibrationNameData[0].push_back(QString("ADC offset real of node %0").arg(i+1));
     _calibrationId[0].push_back(11);
 
-    double offsetvalue;
+    double offsetvalue = NAN;
     offsetvalue=2.5-meanreal;
 
 
@@ -1591,10 +1579,10 @@ int CalibrationEditor::_dacCalibration(int devId){
   //Expected data vector construction
   QVector<double> normdata;
   QVector<double> normxdata;
-  double tempvoltage;
+  double tempvoltage = NAN;
   //Parameters
-  double startvoltage;
-  double voltagestep;
+  double startvoltage = NAN;
+  double voltagestep = NAN;
   startvoltage=(double)858/4096*5;
   voltagestep=(double)170/4096*5;
   for (int i=0;i<15;++i)
@@ -1606,8 +1594,8 @@ int CalibrationEditor::_dacCalibration(int devId){
 
   //For each of 24 groups calculate the least squares of the 15 values
   //and the offset/gain compare to Expected data
-  double alpha;
-  double beta;
+  double alpha = NAN;
+  double beta = NAN;
   //X axis values, for vramp is 1 ..to.. 15 int
   QVector<double> xdata;
   for (int i=0;i<15;++i)
@@ -1636,8 +1624,8 @@ int CalibrationEditor::_dacCalibration(int devId){
     //so we can calculate the gain an offset
     _calibrationNameData[0].push_back(QString("DAC/ADC real of node %0").arg(i+1));
     _calibrationId[0].push_back(10);
-    double offsetvalue;
-    double gainvalue;
+    double offsetvalue = NAN;
+    double gainvalue = NAN;
     offsetvalue=normdata[7]-lsqdata[7];
     gainvalue=(normdata[7]-normdata[8]) / (lsqdata[7]-lsqdata[8]);
     _calibrationOffsetData[0].push_back(offsetvalue);
@@ -1699,8 +1687,8 @@ int CalibrationEditor::_conversionResistorCalibration(int devId){
   _confVector.insert(_confVector.size(),1,static_cast<uint32_t>(3221225472u+interval->value()));
   ///Below the POT values
   //Resistor values
-  int tempresP3;
-  int tempresP1;
+  int tempresP3 = 0;
+  int tempresP1 = 0;
   for (int i=0;i<24;++i){
     _confVector.insert(_confVector.size(),3,static_cast<uint32_t>(100<<24|100<<16|100<<8|100));
     if (_options[3]=='6')
@@ -1846,8 +1834,8 @@ int CalibrationEditor::_conversionResistorCalibration(int devId){
   }
   QVector<uint32_t> tempnodedata;
   QVector<uint32_t> tempnodesdata(data.begin(), data.end());
-  double alpha;
-  double beta;
+  double alpha = NAN;
+  double beta = NAN;
   //Initialize the decoding vectors
   QVector<QVector<double> > decodedresultsreal;
   QVector<QVector<double> > decodedresultsimag;
@@ -1891,13 +1879,13 @@ int CalibrationEditor::_conversionResistorCalibration(int devId){
 
     //Save in decodedresults the measured resistance
     //Take the mean value
-    double firstmeanreal;
-    double secondmeanreal;
-    double firstmeanimag;
-    double secondmeanimag;
+    double firstmeanreal = NAN;
+    double secondmeanreal = NAN;
+    double firstmeanimag = NAN;
+    double secondmeanimag = NAN;
 
 
-    double Itemp;
+    double Itemp = NAN;
 
     //For each of 24 groups calculate the least squares of the 20 values
     for (int i=0;i<24;++i){
@@ -2008,8 +1996,8 @@ int CalibrationEditor::_conversionResistorCalibration(int devId){
       }
     }
     _calibrationId[0].push_back(9);
-    double offsetvalue;
-    double gainvalue;
+    double offsetvalue = NAN;
+    double gainvalue = NAN;
     offsetvalue=idealresistorramp[0]-lsqdata[_resCode[0]];
     gainvalue=(idealresistorramp[1]-idealresistorramp[0])/(xidealresistorramp[1]-xidealresistorramp[0]) - (lsqdata[_resCode[1]]-lsqdata[_resCode[0]])/(lsqxdata[_resCode[1]]-lsqxdata[_resCode[0]]);
     _calibrationOffsetData[0].push_back(offsetvalue);
@@ -2033,12 +2021,9 @@ int CalibrationEditor::_conversionResistorCalibration(int devId){
       lsqdata.push_back(alpha*k+beta);
     //At this point we have both the ideal and the least squares line,
     //so we can calculate the gain an offset
-    if (_options[3]=='6')
+    if (_options[3]=='6' || _options[3]=='0')
       _calibrationNameData[1].push_back(QString("Conversion resistor imag of node %0").arg(i+1));
-    else
-      if (_options[3]=='0')
-        _calibrationNameData[1].push_back(QString("Conversion resistor imag of node %0").arg(i+1));
-      else if(_options[3]=='1'){
+    else if(_options[3]=='1'){
         _calibrationNameData[1].push_back(QString("Debug Conversion resistor imag of node %0").arg(i+1));
       }
     _calibrationId[1].push_back(9);
@@ -2083,7 +2068,7 @@ int CalibrationEditor::_gridResistorCalibration(int devId, int testid ){
   if ( _emu->usbWrite( devId, START_RESET_LOCATION,tempvector) ) return 1; // board not responding
 
   //Need to set the test 7 test 8 of the ext resistor manually because there the data is inputted as one 32bit word
-  int defaultresistor;
+  int defaultresistor = 0;
   defaultresistor=_resCode[4];
   //Making the vectors with the tap for the grid resistor test
   vector<int> convertionrestapreal(24);
@@ -2097,8 +2082,8 @@ int CalibrationEditor::_gridResistorCalibration(int devId, int testid ){
   }
   else{
     for (size_t i=0;i<24;++i){
-      convertionrestapreal[i]=Potentiometer::tap_from_r(Potentiometer::r_from_tap(_resCode[2]),_calibrationRab[0][i],_calibrationRw[0][i]);//rescode[2] because we want the 8kohm
-      convertionrestapimag[i]=Potentiometer::tap_from_r(Potentiometer::r_from_tap(_resCode[2]),_calibrationRab[1][i],_calibrationRw[1][i]);
+      convertionrestapreal[i]=Potentiometer::tap_from_r(Potentiometer::r_from_tap(_resCode[2]),_calibrationRab[0][static_cast<int>(i)],_calibrationRw[0][static_cast<int>(i)]);//rescode[2] because we want the 8kohm
+      convertionrestapimag[i]=Potentiometer::tap_from_r(Potentiometer::r_from_tap(_resCode[2]),_calibrationRab[1][static_cast<int>(i)],_calibrationRw[1][static_cast<int>(i)]);
     }
   }
 
@@ -2124,10 +2109,10 @@ int CalibrationEditor::_gridResistorCalibration(int devId, int testid ){
   _confVector.insert(_confVector.size(),1,static_cast<uint32_t>(3221225472u+interval->value()));
   ///Below the POT values
   //Resistor values
-  uint32_t tempuint0;
-  uint32_t tempuint1;
-  uint32_t tempuint2;
-  uint32_t tempuint3;
+  uint32_t tempuint0 = 0;
+  uint32_t tempuint1 = 0;
+  uint32_t tempuint2 = 0;
+  uint32_t tempuint3 = 0;
   //The vector dependent in the type of resistor start from here...
   if (testid==0){//Internal resistor test
     for (int i=0;i<24;++i){
@@ -2614,8 +2599,8 @@ int CalibrationEditor::_gridResistorCalibration(int devId, int testid ){
   }
   QVector<uint32_t> tempnodedata;
   QVector<uint32_t> tempnodesdata(data.begin(), data.end());
-  double alpha;
-  double beta;
+  double alpha = NAN;
+  double beta = NAN;
   //Initialize the decoding vectors
   QVector<QVector<double> > decodedresultsreal;
   QVector<QVector<double> > decodedresultsimag;
@@ -2663,7 +2648,7 @@ int CalibrationEditor::_gridResistorCalibration(int devId, int testid ){
     double secondmeanreal=0;
     double firstmeanimag=0;
     double secondmeanimag=0;
-    double Itemp;
+    double Itemp = NAN;
     unsigned int rescodet=0;
 
     //For each of 24 groups calculate the least squares of the 15 values
@@ -2673,15 +2658,13 @@ int CalibrationEditor::_gridResistorCalibration(int devId, int testid ){
       firstmeanimag=0;
       secondmeanimag=0;
       //First value
-      double voltage;
       for (int k=0;k<10;++k){
         //real
 
         rescodet=convertionrestapreal[i];
 
-        voltage=decodedresultsreal[i][k];
         if(_options[3]=='6') // If we are running with the default options
-          Itemp=(firstvoltage[j]-2.5)/((_lsqResults[0][i+24][rescodet]));//The first 24 is the adc
+          Itemp=(firstvoltage[j]-2.5)/((_lsqResults[0][i+24][static_cast<int>(rescodet)]));//The first 24 is the adc
         else //a conversion resistor test was rerun, and we use its onwn raw measured results instead the ones of leastsquares
           Itemp=(firstvoltage[j]-2.5)/((_rawResults[0][i+72][2]));
         decodedresultsreal[i][k]=(decodedresultsreal[i][k]-2.5)/Itemp;
@@ -2690,7 +2673,7 @@ int CalibrationEditor::_gridResistorCalibration(int devId, int testid ){
         //imag
         rescodet=convertionrestapimag[i];
         if(_options[3]=='6')
-          Itemp=(firstvoltage[j]-2.5)/((_lsqResults[1][i+24][rescodet]));
+          Itemp=(firstvoltage[j]-2.5)/((_lsqResults[1][i+24][static_cast<int>(rescodet)]));
         else
           Itemp=(firstvoltage[j]-2.5)/((_rawResults[1][i+72][2]));
         decodedresultsimag[i][k]=(decodedresultsimag[i][k]-2.5)/Itemp;
@@ -2702,10 +2685,9 @@ int CalibrationEditor::_gridResistorCalibration(int devId, int testid ){
       //Second value
       for (int k=10;k<20;++k){
         //real
-        voltage=decodedresultsreal[i][k];
         rescodet=convertionrestapreal[i];
         if(_options[3]=='6')
-          Itemp=(secondvoltage[j]-2.5)/((_lsqResults[0][i+24][rescodet]));
+          Itemp=(secondvoltage[j]-2.5)/((_lsqResults[0][i+24][static_cast<int>(rescodet)]));
         else
           Itemp=(secondvoltage[j]-2.5)/((_rawResults[0][i+72][2]));
         decodedresultsreal[i][k]=(decodedresultsreal[i][k]-2.5)/Itemp;
@@ -2714,7 +2696,7 @@ int CalibrationEditor::_gridResistorCalibration(int devId, int testid ){
         //imag
         rescodet=convertionrestapimag[i];
         if(_options[3]=='6')
-          Itemp=(secondvoltage[j]-2.5)/((_lsqResults[1][i+24][rescodet]));
+          Itemp=(secondvoltage[j]-2.5)/((_lsqResults[1][i+24][static_cast<int>(rescodet)]));
         else
           Itemp=(secondvoltage[j]-2.5)/((_rawResults[1][i+72][2]));
         decodedresultsimag[i][k]=(decodedresultsimag[i][k]-2.5)/Itemp;
@@ -2808,8 +2790,8 @@ int CalibrationEditor::_gridResistorCalibration(int devId, int testid ){
     else if (testid==8)
       _calibrationNameData[0].push_back(QString("P1P3EXT resistor real of node %0").arg(i+1));
     _calibrationId[0].push_back(testid);
-    double offsetvalue;
-    double gainvalue;
+    double offsetvalue = NAN;
+    double gainvalue = NAN;
     offsetvalue=idealresistorramp[0]-lsqdata[_resCode[3]];
     gainvalue=(idealresistorramp[1]-idealresistorramp[0])/(xidealresistorramp[1]-xidealresistorramp[0]) - (lsqdata[_resCode[4]]-lsqdata[_resCode[3]])/(lsqxdata[_resCode[4]]-lsqxdata[_resCode[3]]);
     _calibrationOffsetData[0].push_back(offsetvalue);
@@ -2896,7 +2878,7 @@ void CalibrationEditor::_displayCurve(){
   predoptions.addWidget(&op2);
   QSpinBox *dev = new QSpinBox;
   dev->setMinimum(0);
-  dev->setMaximum(_emu->getUSBDevicesCount()-1);
+  dev->setMaximum(static_cast<int>(_emu->getUSBDevicesCount()-1));
   QLabel *devlabel = new QLabel;
   devlabel->setText("Device data to display");
   QHBoxLayout *devlayout = new QHBoxLayout;
@@ -2933,8 +2915,8 @@ void CalibrationEditor::_displayCurve(){
     QHBoxLayout curvlayout;
     QHBoxLayout layoutButtons;
     dialog.setLayout(&layoutMain);
-    int selection;
-    int realorimag;
+    int selection = 0;
+    int realorimag = 0;
     QComboBox curvs;
     if (op1.isChecked()){
       realorimag=0;
@@ -2978,7 +2960,7 @@ void CalibrationEditor::_displayCurve(){
       plot->setAxisAutoScale(QwtPlot::yLeft,true);
       plot->repaint();
       plot->replot();
-      int id;
+      int id = 0;
       id=calibrationid.at(realorimag).at(selection);
       if (id==11){//ADC offset
         for (int i=0;i<15;++i){
@@ -2987,10 +2969,10 @@ void CalibrationEditor::_displayCurve(){
         temprawresults=rawresults[realorimag][selection];
       }
       else if(id==10){//DAC data
-        double tempvoltage;
+        double tempvoltage = NAN;
         //Parameters
-        double startvoltage;
-        double voltagestep;
+        double startvoltage = NAN;
+        double voltagestep = NAN;
         startvoltage=(double)858/4096*5;
         voltagestep=(double)170/4096*5;
         for (int i=0;i<15;++i){
@@ -3074,7 +3056,7 @@ void CalibrationEditor::_displayCurve(){
       plot->setTitle(calibrationnamedata[realorimag][selection]);
 
       //The expected curve
-      CurveArrayData *res1;
+      CurveArrayData *res1 = nullptr;
       QwtPlotCurve *curve = new QwtPlotCurve;
       if(id!=11){
         res1 = new CurveArrayData(normxdata,normdata);
@@ -3100,12 +3082,7 @@ void CalibrationEditor::_displayCurve(){
       curve3->setPen(QPen(Qt::darkMagenta,1.5));
       curve3->attach(plot);
       plot->replot();
-      if (id==11){
-        offsetlabel->setText(QString ("Offset: %0").arg(calibrationoffsetdata[realorimag][selection]));
-        gainlabel->setText(QString ("Gain: %0").arg(calibrationgaindata[realorimag][selection]));
-        resistorlabel->clear();
-      }
-      else if (id==10){
+      if (id==11 || id==10){
         offsetlabel->setText(QString ("Offset: %0").arg(calibrationoffsetdata[realorimag][selection]));
         gainlabel->setText(QString ("Gain: %0").arg(calibrationgaindata[realorimag][selection]));
         resistorlabel->clear();
@@ -3155,8 +3132,8 @@ int CalibrationEditor::_parseRawResults( size_t sliceindex ){
   // We have one slice for now
   Slice *sl = &_cal_emuhw->sliceSet[sliceindex];
   int i=0;
-  Atom *at;
-  size_t ver, hor;
+  Atom *at = nullptr;
+  size_t ver = 0, hor = 0;
   sl->ana.size(ver,hor);
   bool updateTap(false);
   for (size_t v = 0 ; v != ver ; ++v){
@@ -3415,11 +3392,11 @@ void CalibrationEditor::_leastSquares(QVector<double> const& data,
                                       double *beta){
   //Calculate the least square
   int n = data.size();
-  double bot;
-  int i;
-  double top;
-  double xbar;
-  double ybar;
+  double bot = NAN;
+  int i = 0;
+  double top = NAN;
+  double xbar = NAN;
+  double ybar = NAN;
   xbar = 0.0;
   ybar = 0.0;
   for ( i = 0; i < n; i++ ){
@@ -3453,9 +3430,9 @@ void CalibrationEditor::_resultsHandling(QVector<uint32_t> const& nodedata,
   //Vector a contains signed 0x0000Q2.14 format numbers
   unsigned int bit16 = (1<<15);
   unsigned int signExpansionL = ~( (1<<16) - 1 );
-  int32_t LSB;
-  int32_t MSB;
-  double temp_double;
+  int32_t LSB = 0;
+  int32_t MSB = 0;
+  double temp_double = NAN;
   //It takes the node 1 real and imag binary values and
   //creates 2 vectors with the double values for each
   //decodedresults[n] is the results size2vector of n node with real and imag
@@ -3464,7 +3441,7 @@ void CalibrationEditor::_resultsHandling(QVector<uint32_t> const& nodedata,
     MSB = static_cast<int32_t>( nodedata[k] & 0xFFFF0000 );
 
     if ( LSB & bit16 ) // get sign
-      LSB |= signExpansionL;
+      LSB |= static_cast<int32_t>(signExpansionL);
     temp_double = static_cast<double>(LSB) / (1<<14);
     (*decodedresultsreal)[node].append(temp_double+2.5);//real
     temp_double = static_cast<double>(MSB) / (1<<30);
@@ -3485,11 +3462,11 @@ void CalibrationEditor::_offsetGainHandling( QVector<uint32_t>*encodedinput,
   //typeoftest is an offset(multiple of 24) in the vector of
   //data results that point to the correct test,DAC,Internalresistor etc
   encodedinput->clear();
-  double tempreal;
-  double tempimag;
-  uint32_t uintreal;
-  uint32_t uintimag;
-  uint32_t combined;
+  double tempreal = NAN;
+  double tempimag = NAN;
+  uint32_t uintreal = 0;
+  uint32_t uintimag = 0;
+  uint32_t combined = 0;
   //Convert the doubles to unint32 words
   for (int i=0;i<24;++i){
     if (gainoroffset==0){//0 for acquiring ADC offsets, the offset accepts the exact 12bit value of the Vramp, ONLY ADC OFFSET
@@ -3508,8 +3485,8 @@ void CalibrationEditor::_offsetGainHandling( QVector<uint32_t>*encodedinput,
         encodedinput->push_back(combined);
     }
     else if (gainoroffset==1){//1 for gain correction of DAC, around 1 because we give correction
-      double gaincorrectionreal;
-      double gaincorrectionimag;
+      double gaincorrectionreal = NAN;
+      double gaincorrectionimag = NAN;
       gaincorrectionreal = _calibrationGainData.at(0).at(i+24);
       gaincorrectionreal = gaincorrectionreal*(1<<10); //1. Multiply the floating point number by 2n,
       uintreal = static_cast<uint32_t>(gaincorrectionreal); //2. Round to the nearest integer
@@ -3523,8 +3500,8 @@ void CalibrationEditor::_offsetGainHandling( QVector<uint32_t>*encodedinput,
       encodedinput->push_back(combined);
     }
     else if (gainoroffset==2){//2 for offset correction of DAC, around 0 because we give correction
-      double offsetcorrectionreal;
-      double offsetcorrectionimag;
+      double offsetcorrectionreal = NAN;
+      double offsetcorrectionimag = NAN;
       offsetcorrectionreal = _calibrationOffsetData.at(0).at(i+24);
       offsetcorrectionreal = (offsetcorrectionreal*4096)/5; //convert the double to the 12bit value of the ramp correction
       uintreal= static_cast<uint32_t>(offsetcorrectionreal);

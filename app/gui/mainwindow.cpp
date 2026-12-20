@@ -387,11 +387,11 @@ void MainWindow::emuChangedSlot(bool complete){
   // editors (rebuild the respective GUI)
   if (complete){
     // Update calibration editor (directly bound to the emulator)
-    int ans = _cal->init(); // TODO check when to use _cal->init()/updt()
+    _cal->init(); // TODO check when to use _cal->init()/updt()
     _cal->updt();           // TODO check when to use _cal->init()/updt()
 
     // Reinitialize mapper editor (directly bound to emulator)
-    ans = _map->init();
+    int ans = _map->init();
     if (ans) cout << "Updating mapper editor failed with code " << ans << endl;
     else     cout << "Mapper editor successfully updated" << endl;
 
@@ -415,7 +415,7 @@ void MainWindow::mmdChangedSlot(){
 }
 
 void MainWindow::importPowersystem( QString const& filename ){
-  int ans;
+  int ans = 0;
   // ----- Update backend components -----
   // Import Powersystem proper - update Powersystem _pws
   ans = io::importPowersystem( filename.toStdString(), _pws );
@@ -472,7 +472,7 @@ void MainWindow::importSchematic( QString const& filename ){
 }
 
 void MainWindow::importMapping(const QString& filename){
-  int ans;
+  int ans = 0;
   // ----- Update backend components -----
   // Import mmd proper
 //  mmd->clear();
@@ -482,6 +482,7 @@ void MainWindow::importMapping(const QString& filename){
     return;
   }
   ans = _emu->validateMapping();
+  if ( ans ) cout << "Mapping validation failed with code " << ans << endl;
 
   // ----- Update frontend (GUI) components -----
   _map->updt(); // Update MapperEditor _map - according to mmd changes
@@ -490,7 +491,7 @@ void MainWindow::importMapping(const QString& filename){
 }
 
 void MainWindow::importScenarioSet( QString const& filename ){
-  int ans;
+  int ans = 0;
   // ----- Update backend components -----
   ans = io::importScenarioSet( filename.toStdString(), _scs );
   if ( ans ){

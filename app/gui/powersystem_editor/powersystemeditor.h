@@ -34,7 +34,9 @@ class PowersystemEditor : public QSplitter {
  public:
 
   PowersystemEditor( Powersystem* pws, PwsModel* const pwsModel0, QWidget* parent = 0 );
-  ~PowersystemEditor();
+  ~PowersystemEditor() override;
+  PowersystemEditor(PowersystemEditor const&) = delete;
+  PowersystemEditor& operator=(PowersystemEditor const&) = delete;
   int init(); //!< Initialize the powersystem editor to incorporate any _pws changes
   int init( PwsSchematicModel* smd ); //!< Initialize the powersystem editor to a new schematic model
   void updt(); //!< Update the GUI according to _pws and _smd

@@ -21,9 +21,9 @@ int physics::defaultUnitOfVariable( int variable ){
   switch ( variable ){
   case TIME: return SECOND;
   case ANGLE: return RAD;
-  case ANGULAR_SPEED: return PU;
-  case VOLTAGE: return PU;
-  case POWER: return PU;
+  case ANGULAR_SPEED:
+  case VOLTAGE:
+  case POWER:
   case CURRENT: return PU;
   default: return UNKNOWN_VARIABLE;
   }

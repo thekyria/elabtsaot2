@@ -4,6 +4,7 @@ using namespace elabtsaot;
 
 #include "auxiliary.h"
 
+#include <cmath>
 #include <iostream>
 using std::cout;
 using std::endl;
@@ -13,7 +14,7 @@ using std::endl;
 Potentiometer::Potentiometer() :
     _rab(POTENTIOMETER_RAB), _rw(POTENTIOMETER_RW),
     _resolution(POTENTIOMETER_RESOLUTION),
-    _tap_max(pow(2,POTENTIOMETER_RESOLUTION)),
+    _tap_max(static_cast<unsigned int>(pow(2,POTENTIOMETER_RESOLUTION))),
     _sw(true), _swA(POTENTIOMETER_SWA){
   set_tap( POTENTIOMETER_DEFTAPVALUE );
 }
@@ -21,16 +22,16 @@ Potentiometer::Potentiometer() :
 Potentiometer::Potentiometer(double r) :
     _rab(POTENTIOMETER_RAB), _rw(POTENTIOMETER_RW),
     _resolution(POTENTIOMETER_RESOLUTION),
-    _tap_max(pow(2,POTENTIOMETER_RESOLUTION)),
+    _tap_max(static_cast<unsigned int>(pow(2,POTENTIOMETER_RESOLUTION))),
     _sw(true), _swA(POTENTIOMETER_SWA){
-  double temp;
+  double temp = NAN;
   set_r(r, &temp);
 }
 
 Potentiometer::Potentiometer(unsigned int tap) :
     _rab(POTENTIOMETER_RAB), _rw(POTENTIOMETER_RW),
     _resolution(POTENTIOMETER_RESOLUTION),
-    _tap_max(pow(2,POTENTIOMETER_RESOLUTION)),
+    _tap_max(static_cast<unsigned int>(pow(2,POTENTIOMETER_RESOLUTION))),
     _sw(true), _swA(POTENTIOMETER_SWA){
   set_tap( tap );
 }
@@ -57,11 +58,11 @@ int Potentiometer::set_rab(double rab, bool updateTap){
   // If the update tap flag is set then the tap setting is updated in order to
   // retain the resistance value _r in the potentiometer. Otherwise, _r is
   // changes due to the change in _rab.
-  int ans;
+  int ans = 0;
   if (updateTap){
     ans = set_r( _r, 0, true );
   } else {
-    int temp_r = r_from_tap( _tap, _rab, _rw, _swA );
+    int temp_r = static_cast<int>(r_from_tap( _tap, _rab, _rw, _swA ));
     if ( temp_r < 0 ){
       ans = 2;
     } else{
@@ -80,11 +81,11 @@ int Potentiometer::set_rw(double rw, bool updateTap){
   // If the update tap flag is set then the tap setting is updated in order to
   // retain the resistance value _r in the potentiometer. Otherwise, _r is
   // changes due to the change in _rw.
-  int ans;
+  int ans = 0;
   if ( updateTap ){
     ans = set_r( _r, 0, true );
   } else {
-    int temp_r = r_from_tap( _tap, _rab, _rw, _swA );
+    int temp_r = static_cast<int>(r_from_tap( _tap, _rab, _rw, _swA ));
     if ( temp_r < 0 ){
       ans = 2;
     } else{
@@ -158,11 +159,11 @@ int Potentiometer::set_swA(bool status, bool updateTap){
   // If the update tap flag is set then the tap setting is updated in order to
   // retain the resistance value _r in the potentiometer. Otherwise, _r is
   // changes due to the change in _rw.
-  int ans;
+  int ans = 0;
   if ( updateTap ){
     ans = set_r( _r, 0, true );
   } else {
-    int temp_r = r_from_tap( _tap, _rab, _rw, _swA );
+    int temp_r = static_cast<int>(r_from_tap( _tap, _rab, _rw, _swA ));
     if ( temp_r < 0 ){
       ans = 1;
     } else{
@@ -197,13 +198,13 @@ double Potentiometer::parallel_r(double r1, double r2){ return r1*r2/(r1+r2); }
 
 double Potentiometer::r_from_tap( unsigned int tap, double rab, double rw, bool swA, unsigned int resolution ) {
 
-  unsigned int tap_max = pow(2, resolution);
+  unsigned int tap_max = static_cast<unsigned int>(pow(2, resolution));
 
   if (tap > tap_max)
     // Invalid tap value! So return a negative value;
     return -1.0;
 
-  double r;
+  double r = NAN;
   if ( swA ){
     r =   ( rab * static_cast<double>(tap)/static_cast<double>(tap_max) )
         + parallel_r( rw, rab*( 1.0 - static_cast<double>(tap) /
@@ -219,8 +220,8 @@ int Potentiometer::tap_from_r( double r,
                                double rw,
                                bool swA,
                                unsigned int resolution ){
-  double n, n1, n2, tap, A, B, C, D;
-  unsigned int tap_max = pow(2, resolution);
+  double n = NAN, n2 = NAN, tap = NAN, A = NAN, B = NAN, C = NAN, D = NAN;
+  unsigned int tap_max = static_cast<unsigned int>(pow(2, resolution));
 
   if ( swA ){
     // Check that asked for resistance is within limits
@@ -251,7 +252,6 @@ int Potentiometer::tap_from_r( double r,
       // Negative determinant! Cannot find a solution
       return -3;
 
-    n1 = (-B + sqrt(D))/(2.0*A);
     n2 = (-B - sqrt(D))/(2.0*A);
 
     // DEBUG
@@ -294,7 +294,7 @@ int Potentiometer::tap_from_r( double r,
 
   // Solve for tap = n * tap_max
   tap = n * static_cast<double>(tap_max);
-  return static_cast<unsigned int>( auxiliary::round(tap) );
+  return static_cast<int>(static_cast<unsigned int>( auxiliary::round(tap) ));
 }
 
 double const Potentiometer::_rw_trend[257] = {

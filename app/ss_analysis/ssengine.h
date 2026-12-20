@@ -18,7 +18,7 @@ class Logger;
 class SSEngine : public PropertyHolder {
  public:
   SSEngine(std::string description, Logger* log);
-  virtual ~SSEngine(){}
+  ~SSEngine() override = default;
   std::string SSDescription() const;
   void setLogger(Logger* log);
   int solvePowerFlow(Powersystem& pws) const;

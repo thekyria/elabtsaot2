@@ -12,6 +12,7 @@ using namespace elabtsaot;
 using std::vector;
 //#include <set>
 using std::set;
+#include <cmath>
 #include <iostream>
 using std::cout;
 using std::endl;
@@ -268,14 +269,14 @@ void encoder::encodeSliceTD(Slice const& sl, vector<uint32_t>& sliceConf){
 
 // Auxiliary functions
 void encoder::stamp_NIOS_confirm(uint32_t& word, uint32_t confirm_stamp){ word|=confirm_stamp; }
-void encoder::stamp_NIOS_confirm( int32_t& word, uint32_t confirm_stamp){ word|=confirm_stamp; }
+void encoder::stamp_NIOS_confirm( int32_t& word, uint32_t confirm_stamp){ word|=static_cast<int32_t>(confirm_stamp); }
 
 void encoder::detail::encode_vref( Slice const& sl, vector<uint32_t>& vref_conf ){
   vref_conf.clear();
 
   // Retrieve ref DAC tap setting
-  int32_t tempVrefReal = sl.ana.real_voltage_ref.tap();
-  int32_t tempVrefImag = sl.ana.imag_voltage_ref.tap();
+  int32_t tempVrefReal = static_cast<int32_t>(sl.ana.real_voltage_ref.tap());
+  int32_t tempVrefImag = static_cast<int32_t>(sl.ana.imag_voltage_ref.tap());
 
   // Push back to conf vector
   vref_conf.push_back(static_cast<uint32_t>(tempVrefReal)); // Real Vref Q16.0 [0,5)
@@ -288,9 +289,9 @@ void encoder::detail::encode_resistors(Slice const& sl,
 
   res_conf.clear();
   res_tcon_conf.clear();
-  size_t k, m;
-  Atom const* am;
-  size_t maxver, maxhor; sl.ana.size(maxver, maxhor);
+  size_t k = 0, m = 0;
+  Atom const* am = nullptr;
+  size_t maxver = 0, maxhor = 0; sl.ana.size(maxver, maxhor);
 
   vector<vector<uint8_t> > atom_res_values (26, vector<uint8_t> () );
   vector<vector<bitset<8> > > atom_tcon_values (26, vector<bitset<8> > () );
@@ -846,7 +847,7 @@ void encoder::detail::encode_resistors(Slice const& sl,
   }
 
   // Fill res_conf & res_tcon_conf
-  uint32_t temp;
+  uint32_t temp = 0;
   for ( k = 0 ; k != atom_res_values.size() ; ++k ){
     // Parse atom_res_values for each atom
     for ( m = 0 ; m != static_cast<size_t>(atom_res_values[k].size()/4) ; ++m ){
@@ -881,9 +882,9 @@ void encoder::detail::encode_resistors(Slice const& sl,
 void encoder::detail::encode_switches(Slice const& sl, vector<uint32_t>& switches_conf){
 
   switches_conf.clear();
-  size_t k, m;
-  Atom const* am;
-  size_t maxver, maxhor; sl.ana.size(maxver, maxhor);
+  size_t k = 0, m = 0;
+  Atom const* am = nullptr;
+  size_t maxver = 0, maxhor = 0; sl.ana.size(maxver, maxhor);
 
   vector<bitset<16> > atom_sw_status (26, bitset<16> () );
   size_t atom_count = 0;
@@ -1016,7 +1017,7 @@ void encoder::detail::encode_switches(Slice const& sl, vector<uint32_t>& switche
   atom_sw_status[atom_count][15] = !am->embr_imag[EMBRPOS_D].sw_mid();
 
   // Fill switches_conf
-  uint32_t temp;
+  uint32_t temp = 0;
   switches_conf.resize( static_cast<size_t>((atom_count+1)/2) );
   for ( k = 0 ; k != switches_conf.size() ; ++k ){
     temp = 0;
@@ -1032,8 +1033,8 @@ void encoder::detail::encode_GPFADCDACgot(Slice const& sl,
                                           vector<uint32_t>& dacGain_conf,
                                           vector<uint32_t>& dacOffset_conf){
 
-  int32_t tempMSB, tempLSB, temp;
-  size_t rows, cols;
+  int32_t tempMSB = 0, tempLSB = 0, temp = 0;
+  size_t rows = 0, cols = 0;
   sl.ana.size(rows,cols);
   size_t atomCount = rows*cols;
   vector<pair<int,int> > pos = sl.dig.pipe_GPFPQ.position();
@@ -1045,7 +1046,7 @@ void encoder::detail::encode_GPFADCDACgot(Slice const& sl,
   // 000000 [ tempMSB  ] [ tempLSB  ]
   // 000000 [         temp          ]
   // --------------------------------
-  double real_gain, imag_gain;
+  double real_gain = NAN, imag_gain = NAN;
   for (size_t k=0 ; k!=atomCount; ++k){
 
     if (k < sl.dig.pipe_GPFPQ.element_count()){
@@ -1057,7 +1058,6 @@ void encoder::detail::encode_GPFADCDACgot(Slice const& sl,
       real_gain = sl.ana.ADCGain;
     }
 
-    temp = 0;
     detail::form_word(imag_gain, 13, 10, true, &tempMSB);
     detail::form_word(real_gain, 13, 10, true, &tempLSB);
     temp = (tempMSB << 13) | (tempLSB);
@@ -1071,7 +1071,7 @@ void encoder::detail::encode_GPFADCDACgot(Slice const& sl,
   // 00000000 [       temp        ]
   // ------------------------------
   adcOffset_conf.clear();
-  double real_offset, imag_offset;
+  double real_offset = NAN, imag_offset = NAN;
   int32_t mask12 = (1<<12) - 1;
   for (size_t k=0; k!=atomCount; ++k){
     if (k < sl.dig.pipe_GPFPQ.element_count()){
@@ -1083,7 +1083,6 @@ void encoder::detail::encode_GPFADCDACgot(Slice const& sl,
       real_offset = sl.ana.ADCOffset;
     }
 
-    temp = 0;
     tempMSB = static_cast<int32_t>(auxiliary::round(imag_offset/NODE_DAC_MAXOUT*pow(2,12)));
     tempMSB &= mask12;
     tempLSB = static_cast<int32_t>(auxiliary::round(real_offset/NODE_DAC_MAXOUT*pow(2,12)));
@@ -1257,7 +1256,7 @@ void encoder::detail::encode_GPFauxiliary(vector<uint32_t>& conf_conf, vector<ui
 void encoder::detail::encode_GPFIinit(Slice const& sl, vector<uint32_t>& icar_conf, vector<uint32_t>& ipol_conf){
 
   // Try to detect whether the board has been calibrated
-  size_t rows, cols;
+  size_t rows = 0, cols = 0;
   sl.ana.size(rows, cols);
   bool calibrated(false);
   for (size_t v(0); v!=rows; ++v){
@@ -1274,7 +1273,7 @@ void encoder::detail::encode_GPFIinit(Slice const& sl, vector<uint32_t>& icar_co
   }
 
   size_t atomCount = rows*cols;
-  int32_t tempMSB, tempLSB, temp;
+  int32_t tempMSB = 0, tempLSB = 0, temp = 0;
   // --------- Icartesian ---------
   // 31    24 23      12 11       0
   // 00000000 [12b imag] [12b real]
@@ -1388,12 +1387,12 @@ void encoder::detail::encode_GPFIinit(Slice const& sl, vector<uint32_t>& icar_co
 }
 
 void encoder::detail::encode_GPFPQsetpoints(Slice const& sl, vector<uint32_t>& pqset_conf){
-  size_t rows, cols;
+  size_t rows = 0, cols = 0;
   sl.ana.size(rows, cols);
   size_t atomCount = rows*cols;
 
   pqset_conf.resize(atomCount,0);
-  int32_t tempMSB, tempLSB, temp;
+  int32_t tempMSB = 0, tempLSB = 0, temp = 0;
   complex<double> S;
   // --------- S setpoint ----------
   // 31           16 15            0
@@ -1429,7 +1428,7 @@ void encoder::detail::encode_DCPFgot(Slice const& sl, vector<uint32_t>& got_conf
   // 00000000 [tempMSB ] [tempLSB ]
   // 00000000 [       temp        ]
   // ------------------------------
-  int32_t tempMSB, tempLSB, temp;
+  int32_t tempMSB = 0, tempLSB = 0, temp = 0;
   int32_t mask12 = (1 << 12) - 1;
   for (size_t k(0);k!=MAX_VERATOMCOUNT;++k){
     for (size_t m(0);m!=MAX_HORATOMCOUNT;++m){
@@ -1441,7 +1440,6 @@ void encoder::detail::encode_DCPFgot(Slice const& sl, vector<uint32_t>& got_conf
         // gain
         double imag_gain = sl.ana.ADCGain * am->node.imag_adc_gain_corr;
         double real_gain = sl.ana.ADCGain * am->node.real_adc_gain_corr;
-        temp = 0;
         detail::form_word(imag_gain, 13, 10, true, &tempMSB);
         detail::form_word(real_gain, 13, 10, true, &tempLSB);
         temp = (tempMSB << 13) | (tempLSB);
@@ -1450,7 +1448,6 @@ void encoder::detail::encode_DCPFgot(Slice const& sl, vector<uint32_t>& got_conf
         // offset
         double imag_offset = sl.ana.ADCOffset + am->node.imag_adc_offset_corr;
         double real_offset = sl.ana.ADCOffset + am->node.real_adc_offset_corr;
-        temp = 0;
         tempMSB = static_cast<int32_t>(auxiliary::round(imag_offset/DAC_DEF_OUTMAX*pow(2,12)));
         tempMSB &= mask12;
         tempLSB = static_cast<int32_t>(auxiliary::round(real_offset/DAC_DEF_OUTMAX*pow(2,12)));
@@ -1543,7 +1540,6 @@ void encoder::detail::encode_DCPFpositions(Slice const& sl,
   // Flush remaining entries into thpos_conf
   if (temp!=0){
     thpos_conf.push_back(static_cast<uint32_t>(temp));
-    temp=0;
   }
   thpos_conf.resize(4,0);
   stamp_NIOS_confirm(thpos_conf.back()); // stamp NIOS confirmation on the last word of thpos_conf
@@ -1578,7 +1574,7 @@ void encoder::detail::encode_DCPFI(Slice const& sl, vector<uint32_t>& i_conf){
   // 00000000 00000000 [12b real]
   // 00000000 00000000 [  temp  ]
   // ----------------------------
-  int32_t temp;
+  int32_t temp = 0;
   int32_t mask12bit = (1<<12)-1;  // 0b00000000000000000000111111111111
   for (size_t k(0); k!=MAX_VERATOMCOUNT; ++k){
     for (size_t m(0); m!=MAX_HORATOMCOUNT; ++m){
@@ -1596,8 +1592,8 @@ void encoder::detail::encode_DCPFI(Slice const& sl, vector<uint32_t>& i_conf){
         double VtapD = normalizedRealV*(pow(2,NODE_DAC_RES)-1); // convert to tap (double)
         VtapD = auxiliary::round(VtapD); // round double
         temp = static_cast<int32_t>(VtapD); // cast into uint
-        temp -= - pow(2,NODE_DAC_RES)/2; // subtract midrange (2048) Guillaume requires that!
-        if (temp<0) temp+=pow(2,NODE_DAC_RES); // bring into [0,4095] range
+        temp -= - static_cast<int32_t>(pow(2,NODE_DAC_RES)/2); // subtract midrange (2048) Guillaume requires that!
+        if (temp<0) temp+=static_cast<int32_t>(pow(2,NODE_DAC_RES)); // bring into [0,4095] range
         temp &= mask12bit;
         i_conf[nodeId] = static_cast<uint32_t>(temp);
       }
@@ -1647,12 +1643,12 @@ void encoder::detail::encode_TDADCgGain(Slice const& sl, vector<uint32_t>& adcgG
   // 000000 [         temp          ]
   // --------------------------------
   adcgGain_conf.clear();
-  int32_t tempMSB, tempLSB, temp;
-  size_t rows, cols;
+  int32_t tempMSB = 0, tempLSB = 0, temp = 0;
+  size_t rows = 0, cols = 0;
   sl.ana.size(rows,cols);
   size_t atomCount = rows*cols;
   vector<pair<int,int> > pos = sl.dig.pipe_TDgen.position();
-  double real_gain, imag_gain;
+  double real_gain = NAN, imag_gain = NAN;
   for (size_t k=0; k!=atomCount; ++k){
 
     if (k<sl.dig.pipe_TDgen.element_count()){
@@ -1664,7 +1660,6 @@ void encoder::detail::encode_TDADCgGain(Slice const& sl, vector<uint32_t>& adcgG
       real_gain = sl.ana.ADCGain;
     }
 
-    temp = 0;
     detail::form_word(imag_gain, 13, 10, true, &tempMSB);
     detail::form_word(real_gain, 13, 10, true, &tempLSB);
     temp = (tempMSB << 13) | (tempLSB);
@@ -1680,12 +1675,12 @@ void encoder::detail::encode_TDADCgOffset(Slice const& sl, vector<uint32_t>& adc
   // 00000000 [       temp        ]
   // ------------------------------
   adcgOffset_conf.clear();
-  int32_t tempMSB, tempLSB, temp;
-  size_t rows, cols;
+  int32_t tempMSB = 0, tempLSB = 0, temp = 0;
+  size_t rows = 0, cols = 0;
   sl.ana.size(rows,cols);
   size_t atomCount = rows*cols;
   vector<pair<int,int> > pos = sl.dig.pipe_TDgen.position();
-  double real_offset, imag_offset;
+  double real_offset = NAN, imag_offset = NAN;
   int32_t mask12 = (1 << 12) - 1;
   for (size_t  k = 0 ; k != atomCount ; ++k){
 
@@ -1698,7 +1693,6 @@ void encoder::detail::encode_TDADCgOffset(Slice const& sl, vector<uint32_t>& adc
       real_offset = sl.ana.ADCOffset;
     }
 
-    temp = 0;
     tempMSB = static_cast<int32_t>( auxiliary::round(imag_offset/DAC_DEF_OUTMAX*pow(2,12)) );
     tempMSB &= mask12;
     tempLSB = static_cast<int32_t>( auxiliary::round(real_offset/DAC_DEF_OUTMAX*pow(2,12)) );
@@ -1716,12 +1710,12 @@ void encoder::detail::encode_TDADCzGain(Slice const& sl, vector<uint32_t>& adczG
   // 000000 [         temp          ]
   // --------------------------------
   adczGain_conf.clear();
-  int32_t tempMSB, tempLSB, temp;
-  size_t rows, cols;
+  int32_t tempMSB = 0, tempLSB = 0, temp = 0;
+  size_t rows = 0, cols = 0;
   sl.ana.size(rows,cols);
   size_t atomCount = rows*cols;
   vector<pair<int,int> > pos = sl.dig.pipe_TDzload.position();
-  double real_gain, imag_gain;
+  double real_gain = NAN, imag_gain = NAN;
   for (size_t k=0; k!=atomCount; ++k){
 
     if ( k < sl.dig.pipe_TDzload.element_count() ){
@@ -1733,7 +1727,6 @@ void encoder::detail::encode_TDADCzGain(Slice const& sl, vector<uint32_t>& adczG
       real_gain = sl.ana.ADCGain;
     }
 
-    temp = 0;
     detail::form_word( imag_gain, 13, 10, true, &tempMSB );
     detail::form_word( real_gain, 13, 10, true, &tempLSB);
     temp = (tempMSB << 13) | (tempLSB);
@@ -1748,12 +1741,12 @@ void encoder::detail::encode_TDADCzOffset(Slice const& sl, vector<uint32_t>& adc
   // 00000000 [          temp           ]
   // ------------------------------------
   adczOffset_conf.clear();
-  int32_t tempMSB, tempLSB, temp;
-  size_t rows, cols;
+  int32_t tempMSB = 0, tempLSB = 0, temp = 0;
+  size_t rows = 0, cols = 0;
   sl.ana.size(rows,cols);
   size_t atomCount = rows*cols;
   vector<pair<int,int> > pos = sl.dig.pipe_TDzload.position();
-  double real_offset, imag_offset;
+  double real_offset = NAN, imag_offset = NAN;
   int32_t mask12 = (1 << 12) - 1;
   for (size_t k=0; k!=atomCount; ++k){
     if ( k < sl.dig.pipe_TDzload.element_count() ){
@@ -1765,7 +1758,6 @@ void encoder::detail::encode_TDADCzOffset(Slice const& sl, vector<uint32_t>& adc
       real_offset = sl.ana.ADCOffset;
     }
 
-    temp = 0;
     tempMSB = static_cast<int32_t>( auxiliary::round(imag_offset/DAC_DEF_OUTMAX*pow(2,12)) );
     tempMSB &= mask12;
     tempLSB = static_cast<int32_t>( auxiliary::round(real_offset/DAC_DEF_OUTMAX*pow(2,12)) );
@@ -1783,12 +1775,12 @@ void encoder::detail::encode_TDADCiGain(Slice const& sl, vector<uint32_t>& adciG
   // 000000 [         temp          ]
   // --------------------------------
   adciGain_conf.clear();
-  int32_t tempMSB, tempLSB, temp;
-  size_t rows, cols;
+  int32_t tempMSB = 0, tempLSB = 0, temp = 0;
+  size_t rows = 0, cols = 0;
   sl.ana.size(rows,cols);
   size_t atomCount = rows*cols;
   vector<pair<int,int> > pos = sl.dig.pipe_TDiload.position();
-  double real_gain, imag_gain;
+  double real_gain = NAN, imag_gain = NAN;
   for (size_t k=0; k!=atomCount; ++k){
 
     if ( k < sl.dig.pipe_TDiload.element_count() ){
@@ -1800,7 +1792,6 @@ void encoder::detail::encode_TDADCiGain(Slice const& sl, vector<uint32_t>& adciG
       real_gain = sl.ana.ADCGain;
     }
 
-    temp = 0;
     detail::form_word( imag_gain, 13, 10, true, &tempMSB );
     detail::form_word( real_gain, 13, 10, true, &tempLSB);
     temp = (tempMSB << 13) | (tempLSB);
@@ -1815,12 +1806,12 @@ void encoder::detail::encode_TDADCiOffset(Slice const& sl, vector<uint32_t>& adc
   // 00000000 [          temp           ]
   // ------------------------------------
   adciOffset_conf.clear();
-  int32_t tempMSB, tempLSB, temp;
-  size_t rows, cols;
+  int32_t tempMSB = 0, tempLSB = 0, temp = 0;
+  size_t rows = 0, cols = 0;
   sl.ana.size(rows,cols);
   size_t atomCount = rows*cols;
   vector<pair<int,int> > pos = sl.dig.pipe_TDiload.position();
-  double real_offset, imag_offset;
+  double real_offset = NAN, imag_offset = NAN;
   int32_t mask12 = (1 << 12) - 1;
   for (size_t k=0; k!=atomCount; ++k){
     if ( k < sl.dig.pipe_TDiload.element_count() ){
@@ -1832,7 +1823,6 @@ void encoder::detail::encode_TDADCiOffset(Slice const& sl, vector<uint32_t>& adc
       real_offset = sl.ana.ADCOffset;
     }
 
-    temp = 0;
     tempMSB = static_cast<int32_t>(auxiliary::round(imag_offset/DAC_DEF_OUTMAX*pow(2,12)));
     tempMSB &= mask12;
     tempLSB = static_cast<int32_t>(auxiliary::round(real_offset/DAC_DEF_OUTMAX*pow(2,12)));
@@ -1850,7 +1840,7 @@ void encoder::detail::encode_TDgenerators(Slice const& sl,
   gen_conf2.clear();
   gen_conf3.clear();
 
-  int32_t tempMSB, tempLSB, temp;
+  int32_t tempMSB = 0, tempLSB = 0, temp = 0;
   // ********** gen_conf1 **********
   // Inverse of the impedance Q9.7
   for (size_t  k = 0 ; k != sl.dig.pipe_TDgen.element_count_max() ; ++k ){
@@ -1925,7 +1915,7 @@ void encoder::detail::encode_TDgenerators(Slice const& sl,
 
 
   // ********** gen_conf3 **********
-  int64_t temp64;
+  int64_t temp64 = 0;
   int64_t mask32 = (1LL << 32) - 1;
 //  cout << "mask32 = " << mask32 << endl;
   // IG1 Past input values for generators: Accelerating power
@@ -1976,7 +1966,7 @@ void encoder::detail::encode_TDgenerators(Slice const& sl,
 void encoder::detail::encode_TDzloads(Slice const& sl, vector<uint32_t>& zloads_conf){
 
   zloads_conf.clear();
-  int32_t tempMSB, tempLSB, temp;
+  int32_t tempMSB = 0, tempLSB = 0, temp = 0;
   // ***** zloads_conf *****
   // 31          16 15           0
   // [Q3.13 imag_Y] [Q3.13 real_Y]
@@ -1995,7 +1985,7 @@ void encoder::detail::encode_TDzloads(Slice const& sl, vector<uint32_t>& zloads_
 
 void encoder::detail::encode_TDIinit(Slice const& sl, vector<uint32_t>& iInit_conf){
 
-  size_t rows, cols;
+  size_t rows = 0, cols = 0;
   sl.ana.size(rows, cols);
   size_t atomCount = rows*cols;
 
@@ -2016,7 +2006,7 @@ void encoder::detail::encode_TDIinit(Slice const& sl, vector<uint32_t>& iInit_co
 
   iInit_conf.clear();
   iInit_conf.resize(atomCount, 0);
-  int32_t tempMSB, tempLSB, temp;
+  int32_t tempMSB = 0, tempLSB = 0, temp = 0;
   // ------------ iInit_conf --------------
   // 31    24 23          12 11           0
   // 00000000 [Q5.7  imag_I] [Q5.7  real_I]
@@ -2209,7 +2199,7 @@ void encoder::detail::encode_TDIinit(Slice const& sl, vector<uint32_t>& iInit_co
 
 void encoder::detail::encode_TDploads(Slice const& sl, vector<uint32_t>& ploads_conf){
   ploads_conf.clear();
-  int32_t tempMSB, tempLSB, temp;
+  int32_t tempMSB = 0, tempLSB = 0, temp = 0;
   // ***** ploads_conf *****
   // 31          16 15           0
   // [Q2.14     Q ] [Q2.14     P ]
@@ -2229,7 +2219,7 @@ void encoder::detail::encode_TDpositions(Slice const& sl, vector<uint32_t>& pos_
 
   pos_conf.clear();
 
-  size_t k;
+  size_t k = 0;
   int32_t temp = 0;
   int32_t temp5bit = 0;
   int32_t mask5bit = (1<<5)-1;  // 0b00000000000000000000000000011111
@@ -2302,7 +2292,6 @@ void encoder::detail::encode_TDpositions(Slice const& sl, vector<uint32_t>& pos_
   // flush remaining entries into pos_conf
   if ( (k+1)%6 != 0 ){
     pos_conf.push_back( static_cast<uint32_t> (temp) );
-    temp = 0;
   }
 
   // ***** const P load positions *****
@@ -2330,7 +2319,6 @@ void encoder::detail::encode_TDpositions(Slice const& sl, vector<uint32_t>& pos_
   // flush remaining entries into pos_conf
   if ( (k+1)%6 != 0 ){
     pos_conf.push_back( static_cast<uint32_t> (temp) );
-    temp = 0;
   }
 
   // ***** const I load positions *****
@@ -2358,7 +2346,6 @@ void encoder::detail::encode_TDpositions(Slice const& sl, vector<uint32_t>& pos_
   // flush remaining entries into pos_conf
   if ( (k+1)%6 != 0 ){
     pos_conf.push_back( static_cast<uint32_t> (temp) );
-    temp = 0;
   }
 
   // stamp NIOS confirmation on the last word of pos_conf
@@ -2366,9 +2353,9 @@ void encoder::detail::encode_TDpositions(Slice const& sl, vector<uint32_t>& pos_
 }
 
 void encoder::detail::encode_TDDACGain(Slice const& sl, vector<uint32_t>& dacGain_conf){
-  int32_t tempMSB, tempLSB, temp;
+  int32_t tempMSB = 0, tempLSB = 0, temp = 0;
   int32_t mask12 = (1<<12) - 1;
-  size_t rows, cols;
+  size_t rows = 0, cols = 0;
   sl.ana.size(rows,cols);
   dacGain_conf.clear();
   // ----------- DAC gain -----------
@@ -2397,9 +2384,9 @@ void encoder::detail::encode_TDDACGain(Slice const& sl, vector<uint32_t>& dacGai
 }
 
 void encoder::detail::encode_TDDACOffset(Slice const& sl, vector<uint32_t>& dacOffset_conf){
-  int32_t tempMSB, tempLSB, temp;
+  int32_t tempMSB = 0, tempLSB = 0, temp = 0;
   int32_t mask12 = (1<<12) - 1;
-  size_t rows, cols;
+  size_t rows = 0, cols = 0;
   sl.ana.size(rows,cols);
   dacOffset_conf.clear();
   // ---------- DAC offset ----------
@@ -2500,7 +2487,7 @@ int encoder::detail::form_word( double val,
   int64_t limit_s_hi = (+1LL << (total_bits-1) ) - 1LL;
   int64_t limit_s_lo = (-2LL << (total_bits-2) );
   int64_t mask = limit_u;
-  int64_t tempword = static_cast<int64_t>( val * ( 1LL << decimal_bits) );
+  int64_t tempword = static_cast<int64_t>( val * static_cast<double>( 1LL << decimal_bits) );
   if (isSigned){
     if ( tempword > limit_s_hi )
       tempword = limit_s_hi;

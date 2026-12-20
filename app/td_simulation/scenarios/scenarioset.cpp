@@ -121,6 +121,6 @@ int ScenarioSet::deleteScenario( size_t sceId ){
   if ( sceId >= scenarios.size() )
     return 1;
 
-  scenarios.erase( scenarios.begin() + sceId );
+  scenarios.erase( scenarios.begin() + static_cast<std::ptrdiff_t>(sceId) );
   return 0;
 }

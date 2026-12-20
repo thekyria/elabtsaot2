@@ -73,8 +73,8 @@ void FitterSliceTab::updt(){
   // ----------------- Update global slice parameters -----------------
   gotGainForm->setValue( _slc->ana.ADCGain );
   gotOffsetForm->setValue( _slc->ana.ADCOffset );
-  realVrefTapForm->setValue( _slc->ana.real_voltage_ref.tap() ); // updates also realVrefValForm
-  imagVrefTapForm->setValue( _slc->ana.imag_voltage_ref.tap() ); // updates also imagVrefTapForm
+  realVrefTapForm->setValue( static_cast<int>(_slc->ana.real_voltage_ref.tap()) ); // updates also realVrefValForm
+  imagVrefTapForm->setValue( static_cast<int>(_slc->ana.imag_voltage_ref.tap()) ); // updates also imagVrefTapForm
 
   // ----------------- Update pipelines -----------------
   // Generators pipeline
@@ -92,21 +92,21 @@ void FitterSliceTab::updt(){
   vector<double> w0 = _slc->dig.pipe_TDgen.omega0;
   vector<double> d0 = _slc->dig.pipe_TDgen.delta0;
   for( size_t i = 0; i != pos.size(); ++i ){
-    genPipeTable->setItem( i,0, new QTableWidgetItem( QString("%0").arg(pos[i].first) ) );
-    genPipeTable->setItem( i,1, new QTableWidgetItem( QString("%0").arg(pos[i].second) ) );
-    genPipeTable->setItem( i,2, new QTableWidgetItem( QString("%0").arg(xd[i]) ) );
-    genPipeTable->setItem( i,3, new QTableWidgetItem( QString("%0").arg(I0[i].real()) ) );
-    genPipeTable->setItem( i,4, new QTableWidgetItem( QString("%0").arg(I0[i].imag()) ) );
-    genPipeTable->setItem( i,5, new QTableWidgetItem( QString("%0").arg(pMech[i]) ) );
-    genPipeTable->setItem( i,6, new QTableWidgetItem( QString("%0").arg(g1[i]) ) );
-    genPipeTable->setItem( i,7, new QTableWidgetItem( QString("%0").arg(g2[i]) ) );
-    genPipeTable->setItem( i,8, new QTableWidgetItem( QString("%0").arg(g3[i]) ) );
-    genPipeTable->setItem( i,9, new QTableWidgetItem( QString("%0").arg(g4[i]) ) );
-    genPipeTable->setItem( i,10, new QTableWidgetItem( QString("%0").arg(g5[i]) ) );
-    genPipeTable->setItem( i,11, new QTableWidgetItem( QString("%0").arg(g6[i]) ) );
-    genPipeTable->setItem( i,12, new QTableWidgetItem( QString("%0").arg(pa0[i]) ) );
-    genPipeTable->setItem( i,13, new QTableWidgetItem( QString("%0").arg(w0[i]) ) );
-    genPipeTable->setItem( i,14, new QTableWidgetItem( QString("%0").arg(d0[i]) ) );
+    genPipeTable->setItem( static_cast<int>(i),0, new QTableWidgetItem( QString("%0").arg(pos[i].first) ) );
+    genPipeTable->setItem( static_cast<int>(i),1, new QTableWidgetItem( QString("%0").arg(pos[i].second) ) );
+    genPipeTable->setItem( static_cast<int>(i),2, new QTableWidgetItem( QString("%0").arg(xd[i]) ) );
+    genPipeTable->setItem( static_cast<int>(i),3, new QTableWidgetItem( QString("%0").arg(I0[i].real()) ) );
+    genPipeTable->setItem( static_cast<int>(i),4, new QTableWidgetItem( QString("%0").arg(I0[i].imag()) ) );
+    genPipeTable->setItem( static_cast<int>(i),5, new QTableWidgetItem( QString("%0").arg(pMech[i]) ) );
+    genPipeTable->setItem( static_cast<int>(i),6, new QTableWidgetItem( QString("%0").arg(g1[i]) ) );
+    genPipeTable->setItem( static_cast<int>(i),7, new QTableWidgetItem( QString("%0").arg(g2[i]) ) );
+    genPipeTable->setItem( static_cast<int>(i),8, new QTableWidgetItem( QString("%0").arg(g3[i]) ) );
+    genPipeTable->setItem( static_cast<int>(i),9, new QTableWidgetItem( QString("%0").arg(g4[i]) ) );
+    genPipeTable->setItem( static_cast<int>(i),10, new QTableWidgetItem( QString("%0").arg(g5[i]) ) );
+    genPipeTable->setItem( static_cast<int>(i),11, new QTableWidgetItem( QString("%0").arg(g6[i]) ) );
+    genPipeTable->setItem( static_cast<int>(i),12, new QTableWidgetItem( QString("%0").arg(pa0[i]) ) );
+    genPipeTable->setItem( static_cast<int>(i),13, new QTableWidgetItem( QString("%0").arg(w0[i]) ) );
+    genPipeTable->setItem( static_cast<int>(i),14, new QTableWidgetItem( QString("%0").arg(d0[i]) ) );
   }
 
   // Constant Z load pipeline
@@ -114,22 +114,22 @@ void FitterSliceTab::updt(){
   vector<complex<double> > Yconst = _slc->dig.pipe_TDzload.Yconst;
   I0 = _slc->dig.pipe_TDzload.I0;
   for( size_t i = 0; i != pos.size(); ++i ){
-    zloadPipeTable->setItem( i,0, new QTableWidgetItem( QString("%0").arg(pos[i].first) ) );
-    zloadPipeTable->setItem( i,1, new QTableWidgetItem( QString("%0").arg(pos[i].second) ) );
-    zloadPipeTable->setItem( i,2, new QTableWidgetItem( QString("%0").arg(Yconst[i].real()) ) );
-    zloadPipeTable->setItem( i,3, new QTableWidgetItem( QString("%0").arg(Yconst[i].imag()) ) );
-    zloadPipeTable->setItem( i,4, new QTableWidgetItem( QString("%0").arg(I0[i].real()) ) );
-    zloadPipeTable->setItem( i,5, new QTableWidgetItem( QString("%0").arg(I0[i].imag()) ) );
+    zloadPipeTable->setItem( static_cast<int>(i),0, new QTableWidgetItem( QString("%0").arg(pos[i].first) ) );
+    zloadPipeTable->setItem( static_cast<int>(i),1, new QTableWidgetItem( QString("%0").arg(pos[i].second) ) );
+    zloadPipeTable->setItem( static_cast<int>(i),2, new QTableWidgetItem( QString("%0").arg(Yconst[i].real()) ) );
+    zloadPipeTable->setItem( static_cast<int>(i),3, new QTableWidgetItem( QString("%0").arg(Yconst[i].imag()) ) );
+    zloadPipeTable->setItem( static_cast<int>(i),4, new QTableWidgetItem( QString("%0").arg(I0[i].real()) ) );
+    zloadPipeTable->setItem( static_cast<int>(i),5, new QTableWidgetItem( QString("%0").arg(I0[i].imag()) ) );
   }
 
   // Constant I load pipeline
   pos = _slc->dig.pipe_TDiload.position();
   vector<complex<double> > Iconst = _slc->dig.pipe_TDiload.Iconst;
   for( size_t i = 0 ; i != pos.size(); ++i ){
-    iloadPipeTable->setItem( i,0, new QTableWidgetItem( QString("%0").arg(pos[i].first) ) );
-    iloadPipeTable->setItem( i,1, new QTableWidgetItem( QString("%0").arg(pos[i].second) ) );
-    iloadPipeTable->setItem( i,2, new QTableWidgetItem( QString("%0").arg(Iconst[i].real()) ) );
-    iloadPipeTable->setItem( i,3, new QTableWidgetItem( QString("%0").arg(Iconst[i].imag()) ) );
+    iloadPipeTable->setItem( static_cast<int>(i),0, new QTableWidgetItem( QString("%0").arg(pos[i].first) ) );
+    iloadPipeTable->setItem( static_cast<int>(i),1, new QTableWidgetItem( QString("%0").arg(pos[i].second) ) );
+    iloadPipeTable->setItem( static_cast<int>(i),2, new QTableWidgetItem( QString("%0").arg(Iconst[i].real()) ) );
+    iloadPipeTable->setItem( static_cast<int>(i),3, new QTableWidgetItem( QString("%0").arg(Iconst[i].imag()) ) );
   }
 
   // Constant P load pipeline
@@ -137,12 +137,12 @@ void FitterSliceTab::updt(){
   vector<complex<double> > Sconst = _slc->dig.pipe_TDpload.Sconst;
   I0 = _slc->dig.pipe_TDzload.I0;
   for( size_t i = 0 ; i != pos.size(); ++i ){
-    ploadPipeTable->setItem( i,0, new QTableWidgetItem( QString("%0").arg(pos[i].first) ) );
-    ploadPipeTable->setItem( i,1, new QTableWidgetItem( QString("%0").arg(pos[i].second) ) );
-    ploadPipeTable->setItem( i,2, new QTableWidgetItem( QString("%0").arg(Sconst[i].real()) ) );
-    ploadPipeTable->setItem( i,3, new QTableWidgetItem( QString("%0").arg(Sconst[i].imag()) ) );
-    zloadPipeTable->setItem( i,4, new QTableWidgetItem( QString("%0").arg(I0[i].real()) ) );
-    zloadPipeTable->setItem( i,5, new QTableWidgetItem( QString("%0").arg(I0[i].imag()) ) );
+    ploadPipeTable->setItem( static_cast<int>(i),0, new QTableWidgetItem( QString("%0").arg(pos[i].first) ) );
+    ploadPipeTable->setItem( static_cast<int>(i),1, new QTableWidgetItem( QString("%0").arg(pos[i].second) ) );
+    ploadPipeTable->setItem( static_cast<int>(i),2, new QTableWidgetItem( QString("%0").arg(Sconst[i].real()) ) );
+    ploadPipeTable->setItem( static_cast<int>(i),3, new QTableWidgetItem( QString("%0").arg(Sconst[i].imag()) ) );
+    zloadPipeTable->setItem( static_cast<int>(i),4, new QTableWidgetItem( QString("%0").arg(I0[i].real()) ) );
+    zloadPipeTable->setItem( static_cast<int>(i),5, new QTableWidgetItem( QString("%0").arg(I0[i].imag()) ) );
   }
 
 }
@@ -387,7 +387,7 @@ void FitterSliceTab::_init_globalParamsBox(){
   // Real V ref tap
   QLabel* realVrefTapLabel = new QLabel("Real Vref tap");
   realVrefTapForm = new QSpinBox();
-  realVrefTapForm->setRange(0, _slc->ana.real_voltage_ref.tap_max());
+  realVrefTapForm->setRange(0, static_cast<int>(_slc->ana.real_voltage_ref.tap_max()));
   globalParamsLay->addRow(realVrefTapLabel, realVrefTapForm);
 
   // Imag V ref val
@@ -402,7 +402,7 @@ void FitterSliceTab::_init_globalParamsBox(){
   // Imag V ref tap
   QLabel* imagVrefTapLabel = new QLabel("Imag Vref tap");
   imagVrefTapForm = new QSpinBox();
-  imagVrefTapForm->setRange(0, _slc->ana.imag_voltage_ref.tap_max());
+  imagVrefTapForm->setRange(0, static_cast<int>(_slc->ana.imag_voltage_ref.tap_max()));
   globalParamsLay->addRow(imagVrefTapLabel, imagVrefTapForm);
 
   // ----------------- Connect signals -----------------
@@ -421,7 +421,7 @@ void FitterSliceTab::_init_pipeBox(){
   pipeBoxLay->addWidget( pipeTabWidget );
 
   // Generator pipeline
-  genPipeTable = new QTableWidget( _slc->dig.pipe_TDgen.element_count_max(), 15 );
+  genPipeTable = new QTableWidget( static_cast<int>(_slc->dig.pipe_TDgen.element_count_max()), 15 );
   pipeTabWidget->addTab( genPipeTable, "Generators" );
   QStringList genPipeLabels = QStringList();
   genPipeLabels.push_back("X Pos");
@@ -444,7 +444,7 @@ void FitterSliceTab::_init_pipeBox(){
   genPipeTable->resizeRowsToContents();
 
   // Constant Z load pipeline
-  zloadPipeTable = new QTableWidget(_slc->dig.pipe_TDzload.element_count_max(), 6);
+  zloadPipeTable = new QTableWidget(static_cast<int>(_slc->dig.pipe_TDzload.element_count_max()), 6);
   pipeTabWidget->addTab( zloadPipeTable, "Const. Z loads" );
   QStringList zloadPipeLabels = QStringList();
   zloadPipeLabels.push_back("X Pos");
@@ -458,7 +458,7 @@ void FitterSliceTab::_init_pipeBox(){
   zloadPipeTable->resizeRowsToContents();
 
   // Constant I load pipeline
-  iloadPipeTable = new QTableWidget(_slc->dig.pipe_TDiload.element_count_max(), 4);
+  iloadPipeTable = new QTableWidget(static_cast<int>(_slc->dig.pipe_TDiload.element_count_max()), 4);
   pipeTabWidget->addTab( iloadPipeTable, "Const. I loads" );
   QStringList iloadPipeLabels = QStringList();
   iloadPipeLabels.push_back("X Pos");
@@ -470,7 +470,7 @@ void FitterSliceTab::_init_pipeBox(){
   iloadPipeTable->resizeRowsToContents();
 
   // Constant P load pipeline
-  ploadPipeTable = new QTableWidget(_slc->dig.pipe_TDiload.element_count_max(), 6);
+  ploadPipeTable = new QTableWidget(static_cast<int>(_slc->dig.pipe_TDiload.element_count_max()), 6);
   pipeTabWidget->addTab( ploadPipeTable, "Const. P loads" );
   QStringList ploadPipeLabels = QStringList();
   ploadPipeLabels.push_back("X Pos");

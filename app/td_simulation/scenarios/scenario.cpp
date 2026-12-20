@@ -128,7 +128,7 @@ bool Scenario::checkPwsCompatibility( Powersystem const& pws ) const{
 }
 
 bool Scenario::checkCCTCompatibility() const{
-  size_t k;
+  size_t k = 0;
   // A reduced event set is assumed in checking for CCT compatibility!
 
   /* Scenarios that are CCT compatible must have one of the following forms:
@@ -196,7 +196,7 @@ bool Scenario::checkCCTCompatibility() const{
 
 bool Scenario::checkTSACompatibility() const{
 
-  size_t k;
+  size_t k = 0;
   bool _tsaCompatible = false;
   // ----------------------- Check TSA compatibility --------------------------
   // A scenario in order to be compatible with TSA analysis, it must contain a
@@ -331,7 +331,7 @@ int Scenario::removeEvent(size_t id){
   if ( id >= _eventSet.size() )
     return 1;
 
-  _eventSet.erase( _eventSet.begin() + id );
+  _eventSet.erase( _eventSet.begin() + static_cast<std::ptrdiff_t>(id) );
   return 0;
 }
 Event* Scenario::getRawEvent(unsigned id){ return &_eventSet[id]; }

@@ -314,9 +314,9 @@ void AuxiliaryEditor::buildGSlicesSlot() const{
 
 void AuxiliaryEditor::rawReadFromDeviceSlot(){
 
-  size_t devId, wordCount;
-  unsigned int startAddress;
-  int target;
+  size_t devId = 0, wordCount = 0;
+  unsigned int startAddress = 0;
+  int target = 0;
   string mode, fname;
   RawReadFromDeviceDialog dialog( _emu->getUSBDevicesCount(),
                                   devId, startAddress, wordCount,
@@ -341,10 +341,10 @@ void AuxiliaryEditor::rawReadFromDeviceSlot(){
 
   switch ( target ){
   case RawReadFromDeviceDialogTarget_toConsole:
-    auxiliary::log_vector( rddata, startAddress, mode, cout );
+    auxiliary::log_vector( rddata, static_cast<int>(startAddress), mode, cout );
     break;
   case RawReadFromDeviceDialogTarget_toFile:
-    auxiliary::log_vector( rddata, startAddress, mode, fname );
+    auxiliary::log_vector( rddata, static_cast<int>(startAddress), mode, fname );
   default:
     // Do nothing!
     break;
@@ -356,8 +356,8 @@ void AuxiliaryEditor::rawReadFromDeviceSlot(){
 
 void AuxiliaryEditor::rawWriteToDeviceSlot(){
 
-  size_t devId;
-  unsigned int startAddress;
+  size_t devId = 0;
+  unsigned int startAddress = 0;
   vector<uint32_t> wrdata;
   RawWriteToDeviceDialog dialog( _emu->getUSBDevicesCount(),
                                  devId, startAddress, wrdata );
@@ -412,8 +412,8 @@ void AuxiliaryEditor::logPowersystemEncodingSlot(){
   size_t sliceCount = _emu->getHwSliceCount();
   if (sliceCount==0) return;
   // Show options dialog
-  size_t sliceId;
-  int target;
+  size_t sliceId = 0;
+  int target = 0;
   string mode, fname;
   LogEncodingDialog dialog( sliceCount, sliceId, target, mode, fname);
   int ans = dialog.exec();
@@ -429,14 +429,16 @@ void AuxiliaryEditor::logPowersystemEncodingSlot(){
   case LogEncodingDialogTarget_toFile:
     auxiliary::log_vector( _emu->encoding.at(sliceId), 1, mode, fname );
     break;
+  default:
+    break;
   }
 }
 
 void AuxiliaryEditor::importEncodingSlot(){
   int sliceId(-1);
 //  int ans = guiauxiliary::askInt("Select slice",sliceId,-1,_emu->encoding.size()-1);
-  int ans = guiauxiliary::askInt("Select slice",sliceId,-1,_emu->getHwSliceCount()-1);
-  if (sliceId<0) return;
+  int ans = guiauxiliary::askInt("Select slice",sliceId,-1,static_cast<int>(_emu->getHwSliceCount()-1));
+  if (ans || sliceId<0) return;
   QString filename = guiauxiliary::askFileName(QString("tep"),true);
   ans = io::importEncoding(filename.toStdString(), sliceId , *_emu, true);
   if (ans) cout << "Import encoding failed with code " << ans << endl;

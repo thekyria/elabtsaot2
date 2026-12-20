@@ -130,15 +130,10 @@ inline void sleep(int microseconds) {
   \param n decimal number to be converted to a binary string representation
   \return std::string binary representation of the decimal input argument */
 inline std::string dec2bin(unsigned int n){
-  size_t const size = sizeof(n) * 8;
-  char result[size];
-
-  unsigned index = size;
-  do {
-    result[--index] = '0' + (n & 1);
-  } while (n >>= 1);
-
-  return std::string(result + index, result + size);
+  std::string result(1, static_cast<char>('0' + (n & 1)));
+  while (n >>= 1)
+    result.insert(result.begin(), static_cast<char>('0' + (n & 1)));
+  return result;
 }
 
 //! Converts the std::string argument to a char array
@@ -151,7 +146,7 @@ inline char* str2chararr(std::string const& str){
 
 inline int str2int (std::string const& str) {
   std::stringstream ss(str);
-  int n;
+  int n = 0;
   ss >> n;
   return n;
 }
@@ -190,7 +185,7 @@ inline double rad2deg(double rad){ return rad*180/M_PI; } //!< Rad to degrees co
   \return integer exit code; 0 when successful */
 inline int displaySHA1(unsigned int* sha1_digest) {
 
-  std::ios::fmtflags flags;
+  std::ios::fmtflags flags{};
 
   std::cout << '\t';
 
@@ -213,7 +208,7 @@ inline int displaySHA1(unsigned int* sha1_digest) {
 inline std::string SHA1toStr( unsigned int* sha1_digest ){
 
   std::stringstream ss;
-  std::ios::fmtflags flags;
+  std::ios::fmtflags flags{};
 
   flags = ss.setf(std::ios::hex|std::ios::uppercase,std::ios::basefield);
   ss.setf(std::ios::uppercase);

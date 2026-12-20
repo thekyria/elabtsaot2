@@ -32,10 +32,10 @@ struct property_type {
       maxValue = maxValue_;
     }
 
-    int key;
+    int key{};
     std::string name;
     std::string description;
-    int dataType;
+    int dataType{};
     boost::any defaultValue;
     boost::any minValue;
     boost::any maxValue;

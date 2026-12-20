@@ -102,33 +102,33 @@ void ResultsBankEditor::updt(){
 
   int k = 0;
   TDResultsBankConstIterator it;
-  _resultsDBTable->setRowCount( _trb->getResultsDBCount() );
+  _resultsDBTable->setRowCount( static_cast<int>(_trb->getResultsDBCount()) );
   for ( it = _trb->getResultsDBBegin() ; it != _trb->getResultsDBEnd() ; ++it ){
 
     // Retrieve results at current position of the iterator
     TDResults res = it->second;
 
     // Results title
-    QTableWidgetItem* titleItem;
+    QTableWidgetItem* titleItem = nullptr;
     titleItem = new QTableWidgetItem( QString::fromStdString(res.title()) );
 //    titleItem->setFlags( Qt::ItemIsSelectable );
     _resultsDBTable->setItem( k, 0, titleItem );
 
     // Results description
-    QTableWidgetItem* descItem;
+    QTableWidgetItem* descItem = nullptr;
     descItem = new QTableWidgetItem( QString::fromStdString(res.description()) );
 //    descItem->setFlags( Qt::ItemIsSelectable );
     _resultsDBTable->setItem( k, 1, descItem );
 
     // Results SHA1 digest
-    QTableWidgetItem* sha1Item;
+    QTableWidgetItem* sha1Item = nullptr;
     sha1Item = new QTableWidgetItem( QString::fromStdString(res.sha1Digest()) );
 //    sha1Item->setFlags( Qt::ItemIsSelectable );
     sha1Item->setTextAlignment( Qt::AlignCenter );
     _resultsDBTable->setItem( k, 2, sha1Item );
 
     // Results footer
-    QTableWidgetItem* footerItem;
+    QTableWidgetItem* footerItem = nullptr;
     footerItem = new QTableWidgetItem( QString::fromStdString(res.footer()) );
     footerItem->setTextAlignment( Qt::AlignCenter );
     _resultsDBTable->setItem( k, 3, footerItem );

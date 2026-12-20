@@ -10,7 +10,7 @@ DAC::DAC(unsigned int tap, unsigned int resolution, double out_min, double out_m
     _resolution(resolution),
     _out_min(out_min), _out_min_original(out_min),
     _out_max(out_max), _out_max_original(out_max),
-    _tap_max(pow(2,resolution)-1) {
+    _tap_max(static_cast<unsigned int>(pow(2,resolution)-1)) {
   set_tap(tap); // sets _tap, _out
   _tap_original = _tap;
   _out_original = _out;
@@ -18,7 +18,7 @@ DAC::DAC(unsigned int tap, unsigned int resolution, double out_min, double out_m
 
 int DAC::reset(bool tapwise, bool complete){
 
-  int ans;
+  int ans = 0;
   if (tapwise)
     ans = set_tap(_tap_original);
   else

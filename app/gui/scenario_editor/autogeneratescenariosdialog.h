@@ -39,10 +39,10 @@ class AutoGenerateScenariosDialog : public QObject {
   double& _faultStart;
   double& _faultStop;
 
-  QDoubleSpinBox* sceStopForm;
-  QDoubleSpinBox* faultLocationForm;
-  QDoubleSpinBox* faultStartForm;
-  QDoubleSpinBox* faultStopForm;
+  QDoubleSpinBox* sceStopForm{};
+  QDoubleSpinBox* faultLocationForm{};
+  QDoubleSpinBox* faultStartForm{};
+  QDoubleSpinBox* faultStopForm{};
 
 };
 

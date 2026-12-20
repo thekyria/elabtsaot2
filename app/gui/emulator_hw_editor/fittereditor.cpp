@@ -217,13 +217,13 @@ void FitterEditor::fittingPositionClickedSlot(int emulator_tab,
   */
   int isNode = (1<<6) & emulator_elm;           // extracting z
   int embrPos = 7 & emulator_elm;               // extracting xxx
-  int embrElm = ((7<<3) & emulator_elm) >> 3;   // extracting yyy
+//  int embrElm = ((7<<3) & emulator_elm) >> 3;   // extracting yyy (used by the disabled code below)
   bool real = fee->isShowingReal();
   Atom* atom = &_emuhw->sliceSet[emulator_tab].ana._atomSet[emulator_row][emulator_col];
 
   if (isNode){
     NodeDialog dialog(atom, real);
-    ans = dialog.exec();
+    dialog.exec();
     return;
   } else { // Emulator branch or nothing
     // Get pointer to EmulatorBranch

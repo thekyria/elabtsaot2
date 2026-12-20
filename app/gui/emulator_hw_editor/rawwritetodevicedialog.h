@@ -46,8 +46,8 @@ class RawWriteToDeviceDialog : public QObject {
   unsigned int& _startAddress;
   std::vector<uint32_t>& _wrdata;
 
-  QSpinBox* startAddressForm;
-  QFormLayout* wrdataLay;
+  QSpinBox* startAddressForm{};
+  QFormLayout* wrdataLay{};
   std::vector<QDoubleSpinBox*> wrdataForm;
 
 };

@@ -16,7 +16,7 @@ int EmulatorHw::init(size_t sliceCount){
 
   int exitCode(0);
   for (size_t k=0; k!=sliceSet.size(); ++k)
-    exitCode |= sliceSet[k].reset(k, true);
+    exitCode |= sliceSet[k].reset(static_cast<int>(k), true);
   return exitCode;
 }
 
@@ -56,24 +56,24 @@ void EmulatorHw::set_got_offset(double val){
 int EmulatorHw::set_real_voltage_ref_out(double val){
   for ( size_t k = 0 ; k != sliceSet.size() ; ++k )
     if ( int ans = sliceSet[k].ana.real_voltage_ref.set_out(val) )
-      return k | (ans << 3);
+      return static_cast<int>(k | (ans << 3));
   return 0;
 }
 int EmulatorHw::set_real_voltage_ref_tap(unsigned int tap){
   for ( size_t k = 0 ; k != sliceSet.size() ; ++k )
     if ( int ans = sliceSet[k].ana.real_voltage_ref.set_tap(tap) )
-      return k | (ans << 3);
+      return static_cast<int>(k | (ans << 3));
   return 0;
 }
 int EmulatorHw::set_imag_voltage_ref_out(double val){
   for ( size_t k = 0 ; k != sliceSet.size() ; ++k )
     if ( int ans = sliceSet[k].ana.imag_voltage_ref.set_out(val) )
-      return k | (ans << 3);
+      return static_cast<int>(k | (ans << 3));
   return 0;
 }
 int EmulatorHw::set_imag_voltage_ref_tap(unsigned int tap){
   for ( size_t k = 0 ; k != sliceSet.size() ; ++k )
     if ( int ans = sliceSet[k].ana.imag_voltage_ref.set_tap(tap) )
-      return k | (ans << 3);
+      return static_cast<int>(k | (ans << 3));
   return 0;
 }

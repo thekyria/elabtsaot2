@@ -1,0 +1,135 @@
+name: Release
+
+# Releases are prepared in a pull request: running
+# `python3 scripts/prepare-release.py <VERSION>` sets the version in
+# app/CMakeLists.txt and moves the [Unreleased] changelog entries into a
+# [VERSION] section. Once that is on master, this workflow builds and tests the
+# app (the App workflow), then tags the commit and creates the GitHub Release
+# with the Windows package attached. It never pushes to master, so it works
+# under branch protection.
+#
+# Running it by hand when the version is already released rebuilds the
+# package from the tag and replaces the release's assets.
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'app/CMakeLists.txt'
+      - 'CHANGELOG.md'
+      - '.github/workflows/release.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Check version
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      tag: ${{ steps.version.outputs.tag }}
+      tagged: ${{ steps.check.outputs.tagged }}
+      release: ${{ steps.check.outputs.release }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Extract version from app/CMakeLists.txt
+        id: version
+        run: |
+          VERSION=$(grep -oP 'project\([^)]*VERSION\s+\K[0-9]+\.[0-9]+\.[0-9]+' app/CMakeLists.txt | head -1)
+          if [[ -z "${VERSION}" ]]; then
+            echo "::error::Could not extract the version from app/CMakeLists.txt"
+            exit 1
+          fi
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "tag=v${VERSION}" >> "$GITHUB_OUTPUT"
+
+      # Release when the version has no tag yet and the changelog has a section
+      # for it. An existing tag means the version is already released.
+      - name: Check whether this version needs a release
+        id: check
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          if git ls-remote --exit-code --tags origin "refs/tags/${TAG}" >/dev/null; then
+            echo "release=false" >> "$GITHUB_OUTPUT"
+            echo "tagged=true" >> "$GITHUB_OUTPUT"
+            echo "${TAG} already exists; nothing to release."
+          elif ! grep -qF "## [${VERSION}]" CHANGELOG.md; then
+            echo "release=false" >> "$GITHUB_OUTPUT"
+            echo "tagged=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::CHANGELOG.md has no [${VERSION}] section; run scripts/prepare-release.py ${VERSION} in a pull request to release ${TAG}."
+          else
+            echo "release=true" >> "$GITHUB_OUTPUT"
+            echo "tagged=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  # The full App workflow: Linux and Windows builds, tests, clang-tidy, and
+  # the Windows package, from the commit being released (or the existing tag).
+  build:
+    name: Build
+    needs: check
+    if: >-
+      needs.check.outputs.release == 'true' ||
+      (github.event_name == 'workflow_dispatch' && needs.check.outputs.tagged == 'true')
+    uses: ./.github/workflows/app.yml
+    with:
+      ref: ${{ needs.check.outputs.tagged == 'true' && needs.check.outputs.tag || github.sha }}
+
+  release:
+    name: Publish
+    needs: [check, build]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v7
+        with:
+          name: elab-tsaot2-windows-x64
+          path: ${{ runner.temp }}/dist
+
+      - name: Zip the Windows package
+        env:
+          TAG: ${{ needs.check.outputs.tag }}
+        run: |
+          cd "${RUNNER_TEMP}/dist"
+          zip -qr "${RUNNER_TEMP}/elab-tsaot2-${TAG}-windows-x64.zip" elab-tsaot2
+          cd "${RUNNER_TEMP}"
+          sha256sum "elab-tsaot2-${TAG}-windows-x64.zip" > SHA256SUMS
+          cat SHA256SUMS
+
+      - name: Create the release
+        if: needs.check.outputs.release == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.check.outputs.tag }}
+          VERSION: ${{ needs.check.outputs.version }}
+        run: |
+          python3 scripts/extract-changelog.py "${VERSION}" > "${RUNNER_TEMP}/notes.md"
+          gh release create "${TAG}" \
+            --title "ELAB-TSAOT2 ${TAG}" \
+            --notes-file "${RUNNER_TEMP}/notes.md" \
+            --target "${GITHUB_SHA}" \
+            "${RUNNER_TEMP}/elab-tsaot2-${TAG}-windows-x64.zip" \
+            "${RUNNER_TEMP}/SHA256SUMS"
+          echo "Released ${TAG}." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Replace the assets of the existing release
+        if: needs.check.outputs.release != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.check.outputs.tag }}
+        run: |
+          gh release upload "${TAG}" --clobber \
+            "${RUNNER_TEMP}/elab-tsaot2-${TAG}-windows-x64.zip" \
+            "${RUNNER_TEMP}/SHA256SUMS"
+          echo "Replaced the assets of ${TAG}." >> "$GITHUB_STEP_SUMMARY"

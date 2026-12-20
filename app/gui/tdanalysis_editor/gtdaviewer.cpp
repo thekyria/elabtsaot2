@@ -166,8 +166,8 @@ void GTDAViewer::_drawBrStabMarker( QPainter& painter,
   painter.setPen( *pen );
 
   // Draw component
-  QPoint P0( brCd.x1, brCd.y1 );
-  QPoint P1( brCd.x2, brCd.y2 );
+  QPoint P0( static_cast<int>(brCd.x1), static_cast<int>(brCd.y1) );
+  QPoint P1( static_cast<int>(brCd.x2), static_cast<int>(brCd.y2) );
   painter.drawLine( P0, P1 );
 
   // Restore painter options
@@ -187,7 +187,7 @@ void GTDAViewer::_drawGenStabMarker( QPainter& painter,
   float bot = qMax( genCd.y1, genCd.y2 );
   float lef = qMin( genCd.x1, genCd.x2 );
   float rig = qMax( genCd.x1, genCd.x2 );
-  QRect rect = QRect( QPoint(lef-2,top-2), QPoint(rig+2,bot+2) );
+  QRect rect = QRect( QPoint(static_cast<int>(lef-2),static_cast<int>(top-2)), QPoint(static_cast<int>(rig+2),static_cast<int>(bot+2)) );
 
   // Draw selection rectangle
   painter.save();
@@ -228,8 +228,8 @@ void GTDAViewer::_drawCCTBrMarker( QPainter& painter,
   painter.save();
 
   // Draw CCT min marker
-  QPoint P0( brCd.x1, brCd.y1 );
-  QPoint P1( brCd.x2, brCd.y2 );
+  QPoint P0( static_cast<int>(brCd.x1), static_cast<int>(brCd.y1) );
+  QPoint P1( static_cast<int>(brCd.x2), static_cast<int>(brCd.y2) );
   QPointF Pmin( (P0+P1)/2 + QPointF(15,0) );
   QString CCTMinLabel = QString::asprintf("%3.0f ms",cctMin*1000.0);
 //  QString CCTMinLabel = QString("%0 ms").arg(cctMin*1000.0);

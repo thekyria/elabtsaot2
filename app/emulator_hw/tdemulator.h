@@ -37,18 +37,18 @@ class TDEmulator : public TDEngine {
  private:
 
   // Implementation of virtual parent functions
-  bool do_isEngineCompatible(Scenario const& sce) const;
-  int do_setTimeStep(double seconds, double* pMismatch = NULL );
-  int do_simulate( Scenario const& sce, TDResults& res );
+  bool do_isEngineCompatible(Scenario const& sce) const override;
+  int do_setTimeStep(double seconds, double* pMismatch = NULL ) override;
+  int do_simulate( Scenario const& sce, TDResults& res ) override;
   int do_checkStability( std::vector<Scenario> const& scenarios,
        std::vector<std::map<unsigned int,bool> >& genStable,
-       std::vector<std::map<unsigned int,double> >* genInstabilityTime = 0);
+       std::vector<std::map<unsigned int,double> >* genInstabilityTime = 0) override;
   int do_checkCCT( std::vector<Scenario> const& scenarios, double precision,
-                   std::vector<double>& cctMin, std::vector<double>& cctMax );
+                   std::vector<double>& cctMin, std::vector<double>& cctMax ) override;
 
   // Property functions
-  void updateProperties(std::list<property> const& properties);
-  int updateProperty(property const& property_);
+  void updateProperties(std::list<property> const& properties) override;
+  int updateProperty(property const& property_) override;
   int _getIntTStepOption() const;
   int _getNIOSSampleRate() const;
   int _getDampIt() const;
@@ -126,8 +126,8 @@ struct TDResultsRetrievalInfo{
   TDResultsRetrievalInfo(){}
   TDResultsRetrievalInfo( size_t sliceId_, size_t runId_ )
     { sliceId = sliceId_; runId = runId_; }
-  size_t sliceId;
-  size_t runId;
+  size_t sliceId{};
+  size_t runId{};
 };
 
 } // end of namespace elabtsaot

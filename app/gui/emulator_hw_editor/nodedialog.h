@@ -40,20 +40,20 @@ class NodeDialog : public QObject {
   bool _real;
 
   // Layout variables
-  QCheckBox* sw_voltage;
-  QCheckBox* sw_current;
-  QCheckBox* sw_current_shunt;
-  QCheckBox* sw_resistance;
+  QCheckBox* sw_voltage{};
+  QCheckBox* sw_current{};
+  QCheckBox* sw_current_shunt{};
+  QCheckBox* sw_resistance{};
 
-  QSpinBox* pot_current_tap;
-  QDoubleSpinBox* pot_current_r;
-  QDoubleSpinBox* pot_current_rab;
-  QCheckBox* pot_current_sw;
+  QSpinBox* pot_current_tap{};
+  QDoubleSpinBox* pot_current_r{};
+  QDoubleSpinBox* pot_current_rab{};
+  QCheckBox* pot_current_sw{};
 
-  QSpinBox* pot_resistance_tap;
-  QDoubleSpinBox* pot_resistance_r;
-  QDoubleSpinBox* pot_resistance_rab;
-  QCheckBox* pot_resistance_sw;
+  QSpinBox* pot_resistance_tap{};
+  QDoubleSpinBox* pot_resistance_r{};
+  QDoubleSpinBox* pot_resistance_rab{};
+  QCheckBox* pot_resistance_sw{};
 
 };
 

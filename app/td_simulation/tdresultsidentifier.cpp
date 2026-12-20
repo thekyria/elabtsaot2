@@ -331,7 +331,7 @@ string TDResultIdentifier::variableToString( int variable ){
 string TDResultIdentifier::defaultName( TDResultIdentifier tdri ){
 
   string name;
-  int units;
+  int units = 0;
   if (isValid( tdri.elementType, tdri.variable, &name, &units ) )
     if ( tdri.elementType != TDRESULTS_OTHER )
       return (name + " " + auxiliary::to_string( tdri.extId ));
@@ -344,7 +344,7 @@ string TDResultIdentifier::defaultName( TDResultIdentifier tdri ){
 string TDResultIdentifier::defaultName( int elementType,
                                         int variable ){
   string name;
-  int units;
+  int units = 0;
   if ( isValid( elementType, variable, &name, &units ))
     return name;
   else
@@ -354,7 +354,7 @@ string TDResultIdentifier::defaultName( int elementType,
 string TDResultIdentifier::defaultUnits( TDResultIdentifier tdri ){
 
   string name;
-  int units;
+  int units = 0;
   if (isValid( tdri.elementType, tdri.variable, &name, &units ) )
     return physics::unitToString( units );
   else
@@ -364,7 +364,7 @@ string TDResultIdentifier::defaultUnits( TDResultIdentifier tdri ){
 string TDResultIdentifier::defaultUnits( int elementType,
                                          int variable ){
   string name;
-  int units;
+  int units = 0;
   if ( isValid( elementType, variable, &name, &units ))
     return physics::unitToString( units );
   else

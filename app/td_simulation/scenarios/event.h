@@ -51,7 +51,7 @@ class Event {
         double double_arg_1 = 0.0,
         double double_arg_2 = 0.0,
         unsigned int uint = 0);
-  virtual ~Event(){}
+  virtual ~Event() = default;
 
   std::string serialize() const;
   void display() const;

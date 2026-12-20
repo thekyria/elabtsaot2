@@ -12,6 +12,7 @@
 #include "scenario.h"
 #include "event.h"
 #include "xmlstreamhandler.h"
+#include "auxiliary.h"
 
 #include <QBuffer>
 
@@ -137,6 +138,7 @@ class TestCore : public QObject {
   void scenarioSetXmlRoundTrip();
   void exportsHandleBadAndLongPaths();
   void scenarioTsaCompatibility();
+  void dec2binDigits();
 };
 
 void TestCore::powerFlowTwoBus_data() {
@@ -472,6 +474,14 @@ void TestCore::scenarioTsaCompatibility() {
   wrongOff.insertEvent(faultOn);
   wrongOff.insertEvent(otherOff);
   QVERIFY(!wrongOff.checkTSACompatibility());
+}
+
+void TestCore::dec2binDigits() {
+  QCOMPARE(auxiliary::dec2bin(0), std::string("0"));
+  QCOMPARE(auxiliary::dec2bin(1), std::string("1"));
+  QCOMPARE(auxiliary::dec2bin(5), std::string("101"));
+  QCOMPARE(auxiliary::dec2bin(0x80000000u), "1" + std::string(31, '0'));
+  QCOMPARE(auxiliary::dec2bin(0xFFFFFFFFu), std::string(32, '1'));
 }
 
 QTEST_GUILESS_MAIN(TestCore)

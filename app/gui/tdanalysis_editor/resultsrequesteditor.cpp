@@ -21,6 +21,7 @@ using namespace elabtsaot;
 #include <QPushButton>
 #include <QLabel>
 
+#include <cmath>
 #include <string>
 using std::string;
 #include <iostream>
@@ -136,7 +137,7 @@ void ResultsRequestEditor::updateScenariosSlot(){
 void ResultsRequestEditor::TDRunSlot(){
 
   vector<TDResults*> res;
-  size_t k; // counter
+  size_t k = 0; // counter
 
   // ----- Ask the user to detailedly request results -----
 //  // In the following if sceResIdMap is finally utilized, perhaps think of
@@ -245,7 +246,7 @@ void ResultsRequestEditor::checkStabilitySlot(){
       }
     }
 
-    QTreeWidgetItem* treeItem = _rootItem->child(k);
+    QTreeWidgetItem* treeItem = _rootItem->child(static_cast<int>(k));
     treeItem->setTextAlignment(7, Qt::AlignCenter);
     if ( tempPwsStable ){
       treeItem->setBackground(7,Qt::green);
@@ -266,7 +267,7 @@ void ResultsRequestEditor::CCTTestSlot(){
     return;
   }
 
-  double precision, maxFaultTime;
+  double precision = NAN, maxFaultTime = NAN;
   int ans = _cctDialog( precision, maxFaultTime );
   if ( ans ) return;
 
@@ -311,7 +312,7 @@ void ResultsRequestEditor::CCTTestSlot(){
 
   // Update GUI
   for ( size_t k = 0 ; k != scenarios.size() ; ++k ){
-    QTreeWidgetItem* treeItem = _rootItem->child(k);
+    QTreeWidgetItem* treeItem = _rootItem->child(static_cast<int>(k));
     // Lower CCT  boundary found
     treeItem->setTextAlignment(8,Qt::AlignCenter);
 //    treeItem->setBackground(8,Qt::lightGray);

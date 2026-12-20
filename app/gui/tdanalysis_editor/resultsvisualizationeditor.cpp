@@ -196,7 +196,7 @@ void ResultsVisualizationEditor::addPlotSlot(){
 void ResultsVisualizationEditor::plotPropertiesSlot(){
 
   // Dialog to select plot for editing
-  int plotId;
+  int plotId = 0;
   int ans = TDAnalysisEditorDialogs::selectPlotDialog( _plots, &plotId );
   if ( ans ) return;
 
@@ -215,7 +215,7 @@ void ResultsVisualizationEditor::plotPropertiesSlot(){
 void ResultsVisualizationEditor::deletePlotSlot(){
 
   // Dialog to select plot for deletion
-  int plotId;
+  int plotId = 0;
   int ans = TDAnalysisEditorDialogs::selectPlotDialog( _plots, &plotId );
   if ( ans )
     return;
@@ -237,7 +237,7 @@ void ResultsVisualizationEditor::addCurveToNewPlotSlot(){
 
   // Retrieve selected element from the resultsDb browser
   TDResultsBankConstIterator it;
-  int pos;
+  int pos = 0;
   int ans = resultsDBBrowser->getSelectedResults( &it, &pos );
 //  cout << "resultsDBBrowser->getSelectedResults() returned " << ans << endl;
   if ( ans )
@@ -291,7 +291,7 @@ void ResultsVisualizationEditor::addCurveToExistingPlotSlot(){
 
   // Retrieve selected element from the resultsDb browser
   TDResultsBankConstIterator it;
-  int pos;
+  int pos = 0;
   int ans = resultsDBBrowser->getSelectedResults( &it, &pos );
 //  cout << "resultsDBBrowser->getSelectedResults() returned " << ans << endl;
   if ( ans )
@@ -315,7 +315,7 @@ void ResultsVisualizationEditor::addCurveToExistingPlotSlot(){
   tdrpp.units = res.units().at(pos);
 
   // Select plot according to curve TDResultsPlotProperties criteria
-  int plotId;
+  int plotId = 0;
   ans = TDAnalysisEditorDialogs::selectPlotDialog( _plots, _plotPropertiesMap,
                                                  tdrpp, &plotId );
   if ( ans )
@@ -341,7 +341,7 @@ void ResultsVisualizationEditor::addCurveToExistingPlotSlot(){
 
 void ResultsVisualizationEditor::curvePropertiesSlot(){
 
-  int plotId, curveId;
+  int plotId = 0, curveId = 0;
   QString curveName;
   QPen curvePen;
   CurvePropertiesDialog dialog( _plots, &plotId, &curveId, &curveName, &curvePen, this );
@@ -350,7 +350,7 @@ void ResultsVisualizationEditor::curvePropertiesSlot(){
     return;
 
   QwtPlot* plot = _plots.at( plotId );
-  QwtPlotCurve* curve = static_cast<QwtPlotCurve*>(
+  QwtPlotCurve* curve = dynamic_cast<QwtPlotCurve*>(
         plot->itemList(QwtPlotItem::Rtti_PlotCurve).at( curveId ) );
   curve->setTitle( curveName );
   curve->setPen( curvePen );
@@ -361,7 +361,7 @@ void ResultsVisualizationEditor::curvePropertiesSlot(){
 
 void ResultsVisualizationEditor::deleteCurveFromPlotSlot(){
 
-  int plotId, curveId;
+  int plotId = 0, curveId = 0;
   DeleteCurveDialog dialog( _plots, &plotId, &curveId, this );
   int ans = dialog.exec();
   if ( ans )
@@ -377,7 +377,7 @@ void ResultsVisualizationEditor::deleteCurveFromPlotSlot(){
 void ResultsVisualizationEditor::deleteCurvesFromPlotSlot(){
 
   // Dialog to select plot to delete all curves from
-  int plotId;
+  int plotId = 0;
   int ans = TDAnalysisEditorDialogs::selectPlotDialog( _plots, &plotId );
   if ( ans )
     return;
@@ -391,7 +391,7 @@ void ResultsVisualizationEditor::deleteCurvesFromPlotSlot(){
 void ResultsVisualizationEditor::snapshotSlot(){
 
   // Dialog to select plot for snapshot
-  int plotId;
+  int plotId = 0;
   int ans = TDAnalysisEditorDialogs::selectPlotDialog( _plots, &plotId );
   if ( ans )
     return;

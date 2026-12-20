@@ -11,11 +11,11 @@ class MoteurRenard : public SSEngine {
  public:
 
   MoteurRenard(Logger* log = NULL);
-  virtual ~MoteurRenard(){}
+  ~MoteurRenard() override = default;
 
 private:
 
-  int do_solvePowerFlow(Powersystem const& pws, ublas::vector<complex>& V) const;
+  int do_solvePowerFlow(Powersystem const& pws, ublas::vector<complex>& V) const override;
   void _getOptions(bool& flatStart, double& tolerance, size_t& maxIterCount) const;
 };
 

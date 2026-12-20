@@ -30,8 +30,7 @@ int auxiliary::log_vector( std::vector<uint32_t> const& vec,
 
     ostr << " ";
 //    ostr.fill(' ');
-    if ( mode == "none" ){ ; }
-    else if ( mode == "dec" ){
+    if ( mode == "dec" ){
       ostr.width(10);
       ostr << vec[k];
     } else if ( mode == "hex" ){
@@ -44,7 +43,7 @@ int auxiliary::log_vector( std::vector<uint32_t> const& vec,
       ostr << "0x";
       ostr.width(8);
       ostr << std::hex << vec[k] << std::dec;
-    } else { ; }
+    }
     ostr << std::endl;
   }
 
@@ -79,8 +78,7 @@ int auxiliary::log_vector( std::vector<uint32_t> const& vec,
 
       ofstr << " ";
 //      ofstr.fill(' ');
-      if ( mode == "none" ){ ; }
-      else if ( mode == "dec" ){
+      if ( mode == "dec" ){
         ofstr.width(10);
         ofstr << vec[k];
       } else if ( mode == "hex" ){
@@ -93,7 +91,7 @@ int auxiliary::log_vector( std::vector<uint32_t> const& vec,
         ofstr << "0x";
         ofstr.width(8);
         ofstr << std::hex << vec[k] << std::dec;
-      } else { ; }
+      }
       ofstr << std::endl;
     }
     ofstr.close();
@@ -106,7 +104,7 @@ int auxiliary::log_vector( std::vector<uint32_t> const& vec,
 }
 
 void auxiliary::clearQLayout(QLayout *layout){
-  QLayoutItem *item;
+  QLayoutItem *item = nullptr;
 
   if ( layout != NULL ){
     while((item = layout->takeAt(0))) {

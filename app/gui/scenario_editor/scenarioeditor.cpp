@@ -25,6 +25,7 @@ using namespace elabtsaot;
 #include <QDoubleSpinBox>
 #include <QFormLayout>
 
+#include <cmath>
 #include <iostream>
 using std::cout;
 using std::endl;
@@ -174,7 +175,7 @@ void ScenarioEditor::updt(){
   for(size_t i = 0 ; i < _scs->scenarios.size() ; ++i) {
     _addScenarioItem( _scs->scenarios[i] );
     for(size_t k = 0 ; k != _scs->scenarios[i].getEventSetSize() ; ++k){
-      _addEventItem( _scs->scenarios[i].getEvent(k), i );
+      _addEventItem( _scs->scenarios[i].getEvent(k), static_cast<int>(i) );
     }
   }
 
@@ -261,7 +262,7 @@ void ScenarioEditor::deleteSelectedSlot(){
     // Item is the tree root
     return;
 
-  int ans;
+  int ans = 0;
   int id = item->parent()->indexOfChild( item );
   if ( item->parent() == _rootItem ){
     // Selected item is a scenario
@@ -290,8 +291,8 @@ void ScenarioEditor::deleteAllSlot(){
 void ScenarioEditor::autoGenerateScenariosSlot(){
 
   // Spawn auto generate scenarios dialog
-  bool trip, ignoreLowZBranches;
-  double scenarioStopTime, faultLocation, faultStart, faultStop;
+  bool trip = false, ignoreLowZBranches = false;
+  double scenarioStopTime = NAN, faultLocation = NAN, faultStart = NAN, faultStop = NAN;
   AutoGenerateScenariosDialog* dialog( new AutoGenerateScenariosDialog(
     scenarioStopTime, trip, ignoreLowZBranches,
     faultLocation, faultStart, faultStop, this) );
@@ -364,7 +365,7 @@ void ScenarioEditor::sortScenarioEventsSlot(){
     _scs->scenarios[k].sort_t();
   for (size_t k=0;k<_scs->scenarios.size();++k){
     scenariosTree->blockSignals(true);
-    _rootItem->child(k)->sortChildren(10,Qt::AscendingOrder);
+    _rootItem->child(static_cast<int>(k))->sortChildren(10,Qt::AscendingOrder);
     scenariosTree->blockSignals(false);
   }
 }
@@ -378,8 +379,8 @@ void ScenarioEditor::itemChanged( QTreeWidgetItem* item, int column ){
   int indexofscenario = item->parent()->parent()->indexOfChild(item->parent());
   Event* evn( _scs->scenarios[indexofscenario].getRawEvent(indexofevent) );
 
-  bool ok;
-  unsigned int tempUInt;
+  bool ok = false;
+  unsigned int tempUInt = 0;
 
   switch ( column ){
   case 0:
@@ -548,6 +549,8 @@ void ScenarioEditor::itemChanged( QTreeWidgetItem* item, int column ){
     evn->set_description(item->data(15,Qt::DisplayRole).toString().toStdString());
     break;
 
+  default:
+    break;
   }
   scenariosTree->blockSignals(false);
 
@@ -563,7 +566,7 @@ int ScenarioEditor::_scenarioDialog( Scenario* sce ){
 
   QSpinBox* extIdForm = new QSpinBox();
   extIdForm->setRange(0, 9999);
-  extIdForm->setValue( sce->extId() );
+  extIdForm->setValue( static_cast<int>(sce->extId()) );
   QLineEdit* nameForm = new QLineEdit( QString::fromStdString(sce->name()) );
   QLineEdit* descForm = new QLineEdit( QString::fromStdString(sce->description()) );
   QDoubleSpinBox* startForm = new QDoubleSpinBox();
@@ -623,7 +626,7 @@ int ScenarioEditor::_eventDialog( Event* evn, int* sceId ){
 
   // Scenario form - available only when a sceId output pointer arg has been
   // provided
-  QComboBox* sceForm;
+  QComboBox* sceForm = nullptr;
   if ( sceId ){
     sceForm = new QComboBox();
     for ( unsigned int k = 0 ; k != _scs->scenarios.size() ; ++k )
@@ -647,16 +650,16 @@ int ScenarioEditor::_eventDialog( Event* evn, int* sceId ){
   // Element type
   QSpinBox* elTypeForm = new QSpinBox();
 //  elTypeForm->setMinimum( 0 );
-  elTypeForm->setValue( evn->element_type() );
+  elTypeForm->setValue( static_cast<int>(evn->element_type()) );
 
   // Element ext Id
   QSpinBox* elExtIdForm = new QSpinBox();
   elExtIdForm->setMinimum( 0 );
-  elExtIdForm->setValue( evn->element_extId() );
+  elExtIdForm->setValue( static_cast<int>(evn->element_extId()) );
 
   QSpinBox* evnTypeForm = new QSpinBox();
 //  evnTypeForm->setMinimum( 0 );
-  evnTypeForm->setValue( evn->event_type() );
+  evnTypeForm->setValue( static_cast<int>(evn->event_type()) );
 
   // Bool arg
   QCheckBox* boolForm = new QCheckBox();
@@ -682,7 +685,7 @@ int ScenarioEditor::_eventDialog( Event* evn, int* sceId ){
 
   // Uint arg
   QSpinBox* uintForm = new QSpinBox();
-  uintForm->setValue( evn->uint_arg() );
+  uintForm->setValue( static_cast<int>(evn->uint_arg()) );
   QCheckBox* statusForm = new QCheckBox();
   statusForm->setChecked( evn->status() );
 

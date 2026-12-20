@@ -11,6 +11,7 @@ using namespace elabtsaot;
 
 //#include <map>
 using std::map;
+#include <cmath>
 #include <iostream>
 using std::cout;
 using std::endl;
@@ -73,7 +74,7 @@ int TDEngine::_checkStability( Scenario const& sce,
 
   // Ask for generator angles
   vector<TDResultIdentifier> tdris;
-  TDResultIdentifier tempTdri;
+  TDResultIdentifier tempTdri{};
   tempTdri.elementType = TDRESULTS_GENERATOR;
   tempTdri.variable = TDRESULTS_ANGLE;
   for ( size_t k = 0 ; k != getPws()->getGenCount() ; ++k ){
@@ -87,7 +88,7 @@ int TDEngine::_checkStability( Scenario const& sce,
   if ( ans ) return 2;
 
   // Check stability by checking generator angles
-  bool tempIsStable;
+  bool tempIsStable = false;
   ans = _checkStability( res, criterion, threshold, tempIsStable );
   if ( ans ) return 3;
   pwsStable = tempIsStable;
@@ -106,7 +107,7 @@ int TDEngine::_checkStability( Scenario const& sce,
 
   // Ask for generator angles
   vector<TDResultIdentifier> tdris;
-  TDResultIdentifier tempTdri;
+  TDResultIdentifier tempTdri{};
   tempTdri.elementType = TDRESULTS_GENERATOR;
   tempTdri.variable = TDRESULTS_ANGLE;
   for ( size_t k = 0 ; k != getPws()->getGenCount() ; ++k ){
@@ -249,7 +250,7 @@ int TDEngine::_findAnglesStability( vector<vector<double> > const& genAngles,
       deltaLA.push_back( deltaMin );
     }
 
-    size_t t, g;
+    size_t t = 0, g = 0;
     for ( t = 0 ; t != genAngles[0].size(); ++t ){
       // Check the angle gap between each gen and the LA one
       for ( g = 0 ; g != genAngles.size(); ++g ){
@@ -272,7 +273,7 @@ int TDEngine::_findAnglesStability( vector<vector<double> > const& genAngles,
     break;}
 
   case TDE_STABCRITERION_ANGLEDIFFFROMSLACK:{
-    size_t t, g;
+    size_t t = 0, g = 0;
     for ( t = 0 ; t != genAngles[0].size(); ++t ){
       // Check the angle gap between each gen and the slack.
       // WARNING! The slack angle trajectory is assumed to be given at position
@@ -297,7 +298,7 @@ int TDEngine::_findAnglesStability( vector<vector<double> > const& genAngles,
     break;}
 
   case TDE_STABCRITERION_ANGLEDIFFFROMREF:{
-    size_t t, g;
+    size_t t = 0, g = 0;
     for ( t = 0 ; t != genAngles[0].size(); ++t ){
       // Check the angle gap between each gen and the ref (== 0 rad).
       for ( g = 0 ; g != genAngles.size() ; ++g ){
@@ -495,7 +496,7 @@ int TDEngine::do_checkCCT( vector<Scenario> const& scenarios,
     if(!tempSce.status()) continue; // consider only active scenarios
 
     // checkCCT on a per-scenario basis
-    double tempCctMin, tempCctMax;
+    double tempCctMin = NAN, tempCctMax = NAN;
     cout << "  TDEngine::do_checkCCT(): ";
     timer.Start();
     int ans = _do_checkCCT( tempSce, precision, tempCctMin, tempCctMax );

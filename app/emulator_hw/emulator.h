@@ -65,6 +65,8 @@ class Emulator {
 
   Emulator(Powersystem const* pws);
   virtual ~Emulator();
+  Emulator(Emulator const&) = delete;
+  Emulator& operator=(Emulator const&) = delete;
 
   int init(EmulatorOpType opType, Powersystem const* pws = NULL);
   int set_pws(Powersystem const* pws);

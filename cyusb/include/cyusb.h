@@ -18,6 +18,11 @@
 
 class CyUSB{
 
+ protected:
+
+  // Released with destroy(), never deleted through this interface
+  ~CyUSB() = default;
+
  public:
 
   // Creation/destruction

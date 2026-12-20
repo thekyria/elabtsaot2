@@ -36,9 +36,9 @@ class Simulator_sw : public TDEngine {
 
  private:
 
-  bool do_isEngineCompatible(Scenario const& sce) const;
-  int do_simulate(Scenario const& sce, TDResults& res);
-  Powersystem const* do_getPws() const;
+  bool do_isEngineCompatible(Scenario const& sce) const override;
+  int do_simulate(Scenario const& sce, TDResults& res) override;
+  Powersystem const* do_getPws() const override;
 
   // Grid related functions
   void _augmentYForLoads(ublas::matrix<complex,ublas::column_major>& augY,

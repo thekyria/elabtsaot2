@@ -49,6 +49,8 @@ class SHA1 {
 
   SHA1();
   virtual ~SHA1();
+  SHA1(SHA1 const&) = delete;
+  SHA1& operator=(SHA1 const&) = delete;
 
   //! Re-initialize the class
   /*!
@@ -176,16 +178,16 @@ class SHA1 {
   */
   inline unsigned CircularShift(int bits, unsigned word);
 
-  unsigned H[5];                      //!< Message digest buffers
+  unsigned H[5]{};                      //!< Message digest buffers
 
-  unsigned Length_Low;                //!< Message length in bits
-  unsigned Length_High;               //!< Message length in bits
+  unsigned Length_Low{};                //!< Message length in bits
+  unsigned Length_High{};               //!< Message length in bits
 
-  unsigned char Message_Block[64];    //!< 512-bit message blocks
-  int Message_Block_Index;            //!< Index into message block array
+  unsigned char Message_Block[64]{};    //!< 512-bit message blocks
+  int Message_Block_Index{};            //!< Index into message block array
 
-  bool Computed;                      //!< Is the digest computed?
-  bool Corrupted;                     //!< Is the message digest corruped?
+  bool Computed{};                      //!< Is the digest computed?
+  bool Corrupted{};                     //!< Is the message digest corruped?
 
 };
 

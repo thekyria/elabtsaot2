@@ -39,10 +39,10 @@ void SchematicEditor::mousePressEvent(QMouseEvent* event){
   QPointF temp;
   if ( _isInvertible ){
     temp = _inverseTransform.map( event->localPos() );
-    _xclick = temp.x();
-    _yclick = temp.y();
-    _xmouse = temp.x();
-    _ymouse = temp.y();
+    _xclick = static_cast<float>(temp.x());
+    _yclick = static_cast<float>(temp.y());
+    _xmouse = static_cast<float>(temp.x());
+    _ymouse = static_cast<float>(temp.y());
   } else{
     // Should never happen!
     return;
@@ -77,13 +77,13 @@ void SchematicEditor::mousePressEvent(QMouseEvent* event){
     pair<int,int> comp = _getPointedComponent( QPointF(_xclick, _yclick) );
     if( comp.first == PWSMODELELEMENTTYPE_BUS ){
       // Retrieve bus object
-      Bus const* pBus;
+      Bus const* pBus = nullptr;
       _pws->getBus(comp.second, pBus);
 
       // Create generator object
       Generator gen;
       gen.extId = rand()%1000;
-      gen.busExtId = pBus->extId;
+      gen.busExtId = static_cast<int>(pBus->extId);
       _pws->addGen(gen);
       cout << "Generator created." << endl;
       _smd->addGenElement( gen );
@@ -95,13 +95,13 @@ void SchematicEditor::mousePressEvent(QMouseEvent* event){
     pair<int,int> comp = _getPointedComponent( QPointF(_xclick, _yclick) );
     if( comp.first == PWSMODELELEMENTTYPE_BUS ){
       // Retrieve bus object
-      Bus const* pBus;
+      Bus const* pBus = nullptr;
       _pws->getBus(comp.second, pBus);
 
       // Create load object
       Load load;
       load.extId = rand()%1000;
-      load.busExtId = pBus->extId;
+      load.busExtId = static_cast<int>(pBus->extId);
       _pws->addLoad(load);
       cout << "Load created." << endl;
       _smd->addLoadElement( load );
@@ -109,19 +109,21 @@ void SchematicEditor::mousePressEvent(QMouseEvent* event){
     _state = SCHEDIT_STATE_IDLE; }
     break;
 
+  default:
+    break;
   } // end of switch(_state)
 
   repaint();
 
-  return QFrame::mousePressEvent(event);
+  return QFrame::mousePressEvent(event); // NOLINT(bugprone-parent-virtual-call): replaces, not extends, SchematicViewer's handler
 }
 
 void SchematicEditor::mouseMoveEvent(QMouseEvent* event){
 
   if ( _isInvertible ){
     QPointF temp = _inverseTransform.map( event->localPos() );
-    _xmouse = temp.x();
-    _ymouse = temp.y();
+    _xmouse = static_cast<float>(temp.x());
+    _ymouse = static_cast<float>(temp.y());
   } else{
     // Should never happen!
     return;
@@ -134,12 +136,12 @@ void SchematicEditor::mouseMoveEvent(QMouseEvent* event){
     _yref += (_ymouse - _yclick);
     break;
 
-  case SCHEDIT_STATE_MOVE:
-    int k;
-    PwsSchematicModelElement* cdBus;
-    PwsSchematicModelElement* cdEl;
+  case SCHEDIT_STATE_MOVE: {
+    int k = 0;
+    PwsSchematicModelElement* cdBus = nullptr;
+    PwsSchematicModelElement* cdEl = nullptr;
 //    int ans;
-    int busIntId, elExtId;
+    int busIntId = 0, elExtId = 0;
     set<size_t> busElMap;
     set<size_t>::iterator i;
 
@@ -169,8 +171,8 @@ void SchematicEditor::mouseMoveEvent(QMouseEvent* event){
       // --- Move all branches attached to the bus ---
       busElMap = _pws->getBusBrMap(busIntId);
       for ( i = busElMap.begin() ; i != busElMap.end() ; ++i ){
-        Branch const* pBr;
-        elExtId = _pws->getBr_extId( *i );
+        Branch const* pBr = nullptr;
+        elExtId = static_cast<int>(_pws->getBr_extId( *i ));
         if ( _pws->getBranch( elExtId, pBr ) )
           cout << "Powersystem::getBranch() failed" << endl;
 
@@ -193,7 +195,7 @@ void SchematicEditor::mouseMoveEvent(QMouseEvent* event){
       // --- Move all generators attached to the bus ---
       busElMap = _pws->getBusGenMap(busIntId);
       for ( i = busElMap.begin() ; i != busElMap.end() ; ++i ){
-        elExtId = _pws->getGen_extId( *i );
+        elExtId = static_cast<int>(_pws->getGen_extId( *i ));
         cdEl = _smd->element( PWSMODELELEMENTTYPE_GEN, elExtId );
         if ( cdEl == NULL )
           cout << "Gen update failed! extId="<< elExtId << endl;
@@ -207,7 +209,7 @@ void SchematicEditor::mouseMoveEvent(QMouseEvent* event){
       // --- Move all loads attached to the bus ---
       busElMap = _pws->getBusLoadMap(busIntId);
       for ( i = busElMap.begin() ; i != busElMap.end() ; ++i ){
-        elExtId = _pws->getLoad_extId( *i );
+        elExtId = static_cast<int>(_pws->getLoad_extId( *i ));
         cdEl = _smd->element( PWSMODELELEMENTTYPE_LOAD, elExtId );
         if ( cdEl == NULL )
           cout << "Load update failed! extId="<< elExtId << endl;
@@ -219,20 +221,23 @@ void SchematicEditor::mouseMoveEvent(QMouseEvent* event){
       }
     }
     break;
+  }
 
+  default:
+    break;
   } // end of switch(case)
 
   repaint();
 
-  return QFrame::mouseMoveEvent(event);
+  return QFrame::mouseMoveEvent(event); // NOLINT(bugprone-parent-virtual-call): replaces, not extends, SchematicViewer's handler
 }
 
 void SchematicEditor::mouseReleaseEvent(QMouseEvent* event){
 
   if ( _isInvertible ){
     QPointF temp = _inverseTransform.map( event->localPos() );
-    _xmouse = temp.x();
-    _ymouse = temp.y();
+    _xmouse = static_cast<float>(temp.x());
+    _ymouse = static_cast<float>(temp.y());
   } else{
     // Should never happen!
     return;
@@ -258,11 +263,13 @@ void SchematicEditor::mouseReleaseEvent(QMouseEvent* event){
     _state = SCHEDIT_STATE_IDLE;
     break;
 
+  default:
+    break;
   } // end of switch( _state )
 
   repaint();
 
-  return QFrame::mouseReleaseEvent(event);
+  return QFrame::mouseReleaseEvent(event); // NOLINT(bugprone-parent-virtual-call): replaces, not extends, SchematicViewer's handler
 }
 
 void SchematicEditor::wheelEvent(QWheelEvent* event){
@@ -292,17 +299,17 @@ void SchematicEditor::wheelEvent(QWheelEvent* event){
     // Pan view
     if (horizontal){
       // Scroll horizontally
-      _xref += numSteps * 5;
+      _xref += static_cast<float>(numSteps * 5);
     } else{ // vertical
       // Scroll vertically
-      _yref += numSteps * 5;
+      _yref += static_cast<float>(numSteps * 5);
     }
     break;
 
   case SCHEDIT_STATE_PREZOOM:
   case SCHEDIT_STATE_ZOOM:
     // Zoom view
-    _scale += numSteps * SCALESTEP;
+    _scale = static_cast<float>(_scale + numSteps * SCALESTEP);
     if ( _scale < SCALEMIN ){
       // Check zoom out limits
       _scale = SCALEMIN;
@@ -312,10 +319,12 @@ void SchematicEditor::wheelEvent(QWheelEvent* event){
     }
     break;
 
+  default:
+    break;
   } // end of switch(_state)
 
   event->accept();
   repaint();
 
-  return QFrame::wheelEvent(event);
+  return QFrame::wheelEvent(event); // NOLINT(bugprone-parent-virtual-call): replaces, not extends, SchematicViewer's handler
 }

@@ -22,7 +22,7 @@ class XmlStreamHandler{
 
  public:
 
-  virtual ~XmlStreamHandler(){}
+  virtual ~XmlStreamHandler() = default;
 
   //! Parses the whole document from device, opening it if needed
   /*! Returns false if the document is not well-formed or a handler function

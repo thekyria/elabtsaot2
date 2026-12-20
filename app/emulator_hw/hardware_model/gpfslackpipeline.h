@@ -25,8 +25,8 @@ class GPFSlackPipeline : public Pipeline {
  public:
 
   GPFSlackPipeline(size_t element_capacity, size_t ver_dim, size_t hor_dim);
-  virtual ~GPFSlackPipeline(){}
-  void reset();
+  ~GPFSlackPipeline() override = default;
+  void reset() override;
 
   int insert_element(size_t ver_pos, size_t hor_pos, Bus const& el, bool overwrite);
   int remove_element(size_t ver_pos, size_t hor_pos);

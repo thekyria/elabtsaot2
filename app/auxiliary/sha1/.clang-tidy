@@ -1,0 +1,5 @@
+# Vendored SHA-1 implementation (Paul E. Jones), kept as published: the
+# C++ Core Guidelines checks do not apply to it.
+InheritParentConfig: true
+Checks: >-
+  -cppcoreguidelines-*

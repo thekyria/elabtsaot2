@@ -33,19 +33,21 @@ class QDebugStream : public std::basic_streambuf<char> {
   */
   QDebugStream(std::ostream& stream, QTextEdit* text_edit);
   //! Destructor - resets the stream output back to its normal state
-  virtual ~QDebugStream();
+  ~QDebugStream() override;
+  QDebugStream(QDebugStream const&) = delete;
+  QDebugStream& operator=(QDebugStream const&) = delete;
 
  protected:
 
   //! Reimplement parent class function that deals with overflow
-  virtual int_type overflow(int_type v);
+  int_type overflow(int_type v) override;
   //! Performs the actual redirection
-  virtual std::streamsize xsputn(char const* p, std::streamsize n);
+  std::streamsize xsputn(char const* p, std::streamsize n) override;
 
  private:
 
   //! Reference to the redirected stream
-  std::ostream& m_stream;
+  std::ostream* m_stream;
   //! Old rdbuf of the redirected stream - stored for resetting purposes after
   //! the QDebugStream has been destroyed
   std::streambuf* m_old_buf;

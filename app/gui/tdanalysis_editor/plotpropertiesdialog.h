@@ -45,12 +45,12 @@ class PlotPropertiesDialog : public QObject {
   QwtPlot& _plot;
 //  TDResultsPlotProperties& _tdrpp;
 
-  QCheckBox* legendCheck;
-  QComboBox* legendPosCombo;
-  QDoubleSpinBox* xMinForm;
-  QDoubleSpinBox* xMaxForm;
-  QDoubleSpinBox* yMinForm;
-  QDoubleSpinBox* yMaxForm;
+  QCheckBox* legendCheck{};
+  QComboBox* legendPosCombo{};
+  QDoubleSpinBox* xMinForm{};
+  QDoubleSpinBox* xMaxForm{};
+  QDoubleSpinBox* yMinForm{};
+  QDoubleSpinBox* yMaxForm{};
 
 };
 

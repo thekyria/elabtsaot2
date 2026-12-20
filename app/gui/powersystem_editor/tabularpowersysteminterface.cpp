@@ -17,13 +17,15 @@ TabularPowersystemInterface::TabularPowersystemInterface(int type,
 int TabularPowersystemInterface::rowCount(QModelIndex const& index) const{
   switch( _type ){
   case PWSMODELELEMENTTYPE_BUS: // Buses
-    return _pws->getBusCount();
+    return static_cast<int>(_pws->getBusCount());
   case PWSMODELELEMENTTYPE_BR: // Branches
-    return _pws->getBranchCount();
+    return static_cast<int>(_pws->getBranchCount());
   case PWSMODELELEMENTTYPE_GEN: // Generators
-    return _pws->getGenCount();
+    return static_cast<int>(_pws->getGenCount());
   case PWSMODELELEMENTTYPE_LOAD: // Loads
-    return _pws->getLoadCount();
+    return static_cast<int>(_pws->getLoadCount());
+  default:
+    break;
   }
 
   return 0;
@@ -39,6 +41,8 @@ int TabularPowersystemInterface::columnCount(QModelIndex const& index) const{
     return 23;
   case PWSMODELELEMENTTYPE_LOAD: // Loads
     return 10;
+  default:
+    break;
   }
 
   return 0;
@@ -69,6 +73,8 @@ QVariant TabularPowersystemInterface::data(QModelIndex const& index, int role) c
     case 7: return _pws->getBus(index.row())->Q;
     case 8: return _pws->getBus(index.row())->V;
     case 9: return _pws->getBus(index.row())->theta;
+    default:
+      break;
     }
     break;
   }
@@ -87,6 +93,8 @@ QVariant TabularPowersystemInterface::data(QModelIndex const& index, int role) c
     case  9: return _pws->getBranch(index.row())->Gto;
     case 10: return _pws->getBranch(index.row())->Xratio;
     case 11: return _pws->getBranch(index.row())->Xshift;
+    default:
+      break;
     }
     break;
   }
@@ -118,6 +126,8 @@ QVariant TabularPowersystemInterface::data(QModelIndex const& index, int role) c
     case 20: return _pws->getGenerator(index.row())->Tq0_2;
     case 21: return _pws->getGenerator(index.row())->M;
     case 22: return _pws->getGenerator(index.row())->D;
+    default:
+      break;
     }
     break;
   }
@@ -136,10 +146,14 @@ QVariant TabularPowersystemInterface::data(QModelIndex const& index, int role) c
     case 7: return _pws->getLoad(index.row())->Vexpb;
     case 8: return _pws->getLoad(index.row())->kpf;
     case 9: return _pws->getLoad(index.row())->kqf;
+    default:
+      break;
     }
     break;
   }
 
+  default:
+    break;
   } // end of switch( _type )
 
   return "";
@@ -184,6 +198,8 @@ bool TabularPowersystemInterface::setData(QModelIndex const& index,
         bus->V = v.toFloat(); break;
     case 9: if(v.convert(QVariant::Double))
         bus->theta = v.toFloat(); break;
+    default:
+      break;
     }
     break;
   }
@@ -219,6 +235,8 @@ bool TabularPowersystemInterface::setData(QModelIndex const& index,
         branch->Xratio = v.toDouble(); break;
     case 11: if(v.convert(QVariant::Double))
         branch->Xshift = v.toDouble(); break;
+    default:
+      break;
     }
     break;
   }
@@ -276,6 +294,8 @@ bool TabularPowersystemInterface::setData(QModelIndex const& index,
         gen->M=v.toFloat(); break;
     case 22: if(v.convert(QVariant::Double))
         gen->D=v.toFloat(); break;
+    default:
+      break;
     }
     break;
   }
@@ -307,10 +327,14 @@ bool TabularPowersystemInterface::setData(QModelIndex const& index,
         load->kpf = v.toFloat(); break;
     case 9: if(v.convert(QVariant::Double))
         load->kqf = v.toFloat(); break;
+    default:
+      break;
     }
     break;
   }
 
+  default:
+    break;
   } // end of switch( _type )
 
   emit dataChanged(index,index);
@@ -342,6 +366,8 @@ QVariant TabularPowersystemInterface::headerData(int section,
     case 7: return "Q";
     case 8: return "V";
     case 9: return "theta";
+    default:
+      break;
     }
     break;
   }
@@ -360,6 +386,8 @@ QVariant TabularPowersystemInterface::headerData(int section,
     case  9: return "Gto";
     case 10: return "Xratio";
     case 11: return "Xshift";
+    default:
+      break;
     }
     break;
   }
@@ -389,6 +417,8 @@ QVariant TabularPowersystemInterface::headerData(int section,
     case 20: return "Tq0_2";
     case 21: return "M";
     case 22: return "D";
+    default:
+      break;
     }
     break;
   }
@@ -405,10 +435,14 @@ QVariant TabularPowersystemInterface::headerData(int section,
     case 7: return "Vexpb";
     case 8: return "kpf";
     case 9: return "kqf";
+    default:
+      break;
     }
     break;
   }
 
+  default:
+    break;
   } // end of switch( _type )
 
   return "";

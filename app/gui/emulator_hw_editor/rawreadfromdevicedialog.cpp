@@ -53,7 +53,7 @@ int RawReadFromDeviceDialog::exec(){
   dialog->setLayout( mainLay );
 
   QSpinBox* devIdForm = new QSpinBox( dialog );
-  devIdForm->setRange( 0, _deviceCount-1 );
+  devIdForm->setRange( 0, static_cast<int>(_deviceCount-1) );
   QSpinBox* startAddressForm = new QSpinBox( dialog );
   startAddressForm->setRange( 0, 32768 );
   QSpinBox* wordCountForm = new QSpinBox( dialog );

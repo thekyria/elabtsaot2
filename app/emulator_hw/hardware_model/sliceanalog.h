@@ -70,8 +70,8 @@ class SliceAnalog{
   Atom const* getAtom(size_t ver, size_t hor) const;
   size_t getEmbrCount() const; //!< emulator branches physically present on slice
 
-  double ADCGain;   //!< ADC gain
-  double ADCOffset; //!< ADC offset in [V] (the "zero" corresponds to this value)
+  double ADCGain{};   //!< ADC gain
+  double ADCOffset{}; //!< ADC offset in [V] (the "zero" corresponds to this value)
   DAC real_voltage_ref; //!< Real voltage reference in [Volt]
   DAC imag_voltage_ref; //!< Imaginary voltage reference in [Volt]
 

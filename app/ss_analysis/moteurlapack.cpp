@@ -12,6 +12,7 @@ using auxiliary::operator<<;
 #include <boost/numeric/ublas/matrix_proxy.hpp>
 using namespace ublas;
 #include <algorithm>                  // for std::max
+#include <cmath>
 #include <vector>                     // for std::vector
 
 // LAPACK solver for a general real system A*X = B (Fortran symbol)
@@ -118,10 +119,10 @@ int MoteurLapack::do_solvePowerFlow(Powersystem const& pws, vector<complex>& V) 
   /* flatStart: start iteration from a flat voltage profile (Vmag=1, Vang=0)
    tolerance: convergence criteria tolerance
    maxIterCount: maximum number of allowable iterations of main loop converge */
-  bool flatStart;
-  double tolerance;
-  int maxIterCount;
-  int method;
+  bool flatStart = false;
+  double tolerance = NAN;
+  int maxIterCount = 0;
+  int method = 0;
   _getOptions(flatStart, tolerance, maxIterCount, method);
 
   bool converged(false);
@@ -295,7 +296,7 @@ int MoteurLapack::do_solvePowerFlow(Powersystem const& pws, vector<complex>& V) 
     size_t Npvpq(pv.size()+pq.size());
     vector<size_t> pvpq(Npvpq);
     std::copy(pv.begin(), pv.end(), pvpq.begin());
-    std::copy(pq.begin(), pq.end(), pvpq.begin()+pv.size());
+    std::copy(pq.begin(), pq.end(), pvpq.begin()+static_cast<std::ptrdiff_t>(pv.size()));
     matrix<double,column_major> Bp( ssutils::indexMatrix(B,pvpq,pvpq) );
     vector<double> Pp(ssutils::indexVector(P,pvpq));
 

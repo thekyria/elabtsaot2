@@ -88,6 +88,7 @@ void PowerFlowEditor::logPowerFlowResultsSlot(){
   bool toConsole = true;
   QString filename;
   int ans = logPowerFlowDialog(&toConsole, filename);
+  if ( ans ) return; // file name dialog cancelled
 
   if ( toConsole )
     ans = io::logPowerSystem(*_pws,std::cout);

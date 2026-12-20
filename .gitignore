@@ -1,7 +1,5 @@
 # Qt Creator and IDE files
 /app/.project
-/app/elab-tsaot2.pro.user
-/app/*.pro.user.2.7pre1
 CMakeLists.txt.user
 
 # Visual Studio and Visual Studio Code
@@ -15,27 +13,13 @@ CMakeLists.txt.user
 .history/
 *.vsix
 
-# Machine-specific qmake settings (see app/elabtsaot2config.pri)
-/app/elabtsaot2local.pri
+# Machine-specific CMake settings (see README)
+CMakeUserPresets.json
 
 # Output of builds run inside the source tree
 /build*/
 /app/build*/
-/app/debug/
-/app/release/
-/app/Makefile*
-/app/.qmake.stash
-/app/elab-tsaot2
-/app/elab-tsaot2.exe
-/app/elab-tsaot2_nospies
-/app/elab-tsaot2_nospies.exe
-/app/tests/debug/
-/app/tests/release/
-/app/tests/Makefile*
-/app/tests/.qmake.stash
-/app/tests/target_wrapper.*
-/app/tests/tst_core
-/app/tests/tst_core.exe
+/app/out/
 
 # cyusb build output (CMake, MSVC; see cyusb/README.md)
 /cyusb/build*/

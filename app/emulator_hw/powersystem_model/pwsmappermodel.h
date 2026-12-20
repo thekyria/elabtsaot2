@@ -31,15 +31,17 @@ enum MapHint{
   MAPHINT_MAPPED = 3
 };
 
-class PwsMapperModel : public PwsModel{
+class PwsMapperModel final : public PwsModel{
 
  public:
 
   PwsMapperModel( Powersystem const* pws, EmulatorHw const* emuhw );
-  virtual ~PwsMapperModel();
-  int init();
+  ~PwsMapperModel() override;
+  PwsMapperModel(PwsMapperModel const&) = delete;
+  PwsMapperModel& operator=(PwsMapperModel const&) = delete;
+  int init() override;
   int copy(PwsMapperModel& other);
-  int validate();
+  int validate() override;
 
   int autoMapping();
   int resetMapping();
@@ -59,11 +61,11 @@ class PwsMapperModel : public PwsModel{
 
   //! Element addition
   //@{
-  int addElement(int type, unsigned int extId, bool overwrite, int* mdlId = 0);
-  int addBusElement( Bus bus, bool overwrite = false, int* mdlId = 0 );
-  int addBranchElement( Branch br, bool overwrite = false, int* mdlId = 0 );
-  int addGenElement( Generator gen, bool overwrite = false, int* mdlId = 0 );
-  int addLoadElement( Load load, bool overwrite = false, int* mdlId = 0 );
+  int addElement(int type, unsigned int extId, bool overwrite, int* mdlId = 0) override;
+  int addBusElement( Bus bus, bool overwrite = false, int* mdlId = 0 ) override;
+  int addBranchElement( Branch br, bool overwrite = false, int* mdlId = 0 ) override;
+  int addGenElement( Generator gen, bool overwrite = false, int* mdlId = 0 ) override;
+  int addLoadElement( Load load, bool overwrite = false, int* mdlId = 0 ) override;
   //@}
 
   //! Returns component of type 'type' and external index 'extId'; 'mdlId' is
@@ -138,9 +140,9 @@ class PwsMapperModel : public PwsModel{
 struct MappingPosition{
   MappingPosition(){}
   MappingPosition(int tab_, int row_, int col_):tab(tab_),row(row_),col(col_){}
-  int tab;
-  int row;
-  int col;
+  int tab{};
+  int row{};
+  int col{};
 };
 
 } // end of namespace elabtsaot

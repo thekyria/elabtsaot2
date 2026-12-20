@@ -37,46 +37,46 @@ class CyUSB_impl : public CyUSB {
 
  public:
 
-  virtual ~CyUSB_impl() {}
+  virtual ~CyUSB_impl() = default;
 
   // Creation/destruction
-  virtual void CYUSBAPI destroy();
-  virtual int CYUSBAPI init();
+  void CYUSBAPI destroy() override;
+  int CYUSBAPI init() override;
 
   // Information
-  virtual int CYUSBAPI deviceCount(int* ans);
+  int CYUSBAPI deviceCount(int* ans) override;
   // --- Device specific ---
-  virtual int CYUSBAPI isHighSpeed(int devId, bool* ans);
-  virtual int CYUSBAPI USBVersion(int devId, int* ans);
-  virtual int CYUSBAPI deviceClass(int devId, int* ans);
-  virtual int CYUSBAPI deviceName(int devId, char* ans);
-  virtual int CYUSBAPI deviceProtocol(int devId, int* ans);
-  virtual int CYUSBAPI friendlyName(int devId, char* ans);
-  virtual int CYUSBAPI isOpen(int devId, bool* ans);
-  virtual int CYUSBAPI manufacturer(int devId, wchar_t* ans);
-  virtual int CYUSBAPI maxPower(int devId, int* ans);
-  virtual int CYUSBAPI powerState(int devId, int* ans);
-  virtual int CYUSBAPI product(int devId, wchar_t* ans);
-  virtual int CYUSBAPI productId(int devId, int* ans);
-  virtual int CYUSBAPI serialNumber(int devId, wchar_t* ans);
-  virtual int CYUSBAPI languageId(int devId, int* ans);
-  virtual int CYUSBAPI USBAddress(int devId, int* ans);
-  virtual int CYUSBAPI USBControlerDriver(int devId, unsigned long* ans);
-  virtual int CYUSBAPI vendorId(int devId, int* ans);
+  int CYUSBAPI isHighSpeed(int devId, bool* ans) override;
+  int CYUSBAPI USBVersion(int devId, int* ans) override;
+  int CYUSBAPI deviceClass(int devId, int* ans) override;
+  int CYUSBAPI deviceName(int devId, char* ans) override;
+  int CYUSBAPI deviceProtocol(int devId, int* ans) override;
+  int CYUSBAPI friendlyName(int devId, char* ans) override;
+  int CYUSBAPI isOpen(int devId, bool* ans) override;
+  int CYUSBAPI manufacturer(int devId, wchar_t* ans) override;
+  int CYUSBAPI maxPower(int devId, int* ans) override;
+  int CYUSBAPI powerState(int devId, int* ans) override;
+  int CYUSBAPI product(int devId, wchar_t* ans) override;
+  int CYUSBAPI productId(int devId, int* ans) override;
+  int CYUSBAPI serialNumber(int devId, wchar_t* ans) override;
+  int CYUSBAPI languageId(int devId, int* ans) override;
+  int CYUSBAPI USBAddress(int devId, int* ans) override;
+  int CYUSBAPI USBControlerDriver(int devId, unsigned long* ans) override;
+  int CYUSBAPI vendorId(int devId, int* ans) override;
   // --- Endpoint specific ---
-  virtual int CYUSBAPI endpointCount(int devId, int* ans);
-  virtual int CYUSBAPI endpoint_address(int devId, int epId, int* ans);
-  virtual int CYUSBAPI endpoint_attributes(int devId, int epId, int* ans);
-  virtual int CYUSBAPI endpoint_isIn(int devId, int epId, bool* ans);
-  virtual int CYUSBAPI endpoint_maxPacketSize(int devId, int epId, int* ans);
-  virtual int CYUSBAPI endpoint_lastErrorCode(int devId, int epId, unsigned long* ans);
-  virtual int CYUSBAPI endpoint_timeout(int devId, int epId, unsigned long* ans);
-  virtual int CYUSBAPI set_endpoint_timeout(int devId, int epId, unsigned long val);
+  int CYUSBAPI endpointCount(int devId, int* ans) override;
+  int CYUSBAPI endpoint_address(int devId, int epId, int* ans) override;
+  int CYUSBAPI endpoint_attributes(int devId, int epId, int* ans) override;
+  int CYUSBAPI endpoint_isIn(int devId, int epId, bool* ans) override;
+  int CYUSBAPI endpoint_maxPacketSize(int devId, int epId, int* ans) override;
+  int CYUSBAPI endpoint_lastErrorCode(int devId, int epId, unsigned long* ans) override;
+  int CYUSBAPI endpoint_timeout(int devId, int epId, unsigned long* ans) override;
+  int CYUSBAPI set_endpoint_timeout(int devId, int epId, unsigned long val) override;
 
   // Read/write
-  virtual int CYUSBAPI addWriteCommand(int devId, unsigned short word_count, unsigned short start_address, unsigned short* p_data);
-  virtual int CYUSBAPI addReadCommand(int devId, unsigned short word_count, unsigned short start_address);
-  virtual int CYUSBAPI sendData(int devId, unsigned short* p_readData, unsigned short readData_dim1);
+  int CYUSBAPI addWriteCommand(int devId, unsigned short word_count, unsigned short start_address, unsigned short* p_data) override;
+  int CYUSBAPI addReadCommand(int devId, unsigned short word_count, unsigned short start_address) override;
+  int CYUSBAPI sendData(int devId, unsigned short* p_readData, unsigned short readData_dim1) override;
 
  private:
 
@@ -87,7 +87,7 @@ class CyUSB_impl : public CyUSB {
   vector< vector<unsigned short> > _rdComBuf; // queued read commands
   vector< vector<unsigned short> > _wrComBuf; // queued write commands
   vector< vector<unsigned short> > _toSendData; // outgoing packet buffer
-  unsigned short _inData[SIZEINDATA];         // incoming data buffer
+  unsigned short _inData[SIZEINDATA]{};         // incoming data buffer
   vector<unsigned int> _gpifCount;            // words to read back per device
   vector<CCyUSBEndPoint*> _inEndpoint;        // EndPoints[4] per device
   vector<CCyUSBEndPoint*> _outEndpoint;       // EndPoints[3] per device

@@ -1,23 +1,7 @@
-# clang-tidy settings for app/: the root .clang-tidy, minus checks that the
-# 2015 code base fails in bulk. CI (.github/workflows/app.yml) runs clang-tidy
-# on app/ with these settings, so new findings of every other check fail it.
-# Counts are from clang-tidy 18 when these were turned off; re-enable a check
-# once its findings are fixed.
-# - narrowing-conversions (520): int/size_t/double mixes throughout.
-# - switch-missing-default-case (75)
-# - deadcode.DeadStores (42)
-# - branch-clone (19)
-# - optin.cplusplus.VirtualCall (18): virtual calls in constructors.
-# - parent-virtual-call (8): the schematic editors call QFrame's mouse and
-#   wheel handlers past SchematicViewer's; changing that needs GUI testing.
+# clang-tidy settings for app/: the root .clang-tidy plus an option for the
+# Windows maths header. CI (.github/workflows/app.yml) runs clang-tidy on app/
+# with these settings, so any new finding fails it.
 InheritParentConfig: true
-Checks: >-
-  -bugprone-narrowing-conversions,
-  -bugprone-switch-missing-default-case,
-  -clang-analyzer-deadcode.DeadStores,
-  -bugprone-branch-clone,
-  -clang-analyzer-optin.cplusplus.VirtualCall,
-  -bugprone-parent-virtual-call
 CheckOptions:
   # Asks the Windows <cmath> for M_PI and friends; it must have this name.
   bugprone-reserved-identifier.AllowedIdentifiers: '_USE_MATH_DEFINES'

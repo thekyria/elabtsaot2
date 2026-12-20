@@ -5,7 +5,7 @@ change.
 
 ## Layout
 
-- `app/`: the application (C++, Qt, qmake), with its tests in `app/tests/`
+- `app/`: the application (C++, Qt, CMake), with its tests in `app/tests/`
 - `cyusb/`: the CyUSB wrapper DLL (C++, MSVC, CMake)
 - `third_party/cypress-cyapi/`: Cypress's CyAPI, vendored as is
 
@@ -18,10 +18,9 @@ Linux and for Windows with MSYS2, and how to run the tests in `app/tests/`.
 Before opening a pull request, build the application and run the tests:
 
 ```bash
-mkdir build-tests && cd build-tests
-qmake ../app/tests/tests.pro
-make
-make check
+cmake -S app -B build
+cmake --build build
+ctest --test-dir build --output-on-failure
 ```
 
 When you change behaviour in the application's core, add or update a test in
@@ -47,23 +46,15 @@ word that must stay as it is, such as a name in a file format, add it to
 
 ### clang-tidy
 
-`.clang-tidy` holds the settings, and `app/.clang-tidy` turns off a few
-checks the old code fails in bulk. The CMake build writes
-`compile_commands.json` itself:
+`.clang-tidy` holds the settings: bugprone, the clang static analyzer and
+the C++ Core Guidelines, minus the checks listed there with their reasons.
+CI treats every finding as an error. The CMake build writes the compile
+database (`compile_commands.json`) that clang-tidy reads:
 
 ```bash
-cmake -S app -B build-cmake
-clang-tidy -p build-cmake app/path/to/file.cpp
-```
-
-qmake writes no compile database, so with qmake record one with
-[Bear](https://github.com/rizsotto/Bear):
-
-```bash
-mkdir build && cd build
-qmake ../app/elab-tsaot2.pro
-bear -- make
-clang-tidy -p . ../app/path/to/file.cpp
+cmake -S app -B build
+cmake --build build
+clang-tidy -p build app/path/to/file.cpp
 ```
 
 ## Code style
@@ -82,6 +73,19 @@ test, for example anything that needs the emulator hardware.
 
 [`.github/CODEOWNERS`](.github/CODEOWNERS) requests a review from the
 maintainer.
+
+## Releasing
+
+1. In a pull request, run `python3 scripts/prepare-release.py <VERSION>`. It
+   sets the version in `app/CMakeLists.txt` and moves the `[Unreleased]`
+   entries of `CHANGELOG.md` into a `[<VERSION>]` section.
+2. Merge it. The Release workflow (`.github/workflows/release.yml`) runs the
+   App workflow on the merge commit, then tags it `v<VERSION>` and creates
+   the GitHub Release, with that changelog section as the notes and the
+   Windows package and its SHA-256 checksum attached.
+
+Add user-facing changes to the `[Unreleased]` section of `CHANGELOG.md` as
+you make them.
 
 ## Reporting issues
 

@@ -5,8 +5,9 @@ using namespace elabtsaot;
 #include "slice.h"
 #include "emulatorbranch.h"
 
-#include <QPainter>
 #include <QPaintEvent>
+#include <QPainter>
+#include <cmath>
 
 using std::vector;
 
@@ -47,7 +48,7 @@ void FitterSliceWidget::paintEvent(QPaintEvent *event){
     for(size_t m = 0; m != _cols; ++m){
 
       // Draw node
-      nodeOrigin[k][m] = QPointF( (m+1)*_step, (_rows - k)*_step );
+      nodeOrigin[k][m] = QPointF( static_cast<float>(m+1)*_step, static_cast<float>(_rows - k)*_step );
       _drawNode( painter, nodeOrigin[k][m], k, m);
 
       // Draw atom emulator branches
@@ -144,8 +145,8 @@ void FitterSliceWidget::mousePressEvent(QMouseEvent* event){
   */
 
   // Get which block was clicked
-  int xblock = floor((_xclick + 10)/_step) - 1;
-  int yblock = (_rows - 1) - floor((_yclick - 10) / _step);
+  int xblock = static_cast<int>(floor((_xclick + 10)/_step) - 1);
+  int yblock = static_cast<int>(static_cast<double>(_rows - 1) - floor((_yclick - 10) / _step));
   if ( yblock >= -1 && yblock <= static_cast<int>(_rows)-1 )
     if ( xblock == -1)
       xblock = 0;
@@ -162,8 +163,8 @@ void FitterSliceWidget::mousePressEvent(QMouseEvent* event){
 
   // Get block relative coordinates; origin at node center, x increasing to
   // embr_R and y increasing to embr_U
-  float xrel = _xclick - (xblock+1)*_step;
-  float yrel = - (_yclick - (_rows-yblock)*_step);
+  float xrel = _xclick - static_cast<float>(xblock+1)*_step;
+  float yrel = - (_yclick - static_cast<float>(_rows-yblock)*_step);
 
   // Find out what was clicked (if anything)
   int emulator_tab = _sliceIndex;
@@ -389,13 +390,9 @@ void FitterSliceWidget::mousePressEvent(QMouseEvent* event){
 //      int embrElm = (((7<<3) & emulator_elm) >> 3);   // extracting yyy
       switch ( embrPos ){
       case EMBRPOS_U:
-        // All atoms have embr at pos EMBRPOS_U
-        break;
       case EMBRPOS_UR:
-        // All atoms have embr at pos EMBRPOS_UR
-        break;
       case EMBRPOS_R:
-        // All atoms have embr at pos EMBRPOS_R
+        // All atoms have embrs at pos EMBRPOS_U, EMBRPOS_UR and EMBRPOS_R
         break;
       case EMBRPOS_D:
         // Only atoms in the bottom row and not in the first or last column have
@@ -491,7 +488,7 @@ void FitterSliceWidget::_drawFitterBranch(QPainter& painter,
   painter.setFont( QFont("Times",10) );
 
   // Set transformation of coordinate system
-  float angle;
+  float angle = NAN;
   if ( q.x() != p.x() ){
     // Emulator branch is not vertical
     if ( q.y() == p.y() ){
@@ -505,7 +502,7 @@ void FitterSliceWidget::_drawFitterBranch(QPainter& painter,
       }
     } else {
       // Non-horizontal emulator branch
-      angle = atan( (q-p).y()/(q-p).x()  )*180./M_PI;
+      angle = static_cast<float>(atan( (q-p).y()/(q-p).x()  )*180./M_PI);
     }
   } else if ( q.y() < p.y() ){ // && q.x() == p.x()
     // Emulator branch is vertical - pointing up
@@ -517,7 +514,7 @@ void FitterSliceWidget::_drawFitterBranch(QPainter& painter,
     // Error! Starting and ending point coincide
     return;
   }
-  float scale = sqrt( (q-p).x()*(q-p).x() + (q-p).y()*(q-p).y() )/120.;
+  float scale = static_cast<float>(sqrt( (q-p).x()*(q-p).x() + (q-p).y()*(q-p).y() )/120.);
   QTransform transform = painter.transform();
   transform.translate(p.x(), p.y());
   transform.scale( scale, scale );
@@ -532,7 +529,7 @@ void FitterSliceWidget::_drawFitterBranch(QPainter& painter,
 
   painter.save();
   painter.setBrush( embr.pot_near_sw() ? on : off );
-  painter.drawRect( QRect(5,-2.5,5,5 ) );
+  painter.drawRect( QRect(5,static_cast<int>(-2.5),5,5 ) );
   painter.restore();
 
   painter.drawLine( QPointF(10,0), QPointF(15,0));
@@ -549,7 +546,7 @@ void FitterSliceWidget::_drawFitterBranch(QPainter& painter,
 
   painter.save();
   painter.setBrush( embr.pot_far_sw() ? on : off );
-  painter.drawRect( QRect(110,-2.5, 5,5) );
+  painter.drawRect( QRect(110,static_cast<int>(-2.5), 5,5) );
   painter.restore();
 
   painter.drawLine( QPointF(115,0), QPointF(120,0) );
@@ -558,7 +555,7 @@ void FitterSliceWidget::_drawFitterBranch(QPainter& painter,
   painter.drawLine( QPointF(60,0), QPointF(60,5) );
   painter.save();
   painter.setBrush( embr.sw_mid()? on : off );
-  painter.drawRect( QRect(57.5,5,5,5) );
+  painter.drawRect( QRect(static_cast<int>(57.5),5,5,5) );
   painter.restore();
   painter.drawLine( QPointF(60,10), QPointF(60,15) );
   painter.drawLine( QPointF(55,15), QPointF(65,15) );
@@ -569,7 +566,7 @@ void FitterSliceWidget::_drawFitterBranch(QPainter& painter,
   painter.drawLine( QPointF(7.5,-7.5), QPointF(57.5,-7.5));
   painter.save();
   painter.setBrush( embr.sw_sc() ? on : off );
-  painter.drawRect( QRect(57.5,-10.0,5,5) );
+  painter.drawRect( QRect(static_cast<int>(57.5),-10.0,5,5) );
   painter.restore();
   painter.drawLine( QPointF(62.5,-7.5), QPointF(112.5,-7.5) );
   painter.drawLine( QPointF(112.5,-7.5), QPointF(120,0) );
