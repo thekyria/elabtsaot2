@@ -27,9 +27,9 @@ class PwsSchematicModel final : public PwsModel{
 
   PwsSchematicModel( Powersystem const* pws );
   PwsSchematicModel();
-  virtual ~PwsSchematicModel(){}
-  int init();
-  int validate();
+  ~PwsSchematicModel() override = default;
+  int init() override;
+  int validate() override;
   int copy( PwsSchematicModel& other );
 
   //! Planarizes the schematic representation of the given powersystem
@@ -39,11 +39,11 @@ class PwsSchematicModel final : public PwsModel{
   //@{
   int addBusElement( Bus bus, int x, int y, bool horizontal = true,
                      bool overwrite = false, int* mdlId = 0 );
-  int addElement( int type, unsigned int extId, bool overwrite, int* mdlId=0 );
-  int addBusElement( Bus bus, bool overwrite = false, int* mdlId = 0 );
-  int addBranchElement( Branch br, bool overwrite = false, int* mdlId = 0 );
-  int addGenElement( Generator gen, bool overwrite = false, int* mdlId = 0 );
-  int addLoadElement( Load load, bool overwrite = false, int* mdlId = 0 );
+  int addElement( int type, unsigned int extId, bool overwrite, int* mdlId=0 ) override;
+  int addBusElement( Bus bus, bool overwrite = false, int* mdlId = 0 ) override;
+  int addBranchElement( Branch br, bool overwrite = false, int* mdlId = 0 ) override;
+  int addGenElement( Generator gen, bool overwrite = false, int* mdlId = 0 ) override;
+  int addLoadElement( Load load, bool overwrite = false, int* mdlId = 0 ) override;
   //@}
 
   //! Element access

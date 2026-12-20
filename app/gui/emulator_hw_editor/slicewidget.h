@@ -34,16 +34,16 @@ class SliceWidget : public QFrame{
  public:
 
   SliceWidget( Slice const* slc, QWidget* parent = 0);
-  virtual ~SliceWidget(){}
+  ~SliceWidget() override = default;
 
-  virtual void paintEvent(QPaintEvent* event);
-  virtual void mousePressEvent(QMouseEvent* event);
-  void mouseMoveEvent(QMouseEvent* event);
-  void mouseReleaseEvent(QMouseEvent* event);
-  void mouseDoubleClickEvent(QMouseEvent* event);
-  void wheelEvent(QWheelEvent* event);
-  void keyPressEvent(QKeyEvent* event);
-  void keyReleaseEvent(QKeyEvent* event);
+  void paintEvent(QPaintEvent* event) override;
+  void mousePressEvent(QMouseEvent* event) override;
+  void mouseMoveEvent(QMouseEvent* event) override;
+  void mouseReleaseEvent(QMouseEvent* event) override;
+  void mouseDoubleClickEvent(QMouseEvent* event) override;
+  void wheelEvent(QWheelEvent* event) override;
+  void keyPressEvent(QKeyEvent* event) override;
+  void keyReleaseEvent(QKeyEvent* event) override;
 
   int sliceIndex(); // getter for _sliceIndex
 
@@ -61,7 +61,7 @@ class SliceWidget : public QFrame{
 
   // slice related members
   Slice const* _slc;
-  size_t _rows, _cols;
+  size_t _rows{}, _cols{};
   int _sliceIndex;
 
   // rendering related members
@@ -69,9 +69,9 @@ class SliceWidget : public QFrame{
   static float _step;               // distance between 2 consecutive nodes [px]
   static float _scale;
   static float _xref, _yref;        // Global view parameter: reference point
-  float _xclick, _yclick;           // Last point clicked (in emulator editor
+  float _xclick{}, _yclick{};           // Last point clicked (in emulator editor
                                     // absolute coordinates)
-  float _xmouse, _ymouse;           // Track mouse position (in emulator
+  float _xmouse{}, _ymouse{};           // Track mouse position (in emulator
                                     // editor absolute coordinates)
 
   QTransform _translationTransform;

@@ -76,20 +76,20 @@ class FitterSliceTab : public QSplitter {
   FitterSliceWidget* _sliceCore;
 
   // Global slice parameters pane
-  QGroupBox* globalParamsBox;
-  QDoubleSpinBox* gotGainForm;              // GOT gain
-  QDoubleSpinBox* gotOffsetForm;            // GOT offset
-  QDoubleSpinBox* realVrefValForm;          // real V ref val
-  QSpinBox* realVrefTapForm;                // real V ref tap
-  QDoubleSpinBox* imagVrefValForm;          // imag V ref
-  QSpinBox* imagVrefTapForm;                // imag V ref tap
+  QGroupBox* globalParamsBox{};
+  QDoubleSpinBox* gotGainForm{};              // GOT gain
+  QDoubleSpinBox* gotOffsetForm{};            // GOT offset
+  QDoubleSpinBox* realVrefValForm{};          // real V ref val
+  QSpinBox* realVrefTapForm{};                // real V ref tap
+  QDoubleSpinBox* imagVrefValForm{};          // imag V ref
+  QSpinBox* imagVrefTapForm{};                // imag V ref tap
 
   // Pipelines pane
-  QGroupBox* pipeBox;
-  QTableWidget* genPipeTable;
-  QTableWidget* zloadPipeTable;
-  QTableWidget* iloadPipeTable;
-  QTableWidget* ploadPipeTable;
+  QGroupBox* pipeBox{};
+  QTableWidget* genPipeTable{};
+  QTableWidget* zloadPipeTable{};
+  QTableWidget* iloadPipeTable{};
+  QTableWidget* ploadPipeTable{};
 
 };
 

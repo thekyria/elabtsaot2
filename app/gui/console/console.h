@@ -34,8 +34,10 @@ class Console : public QSplitter, public Logger {
  public:
 
   Console(QWidget *parent = 0); //! Constructor
-  ~Console();                   //! Destructor
-  void notifyProgress(double val);
+  ~Console() override;                   //! Destructor
+  Console(Console const&) = delete;
+  Console& operator=(Console const&) = delete;
+  void notifyProgress(double val) override;
 
  private slots:
 

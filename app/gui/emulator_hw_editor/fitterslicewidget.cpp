@@ -5,8 +5,9 @@ using namespace elabtsaot;
 #include "slice.h"
 #include "emulatorbranch.h"
 
-#include <QPainter>
 #include <QPaintEvent>
+#include <QPainter>
+#include <cmath>
 
 using std::vector;
 
@@ -487,7 +488,7 @@ void FitterSliceWidget::_drawFitterBranch(QPainter& painter,
   painter.setFont( QFont("Times",10) );
 
   // Set transformation of coordinate system
-  float angle;
+  float angle = NAN;
   if ( q.x() != p.x() ){
     // Emulator branch is not vertical
     if ( q.y() == p.y() ){

@@ -39,10 +39,10 @@ class AddPlotDialog : public QObject {
   TDResultsPlotProperties& _plotProperties;
   bool _editable;
 
-  QComboBox* elTypeCombo;
-  QComboBox* variableCombo;
-  QLineEdit* descVal;
-  QLineEdit* unitsVal;
+  QComboBox* elTypeCombo{};
+  QComboBox* variableCombo{};
+  QLineEdit* descVal{};
+  QLineEdit* unitsVal{};
 
 };
 

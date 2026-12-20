@@ -25,7 +25,7 @@ class Branch {
   std::string serialize() const;
 
   // ----- Static parameters -----
-  unsigned int extId; //!< External id of the branch
+  unsigned int extId{}; //!< External id of the branch
   bool status; //!< Enable status of the branch
   int fromBusExtId; //!< External id of the bus at the from side of the branch
   int toBusExtId; //!< External id of the bus at the to side of the branch

@@ -5,7 +5,7 @@
 
 void CYUSBAPI CyUSB_impl::destroy(){
 
-  unsigned int k; //counter
+  unsigned int k = 0; //counter
 
   // Close all open devices
   for ( k = 0 ; k != _dev.size() ; ++k ){
@@ -29,7 +29,7 @@ void CYUSBAPI CyUSB_impl::destroy(){
 
 int CYUSBAPI CyUSB_impl::init(){
 
-  int ans;
+  int ans = 0;
   ans = _checkChange();
   if ( ans == 0 )
     // No change detected so init can return successfully
@@ -528,8 +528,8 @@ int CYUSBAPI CyUSB_impl::sendData(int devId,
 
   int ans = 0;
   long pos = 0; // counter
-  long outlen;
-  long inlen;
+  long outlen = 0;
+  long inlen = 0;
   for ( unsigned int k = 0 ; k != _toSendData[devId].size(); ++k )
     _toSendData[devId][k] = 0;
 
@@ -556,6 +556,7 @@ int CYUSBAPI CyUSB_impl::sendData(int devId,
   for ( long k = 0 ; k != outlen/2 ; ++k )
     temp_out[k] = _toSendData[devId][k];
   //copy(_toSendData[devId].begin(), _toSendData[devId].begin()+outlen, temp_out);
+  // NOLINTNEXTLINE(cppcoreguidelines-pro-type-reinterpret-cast): CyAPI takes the buffer as bytes
   _outEndpoint[devId]->XferData( reinterpret_cast<UCHAR*>(temp_out), outlen );
   delete[] temp_out;
 
@@ -564,6 +565,7 @@ int CYUSBAPI CyUSB_impl::sendData(int devId,
     // Each command consists of two entries in the _rdComBuf[devId], so:
     size_t numberOfReadCommands = _rdComBuf[devId].size()/2;
     inlen = 2*static_cast<long>( _gpifCount[devId] );
+    // NOLINTNEXTLINE(cppcoreguidelines-pro-type-reinterpret-cast): CyAPI takes the buffer as bytes
     _inEndpoint[devId]->XferData( reinterpret_cast<UCHAR*>(_inData), inlen );
 
     // apo prin SortInData ////////////

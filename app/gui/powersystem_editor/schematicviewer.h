@@ -37,13 +37,13 @@ class SchematicViewer : public QFrame {
   SchematicViewer( Powersystem const* pws, PwsSchematicModel const* smd,
                    QWidget* parent = 0 );
 
-  virtual void paintEvent(QPaintEvent* event);
-  virtual void mousePressEvent(QMouseEvent* event);
-  virtual void mouseMoveEvent(QMouseEvent* event);
-  virtual void mouseReleaseEvent(QMouseEvent* event);
-  virtual void wheelEvent(QWheelEvent* event);
-  virtual void keyPressEvent(QKeyEvent* event);
-  virtual void keyReleaseEvent(QKeyEvent* event);
+  void paintEvent(QPaintEvent* event) override;
+  void mousePressEvent(QMouseEvent* event) override;
+  void mouseMoveEvent(QMouseEvent* event) override;
+  void mouseReleaseEvent(QMouseEvent* event) override;
+  void wheelEvent(QWheelEvent* event) override;
+  void keyPressEvent(QKeyEvent* event) override;
+  void keyReleaseEvent(QKeyEvent* event) override;
 
   void clearSelected();
 
@@ -87,9 +87,9 @@ class SchematicViewer : public QFrame {
   QVector< std::pair<int,int> > _selected; // Selected components
   float _scale;                       // Global view parameter: scale
   float _xref, _yref;                 // Global view parameter: reference point
-  float _xclick, _yclick;             // Last point clicked (in schematic editor
+  float _xclick{}, _yclick{};             // Last point clicked (in schematic editor
                                       // absolute coordinates)
-  float _xmouse, _ymouse;             // Track mouse position (in schematic
+  float _xmouse{}, _ymouse{};             // Track mouse position (in schematic
                                       // editor absolute coordinates)
   QTransform _translationTransform;
   QTransform _scalingTransform;

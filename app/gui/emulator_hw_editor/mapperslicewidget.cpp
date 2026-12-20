@@ -52,8 +52,8 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
   QPointF embrQ; // ending drawing point of the emulator branch
   QPointF embrOffsetX = QPointF( 5, 0 );
   QPointF embrOffsetY = QPointF( 0, -5 );
-  int ndm_tab, ndm_row, ndm_col; // NoDe Mapping tab/row/column index
-  int brm_tab, brm_row, brm_col; // BRanch Mapping tab/row/column index
+  int ndm_tab = 0, ndm_row = 0, ndm_col = 0; // NoDe Mapping tab/row/column index
+  int brm_tab = 0, brm_row = 0, brm_col = 0; // BRanch Mapping tab/row/column index
   vector< pair<int,unsigned int> > elementsMapped;
   QString label;
   // ----
@@ -72,7 +72,7 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
         switch ( elementsMapped.at(n).first ){
 
         case PWSMODELELEMENTTYPE_BUS:{
-          Bus const* pBus;
+          Bus const* pBus = nullptr;
           if (!_pws->getBus(elementsMapped.at(n).second, pBus)){
             label.append( "BUS " );
             label.append( QString::number( pBus->extId ) );
@@ -92,7 +92,7 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
 //          break;
 
         case PWSMODELELEMENTTYPE_GEN:{
-          Generator const* pGen;
+          Generator const* pGen = nullptr;
           if (!_pws->getGenerator( elementsMapped.at(n).second, pGen)){
             label.append( "GEN " );
             label.append( QString::number( pGen->extId ) );
@@ -101,7 +101,7 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
           break; }
 
         case PWSMODELELEMENTTYPE_LOAD:{
-          Load const* pLoad;
+          Load const* pLoad = nullptr;
           if (!_pws->getLoad( elementsMapped.at(n).second, pLoad)){
             label.append( "LOAD " );
             label.append( QString::number(pLoad->extId) );
@@ -139,7 +139,7 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
             }
             label.clear();
             for ( size_t k = 0 ; k != elementsMapped.size() ; ++k ){
-              Branch const* pBr;
+              Branch const* pBr = nullptr;
               if (!_pws->getBranch( elementsMapped.at(k).second, pBr)){
                 label.append( "BR " );
                 label.append( QString::number( pBr->extId ) );
@@ -171,7 +171,7 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
           }
           label.clear();
           for ( size_t k = 0 ; k != elementsMapped.size() ; ++k ){
-            Branch const* pBr;
+            Branch const* pBr = nullptr;
             if (!_pws->getBranch( elementsMapped.at(k).second, pBr)){
               label.append( "BR " );
               label.append( QString::number(pBr->extId) );
@@ -209,7 +209,7 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
             }
             label.clear();
             for ( size_t k = 0 ; k != elementsMapped.size() ; ++k ){
-              Branch const* pBr;
+              Branch const* pBr = nullptr;
               if (!_pws->getBranch( elementsMapped.at(k).second, pBr)){
                 label.append( "BR " );
                 label.append( QString::number(pBr->extId) );
@@ -242,7 +242,7 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
             }
             label.clear();
             for ( size_t k = 0 ; k != elementsMapped.size() ; ++k ){
-              Branch const* pBr;
+              Branch const* pBr = nullptr;
               if (!_pws->getBranch(elementsMapped.at(k).second, pBr)){
                 label.append( "BR " );
                 label.append( QString::number(pBr->extId) );
@@ -273,7 +273,7 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
           }
           label.clear();
           for ( size_t k = 0 ; k != elementsMapped.size() ; ++k ){
-            Branch const* pBr;
+            Branch const* pBr = nullptr;
             if (!_pws->getBranch( elementsMapped.at(k).second, pBr)){
               label.append( "BR " );
               label.append( QString::number(pBr->extId) );
@@ -312,7 +312,7 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
             }
             label.clear();
             for ( size_t k = 0 ; k != elementsMapped.size() ; ++k ){
-              Branch const *pBr;
+              Branch const *pBr = nullptr;
               if (!_pws->getBranch( elementsMapped.at(k).second, pBr)){
                 label.append( "BR " );
                 label.append( QString::number(pBr->extId) );
@@ -343,7 +343,7 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
           }
           label.clear();
           for ( size_t k = 0 ; k != elementsMapped.size() ; ++k ){
-            Branch const* pBr;
+            Branch const* pBr = nullptr;
             if (!_pws->getBranch( elementsMapped.at(k).second, pBr)){
               label.append( "BR " );
               label.append( QString::number(pBr->extId) );
@@ -390,7 +390,7 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
             }
             label.clear();
             for ( size_t k = 0 ; k != elementsMapped.size() ; ++k ){
-              Branch const* pBr;
+              Branch const* pBr = nullptr;
               if (!_pws->getBranch( elementsMapped.at(k).second, pBr)){
                 label.append( "BR " );
                 label.append( QString::number(pBr->extId) );
@@ -421,7 +421,7 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
           }
           label.clear();
           for ( size_t k = 0 ; k != elementsMapped.size() ; ++k ){
-            Branch const* pBr;
+            Branch const* pBr = nullptr;
             if (!_pws->getBranch( elementsMapped.at(k).second, pBr)){
               label.append( "BR " );
               label.append( QString::number(pBr->extId) );
@@ -468,7 +468,7 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
             }
             label.clear();
             for ( size_t k = 0 ; k != elementsMapped.size() ; ++k ){
-              Branch const* pBr;
+              Branch const* pBr = nullptr;
               if (!_pws->getBranch( elementsMapped.at(k).second, pBr)){
                 label.append( "BR " );
                 label.append( QString::number(pBr->extId) );
@@ -499,7 +499,7 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
           }
           label.clear();
           for ( size_t k = 0 ; k != elementsMapped.size() ; ++k ){
-            Branch const* pBr;
+            Branch const* pBr = nullptr;
             if (!_pws->getBranch( elementsMapped.at(k).second, pBr)){
               label.append( "BR " );
               label.append( QString::number(pBr->extId) );

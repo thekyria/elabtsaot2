@@ -43,9 +43,9 @@ class DAC{
 
  private:
 
-  double _out;
+  double _out{};
   double _out_original;
-  unsigned int _tap;
+  unsigned int _tap{};
   unsigned int _tap_original;
   unsigned int _resolution;
   double _out_min;

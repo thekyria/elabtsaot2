@@ -26,8 +26,8 @@ class FitterSliceWidget : public SliceWidget {
  public:
 
   FitterSliceWidget( Slice* slc, QWidget* parent = 0 );
-  void paintEvent(QPaintEvent *event);
-  void mousePressEvent(QMouseEvent* event);
+  void paintEvent(QPaintEvent *event) override;
+  void mousePressEvent(QMouseEvent* event) override;
   void toggleReal();
   void toggleReal(bool showReal);
 

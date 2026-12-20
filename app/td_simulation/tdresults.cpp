@@ -57,7 +57,7 @@ TDResults::TDResults( Powersystem const* pws, Scenario const* sce ){
 //  _units.clear();
 
   // Time
-  TDResultIdentifier tdri;
+  TDResultIdentifier tdri{};
   tdri.elementType = TDRESULTS_OTHER;
   tdri.variable = TDRESULTS_TIME;
   tdri.extId = 0;

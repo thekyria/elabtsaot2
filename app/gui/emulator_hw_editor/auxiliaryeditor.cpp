@@ -314,9 +314,9 @@ void AuxiliaryEditor::buildGSlicesSlot() const{
 
 void AuxiliaryEditor::rawReadFromDeviceSlot(){
 
-  size_t devId, wordCount;
-  unsigned int startAddress;
-  int target;
+  size_t devId = 0, wordCount = 0;
+  unsigned int startAddress = 0;
+  int target = 0;
   string mode, fname;
   RawReadFromDeviceDialog dialog( _emu->getUSBDevicesCount(),
                                   devId, startAddress, wordCount,
@@ -356,8 +356,8 @@ void AuxiliaryEditor::rawReadFromDeviceSlot(){
 
 void AuxiliaryEditor::rawWriteToDeviceSlot(){
 
-  size_t devId;
-  unsigned int startAddress;
+  size_t devId = 0;
+  unsigned int startAddress = 0;
   vector<uint32_t> wrdata;
   RawWriteToDeviceDialog dialog( _emu->getUSBDevicesCount(),
                                  devId, startAddress, wrdata );
@@ -412,8 +412,8 @@ void AuxiliaryEditor::logPowersystemEncodingSlot(){
   size_t sliceCount = _emu->getHwSliceCount();
   if (sliceCount==0) return;
   // Show options dialog
-  size_t sliceId;
-  int target;
+  size_t sliceId = 0;
+  int target = 0;
   string mode, fname;
   LogEncodingDialog dialog( sliceCount, sliceId, target, mode, fname);
   int ans = dialog.exec();

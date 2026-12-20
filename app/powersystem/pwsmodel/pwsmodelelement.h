@@ -27,7 +27,7 @@ class PwsModelElement{
 
   PwsModelElement(int type = -1, int extId = 0):
       type(type), extId(extId){}
-  virtual ~PwsModelElement(){}
+  virtual ~PwsModelElement() = default;
 
   int type;           // Type of component that element refers to
                       // -1: Invalid, 0: Bus, 1: Branch, 2: Generator, 3: Load

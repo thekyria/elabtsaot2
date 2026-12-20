@@ -39,14 +39,14 @@ class EmulatorBranchDialog : public QObject {
   EmulatorBranch* _embr;
   EmulatorBranch _embrLocal;
 
-  QCheckBox* swScForm;
-  QCheckBox* swMidForm;
-  QCheckBox* potNearSwForm;
-  QSpinBox* potNearTapForm;
-  QDoubleSpinBox* potNearRForm;
-  QCheckBox* potFarSwForm;
-  QSpinBox* potFarTapForm;
-  QDoubleSpinBox* potFarRForm;
+  QCheckBox* swScForm{};
+  QCheckBox* swMidForm{};
+  QCheckBox* potNearSwForm{};
+  QSpinBox* potNearTapForm{};
+  QDoubleSpinBox* potNearRForm{};
+  QCheckBox* potFarSwForm{};
+  QSpinBox* potFarTapForm{};
+  QDoubleSpinBox* potFarRForm{};
 
 };
 

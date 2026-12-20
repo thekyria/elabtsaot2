@@ -415,7 +415,7 @@ void MainWindow::mmdChangedSlot(){
 }
 
 void MainWindow::importPowersystem( QString const& filename ){
-  int ans;
+  int ans = 0;
   // ----- Update backend components -----
   // Import Powersystem proper - update Powersystem _pws
   ans = io::importPowersystem( filename.toStdString(), _pws );
@@ -472,7 +472,7 @@ void MainWindow::importSchematic( QString const& filename ){
 }
 
 void MainWindow::importMapping(const QString& filename){
-  int ans;
+  int ans = 0;
   // ----- Update backend components -----
   // Import mmd proper
 //  mmd->clear();
@@ -491,7 +491,7 @@ void MainWindow::importMapping(const QString& filename){
 }
 
 void MainWindow::importScenarioSet( QString const& filename ){
-  int ans;
+  int ans = 0;
   // ----- Update backend components -----
   ans = io::importScenarioSet( filename.toStdString(), _scs );
   if ( ans ){

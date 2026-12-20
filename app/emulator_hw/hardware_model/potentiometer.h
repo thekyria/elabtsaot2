@@ -76,7 +76,7 @@ class Potentiometer{
   //! Constructor - potentiometer instantiated according to tap setting argument
   explicit Potentiometer(unsigned int tap);
   //! Destructor
-  virtual ~Potentiometer(){}
+  virtual ~Potentiometer() = default;
 
   // --- functions ---
   //! Outputs member values to std::cout
@@ -194,9 +194,9 @@ class Potentiometer{
   //! Resolution of the potentiometer [number of bits]
   unsigned int _resolution;               // Resolution of the potentiom. [bits]
   //! Resistance of the potentiometer [Ohm]
-  double _r;                              // Resistance of the potentiom. [Ohm]
+  double _r{};                              // Resistance of the potentiom. [Ohm]
   //! Current tap value of the potentiometer; allowed values [0, _tap_max]
-  unsigned int _tap;                      // Tap value of the potentiometer
+  unsigned int _tap{};                      // Tap value of the potentiometer
   //! Maximum allowable tap value
   unsigned int _tap_max;                  // Maximum tap value
   //! Internal switch; closed if true

@@ -13,13 +13,13 @@ class MoteurFengtian : public SSEngine {
  public:
 
   MoteurFengtian(Emulator* emu, Logger* log = NULL);
-  virtual ~MoteurFengtian(){}
+  ~MoteurFengtian() override = default;
 
   int resetGPF() const;
 
 private:
 
-  int do_solvePowerFlow(Powersystem const& pws, ublas::vector<complex>& V) const;
+  int do_solvePowerFlow(Powersystem const& pws, ublas::vector<complex>& V) const override;
   void _getOptions(int& method,
                    bool& flatStart, double& beta1, double& beta2,
                    double& Ptolerance, double& Qtolerance,

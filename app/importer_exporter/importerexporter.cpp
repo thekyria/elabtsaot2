@@ -160,7 +160,7 @@ int io::logPowerSystem(Powersystem const& pws, ostream& ostr){
     // Error writing to ostr!
     return 10;
 
-  size_t k;                               // counter
+  size_t k = 0;                               // counter
 
   ostr.precision(5);        // sets the decimal precision to be used by output
   // operations at 5 significant digits
@@ -530,7 +530,7 @@ int io::importTDResults( string filename_, TDResults* res ){
       dataExists.push_back( true );
       names.push_back( list.at(0).toStdString() );
       units.push_back( list.at(1).toStdString() );
-      TDResultIdentifier tempTdri;
+      TDResultIdentifier tempTdri{};
       bool ok = true;
       tempTdri.elementType = list.at(2).toInt(&ok);
       if ( !ok ) return 81;
@@ -760,8 +760,8 @@ int io::exportSchematic( string filename, PwsSchematicModel const* smd ){
   fprintf(f, "<schematic xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n");
   fflush(f);
 
-  size_t mdlId;
-  PwsSchematicModelElement const* cd;
+  size_t mdlId = 0;
+  PwsSchematicModelElement const* cd = nullptr;
   // --------------- Write bus information ---------------
   for( mdlId = 0; mdlId != smd->busElements_size(); ++mdlId ){
     cd = smd->elementByIndex(PWSMODELELEMENTTYPE_BUS, mdlId);
@@ -838,8 +838,8 @@ int io::exportMapping( string filename, PwsMapperModel const* mmd ){
   fprintf(f, "<mapping xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n");
   fflush(f);
 
-  size_t mdlId;
-  PwsMapperModelElement const* cd;
+  size_t mdlId = 0;
+  PwsMapperModelElement const* cd = nullptr;
   // --------------- Write bus information ---------------
   for( mdlId = 0; mdlId != mmd->busElements_size(); ++mdlId ){
     cd = mmd->elementByIndex(PWSMODELELEMENTTYPE_BUS, mdlId);

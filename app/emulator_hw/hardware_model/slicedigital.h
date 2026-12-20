@@ -48,9 +48,9 @@ class SliceDigital{
   TDConstILoadPipeline pipe_TDiload;
   TDConstPLoadPipeline pipe_TDpload;
 
-  NodeInjectionType injectionTypes[MAX_VERATOMCOUNT][MAX_HORATOMCOUNT];
-  double VInjections[MAX_VERATOMCOUNT][MAX_HORATOMCOUNT];
-  double IInjections[MAX_VERATOMCOUNT][MAX_HORATOMCOUNT];
+  NodeInjectionType injectionTypes[MAX_VERATOMCOUNT][MAX_HORATOMCOUNT]{};
+  double VInjections[MAX_VERATOMCOUNT][MAX_HORATOMCOUNT]{};
+  double IInjections[MAX_VERATOMCOUNT][MAX_HORATOMCOUNT]{};
 };
 
 } // end of namespace elabtsaot

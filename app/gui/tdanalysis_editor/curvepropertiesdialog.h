@@ -57,13 +57,13 @@ class CurvePropertiesDialog : public QObject {
   QColor _color; // Internal argument
 
   // GUI
-  QComboBox* _formPlot;
-  QComboBox* _formCurve;
-  QLineEdit* _formName;
-  QPushButton* _colorButton;
+  QComboBox* _formPlot{};
+  QComboBox* _formCurve{};
+  QLineEdit* _formName{};
+  QPushButton* _colorButton{};
 //  QComboBox* _formColor;
-  QComboBox* _formStyle;
-  QSpinBox* _formWidth;
+  QComboBox* _formStyle{};
+  QSpinBox* _formWidth{};
 
 };
 

@@ -25,6 +25,7 @@ using namespace elabtsaot;
 #include <QDoubleSpinBox>
 #include <QFormLayout>
 
+#include <cmath>
 #include <iostream>
 using std::cout;
 using std::endl;
@@ -261,7 +262,7 @@ void ScenarioEditor::deleteSelectedSlot(){
     // Item is the tree root
     return;
 
-  int ans;
+  int ans = 0;
   int id = item->parent()->indexOfChild( item );
   if ( item->parent() == _rootItem ){
     // Selected item is a scenario
@@ -290,8 +291,8 @@ void ScenarioEditor::deleteAllSlot(){
 void ScenarioEditor::autoGenerateScenariosSlot(){
 
   // Spawn auto generate scenarios dialog
-  bool trip, ignoreLowZBranches;
-  double scenarioStopTime, faultLocation, faultStart, faultStop;
+  bool trip = false, ignoreLowZBranches = false;
+  double scenarioStopTime = NAN, faultLocation = NAN, faultStart = NAN, faultStop = NAN;
   AutoGenerateScenariosDialog* dialog( new AutoGenerateScenariosDialog(
     scenarioStopTime, trip, ignoreLowZBranches,
     faultLocation, faultStart, faultStop, this) );
@@ -378,8 +379,8 @@ void ScenarioEditor::itemChanged( QTreeWidgetItem* item, int column ){
   int indexofscenario = item->parent()->parent()->indexOfChild(item->parent());
   Event* evn( _scs->scenarios[indexofscenario].getRawEvent(indexofevent) );
 
-  bool ok;
-  unsigned int tempUInt;
+  bool ok = false;
+  unsigned int tempUInt = 0;
 
   switch ( column ){
   case 0:
@@ -625,7 +626,7 @@ int ScenarioEditor::_eventDialog( Event* evn, int* sceId ){
 
   // Scenario form - available only when a sceId output pointer arg has been
   // provided
-  QComboBox* sceForm;
+  QComboBox* sceForm = nullptr;
   if ( sceId ){
     sceForm = new QComboBox();
     for ( unsigned int k = 0 ; k != _scs->scenarios.size() ; ++k )

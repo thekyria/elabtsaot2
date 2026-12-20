@@ -31,7 +31,7 @@ class GTDAViewer : public SchematicViewer {
               QWidget* parent = 0 );
   int init();
 
-  virtual void paintEvent(QPaintEvent* event);
+  void paintEvent(QPaintEvent* event) override;
 
   void enterIdleMode();
   void enterBrStabCheckMode(

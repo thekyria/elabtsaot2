@@ -20,6 +20,7 @@ using namespace elabtsaot;
 #include <QCheckBox>
 #include <QPushButton>
 
+#include <cmath>
 #include <vector>
 using std::vector;
 #include <map>
@@ -108,7 +109,7 @@ void GTDAEditor::branchStabCheckSlot(){
 
   Powersystem const* pws(_tde->getPws());
   // Show dialog for the user to select parameters of the check
-  double faultTime; // in sec
+  double faultTime = NAN; // in sec
   bool trip(false);
   int ans = _branchStabCheckDialog(faultTime, trip);
   if ( ans ) return;

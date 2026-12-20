@@ -16,6 +16,7 @@ using auxiliary::operator <<;
 
 //#include <vector>
 using std::vector;
+#include <cmath>
 #include <iomanip>
 #include <iostream>
 using std::cout;
@@ -217,10 +218,10 @@ int Simulator_sw::do_simulate( Scenario const& sce, TDResults& res){
       // Initialize dynamic variables
       complex Sgen(gen->Pgen,gen->Qgen);
       complex Vbus_ = Vbus(busIntId);
-      double delta;  // = gen->deltass();
-      double omega;
-      double EQDm_1; // = gen->Ess();
-      double Pel_;
+      double delta = NAN;  // = gen->deltass();
+      double omega = NAN;
+      double EQDm_1 = NAN; // = gen->Ess();
+      double Pel_ = NAN;
       _init0p0(Sgen, Vbus_, gen->ra, gen->xd_1, baseF,
                delta, omega, EQDm_1, Pel_);
 
@@ -235,12 +236,12 @@ int Simulator_sw::do_simulate( Scenario const& sce, TDResults& res){
       // Initialize dynamic variables
       complex Sgen(gen->Pgen,gen->Qgen);
       complex Vbus_ = Vbus(busIntId);
-      double delta;
-      double omega;
-      double Eq_1;
-      double Ed_1;
-      double Efd_;
-      double Pel_;
+      double delta = NAN;
+      double omega = NAN;
+      double Eq_1 = NAN;
+      double Ed_1 = NAN;
+      double Efd_ = NAN;
+      double Pel_ = NAN;
       _init1p1(Sgen, Vbus_, gen->ra, gen->xq, gen->xd, gen->xq_1, gen->xd_1, baseF,
                delta, omega, Eq_1, Ed_1, Efd_, Pel_);
 
@@ -766,8 +767,8 @@ vector<vector<double> > Simulator_sw::_calculateGeneratorDynamics(
       double delta = Xgen[i][0];
       double omega = Xgen[i][1];
       double EQDm_1 = Xgen[i][2];
-      double ddelta; // difference in delta; output variable
-      double domega; // difference in omega; output variable
+      double ddelta = NAN; // difference in delta; output variable
+      double domega = NAN; // difference in omega; output variable
       _dynamics_0p0(Vbus_, EQDm_1, delta, omega,
                     gen->Pgen, gen->M, gen->D, gen->ra, gen->xd_1,
                     ddelta, domega);
@@ -781,10 +782,10 @@ vector<vector<double> > Simulator_sw::_calculateGeneratorDynamics(
       double omega = Xgen[i][1];
       double Eq_1 = Xgen[i][2];
       double Ed_1 = Xgen[i][3];
-      double ddelta; // difference in delta; output variable
-      double domega; // difference in omega; output variable
-      double dEq_1;  // difference in Eq_1; output variable
-      double dEd_1;  // difference in Ed_1; output variable
+      double ddelta = NAN; // difference in delta; output variable
+      double domega = NAN; // difference in omega; output variable
+      double dEq_1 = NAN;  // difference in Eq_1; output variable
+      double dEd_1 = NAN;  // difference in Ed_1; output variable
       _dynamics_1p1(Vbus_, delta, omega, Eq_1, Ed_1, Efd[i],
                     gen->Pgen, gen->M, gen->D, gen->ra, gen->xd, gen->xq, gen->xd_1, gen->xq_1, gen->Td0_1, gen->Tq0_1,
                     ddelta, domega, dEq_1, dEd_1);
@@ -1022,8 +1023,8 @@ void Simulator_sw::_parseBusFault(Event &event){
       _busintid.push_back(busIntId);
       _oldgsh.push_back(bus->Gsh);
       _oldbsh.push_back(bus->Bsh);
-      double gsh;
-      double bsh;
+      double gsh = NAN;
+      double bsh = NAN;
       gsh=1/event.double_arg_1();
       bsh=-1/event.double_arg_2();
       bus->Gsh = gsh;
@@ -1050,7 +1051,7 @@ void Simulator_sw::_parseBusFault(Event &event){
 
 int Simulator_sw::_parseBrFault(Event &event){
 
-  Branch* branchofevent;
+  Branch* branchofevent = nullptr;
   int ans=_pwsLocal.getBranch(event.element_extId(),branchofevent);
   if (ans) return 1;
 
@@ -1063,15 +1064,15 @@ int Simulator_sw::_parseBrFault(Event &event){
       // Storing the old and putting fault -
       if (DOUBLE_EQ(event.double_arg(),0)){
         // - on the from bus of line
-        Bus* busofevent; // the bus of fault
+        Bus* busofevent = nullptr; // the bus of fault
         int ans=_pwsLocal.getBus(branchofevent->fromBusExtId,busofevent);
         if (ans) return 2;
 
         _br_frombus_intid.push_back(_pwsLocal.getBus_intId(branchofevent->fromBusExtId));
         _br_frombus_oldgsh.push_back(busofevent->Gsh);
         _br_frombus_oldbsh.push_back(busofevent->Bsh);
-        double gsh;
-        double bsh;
+        double gsh = NAN;
+        double bsh = NAN;
         gsh=1/event.double_arg_1();
         bsh=-1/event.double_arg_2();
         busofevent->Gsh = gsh;
@@ -1080,7 +1081,7 @@ int Simulator_sw::_parseBrFault(Event &event){
 
       // - on the to bus of line
       else if(DOUBLE_EQ(event.double_arg(),1)){
-        Bus* busofevent;//the bus of fault
+        Bus* busofevent = nullptr;//the bus of fault
         int ans=_pwsLocal.getBus(branchofevent->toBusExtId,busofevent);
         if (ans) return 3;
 
@@ -1177,7 +1178,7 @@ int Simulator_sw::_parseBrFault(Event &event){
       //Restore the saved data -
       if (DOUBLE_EQ(event.double_arg(),0)){
         // - on the from bus of line
-        Bus* busofevent; // the bus of fault
+        Bus* busofevent = nullptr; // the bus of fault
         int ans = _pwsLocal.getBus(branchofevent->fromBusExtId,busofevent);
         if ( ans ) return 7;
 
@@ -1194,7 +1195,7 @@ int Simulator_sw::_parseBrFault(Event &event){
 
       else if(DOUBLE_EQ(event.double_arg(),1)){
         // - on the to bus of line
-        Bus* busofevent; // the bus of fault
+        Bus* busofevent = nullptr; // the bus of fault
         int ans=_pwsLocal.getBus(branchofevent->toBusExtId,busofevent);
         if (ans) return 8;
 
@@ -1213,7 +1214,7 @@ int Simulator_sw::_parseBrFault(Event &event){
         // - at an other location of line between two buses
         // Search to find the fault bus that corresponds to the branch that had
         // a fault
-        Bus* busofevent;
+        Bus* busofevent = nullptr;
         for (size_t i=0;i<_br_branchoffault_extid.size();++i){
           // We found the line in the two vectors that corresponds to the
           // particular branch
@@ -1239,7 +1240,7 @@ int Simulator_sw::_parseBrFault(Event &event){
   // 1: trip
   else if (event.event_type()==EVENT_EVENTTYPE_BRTRIP){
     if (event.bool_arg()){
-      Bus* busofevent;
+      Bus* busofevent = nullptr;
       // Search to find if the trip is in an already faulty branch
       for (size_t i=0;i<_br_branchoffault_extid.size();++i){
         if (_br_branchoffault_extid[i]==branchofevent->extId){

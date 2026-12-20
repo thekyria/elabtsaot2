@@ -4,6 +4,7 @@ using namespace elabtsaot;
 
 #include "auxiliary.h"
 
+#include <cmath>
 #include <iostream>
 using std::cout;
 using std::endl;
@@ -23,7 +24,7 @@ Potentiometer::Potentiometer(double r) :
     _resolution(POTENTIOMETER_RESOLUTION),
     _tap_max(static_cast<unsigned int>(pow(2,POTENTIOMETER_RESOLUTION))),
     _sw(true), _swA(POTENTIOMETER_SWA){
-  double temp;
+  double temp = NAN;
   set_r(r, &temp);
 }
 
@@ -57,7 +58,7 @@ int Potentiometer::set_rab(double rab, bool updateTap){
   // If the update tap flag is set then the tap setting is updated in order to
   // retain the resistance value _r in the potentiometer. Otherwise, _r is
   // changes due to the change in _rab.
-  int ans;
+  int ans = 0;
   if (updateTap){
     ans = set_r( _r, 0, true );
   } else {
@@ -80,7 +81,7 @@ int Potentiometer::set_rw(double rw, bool updateTap){
   // If the update tap flag is set then the tap setting is updated in order to
   // retain the resistance value _r in the potentiometer. Otherwise, _r is
   // changes due to the change in _rw.
-  int ans;
+  int ans = 0;
   if ( updateTap ){
     ans = set_r( _r, 0, true );
   } else {
@@ -158,7 +159,7 @@ int Potentiometer::set_swA(bool status, bool updateTap){
   // If the update tap flag is set then the tap setting is updated in order to
   // retain the resistance value _r in the potentiometer. Otherwise, _r is
   // changes due to the change in _rw.
-  int ans;
+  int ans = 0;
   if ( updateTap ){
     ans = set_r( _r, 0, true );
   } else {
@@ -203,7 +204,7 @@ double Potentiometer::r_from_tap( unsigned int tap, double rab, double rw, bool 
     // Invalid tap value! So return a negative value;
     return -1.0;
 
-  double r;
+  double r = NAN;
   if ( swA ){
     r =   ( rab * static_cast<double>(tap)/static_cast<double>(tap_max) )
         + parallel_r( rw, rab*( 1.0 - static_cast<double>(tap) /
@@ -219,7 +220,7 @@ int Potentiometer::tap_from_r( double r,
                                double rw,
                                bool swA,
                                unsigned int resolution ){
-  double n, n2, tap, A, B, C, D;
+  double n = NAN, n2 = NAN, tap = NAN, A = NAN, B = NAN, C = NAN, D = NAN;
   unsigned int tap_max = static_cast<unsigned int>(pow(2, resolution));
 
   if ( swA ){

@@ -153,7 +153,7 @@ int TDAnalysisEditorDialogs::selectPlotDialog( vector<QwtPlot*> const& plots,
     // Dialog executed properly
     if ( formName.currentIndex() >= 0 ){
       // Valid item selected in the combobox
-      bool ok;
+      bool ok = false;
       *selectedPlot = formName.itemData( formName.currentIndex() ).toInt(&ok);
       if ( !ok ) return 2;
       return 0;

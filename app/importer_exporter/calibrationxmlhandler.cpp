@@ -46,7 +46,7 @@ int CalibrationXMLHandler::importXML(){
   QVector<bool> imported(_cal->_master_store.size(), false); //Track the correctly imported device values
   while( !n2.isNull() ) { //Enumerate the devices
 
-    size_t devid;
+    size_t devid = 0;
     n3 = n2.namedItem("Name");
     string name = n3.toElement().text().trimmed().toStdString();
 

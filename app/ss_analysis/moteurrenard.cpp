@@ -10,6 +10,7 @@ using namespace elabtsaot;
 using namespace ublas;
 #include <boost/timer/timer.hpp>
 
+#include <cmath>
 #include <complex>
 using std::polar;
 #include <cmath>                      // for M_PI constant
@@ -68,9 +69,9 @@ int MoteurRenard::do_solvePowerFlow(Powersystem const& pws, vector<complex>& V) 
   /* flatStart: start iteration from a flat voltage profile (Vmag=1, Vang=0)
    tolerance: convergence criteria tolerance
    maxIterCount: maximum number of allowable iterations of main loop converge */
-  bool flatStart;
-  double tolerance;
-  size_t maxIterCount;
+  bool flatStart = false;
+  double tolerance = NAN;
+  size_t maxIterCount = 0;
   _getOptions( flatStart, tolerance, maxIterCount );
 
   // initialize

@@ -61,7 +61,9 @@ class MainWindow : public QMainWindow{
               Simulator_sw*& tde_swe,
               ScenarioSet* scs,
               TDResultsBank* trb );
-  ~MainWindow();
+  ~MainWindow() override;
+  MainWindow(MainWindow const&) = delete;
+  MainWindow& operator=(MainWindow const&) = delete;
 
   Console* con();
   ScenarioEditor* sce();

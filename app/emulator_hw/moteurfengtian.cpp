@@ -11,6 +11,7 @@ using namespace elabtsaot;
 
 #include <boost/timer/timer.hpp>
 
+#include <cmath>
 #include <iostream>
 using std::cout;
 using std::endl;
@@ -173,14 +174,14 @@ int MoteurFengtian::do_solvePowerFlow(Powersystem const& pws, ublas::vector<comp
      maxIterCount:
      trigDelay   :
   */
-  int method;
-  bool flatStart;
-  double beta1;
-  double beta2;
-  double Ptolerance;
-  double Qtolerance;
-  size_t maxIterCount;
-  int trigDelay;
+  int method = 0;
+  bool flatStart = false;
+  double beta1 = NAN;
+  double beta2 = NAN;
+  double Ptolerance = NAN;
+  double Qtolerance = NAN;
+  size_t maxIterCount = 0;
+  int trigDelay = 0;
   _getOptions(method, flatStart, beta1, beta2, Ptolerance, Qtolerance, maxIterCount, trigDelay);
 
   // Initialize output voltages
@@ -271,7 +272,7 @@ int MoteurFengtian::_gpf(Powersystem const& pws, ublas::vector<complex>& V, bool
 
   // Finalize encoding
   // --- beta
-  int32_t tempMSB, tempLSB;
+  int32_t tempMSB = 0, tempLSB = 0;
   encoder::detail::form_word(beta2, 11, 10, false, &tempMSB);
   encoder::detail::form_word(beta1, 11, 10, false, &tempLSB);
   int32_t tempBeta = (tempMSB<<16) | (tempLSB);
@@ -349,7 +350,7 @@ int MoteurFengtian::_gpf(Powersystem const& pws, ublas::vector<complex>& V, bool
   vector<MappingPosition> busMap(busCount);
   for (size_t k(0); k!=busCount; ++k){
     Bus const* bus = pws.getBus(k);
-    MappingPosition tempMapPos; size_t tempEmbrPos; // tempEmbrPos redundant (pointer not used)
+    MappingPosition tempMapPos; size_t tempEmbrPos = 0; // tempEmbrPos redundant (pointer not used)
     _emu->mmd()->getElementMapping(PWSMODELELEMENTTYPE_BUS, bus->extId, &tempMapPos, &tempEmbrPos);
     busMap[k] = tempMapPos;
   }

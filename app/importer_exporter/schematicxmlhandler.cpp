@@ -69,12 +69,12 @@ bool SchematicXMLHandler::endElement(QString const& qName){
   _tags.remove(_tags.size()-1);
 
   if ( qName == "element" ){
-    int mdlId;
+    int mdlId = 0;
     int ans = _smd->addElement( _el->type, _el->extId, true, &mdlId );
     if ( ans )
       cout << "Failed adding element of type " << _el->type
            << " and external id " << _el->extId;
-    PwsSchematicModelElement* el;
+    PwsSchematicModelElement* el = nullptr;
     el = _smd->elementByIndex( _el->type, mdlId );
     el->x1 = _el->x1;
     el->x2 = _el->x2;

@@ -122,7 +122,7 @@ int PwsModel::remElement( int type, unsigned int extId ){
 
 int PwsModel::getElement_mdlId( int type, unsigned int extId) const{
   int ans = -1;        // return value
-  size_t k; // counter
+  size_t k = 0; // counter
 
   switch ( type ){
   case PWSMODELELEMENTTYPE_BUS:

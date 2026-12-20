@@ -39,7 +39,7 @@ class ResultsRequestDetailsDialog : public QObject {
   TDResults* _res;
   bool _request;
 
-  QTableWidget* dataTable;
+  QTableWidget* dataTable{};
 
 };
 

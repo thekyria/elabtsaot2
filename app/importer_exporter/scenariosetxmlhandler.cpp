@@ -178,7 +178,7 @@ bool ScenarioSetXMLHandler::startElement(QString const& qName){
 
 bool ScenarioSetXMLHandler::endElement(QString const& qName){
   _tags.remove( _tags.size()-1 );
-  int ans;
+  int ans = 0;
 
   if ( qName == "scenario" ){
     _scs->scenarios.push_back( *_sce );

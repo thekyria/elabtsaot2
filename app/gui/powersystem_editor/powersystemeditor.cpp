@@ -227,8 +227,8 @@ void PowersystemEditor::removeSelectedElements(){
   QVector< pair<int,int> > selectedElements = _sch->selected();
 
   // --- Remove selected elements from the powersystem and the component model ---
-  int type;
-  unsigned int extId;
+  int type = 0;
+  unsigned int extId = 0;
   for(unsigned int k = 0 ; static_cast<int>(k)!=selectedElements.size() ; ++k){
     type = selectedElements.at(static_cast<int>(k)).first;
     extId = selectedElements.at(static_cast<int>(k)).second;
@@ -281,7 +281,7 @@ void PowersystemEditor::editElement(){
 
     int type = selectedElements.at(0).first;
     unsigned int extId = selectedElements.at(0).second;
-    int ans;
+    int ans = 0;
     switch ( type ){
     case PWSMODELELEMENTTYPE_BUS:{
       Bus* pBus = 0;

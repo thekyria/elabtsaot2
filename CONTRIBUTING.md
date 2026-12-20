@@ -46,8 +46,9 @@ word that must stay as it is, such as a name in a file format, add it to
 
 ### clang-tidy
 
-`.clang-tidy` holds the settings, and `app/.clang-tidy` turns off a few
-checks the old code fails in bulk. The CMake build writes the compile
+`.clang-tidy` holds the settings: bugprone, the clang static analyzer and
+the C++ Core Guidelines, minus the checks listed there with their reasons.
+CI treats every finding as an error. The CMake build writes the compile
 database (`compile_commands.json`) that clang-tidy reads:
 
 ```bash

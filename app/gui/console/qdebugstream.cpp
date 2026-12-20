@@ -5,7 +5,7 @@ using namespace elabtsaot;
 #include <QTextEdit>
 
 QDebugStream::QDebugStream(std::ostream& stream, QTextEdit* text_edit) :
-    m_stream(stream), m_old_buf(stream.rdbuf()), log_window(text_edit) {
+    m_stream(&stream), m_old_buf(stream.rdbuf()), log_window(text_edit) {
   stream.rdbuf(this);
 }
 
@@ -14,7 +14,7 @@ QDebugStream::~QDebugStream() {
   if (!m_string.empty())
     log_window->append(m_string.c_str());
 
-  m_stream.rdbuf(m_old_buf);
+  m_stream->rdbuf(m_old_buf);
 }
 
 std::streambuf::int_type QDebugStream::overflow(int_type v) {

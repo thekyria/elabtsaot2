@@ -18,7 +18,7 @@ TabularPowersystemView::TabularPowersystemView(int type,
     _view(new QTableView(parent)),
     _model(new TabularPowersystemInterface( type, pws, this )){
 
-  QLabel* text;
+  QLabel* text = nullptr;
   switch( type ){
 
   case PWSMODELELEMENTTYPE_BUS:

@@ -85,7 +85,7 @@ int ResultsRequestDetailsDialog::exec(){
   dataTable->setSelectionBehavior( QAbstractItemView::SelectItems );
 
   for ( size_t k = 0 ; k != _res->dataExists().size(); ++k ){
-    QTableWidgetItem* existsItem;
+    QTableWidgetItem* existsItem = nullptr;
     existsItem = new QTableWidgetItem();
     existsItem->setCheckState( _res->dataExists().at(k) ? Qt::Checked : Qt::Unchecked);
     if ( !_request )
@@ -94,23 +94,23 @@ int ResultsRequestDetailsDialog::exec(){
 //    existsItem->setFlags( Qt::ItemIsEditable );
     dataTable->setItem( static_cast<int>(k), 0, existsItem );
 
-    QTableWidgetItem* nameItem;
+    QTableWidgetItem* nameItem = nullptr;
     nameItem = new QTableWidgetItem( QString::fromStdString( _res->names().at(k)) );
     nameItem->setFlags( Qt::ItemIsSelectable );
     dataTable->setItem( static_cast<int>(k), 1, nameItem );
 
-    QTableWidgetItem* unitItem;
+    QTableWidgetItem* unitItem = nullptr;
     unitItem = new QTableWidgetItem( QString::fromStdString( _res->units().at(k)) );
     unitItem->setFlags( Qt::ItemIsSelectable );
     dataTable->setItem( static_cast<int>(k), 2, unitItem );
 
-    QTableWidgetItem* extIdItem;
+    QTableWidgetItem* extIdItem = nullptr;
     extIdItem = new QTableWidgetItem( QString::number(_res->identifiers().at(k).extId) );
     extIdItem->setFlags( Qt::ItemIsSelectable );
     dataTable->setItem( static_cast<int>(k), 3, extIdItem );
 
     if ( !_request ){
-      QTableWidgetItem* dataCountItem;
+      QTableWidgetItem* dataCountItem = nullptr;
       dataCountItem = new QTableWidgetItem( QString::number( _res->data().at(k).size()) );
       dataCountItem->setFlags( Qt::ItemIsSelectable );
       dataTable->setItem( static_cast<int>(k), 4, dataCountItem );

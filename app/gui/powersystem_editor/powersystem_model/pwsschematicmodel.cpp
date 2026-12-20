@@ -27,7 +27,7 @@ int PwsSchematicModel::init(){
 
   // ----- Initialize model according to pws -----
   this->clear();
-  size_t k, n;
+  size_t k = 0, n = 0;
   int ans = 0;
   n = _pws->getBusCount();
   for( k = 0 ; k != n ; ++k ){
@@ -59,10 +59,10 @@ int PwsSchematicModel::validate(){
   if ( _pws == NULL )
     return -1;
 
-  size_t k, m; // counter
+  size_t k = 0, m = 0; // counter
 
   // ----- Check that there are no duplicate elements in the model -----
-  unsigned int cur_extId;
+  unsigned int cur_extId = 0;
   for ( k = 0 ; k != _busElements.size() ; ++k ){
     cur_extId = _busElements[k].extId;
     for ( m = k+1 ; m != _busElements.size() ; ++m ){
@@ -96,7 +96,7 @@ int PwsSchematicModel::validate(){
     }
   }
 
-  bool found;
+  bool found = false;
   // ----- Ensure that each powersystem element has a respective element -----
   for ( k = 0; k != _pws->getBusCount() ; ++k ){
     cur_extId = _pws->getBus_extId(k);
@@ -173,7 +173,7 @@ int PwsSchematicModel::planarizeSchematic( Powersystem const* pws ){
   // --- Draw planarized schematic ---
   // Initialize topology graph
   vector< pair<int,int> > edges;
-  size_t k, n;
+  size_t k = 0, n = 0;
   n = pws->getBranchCount();
   for( k = 0 ; k != n ; ++k ){
     // Get next branch
@@ -230,12 +230,12 @@ int PwsSchematicModel::addBusElement( Bus bus, int x, int y, bool horizontal,
                                       bool overwrite, int* mdlId ){
 
   // Add bus to the model
-  int tempMdlId;
+  int tempMdlId = 0;
   int ans = addBusElement(bus, overwrite, &tempMdlId );
   if ( ans ){
     return 1;
   }
-  PwsSchematicModelElement* cd;
+  PwsSchematicModelElement* cd = nullptr;
   cd = elementByIndex( PWSMODELELEMENTTYPE_BUS,
                        static_cast<size_t>(tempMdlId));
   if ( mdlId )
@@ -348,7 +348,7 @@ int PwsSchematicModel::addBusElement( Bus bus, bool overwrite, int* mdlId ){
 int PwsSchematicModel::addBranchElement( Branch br, bool overwrite, int* mdlId ){
 
   // Add branch to model
-  int tempMdlId;
+  int tempMdlId = 0;
   int ans = addElement( PWSMODELELEMENTTYPE_BR, br.extId, overwrite, &tempMdlId );
   if ( ans ){
 //    cout << "Error adding branch component (" << br.extId() << ")!" << endl;
@@ -360,11 +360,11 @@ int PwsSchematicModel::addBranchElement( Branch br, bool overwrite, int* mdlId )
     *mdlId = tempMdlId;
 
   // Retrieve buses' elements
-  PwsSchematicModelElement const* cd1;
+  PwsSchematicModelElement const* cd1 = nullptr;
   cd1 = element(PWSMODELELEMENTTYPE_BUS, br.fromBusExtId );
   if( cd1 == NULL )
     return 2;
-  PwsSchematicModelElement const* cd2;
+  PwsSchematicModelElement const* cd2 = nullptr;
   cd2 = element(PWSMODELELEMENTTYPE_BUS, br.toBusExtId );
   if( cd2 == NULL )
     return 3;
@@ -381,19 +381,19 @@ int PwsSchematicModel::addBranchElement( Branch br, bool overwrite, int* mdlId )
 int PwsSchematicModel::addGenElement( Generator gen, bool overwrite, int* mdlId ){
 
   // Add gen to model
-  int tempMdlId;
+  int tempMdlId = 0;
   int ans = addElement( PWSMODELELEMENTTYPE_GEN, gen.extId, overwrite, &tempMdlId );
   if ( ans ){
 //    cout << "Error adding gen component (" << gen.extId() << ")!" << endl;
     return 1;
   }
-  PwsSchematicModelElement* cd;
+  PwsSchematicModelElement* cd = nullptr;
   cd = elementByIndex( PWSMODELELEMENTTYPE_GEN, static_cast<size_t>(tempMdlId));
   if (mdlId)
     *mdlId = tempMdlId;
 
   // Retrieve the model element of the bus of the generator
-  PwsSchematicModelElement const* cdBus;
+  PwsSchematicModelElement const* cdBus = nullptr;
   cdBus = element(PWSMODELELEMENTTYPE_BUS, gen.busExtId );
   if( cdBus == NULL )
     return 2;
@@ -418,20 +418,20 @@ int PwsSchematicModel::addLoadElement( Load load,
                                        bool overwrite, int* mdlId ){
 
   // Add load to model
-  int tempMdlId;
+  int tempMdlId = 0;
   int ans = addElement( PWSMODELELEMENTTYPE_LOAD, load.extId, overwrite, &tempMdlId );
   if ( ans ){
 //    cout << "Error adding load component (" << load.extId() << ")!" << endl;
     return 1;
   }
-  PwsSchematicModelElement* cd;
+  PwsSchematicModelElement* cd = nullptr;
   cd = elementByIndex( PWSMODELELEMENTTYPE_LOAD,
                        static_cast<size_t>(tempMdlId) );
   if (mdlId)
     *mdlId = tempMdlId;
 
   // Retrieve the model element of the bus of the load
-  PwsSchematicModelElement const* cdBus;
+  PwsSchematicModelElement const* cdBus = nullptr;
   cdBus = element(PWSMODELELEMENTTYPE_BUS, load.busExtId );
   if( cdBus == NULL )
     return 1;

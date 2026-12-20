@@ -40,6 +40,8 @@ class USBFPGAInterface{
 
   USBFPGAInterface();
   virtual ~USBFPGAInterface();
+  USBFPGAInterface(USBFPGAInterface const&) = delete;
+  USBFPGAInterface& operator=(USBFPGAInterface const&) = delete;
 
   int init();
   int set_endpoint_timeout( size_t deviceId,

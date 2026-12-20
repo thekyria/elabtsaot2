@@ -33,7 +33,7 @@ TabularPowersystemEditor::TabularPowersystemEditor( Powersystem* pws,
 }
 
 void TabularPowersystemEditor::viewClicked(int type, QModelIndex index){
-  unsigned int extId;
+  unsigned int extId = 0;
 
   switch (type){
   case PWSMODELELEMENTTYPE_BUS:

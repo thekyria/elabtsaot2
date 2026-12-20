@@ -67,9 +67,9 @@ private:
   std::map<int,std::string> _targetOptions;
   std::map<int,std::string> _modeOptions;
 
-  QComboBox* targetCombo;
-  QLineEdit* fnameLine;
-  QPushButton* fnameBut;
+  QComboBox* targetCombo{};
+  QLineEdit* fnameLine{};
+  QPushButton* fnameBut{};
 
 };
 

@@ -29,6 +29,8 @@ public:
 
   CalibrationXMLHandler(QFile* file, CalibrationEditor* cal );
   ~CalibrationXMLHandler();
+  CalibrationXMLHandler(CalibrationXMLHandler const&) = delete;
+  CalibrationXMLHandler& operator=(CalibrationXMLHandler const&) = delete;
   int importfile();
   int importXML();
 

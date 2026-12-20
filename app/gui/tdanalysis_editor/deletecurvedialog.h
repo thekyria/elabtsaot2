@@ -40,8 +40,8 @@ class DeleteCurveDialog : public QObject {
   int* _plotId;
   int* _curveId;
 
-  QComboBox *_formPlot;
-  QComboBox *_formCurve;
+  QComboBox *_formPlot{};
+  QComboBox *_formCurve{};
 
 };
 

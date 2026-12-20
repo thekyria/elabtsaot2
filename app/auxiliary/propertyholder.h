@@ -24,6 +24,7 @@ class PropertyHolder{
 
  public:
 
+  virtual ~PropertyHolder() = default;
   std::vector<property_type> getPropertyTypes() const;
   std::list<property> getPropertyList() const;
   virtual void updateProperties( std::list<property> const& properties );

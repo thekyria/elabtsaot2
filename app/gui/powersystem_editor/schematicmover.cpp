@@ -102,11 +102,11 @@ void SchematicMover::mouseMoveEvent(QMouseEvent* event){
     break;
 
   case SCHMOVE_STATE_MOVE: {
-    int k;
-    PwsSchematicModelElement* cdBus;
-    PwsSchematicModelElement* cdEl;
+    int k = 0;
+    PwsSchematicModelElement* cdBus = nullptr;
+    PwsSchematicModelElement* cdEl = nullptr;
 //    int ans;
-    int busIntId, elExtId;
+    int busIntId = 0, elExtId = 0;
     set<size_t> busElMap;
     set<size_t>::iterator i;
 
@@ -136,7 +136,7 @@ void SchematicMover::mouseMoveEvent(QMouseEvent* event){
       // --- Move all branches attached to the bus ---
       busElMap = _pws->getBusBrMap(busIntId);
       for ( i = busElMap.begin() ; i != busElMap.end() ; ++i ){
-        Branch const* pBr;
+        Branch const* pBr = nullptr;
         elExtId = static_cast<int>(_pws->getBr_extId( *i ));
         if ( _pws->getBranch( elExtId, pBr ) )
           cout << "Powersystem::getBranch() failed" << endl;

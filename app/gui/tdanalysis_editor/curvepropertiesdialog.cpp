@@ -231,7 +231,7 @@ void CurvePropertiesDialog::curveSelectedSlot(int curveId){
 
   // Retrieve currently selected curve
   QwtPlot* plot = _plots.at(_formPlot->currentIndex());
-  QwtPlotCurve* curve = static_cast<QwtPlotCurve*>(
+  QwtPlotCurve* curve = dynamic_cast<QwtPlotCurve*>(
         plot->itemList( QwtPlotItem::Rtti_PlotCurve ).at( curveId ) );
 
   // Set _formName

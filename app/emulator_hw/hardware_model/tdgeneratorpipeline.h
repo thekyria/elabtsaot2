@@ -45,10 +45,10 @@ class TDGeneratorPipeline : public Pipeline{
       \param hor_dim Horizontal dimension of the emulator the pipeline is
                      instantiated for */
   TDGeneratorPipeline(size_t element_capacity, size_t ver_dim, size_t hor_dim);
-  virtual ~TDGeneratorPipeline(){}
+  ~TDGeneratorPipeline() override = default;
 
   void display() const; //!< Outputs the member values to std::cout
-  void reset();          //!< Resets the pipeline
+  void reset() override;          //!< Resets the pipeline
 
   //! An element is inserted at the pipeline
   int insert_element(size_t ver_pos, size_t hor_pos, Generator const& el, bool overwrite);

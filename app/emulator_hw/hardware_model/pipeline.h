@@ -63,7 +63,7 @@ class Pipeline {
                           instantiated for
   */
   Pipeline(size_t element_capacity, size_t vertical_dim, size_t horizontal_dim);
-  virtual ~Pipeline(){} //!< Destructor
+  virtual ~Pipeline() = default;//!< Destructor
 
   //! Resets the pipeline
   virtual void reset();

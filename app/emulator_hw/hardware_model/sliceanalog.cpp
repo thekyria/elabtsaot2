@@ -89,7 +89,7 @@ void SliceAnalog::buildG(matrix<double,column_major>& G, bool real) const{
 }
 void SliceAnalog::buildCd(matrix<int,column_major>& Cd) const{
 
-  size_t ver, hor;
+  size_t ver = 0, hor = 0;
   this->size(ver,hor);
   Cd.resize(6*              ver*hor,   1 + ver*hor + hor-2 +  ver-2 +   hor +    ver-1);
   //        br no per node  node no   gnd  atoms     bot.ext  left.ext  top.ext  right.ext
@@ -341,7 +341,7 @@ void SliceAnalog::buildCd(matrix<int,column_major>& Cd) const{
 }
 
 void SliceAnalog::buildGbr(vector<double>& Gbr, bool real) const{
-  size_t ver, hor;
+  size_t ver = 0, hor = 0;
   this->size(ver,hor);
   Gbr.resize(6*ver*hor);
   Gbr.clear();
@@ -368,7 +368,7 @@ void SliceAnalog::buildGbr(vector<double>& Gbr, bool real) const{
 
   All branches are considered with the FROM side at node N. */
 
-  Atom const* atom;
+  Atom const* atom = nullptr;
   // --- Node 1 ---
   atom = &_atomSet[0][0];
   Gbr((1-1)*6+0) = atom->node.pot_resistance_r(real);
@@ -593,7 +593,7 @@ void SliceAnalog::buildGbr(vector<double>& Gbr, bool real) const{
 }
 
 void SliceAnalog::buildBrStatus(vector<int>& brStatus, bool real) const{
-  size_t ver, hor;
+  size_t ver = 0, hor = 0;
   this->size(ver,hor);
   brStatus.resize(6*ver*hor);
   brStatus.clear();
@@ -620,7 +620,7 @@ void SliceAnalog::buildBrStatus(vector<int>& brStatus, bool real) const{
 
   All branches are considered with the FROM side at node N. */
 
-  Atom const* atom;
+  Atom const* atom = nullptr;
   // --- Node 1 ---
   atom = &_atomSet[0][0];
   brStatus((1-1)*6+0) = atom->node.pot_resistance_sw(real) & (real?atom->node.real_sw_resistance:atom->node.imag_sw_resistance) ? 1 : 0;
@@ -845,7 +845,7 @@ void SliceAnalog::buildBrStatus(vector<int>& brStatus, bool real) const{
 }
 
 void SliceAnalog::calibrate(SliceAnalog const& cal_sl){
-  size_t ver, hor;
+  size_t ver = 0, hor = 0;
   this->size(ver,hor);
   for ( size_t m = 0 ; m != ver ; ++m ){
     for ( size_t n = 0 ; n != hor ; ++n ){

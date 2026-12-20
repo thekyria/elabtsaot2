@@ -36,7 +36,7 @@ class TDEngine : public PropertyHolder {
 
   TDEngine( Powersystem const* pws, std::string const& description,
             double timeStep, Logger* log );
-  virtual ~TDEngine(){}
+  ~TDEngine() override = default;
   void setLogger(Logger* log);
   std::string getDescription() const;
   bool isEngineCompatible(Scenario const& sce) const;

@@ -20,6 +20,7 @@ using std::polar;
 //#include <map>
 using std::map;
 using std::pair;
+#include <cmath>
 #include <iostream>
 using std::cout;
 using std::endl;
@@ -165,7 +166,7 @@ int Emulator::preconditionEmulator(EmulatorOpType opType){
   PrecisionTimer timer; // counts in seconds
   timer.Start();
 
-  int ans;
+  int ans = 0;
   // --------------- Map & fit & encode pws ---------------
   switch (_state){
   case EMU_STATE_START:
@@ -567,7 +568,7 @@ int Emulator::assignSliceToDevice( size_t sliceId, int devId ){
     _state = EMU_STATE_USBINIT;
 
   // De-assign the selected device from the slice it was assigned to
-  size_t oldSliceId;
+  size_t oldSliceId = 0;
   bool deviceAssigned = false; // whether the device was assigned to another slice
   for ( map<size_t,int>::iterator it = _sliceDeviceMap.begin() ;
         it != _sliceDeviceMap.end() ; ++it ){
@@ -786,7 +787,7 @@ void Emulator::set_ratioV(double val){
 void Emulator::set_maxIpu(double val){ _maxIpu = val; }
 
 void Emulator::autoRatioZ(EmulatorOpType opType){
-  double maxFlownetZ;
+  double maxFlownetZ = NAN;
   switch (opType){
   case EMU_OPTYPE_GPF:
   case EMU_OPTYPE_TD:
@@ -993,7 +994,7 @@ int Emulator::writeEncoding(bool verify, bool force){
   if (_state<EMU_STATE_PWSENCODED)
     return -1;
 
-  int ans;
+  int ans = 0;
   for( size_t k = 0 ; k != _emuhw->sliceSet.size(); ++k ){
     // Limit checking
     int devId = _sliceDeviceMap.at(k);
@@ -1121,10 +1122,10 @@ int Emulator::_endCalibrationMode(size_t devId){
 }
 
 int Emulator::_fitBranches(EmulatorOpType opType, vector<string>* outputMsg){
-  size_t fit_embrpos;
-  size_t fit_tab;     // tab where the component is to be fitted to
-  size_t fit_row;     // row where the component is to be fitted to
-  size_t fit_col;     // column where the component is to be fitted to
+  size_t fit_embrpos = 0;
+  size_t fit_tab = 0;     // tab where the component is to be fitted to
+  size_t fit_row = 0;     // row where the component is to be fitted to
+  size_t fit_col = 0;     // column where the component is to be fitted to
   for (size_t k=0; k!=_mmd->branchElements_size(); ++k){
     PwsMapperModelElement const* cdBr=_mmd->elementByIndex(PWSMODELELEMENTTYPE_BR,k);
     if (!cdBr->mapped )
@@ -1136,7 +1137,7 @@ int Emulator::_fitBranches(EmulatorOpType opType, vector<string>* outputMsg){
     bool onTab = (cdBr->tab%2 == 0);
     bool onRow = (cdBr->row%2 == 0);
     bool onCol = (cdBr->col%2 == 0);
-    size_t rows, cols;
+    size_t rows = 0, cols = 0;
     _emuhw->sliceSet[0].ana.size( rows, cols);
 
     if ( onTab & onRow & !onCol ){
@@ -1233,7 +1234,7 @@ int Emulator::_fitBranches(EmulatorOpType opType, vector<string>* outputMsg){
     }
 
     // Retrieve branch to be fitted
-    Branch const* pBr;
+    Branch const* pBr = nullptr;
     int ans = _pws->getBranch( cdBr->extId, pBr );
     if (ans) return 45;
 
@@ -1266,7 +1267,7 @@ int Emulator::_fitBusesGPF(vector<string>* outputMsg){
     size_t fit_col = static_cast<size_t>(cdBus->col) / 2;
 
     // Retrieve bus to be fitted
-    Bus const* pBus;
+    Bus const* pBus = nullptr;
     int ans = _pws->getBus(cdBus->extId,pBus);
     if (ans) return 61;
 
@@ -1355,7 +1356,7 @@ int Emulator::_fitGeneratorsTD(vector<string>* outputMsg){
     size_t fit_col = static_cast<size_t>(cdGen->col) / 2;
 
     // Retrieve generator to be fitted
-    Generator const* pGen;
+    Generator const* pGen = nullptr;
     int ans = _pws->getGenerator( cdGen->extId, pGen );
     if (ans) return 51;
 
@@ -1382,7 +1383,7 @@ int Emulator::_fitLoadsTD(vector<string>* outputMsg){
     size_t fit_col = static_cast<size_t>(cdLoad->col) / 2;
 
     // Retrieve load to be fitted
-    Load const* pLoad;
+    Load const* pLoad = nullptr;
     int ans = _pws->getLoad( cdLoad->extId, pLoad );
     if (ans)
       // Load with ext id cdLoad->extId cannot be retrieved!

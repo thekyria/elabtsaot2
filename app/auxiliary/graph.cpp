@@ -78,7 +78,7 @@ graph::planarizeGraph( int vertexCount,
 
   // ---------- Ensure that the graph is connected ----------
   vector< graph_traits<graph>::vertices_size_type > component(num_vertices(g));
-  vector< graph_traits<graph>::vertices_size_type >::value_type connectedComponents;
+  vector< graph_traits<graph>::vertices_size_type >::value_type connectedComponents = 0;
   connectedComponents = connected_components(g, &component[0]);
 //  std::cout << "Connected components count of the graph: ";
 //  std::cout << connectedComponents << std::endl;
@@ -360,7 +360,7 @@ int graph::countIslands( Powersystem const& pws ){
   vector< boost::graph_traits<graph>::vertices_size_type >
       component(num_vertices(Gr));
   vector< boost::graph_traits<graph>::vertices_size_type >::value_type
-      connectedComponents;
+      connectedComponents = 0;
   connectedComponents = boost::connected_components(Gr, &component[0]);
 
   return static_cast<int>(connectedComponents);
@@ -394,7 +394,7 @@ bool graph::isConnected( int vertexCount, std::vector<std::pair<int,int> > e ){
 
   // ---------- Ensure that the graph is connected ----------
   vector< graph_traits<graph>::vertices_size_type > component(num_vertices(g));
-  vector< graph_traits<graph>::vertices_size_type >::value_type connectedComponents;
+  vector< graph_traits<graph>::vertices_size_type >::value_type connectedComponents = 0;
   connectedComponents = connected_components(g, &component[0]);
   if ( static_cast<int>(connectedComponents) != 1 )
     // If graph is not connected it is considered not planar (by convention)
@@ -447,7 +447,7 @@ bool graph::isPlanar( int vertexCount, std::vector<std::pair<int,int> > e ){
 
   // ---------- Ensure that the graph is connected ----------
   vector< graph_traits<graph>::vertices_size_type > component(num_vertices(g));
-  vector< graph_traits<graph>::vertices_size_type >::value_type connectedComponents;
+  vector< graph_traits<graph>::vertices_size_type >::value_type connectedComponents = 0;
   connectedComponents = connected_components(g, &component[0]);
   if ( static_cast<int>(connectedComponents) != 1 )
     // If graph is not connected it is considered not planar (by convention)

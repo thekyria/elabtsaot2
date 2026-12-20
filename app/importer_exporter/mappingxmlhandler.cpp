@@ -69,12 +69,12 @@ bool MappingXMLHandler::endElement(QString const& qName){
   _tags.remove(_tags.size()-1);
 
   if ( qName == "element" ){
-    int mdlId;
+    int mdlId = 0;
     int ans = _mmd->addElement( _el->type, _el->extId, true, &mdlId );
     if ( ans )
       cout << "Failed adding element of type " << _el->type
            << " and external id " << _el->extId;
-    PwsMapperModelElement* el;
+    PwsMapperModelElement* el = nullptr;
     el = _mmd->elementByIndex( _el->type, mdlId );
     el->mapped = _el->mapped;
     el->tab = _el->tab;

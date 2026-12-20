@@ -17,6 +17,7 @@ class Logger {
 
 public:
 
+  virtual ~Logger() = default;
   virtual void notifyProgress(double val) =0;
 
 };

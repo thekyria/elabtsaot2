@@ -25,7 +25,7 @@ struct Slice{
 
   SliceAnalog ana;
   SliceDigital dig;
-  int sliceIndex; //!< slice order in structure; slice 0 is the bottom (master)
+  int sliceIndex{}; //!< slice order in structure; slice 0 is the bottom (master)
 
 };
 

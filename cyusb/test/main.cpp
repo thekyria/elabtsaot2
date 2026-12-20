@@ -39,12 +39,12 @@ int main(){
   }
   cout << "CyUSB* pusb = ::GetCyUSB() successful ... " << endl;
 
-  int ans;
+  int ans = 0;
   ans = pusb->init();
   cout << "init() ";
   cout << "(ans = " << ans << ")" << endl;
 
-  int deviceCount;
+  int deviceCount = 0;
   ans = pusb->deviceCount( &deviceCount );
   cout << "deviceCount() = " << deviceCount << " ";
   cout << "(ans = " << ans << ")" << endl;
@@ -52,15 +52,15 @@ int main(){
   cout << endl;
 
   // Allocate char arrays
-  char* deviceName;
+  char* deviceName = nullptr;
   deviceName = new char[256];
-  char* friendlyName;
+  char* friendlyName = nullptr;
   friendlyName = new char[256];
-  wchar_t* manufacturer;
+  wchar_t* manufacturer = nullptr;
   manufacturer = new wchar_t[256];
-  wchar_t* product;
+  wchar_t* product = nullptr;
   product = new wchar_t[256];
-  wchar_t* serialNumber;
+  wchar_t* serialNumber = nullptr;
   serialNumber = new wchar_t[256];
 
   // Iterate through all devices
@@ -267,7 +267,7 @@ int write_test(CyUSB* pusb, int devId,
             << wrdata[k] << endl;
 
   // Build write packet
-  int addToWrBufResult;
+  int addToWrBufResult = 0;
   unsigned short start_address = static_cast<unsigned short>(2*starting_cypress_address);
   addToWrBufResult = pusb->addWriteCommand( devId, words_to_write, start_address, wrdata );
   if (VERBOSE)
@@ -290,7 +290,7 @@ int read_test( CyUSB* pusb, int devId,
 
   // --- low 16-bit nibbles ---
   // Build read packet (low 16-bit nibbles)
-  int addToRdBufResult;
+  int addToRdBufResult = 0;
   addToRdBufResult = pusb->addReadCommand( devId,
         static_cast<unsigned short>(words_to_read),
         static_cast<unsigned short>(starting_cypress_address) );

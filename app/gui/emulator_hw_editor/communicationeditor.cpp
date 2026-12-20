@@ -448,39 +448,39 @@ int CommunicationEditor::_deviceViewDialog( USBDevice const& dev ){
   epTable->setSelectionBehavior( QAbstractItemView::SelectItems );
   for (size_t k = 0; k != dev.endpoints.size(); ++k ){
 
-    QTableWidgetItem* epIdItem;
+    QTableWidgetItem* epIdItem = nullptr;
     epIdItem = new QTableWidgetItem( QString::number(k) );
     epIdItem->setFlags( Qt::ItemIsSelectable );
     epTable->setItem( static_cast<int>(k) , 0, epIdItem);
 
-    QTableWidgetItem* epAddressItem;
+    QTableWidgetItem* epAddressItem = nullptr;
     epAddressItem = new QTableWidgetItem( QString::number(dev.endpoints[k].address) );
     epAddressItem->setFlags( Qt::ItemIsSelectable );
     epTable->setItem( static_cast<int>(k) , 1, epAddressItem);
 
-    QTableWidgetItem* epAttributesItem;
+    QTableWidgetItem* epAttributesItem = nullptr;
     epAttributesItem = new QTableWidgetItem( QString::number(dev.endpoints[k].attributes) );
     epAttributesItem->setFlags( Qt::ItemIsSelectable );
     epTable->setItem( static_cast<int>(k) , 2, epAttributesItem);
 
-    QTableWidgetItem* epIsInItem;
+    QTableWidgetItem* epIsInItem = nullptr;
     epIsInItem = new QTableWidgetItem();
 //    epIsInItem = new QTableWidgetItem( QString::number(dev.endpoints[k].isIn) );
     epIsInItem->setCheckState( dev.endpoints[k].isIn ? Qt::Checked : Qt::Unchecked );
     epIsInItem->setFlags( Qt::ItemIsSelectable );
     epTable->setItem( static_cast<int>(k) , 3, epIsInItem);
 
-    QTableWidgetItem* epMaxPacketSizeItem;
+    QTableWidgetItem* epMaxPacketSizeItem = nullptr;
     epMaxPacketSizeItem = new QTableWidgetItem( QString::number(dev.endpoints[k].maxPacketSize) );
     epMaxPacketSizeItem->setFlags( Qt::ItemIsSelectable );
     epTable->setItem( static_cast<int>(k) , 4, epMaxPacketSizeItem);
 
-    QTableWidgetItem* epLastErrorCodeItem;
+    QTableWidgetItem* epLastErrorCodeItem = nullptr;
     epLastErrorCodeItem = new QTableWidgetItem( QString::number(dev.endpoints[k].lastErrorCode) );
     epLastErrorCodeItem->setFlags( Qt::ItemIsSelectable );
     epTable->setItem( static_cast<int>(k) , 5, epLastErrorCodeItem);
 
-    QTableWidgetItem* epTimeoutItem;
+    QTableWidgetItem* epTimeoutItem = nullptr;
     epTimeoutItem = new QTableWidgetItem( QString::number(dev.endpoints[k].timeout) );
 //    epTimeoutItem->setFlags( Qt::ItemIsEditable );
     epTable->setItem( static_cast<int>(k) , 6, epTimeoutItem);
@@ -504,7 +504,7 @@ int CommunicationEditor::_deviceViewDialog( USBDevice const& dev ){
 
     // Find out whether timeout values have been changed
     for ( size_t k = 0; k != dev.endpoints.size(); ++k ){
-      bool ok;
+      bool ok = false;
       int newTimeoutVal = epTable->item( static_cast<int>(k), 6)->text().toInt(&ok);
       if ( !ok || (newTimeoutVal < 0) ){
         cout << "Timeout value for endpoint " << k;

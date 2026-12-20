@@ -272,7 +272,7 @@ int Powersystem::deleteLoad(unsigned int loadExtId){
 
 int Powersystem::validate(){
 
-  size_t k; // counters
+  size_t k = 0; // counters
 
   // ***** Validate bus set *****
   // Validate that all bus extIds are unique
@@ -529,7 +529,7 @@ void Powersystem::_rebuildLoadIdBimap(){
 void Powersystem::_rebuildBusBrMap(){
   _busBrMap.clear();
   _busBrMap.resize(_busSet.size());
-  size_t fromBusIntId, toBusIntId;
+  size_t fromBusIntId = 0, toBusIntId = 0;
   for ( size_t k = 0 ; k != _brSet.size() ; ++k ){
     // Add branch to _busBrMap for fromBus
     fromBusIntId = _busIdBimap.left.at( _brSet[k].fromBusExtId );
@@ -542,7 +542,7 @@ void Powersystem::_rebuildBusBrMap(){
 void Powersystem::_rebuildBusGenMap(){
   _busGenMap.clear();
   _busGenMap.resize(_busSet.size());
-  size_t busIntId;
+  size_t busIntId = 0;
   for ( size_t k = 0 ; k != _genSet.size() ; ++k ){
     busIntId = _busIdBimap.left.at( _genSet[k].busExtId );
     _busGenMap[busIntId].insert(k);
@@ -551,7 +551,7 @@ void Powersystem::_rebuildBusGenMap(){
 void Powersystem::_rebuildBusLoadMap(){
   _busLoadMap.clear();
   _busLoadMap.resize(_busSet.size());
-  size_t busIntId;
+  size_t busIntId = 0;
   for ( size_t k = 0 ; k != _loadSet.size() ; ++k ){
     busIntId = _busIdBimap.left.at( _loadSet[k].busExtId );
     _busLoadMap[busIntId].insert(k);

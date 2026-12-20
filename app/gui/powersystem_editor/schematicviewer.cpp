@@ -17,6 +17,7 @@ using namespace elabtsaot;
 #include <QKeyEvent>
 #include <QPalette>
 
+#include <cmath>
 #include <vector>
 using std::vector;
 //#include <utility>
@@ -345,8 +346,8 @@ void SchematicViewer::zoomFit(){
   float maxy = -10000;
 
   // --- Find bounding corners of viewing canvas ---
-  PwsSchematicModelElement const* cd;
-  size_t mdlId;
+  PwsSchematicModelElement const* cd = nullptr;
+  size_t mdlId = 0;
 
   // Cycle through all Buses
   for( mdlId = 0; mdlId!=_smd->busElements_size(); ++mdlId ){
@@ -520,8 +521,8 @@ void SchematicViewer::_drawComponents(QPainter& painter){
   painter.setBrush( QBrush() );
   painter.setFont(QFont("Helvetica", 12));
 
-  size_t mdlId;
-  PwsSchematicModelElement const* cd;
+  size_t mdlId = 0;
+  PwsSchematicModelElement const* cd = nullptr;
   // --- Buses ---
   for( mdlId = 0; mdlId!=_smd->busElements_size(); ++mdlId ){
     cd = _smd->elementByIndex(PWSMODELELEMENTTYPE_BUS, mdlId);
@@ -558,7 +559,7 @@ void SchematicViewer::_drawBus( QPainter& painter,
     return;
 
   // Retrieve component itself
-  Bus const* pBus;
+  Bus const* pBus = nullptr;
   if( _pws->getBus( busCd.extId, pBus ) )
     // If retrieval fails do nothing
     return;
@@ -591,7 +592,7 @@ void SchematicViewer::_drawBranch( QPainter& painter,
     return;
 
   // Retrieve component itself
-  Branch const* pBr;
+  Branch const* pBr = nullptr;
   if( _pws->getBranch( brCd.extId, pBr ) )
     // If retrieval fails do nothing
     return;
@@ -614,7 +615,7 @@ void SchematicViewer::_drawGenerator( QPainter& painter,
     return;
 
   // Retrieve component itself
-  Generator const* pGen;
+  Generator const* pGen = nullptr;
   if( _pws->getGenerator( genCd.extId, pGen ) )
     // If retrieval fails do nothing
     return;
@@ -670,7 +671,7 @@ void SchematicViewer::_drawLoad( QPainter& painter,
     return;
 
   // Retrieve component itself
-  Load const* pLoad;
+  Load const* pLoad = nullptr;
   if( _pws->getLoad( loadCd.extId, pLoad ) )
     // If retrieval fails do nothing
     return;
@@ -739,7 +740,7 @@ void SchematicViewer::_drawSelectionMarkers(QPainter& painter){
     painter.drawRect( static_cast<int>(_xclick) , static_cast<int>(_yclick) , static_cast<int>(_xmouse-_xclick) , static_cast<int>(_ymouse-_yclick) );
 
   } else{
-    PwsSchematicModelElement const* cd;
+    PwsSchematicModelElement const* cd = nullptr;
     for( int k = 0; k != _selected.size(); ++k ){
 
       // Draw selection around a generator/load/bus
@@ -798,8 +799,8 @@ pair<int,int> SchematicViewer::_getPointedComponent(float x_t,
 pair<int,int> SchematicViewer::_getPointedComponent(QPointF const& p_t){
   pair<int,int> ans = pair<int,int>(-1,0);
 
-  PwsSchematicModelElement const* cd;
-  size_t mdlId;
+  PwsSchematicModelElement const* cd = nullptr;
+  size_t mdlId = 0;
   // Iterate through all buses' elements
   for( mdlId = 0; mdlId!=_smd->busElements_size(); ++mdlId ){
     cd = _smd->elementByIndex(PWSMODELELEMENTTYPE_BUS, mdlId);
@@ -874,15 +875,15 @@ SchematicViewer::_getPointedComponents(QPointF const& p1_t,
   QVector< pair<int,int> > ans;
 
   // Find bounding box of the selection
-  float sel_xmin, sel_ymin, sel_xmax, sel_ymax;
+  float sel_xmin = NAN, sel_ymin = NAN, sel_xmax = NAN, sel_ymax = NAN;
   sel_xmin = static_cast<float>(min(p1_t.x(), p2_t.x()));
   sel_ymin = static_cast<float>(min(p1_t.y(), p2_t.y()));
   sel_xmax = static_cast<float>(max(p1_t.x(), p2_t.x()));
   sel_ymax = static_cast<float>(max(p1_t.y(), p2_t.y()));
 
-  PwsSchematicModelElement const* cd;
-  size_t mdlId;
-  float xmin, xmax, ymin, ymax;
+  PwsSchematicModelElement const* cd = nullptr;
+  size_t mdlId = 0;
+  float xmin = NAN, xmax = NAN, ymin = NAN, ymax = NAN;
   // Iterate through all buses' elements
   for( mdlId = 0; mdlId!=_smd->busElements_size(); ++mdlId ){
     cd = _smd->elementByIndex(PWSMODELELEMENTTYPE_BUS, mdlId);

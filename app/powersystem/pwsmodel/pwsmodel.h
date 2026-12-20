@@ -29,7 +29,7 @@ class PwsModel{
  public:
 
   PwsModel( Powersystem const* pws = NULL );
-  virtual ~PwsModel(){}
+  virtual ~PwsModel() = default;
   virtual int init() = 0;
   virtual int validate() = 0;
 
