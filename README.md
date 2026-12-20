@@ -51,20 +51,19 @@ sudo apt install qtbase5-dev libqt5svg5-dev libqt5opengl5-dev \
 The original target. In an [MSYS2](https://www.msys2.org/) UCRT64 shell:
 
 ```
-pacman -S --needed mingw-w64-ucrt-x86_64-{gcc,make,pkgconf,qt5-base,qt5-svg,qwt-qt5,boost,lapack,libxml2}
+pacman -S --needed mingw-w64-ucrt-x86_64-{gcc,make,pkgconf,qt6-base,qt6-svg,qwt-qt6,boost,lapack,libxml2}
 mkdir build && cd build
-qmake ../app/elab-tsaot2.pro CONFIG+=release CONFIG-=debug_and_release BOOST_LIB_SUFFIX=-mt
+qmake6 ../app/elab-tsaot2.pro CONFIG+=release CONFIG-=debug_and_release BOOST_LIB_SUFFIX=-mt
 mingw32-make
 ```
 
 MSYS2 names the Boost libraries with a `-mt` tag, hence `BOOST_LIB_SUFFIX`.
 These are the steps the Windows job in [CI](.github/workflows/app.yml) runs
 on every push that touches the application; it builds the application, checks
-that it starts and packages it. A Linux job builds it the same way on Ubuntu.
+that it starts and packages it.
 
-For Qt 6, install `qt6-base`, `qt6-svg` and `qwt-qt6` instead of the Qt 5
-packages and run `qmake6`. A third CI job builds and tests this; the Windows
-package still uses Qt 5.
+For Qt 5, install `qt5-base`, `qt5-svg` and `qwt-qt5` instead and run
+`qmake-qt5`. CI also builds and tests with Qt 5, on MSYS2 and on Ubuntu.
 
 ### Emulator hardware (CyUSB)
 

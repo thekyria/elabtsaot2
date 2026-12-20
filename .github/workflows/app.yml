@@ -70,7 +70,7 @@ jobs:
         run: make -C build-tests check
 
   msys2:
-    name: Windows (MSYS2 UCRT64, Qt 5)
+    name: Windows (MSYS2 UCRT64, Qt 6)
     runs-on: windows-latest
     defaults:
       run:
@@ -85,10 +85,9 @@ jobs:
           pacboy: >-
             gcc:p
             make:p
-            qt5-base:p
-            qt5-svg:p
-            qt5-tools:p
-            qwt-qt5:p
+            qt6-base:p
+            qt6-svg:p
+            qwt-qt6:p
             boost:p
             lapack:p
             libxml2:p
@@ -96,7 +95,7 @@ jobs:
 
       - name: Configure
         run: |
-          QMAKE=$(command -v qmake-qt5 || command -v qmake)
+          QMAKE=$(command -v qmake6 || command -v qmake-qt6)
           "$QMAKE" -v
           # MSYS2 may name the Boost libraries with a -mt tag
           SUFFIX=
@@ -154,11 +153,11 @@ jobs:
           mkdir -p "$PKG"
           cp "$(find build -name 'elab-tsaot2.exe' | head -n 1)" "$PKG/"
           cp LICENSE README.md "$PKG/"
-          # Qwt is not a Qt module, so name the Qt modules it uses as well.
-          # MSYS2's Qt is not built with ANGLE, hence --no-angle.
-          WINDEPLOYQT=$(command -v windeployqt-qt5 || command -v windeployqt)
+          # Qwt is not a Qt module, so name the Qt modules it uses as well
+          WINDEPLOYQT=$(command -v windeployqt6 || command -v windeployqt-qt6)
           "$WINDEPLOYQT" --release --no-translations --no-system-d3d-compiler \
-            --no-opengl-sw --no-angle --printsupport --opengl --svg "$PKG/elab-tsaot2.exe"
+            --no-opengl-sw --printsupport --opengl --openglwidgets --svg \
+            "$PKG/elab-tsaot2.exe"
           # Copy the remaining MSYS2 DLLs, repeating until none is missing
           while :; do
             added=0
@@ -200,9 +199,9 @@ jobs:
           path: dist/
           if-no-files-found: error
 
-  msys2-qt6:
-    # Builds and tests on Qt 6; the Windows package above still uses Qt 5
-    name: Windows (MSYS2 UCRT64, Qt 6)
+  msys2-qt5:
+    # Builds and tests on Qt 5; the Windows package above uses Qt 6
+    name: Windows (MSYS2 UCRT64, Qt 5)
     runs-on: windows-latest
     defaults:
       run:
@@ -217,9 +216,9 @@ jobs:
           pacboy: >-
             gcc:p
             make:p
-            qt6-base:p
-            qt6-svg:p
-            qwt-qt6:p
+            qt5-base:p
+            qt5-svg:p
+            qwt-qt5:p
             boost:p
             lapack:p
             libxml2:p
@@ -227,7 +226,7 @@ jobs:
 
       - name: Configure
         run: |
-          QMAKE=$(command -v qmake6 || command -v qmake-qt6)
+          QMAKE=$(command -v qmake-qt5 || command -v qmake)
           "$QMAKE" -v
           SUFFIX=
           if ls "$MINGW_PREFIX"/lib/libboost_timer-mt.* >/dev/null 2>&1; then
@@ -261,7 +260,7 @@ jobs:
         run: mingw32-make -C build-tests -j"$(nproc)"
 
       - name: Run tests
-        # See the Qt 5 job for why this does not use "make check"
+        # See the packaging job for why this does not use "make check"
         run: |
           EXE=$(find build-tests -name 'tst_core.exe' | head -n 1)
           set +e
