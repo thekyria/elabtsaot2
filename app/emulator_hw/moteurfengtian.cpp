@@ -36,32 +36,32 @@ enum MoteurFengtianMethod{
   MFT_METHOD_DC = 1
 };
 
-#define GPF_ADDR_BETA 604
-#define GPF_ADDR_START 605
-#define GPF_ADDR_STOP 606
-#define GPF_ADDR_MAXITER 607
-#define GPF_ADDR_NIOSSAMPLE 608
-#define GPF_ADDR_TOL 609
-#define GPF_ADDR_ITERCOUNT 610
-#define GPF_ADDR_RESULTS 611
+constexpr auto GPF_ADDR_BETA = 604;
+constexpr auto GPF_ADDR_START = 605;
+constexpr auto GPF_ADDR_STOP = 606;
+constexpr auto GPF_ADDR_MAXITER = 607;
+constexpr auto GPF_ADDR_NIOSSAMPLE = 608;
+constexpr auto GPF_ADDR_TOL = 609;
+constexpr auto GPF_ADDR_ITERCOUNT = 610;
+constexpr auto GPF_ADDR_RESULTS = 611;
 
-#define GPF_WRCODE_START 1111
-#define GPF_WRCODE_RESET 2222
-#define GPF_WRCODE_HIZ   6666
+constexpr auto GPF_WRCODE_START = 1111;
+constexpr auto GPF_WRCODE_RESET = 2222;
+constexpr auto GPF_WRCODE_HIZ = 6666;
 
-#define GPF_RDCODE_CONVERGED 9999
-#define GPF_RDCODE_NOTCONVERGED 6666
-#define GPF_RDCODE_ISRESET 3333
+constexpr auto GPF_RDCODE_CONVERGED = 9999;
+constexpr auto GPF_RDCODE_NOTCONVERGED = 6666;
+constexpr auto GPF_RDCODE_ISRESET = 3333;
 
 // ---------------------------------
 
-#define DCPF_ADDR_START   605
-#define DCPF_ADDR_RESULTS 611
+constexpr auto DCPF_ADDR_START = 605;
+constexpr auto DCPF_ADDR_RESULTS = 611;
 
-#define DCPF_WRCODE_START 1111
-#define DCPF_WRCODE_HIZ   6666
+constexpr auto DCPF_WRCODE_START = 1111;
+constexpr auto DCPF_WRCODE_HIZ = 6666;
 
-#define DEFAULT_TIMEOUT 5.0
+constexpr auto DEFAULT_TIMEOUT = 5.0;
 
 MoteurFengtian::MoteurFengtian(Emulator* emu, Logger* log) :
   SSEngine("Power flow with Lanz method (based on Emulator)", log),

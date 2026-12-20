@@ -1,5 +1,6 @@
 
-#define CYDLL_EXPORT 1
+// Selects dllexport in cyusb.h; must stay a macro.
+#define CYDLL_EXPORT 1 // NOLINT(cppcoreguidelines-macro-usage)
 #include "cyusb.h"
 
 #include "cyusb_imp.h"

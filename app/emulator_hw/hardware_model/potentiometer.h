@@ -14,11 +14,11 @@ EPFL
 
 #include <array>
 
-#define POTENTIOMETER_SWA false //!< Default status of the terminal A pin switch
-#define POTENTIOMETER_RAB 10000 //!< Resistance from A to B terminal [Ohm]
-#define POTENTIOMETER_RW 75 //!< Resistance of the wiper [Ohm]
-#define POTENTIOMETER_RESOLUTION 8 //!< Resolution [bits]
-#define POTENTIOMETER_DEFTAPVALUE 128 //!< Default tap value
+constexpr auto POTENTIOMETER_SWA = false; //!< Default status of the terminal A pin switch
+constexpr auto POTENTIOMETER_RAB = 10000; //!< Resistance from A to B terminal [Ohm]
+constexpr auto POTENTIOMETER_RW = 75; //!< Resistance of the wiper [Ohm]
+constexpr auto POTENTIOMETER_RESOLUTION = 8; //!< Resolution [bits]
+constexpr auto POTENTIOMETER_DEFTAPVALUE = 128; //!< Default tap value
 
 namespace elabtsaot{
 

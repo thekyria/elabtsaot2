@@ -13,10 +13,10 @@ using std::numeric_limits;
 using std::cout;
 using std::endl;
 
-#define HORIZONTALNUMBEROFATOMS 6 //!< Default horizontal number of atoms
-#define VERTICALNUMBEROFATOMS 4   //!< Default vertical number of atoms
-#define DEFGOTGAIN 1.25           //!< Default GOT gain level [Volt]
-#define DEFGOTOFFSET 2.5          //!< Default GOT offset [Volt]
+constexpr auto HORIZONTALNUMBEROFATOMS = 6; //!< Default horizontal number of atoms
+constexpr auto VERTICALNUMBEROFATOMS = 4; //!< Default vertical number of atoms
+constexpr auto DEFGOTGAIN = 1.25; //!< Default GOT gain level [Volt]
+constexpr auto DEFGOTOFFSET = 2.5; //!< Default GOT offset [Volt]
 
 SliceAnalog::SliceAnalog() :
   _atomSet(VERTICALNUMBEROFATOMS, std::vector<Atom>(HORIZONTALNUMBEROFATOMS,Atom())),

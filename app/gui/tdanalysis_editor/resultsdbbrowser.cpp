@@ -21,8 +21,8 @@ ResultsDBBrowser::ResultsDBBrowser( TDResultsBank* trb, QWidget* parent ) :
   expandAll();
 }
 
-#define TDRESULTS_ROLE 0
-#define TDRESULTSDATA_ROLE 0
+constexpr auto TDRESULTS_ROLE = 0;
+constexpr auto TDRESULTSDATA_ROLE = 0;
 
 void ResultsDBBrowser::updt(){
 

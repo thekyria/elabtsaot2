@@ -48,9 +48,9 @@ void ScenarioSet::display(){
   return;
 }
 
-#define SCE_LOWZTHRESHOLD 0.0001
-#define SCS_MNRNDFLTSTOP 0.200
-#define SCS_MXRNDFLTSTOP 0.700
+constexpr auto SCE_LOWZTHRESHOLD = 0.0001;
+constexpr auto SCS_MNRNDFLTSTOP = 0.200;
+constexpr auto SCS_MXRNDFLTSTOP = 0.700;
 
 void ScenarioSet::createScenariosPerBranch( Powersystem const* pws,
                                             double scenarioStopTime,

@@ -14,13 +14,13 @@ EPFL
 
 #include "potentiometer.h"
 
-#define NODE_ADC_RES 12
-#define NODE_ADC_OFFSET_CORR_NOMINAL 0.0
-#define NODE_ADC_GAIN_CORR_NOMINAL 1.0
-#define NODE_DAC_RES 12
-#define NODE_DAC_MAXOUT 5.0
-#define NODE_DAC_OFFSET_CORR_NOMINAL 0.0
-#define NODE_DAC_GAIN_CORR_NOMINAL 1.0
+constexpr auto NODE_ADC_RES = 12;
+constexpr auto NODE_ADC_OFFSET_CORR_NOMINAL = 0.0;
+constexpr auto NODE_ADC_GAIN_CORR_NOMINAL = 1.0;
+constexpr auto NODE_DAC_RES = 12;
+constexpr auto NODE_DAC_MAXOUT = 5.0;
+constexpr auto NODE_DAC_OFFSET_CORR_NOMINAL = 0.0;
+constexpr auto NODE_DAC_GAIN_CORR_NOMINAL = 1.0;
 
 namespace elabtsaot{
 

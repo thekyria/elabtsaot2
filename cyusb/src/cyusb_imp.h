@@ -22,11 +22,11 @@
 using std::vector;
 
 // Max 16-bit words queued per device in the write command buffer
-#define SIZEBUFFERWRITE 0x8000
+constexpr auto SIZEBUFFERWRITE = 0x8000;
 // Max 16-bit words queued per device in the read command buffer
-#define SIZEBUFFERREAD  0x8000
+constexpr auto SIZEBUFFERREAD = 0x8000;
 // Max 16-bit words a single sendData() may read back over GPIF
-#define MAXGPIFCOUNTER  0xFFFF
+constexpr auto MAXGPIFCOUNTER = 0xFFFF;
 // Size, in 16-bit words, of the per-device outgoing packet buffer:
 // 2 header words + a full read buffer + a full write buffer
 #define SIZETOSENDDATA  (2 + SIZEBUFFERREAD + SIZEBUFFERWRITE)

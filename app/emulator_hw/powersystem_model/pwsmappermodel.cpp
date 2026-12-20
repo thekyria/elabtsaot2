@@ -20,9 +20,7 @@ using std::endl;
 using std::make_pair;
 using std::pair;
 
-#ifndef VERBOSE_MMD
-#define VERBOSE_MMD 0
-#endif // VERBOSE_MMD
+constexpr auto VERBOSE_MMD = 0;
 
 PwsMapperModel::PwsMapperModel( Powersystem const* pws, EmulatorHw const* emuhw ) :
     PwsModel(pws),

@@ -11,21 +11,13 @@ using namespace elabtsaot;
 #include <vector>
 using std::vector;
 
-#ifndef VERBOSE
-#define VERBOSE 1
-#endif // VERBOSE
+constexpr auto VERBOSE = 1;
 
-#ifndef SCALEMIN
-#define SCALEMIN 0.25
-#endif // SCALEMIN
+constexpr auto SCALEMIN = 0.25;
 
-#ifndef SCALEMAX
-#define SCALEMAX 4
-#endif // SCALEMAX
+constexpr auto SCALEMAX = 4;
 
-#ifndef SCALESTEP
-#define SCALESTEP 0.1
-#endif // SCALESTEP
+constexpr auto SCALESTEP = 0.1;
 
 /* Implementation of graphic part of slice */
 SliceWidget::SliceWidget( Slice const* slc, QWidget* parent) :

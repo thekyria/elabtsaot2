@@ -34,19 +34,19 @@ using std::make_pair;
 #include <algorithm>
 using std::min;
 
-#define REAL_VOLTAGE_REF_MEASURED_VAL 2.5
-#define IMAG_VOLTAGE_REF_MEASURED_VAL 2.5
-#define DEVICE_CALIBRATION_SIGNATURE 36864
+constexpr auto REAL_VOLTAGE_REF_MEASURED_VAL = 2.5;
+constexpr auto IMAG_VOLTAGE_REF_MEASURED_VAL = 2.5;
+constexpr auto DEVICE_CALIBRATION_SIGNATURE = 36864;
 //#define DEVICE_PIPELINES_SIGNARTURE 39320
 
-#define DEFAULT_RATIOZ 20000
-#define DEFAULT_RATIOV 1
-#define DEFAULT_MAXI_PU 16
+constexpr auto DEFAULT_RATIOZ = 20000;
+constexpr auto DEFAULT_RATIOV = 1;
+constexpr auto DEFAULT_MAXI_PU = 16;
 
-#define DEFAULT_DCRATIOZ 20000
-#define DEFAULT_DCRATIOV 2
-#define DEFAULT_DCMAXI_PU 16
-#define START_RESET_CHANGE_LOC 334
+constexpr auto DEFAULT_DCRATIOZ = 20000;
+constexpr auto DEFAULT_DCRATIOV = 2;
+constexpr auto DEFAULT_DCMAXI_PU = 16;
+constexpr auto START_RESET_CHANGE_LOC = 334;
 
 Emulator::Emulator(Powersystem const* pws) :
     _emuhw(new EmulatorHw()),

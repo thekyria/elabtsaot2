@@ -18,7 +18,7 @@ EPFL
 #include <vector>
 #include <map>
 
-#define GEN_MECHSTARTTIME_THRESHOLD 100
+constexpr auto GEN_MECHSTARTTIME_THRESHOLD = 100;
 
 namespace elabtsaot{
 

@@ -31,8 +31,8 @@ using std::pair;
 // 27 May 2014
 // {HARDSUBSTRACTR, HARDSUBSTRACTI} = {2, 1} works well for laurent18pq
 // {HARDSUBSTRACTR, HARDSUBSTRACTI} = {2, 2} works well for guillaume20pq
-#define HARDSUBSTRACTR 0 // -R corresponds to the Real NETWORK (i.e. corresponds to the Imag CURRENT)
-#define HARDSUBSTRACTI 0 // -I corresponds to the Imag NETWORK (i.e. corresponds to the Real CURRENT)
+constexpr auto HARDSUBSTRACTR = 0; // -R corresponds to the Real NETWORK (i.e. corresponds to the Imag CURRENT)
+constexpr auto HARDSUBSTRACTI = 0; // -I corresponds to the Imag NETWORK (i.e. corresponds to the Real CURRENT)
 
 void encoder::encodeSliceGPF(Slice const& sl, vector<uint32_t>& sliceConf){
 
@@ -1464,14 +1464,14 @@ void encoder::detail::encode_DCPFgot(Slice const& sl, vector<uint32_t>& got_conf
   detail::form_word(sl.ana.ADCGain, 13, 10, true, &tempMSB);
   detail::form_word(sl.ana.ADCGain, 13, 10, true, &tempLSB);
   temp = (tempMSB << 13) | (tempLSB);
-  gain_conf.resize(static_cast<size_t>(MAX_VERATOMCOUNT*MAX_HORATOMCOUNT), temp);
+  gain_conf.resize(MAX_VERATOMCOUNT*MAX_HORATOMCOUNT, temp);
   // Resize offset_conf to the correct size
   tempMSB = static_cast<int32_t>(auxiliary::round(sl.ana.ADCOffset/DAC_DEF_OUTMAX*pow(2,12)));
   tempMSB &= mask12;
   tempLSB = static_cast<int32_t>(auxiliary::round(sl.ana.ADCOffset/DAC_DEF_OUTMAX*pow(2,12)));
   tempLSB &= mask12;
   temp = (tempMSB << 12) | (tempLSB);
-  offset_conf.resize(static_cast<size_t>(MAX_VERATOMCOUNT*MAX_HORATOMCOUNT), temp);
+  offset_conf.resize(MAX_VERATOMCOUNT*MAX_HORATOMCOUNT, temp);
   // Note: in the hereinabove resizing with value 0; would be the same; extra
   // values are actually never read
 
@@ -1567,7 +1567,7 @@ void encoder::detail::encode_DCPFpositions(Slice const& sl,
 
 void encoder::detail::encode_DCPFI(Slice const& sl, vector<uint32_t>& i_conf){
 
-  i_conf.resize(static_cast<size_t>(MAX_VERATOMCOUNT*MAX_HORATOMCOUNT),0);
+  i_conf.resize(MAX_VERATOMCOUNT*MAX_HORATOMCOUNT,0);
 
   // --------- Icartesian -------
   // 31    24 23    12 11       0

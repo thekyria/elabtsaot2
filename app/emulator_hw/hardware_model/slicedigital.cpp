@@ -2,12 +2,12 @@
 #include "slicedigital.h"
 using namespace elabtsaot;
 
-#define MAXPQNODES 24
-#define MAXSLACKNODES 24
-#define MAXGENERATORS 8           //!< Default max number of gens in pipeline
-#define MAXZLOADS 24              //!< Default max number of zloads in pipeline
-#define MAXILOADS 24              //!< Default max number of iloads in pipeline
-#define MAXPLOADS 24              //!< Default max number of ploads in pipeline
+constexpr auto MAXPQNODES = 24;
+constexpr auto MAXSLACKNODES = 24;
+constexpr auto MAXGENERATORS = 8; //!< Default max number of gens in pipeline
+constexpr auto MAXZLOADS = 24; //!< Default max number of zloads in pipeline
+constexpr auto MAXILOADS = 24; //!< Default max number of iloads in pipeline
+constexpr auto MAXPLOADS = 24; //!< Default max number of ploads in pipeline
 
 SliceDigital::SliceDigital():
     pipe_GPFPQ(MAXPQNODES, MAX_VERATOMCOUNT, MAX_HORATOMCOUNT),

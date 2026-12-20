@@ -21,8 +21,8 @@ EPFL
 
 #include <array>
 
-#define MAX_VERATOMCOUNT 4 //!< Default vertical number of atoms
-#define MAX_HORATOMCOUNT 6 //!< Default horizontal number of atoms
+constexpr size_t MAX_VERATOMCOUNT = 4; //!< Default vertical number of atoms
+constexpr size_t MAX_HORATOMCOUNT = 6; //!< Default horizontal number of atoms
 
 enum NodeInjectionType{
   NODE_NOINJECTION,

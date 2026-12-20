@@ -13,8 +13,6 @@
 #   which the check cannot see.
 # - pro-type-vararg: the text exporters write with fprintf; rewriting them
 #   risks changing the file formats.
-# - macro-usage and macro-to-enum: constants are macros throughout; turning
-#   them into typed constants is a refactor of its own.
 # - use-default-member-init and prefer-member-initializer: style only;
 #   constructors keep defaults next to the .cpp-local constants they use.
 # - non-private-member-variables-in-classes: the power system data classes
@@ -29,8 +27,6 @@ Checks: >-
   -cppcoreguidelines-avoid-magic-numbers,
   -cppcoreguidelines-owning-memory,
   -cppcoreguidelines-pro-type-vararg,
-  -cppcoreguidelines-macro-usage,
-  -cppcoreguidelines-macro-to-enum,
   -cppcoreguidelines-use-default-member-init,
   -cppcoreguidelines-prefer-member-initializer,
   -cppcoreguidelines-non-private-member-variables-in-classes

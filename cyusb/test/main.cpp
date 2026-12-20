@@ -14,9 +14,7 @@ using std::string;
 using std::vector;
 #include <stdint.h>
 
-#ifndef VERBOSE
-#define VERBOSE 1
-#endif // VERBOSE
+constexpr auto VERBOSE = 1;
 
 // Forward declarations
 int write_test(CyUSB* pusb, int devId,

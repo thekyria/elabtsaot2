@@ -18,11 +18,7 @@ using std::endl;
 #include <sstream>
 using std::stringstream;
 
-#ifndef SCE_DEFSTOPTIME
-#define SCE_DEFSTOPTIME 5.0
-#endif // SCE_DEFSTOPTIME
-#define DBL_EPSILON 0.0000001
-#define DOUBLE_EQ(x,v) ((((v) - DBL_EPSILON) < (x)) && ((x) < ((v) + DBL_EPSILON)))
+constexpr auto SCE_DEFSTOPTIME = 5.0;
 
 Scenario::Scenario(unsigned int extId,
                    string name,

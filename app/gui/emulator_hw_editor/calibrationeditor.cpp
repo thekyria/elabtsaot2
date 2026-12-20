@@ -49,10 +49,10 @@ using std::string;
 using std::vector;
 #include <stdio.h>
 
-#define CONSTRES 2200.0
-#define START_RESET_LOCATION 334
-#define STOP_LOCATION 335
-#define START_OF_RESULTS 338
+constexpr auto CONSTRES = 2200.0;
+constexpr auto START_RESET_LOCATION = 334;
+constexpr auto STOP_LOCATION = 335;
+constexpr auto START_OF_RESULTS = 338;
 CalibrationEditor::CalibrationEditor(Emulator* emu, Logger* log, QWidget* parent) :
     QSplitter(Qt::Vertical, parent), _emu(emu), _log(log), _cal_emuhw(new EmulatorHw()) {
 

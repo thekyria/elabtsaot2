@@ -17,17 +17,11 @@ using std::pair;
 using std::cout;
 using std::endl;
 
-#ifndef SCALEMIN
-#define SCALEMIN 0.25
-#endif // SCALEMIN
+constexpr auto SCALEMIN = 0.25;
 
-#ifndef SCALEMAX
-#define SCALEMAX 4
-#endif // SCALEMAX
+constexpr auto SCALEMAX = 4;
 
-#ifndef SCALESTEP
-#define SCALESTEP 0.1
-#endif // SCALESTEP
+constexpr auto SCALESTEP = 0.1;
 
 SchematicEditor::SchematicEditor( Powersystem* pws, PwsSchematicModel* smd,
                                   QWidget* parent) :
