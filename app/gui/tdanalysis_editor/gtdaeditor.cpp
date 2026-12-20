@@ -99,7 +99,7 @@ void GTDAEditor::clearSlot(){
 #define FAULTSTART 0.0
 #define FAULTLOCATION 0.5
 #define MAXFAULTTIME 1.5
-#define SCESTOPTIME FAULTSTART+MAXFAULTTIME+0.5
+#define SCESTOPTIME (FAULTSTART+MAXFAULTTIME+0.5)
 
 void GTDAEditor::branchStabCheckSlot(){
 

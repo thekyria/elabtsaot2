@@ -88,7 +88,7 @@ class Generator {
  private:
 
   // ----- Dynamic variables -----
-  double _Ess; //! Steady state internal voltage magnitude for classical model [pu]
+  double _ess; //! Steady state internal voltage magnitude for classical model [pu]
   double _deltass; //! Steady state internal voltage angle; [rad] against reference at the slack bus
 };
 

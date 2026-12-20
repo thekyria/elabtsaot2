@@ -6,10 +6,10 @@ using namespace ublas;
 #include "ssutils.h"
 
 SSEngine::SSEngine( std::string description, Logger* log ) :
-  _SSdescription(description), _SSlog(log){}
+  _ssDescription(description), _ssLog(log){}
 
-std::string SSEngine::SSDescription() const{ return _SSdescription; }
-void SSEngine::setLogger(Logger* log){ _SSlog = log; }
+std::string SSEngine::SSDescription() const{ return _ssDescription; }
+void SSEngine::setLogger(Logger* log){ _ssLog = log; }
 
 int SSEngine::solvePowerFlow(Powersystem& pws) const{
 

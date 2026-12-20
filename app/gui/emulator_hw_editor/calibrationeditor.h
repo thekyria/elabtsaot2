@@ -68,8 +68,8 @@ class CalibrationEditor : public QSplitter{
  private:
 
   // --- Calibration components functions-----
-  int _ADCcalibration(int devId);
-  int _DACcalibration(int devId);
+  int _adcCalibration(int devId);
+  int _dacCalibration(int devId);
   int _conversionResistorCalibration(int devId);
   int _gridResistorCalibration(int devId,int testid);
 
@@ -92,8 +92,8 @@ class CalibrationEditor : public QSplitter{
   EmulatorHw* _cal_emuhw;
 
   QVector<int> _resCode;
-  QVector<int> _DACCodeFirst;
-  QVector<int> _DACCodeSecond;
+  QVector<int> _dacCodeFirst;
+  QVector<int> _dacCodeSecond;
   QVector<uint32_t> _confVector;
   QByteArray _options;
   int _conversionResCodeReal;
@@ -110,8 +110,8 @@ class CalibrationEditor : public QSplitter{
   QVector<QVector<QVector<double> > > _lsqResults;
 
   //Some extra
-  QVector<QVector<double> > _P3Res;
-  QVector<QVector<double> > _P1Res;
+  QVector<QVector<double> > _p3Res;
+  QVector<QVector<double> > _p1Res;
 
   // ----- GUI widgets -----
   QCheckBox *chk0, *chk1, *chk2, *chk3;

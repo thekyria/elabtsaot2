@@ -1147,8 +1147,8 @@ int io::exportCalibrationValues(std::string filename_, CalibrationEditor* cal){
 
         for (int rt = 0; rt!= (RESISTORS.size()-2); ++rt){ //Remove the ext
           fprintf(f, "\t\t\t\t\t\t<%s>\n", RESISTORS[rt].toStdString().c_str());
-          fprintf(f, "\t\t\t\t\t\t\t<rab> %.12f </rab>\n", rab[ri][node+rt*24]);
-          fprintf(f, "\t\t\t\t\t\t\t<rw> %.12f </rw>\n", rw[ri][node+rt*24]);
+          fprintf(f, "\t\t\t\t\t\t\t<rab> %.12f </rab>\n", rab[ri][node+static_cast<size_t>(rt)*24]);
+          fprintf(f, "\t\t\t\t\t\t\t<rw> %.12f </rw>\n", rw[ri][node+static_cast<size_t>(rt)*24]);
           fprintf(f, "\t\t\t\t\t\t</%s>\n", RESISTORS[rt].toStdString().c_str());
         }
 

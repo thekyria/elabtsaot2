@@ -118,10 +118,10 @@ class MainWindow : public QMainWindow{
   SidePane* _sip;             //!< ptr to the sidepane
   Console* _con;              //!< ptr to the console
   PowersystemEditor* _net;    //!< ptr to the network editor
-  SSAnalysisEditor* _SSanl;   //!< ptr to the ss analysis editor
+  SSAnalysisEditor* _ssAnl;   //!< ptr to the ss analysis editor
 
   ScenarioEditor* _sce;       //!< ptr to the scenario editor
-  TDAnalysisEditor* _TDanl;   //!< ptr to the td analysis editor
+  TDAnalysisEditor* _tdAnl;   //!< ptr to the td analysis editor
 
   CommunicationEditor* _com;  //!< ptr to the communication editor
   CalibrationEditor* _cal;    //!< ptr to the calibration editor

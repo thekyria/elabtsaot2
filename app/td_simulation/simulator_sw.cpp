@@ -36,7 +36,7 @@ using std::endl;
 namespace ublas = boost::numeric::ublas;
 
 #define DBL_E 0.0000000001
-#define DOUBLE_EQ(x,v) (((v - DBL_E) < x) && (x <( v + DBL_E)))
+#define DOUBLE_EQ(x,v) ((((v) - DBL_E) < (x)) && ((x) < ((v) + DBL_E)))
 
 Simulator_sw::Simulator_sw( Powersystem const* pws, Logger* log ) :
     TDEngine(pws, "Software simulator", 0.01, log), _pwsLocal(*pws) {}
@@ -452,7 +452,7 @@ int Simulator_sw::do_simulate( Scenario const& sce, TDResults& res){
     // ***************************************************
     // ***** UPDATE PROGRESS BAR AND TIMESTEP ************
     // ***************************************************
-    if (_TDlog!=NULL) _TDlog->notifyProgress(100*t/stopTime);
+    if (_tdLog!=NULL) _tdLog->notifyProgress(100*t/stopTime);
     auxiliary::stayAlive();
     t += currentTimeStep;
     ++iterationCount;
@@ -462,7 +462,7 @@ int Simulator_sw::do_simulate( Scenario const& sce, TDResults& res){
   _storeTDResults(time_store, angles_store, speeds_store, eq_tr_store, eq_tr_store,
                   Pel_store, Vbus_store, Ibus_store, res);
 
-  if (_TDlog != NULL) _TDlog->notifyProgress(0);
+  if (_tdLog != NULL) _tdLog->notifyProgress(0);
 
   return 0;
 }
