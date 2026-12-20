@@ -27,9 +27,10 @@ Use `-A x64` for a 64-bit build. The output goes to `build/bin/<config>/`:
 that needs a connected device and the Cypress USB driver. Add
 `-DCYUSB_WARNINGS_AS_ERRORS=ON` to fail on compiler warnings, as CI does.
 
-elabtsaot2 itself links the prebuilt 32-bit `lib/CyUSB.dll`. To use a DLL
-built from these sources, build with `-A Win32` and copy `CyUSB.dll` and
-`CyUSB.lib` (or the `d` Debug variants) into `lib/`.
+A 32-bit elabtsaot2 build links the prebuilt `lib/CyUSB.dll` by default. To
+use a DLL built from these sources, build with `-A Win32` and copy `CyUSB.dll`
+and `CyUSB.lib` (or the `d` Debug variants) into `lib/`. The 64-bit Windows
+package that CI builds uses a `-A x64` build instead; see the top-level README.
 
 ## CI
 
