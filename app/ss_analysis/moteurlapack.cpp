@@ -23,7 +23,7 @@ namespace {
 
 //! Solves A*x = b in place with LAPACK dgesv
 /*! A is overwritten with its LU factors and b with the solution x.
-  eturn LAPACK's info: 0 on success, > 0 if A is singular, < 0 on an
+  \return LAPACK's info: 0 on success, > 0 if A is singular, < 0 on an
           invalid argument (-1 also for mismatched dimensions) */
 int gesv( ublas::matrix<double,ublas::column_major>& A,
           ublas::vector<double>& b ){

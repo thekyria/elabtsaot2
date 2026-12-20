@@ -1,0 +1,100 @@
+name: Gitleaks
+
+# Scans for leaked secrets: pull requests scan every commit between base and
+# head, pushes scan their new commits, and the weekly and manual runs scan
+# the whole history.
+#
+# This runs the gitleaks CLI rather than gitleaks/gitleaks-action, which
+# scans pull requests with --first-parent --no-merges and only their first
+# 30 commits. -m below also scans each merge commit's diff against every
+# parent, so a secret added while resolving a merge is caught.
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+  schedule:
+    - cron: '17 4 * * 1'
+
+permissions:
+  contents: read
+  # Upload findings to code scanning (the Security tab).
+  security-events: write
+
+env:
+  # Same version as the hook in .pre-commit-config.yaml.
+  GITLEAKS_VERSION: '8.28.0'
+  # SHA-256 of gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz, from the
+  # release's gitleaks_${GITLEAKS_VERSION}_checksums.txt.
+  GITLEAKS_SHA256: 'a65b5253807a68ac0cafa4414031fd740aeb55f54fb7e55f386acb52e6a840eb'
+
+jobs:
+  scan:
+    name: Secret scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install gitleaks
+        run: |
+          tarball="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -sSfLO "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/${tarball}"
+          echo "${GITLEAKS_SHA256}  ${tarball}" | sha256sum -c -
+          tar xzf "${tarball}" gitleaks
+          ./gitleaks version
+
+      - name: Scan
+        env:
+          EVENT: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          PUSH_AFTER: ${{ github.sha }}
+        run: |
+          case "$EVENT" in
+            pull_request)
+              range="${PR_BASE}..${PR_HEAD}" ;;
+            push)
+              if [ -n "$PUSH_BEFORE" ] && ! [[ "$PUSH_BEFORE" =~ ^0+$ ]] \
+                && git cat-file -e "${PUSH_BEFORE}^{commit}" 2>/dev/null; then
+                range="${PUSH_BEFORE}..${PUSH_AFTER}"
+              else
+                range=""  # new branch or rewritten history: scan everything
+              fi ;;
+            *)
+              range="" ;;
+          esac
+          if [ -n "$range" ]; then
+            log_opts="-m ${range}"
+          else
+            # No trailing space: an empty argument makes git log fail.
+            log_opts="-m --full-history --all"
+          fi
+          # gitleaks 8.28.0 reports "no leaks found" even when its git log
+          # fails (missing commit or object), so run the same git log first.
+          read -ra opts <<< "${log_opts}"
+          git log -p -U0 "${opts[@]}" > /dev/null \
+            || { echo "::error::git log ${log_opts} failed"; exit 1; }
+          echo "Scanning: ${range:-full history}"
+          ./gitleaks git --redact --verbose --log-opts="${log_opts}" \
+            --report-format=sarif --report-path=gitleaks.sarif .
+
+      # Code scanning treats each upload as the complete set of results, so a
+      # push scan of only the new commits would close alerts for older ones:
+      # only pull request and full-history scans are uploaded. A fork pull
+      # request's token cannot write security events, so those skip it too.
+      - name: Upload results to code scanning
+        if: >-
+          always() && hashFiles('gitleaks.sarif') != ''
+          && (github.event_name == 'schedule'
+            || github.event_name == 'workflow_dispatch'
+            || (github.event_name == 'pull_request'
+              && github.event.pull_request.head.repo.full_name == github.repository))
+        uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: gitleaks.sarif
+          category: gitleaks

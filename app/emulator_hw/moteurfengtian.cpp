@@ -209,7 +209,7 @@ int MoteurFengtian::do_solvePowerFlow(Powersystem const& pws, ublas::vector<comp
 
   /*****************************************************************************
    * DC POWER FLOW METHOD
-   ****************************************************************************/  
+   ****************************************************************************/
 
   case MFT_METHOD_DC:{
     cout << "MoteurFengtian using DC PF" << endl;

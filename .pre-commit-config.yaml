@@ -1,0 +1,40 @@
+# pre-commit hooks for elabtsaot2.
+# Install: pip install pre-commit
+# Set up:  pre-commit install
+# Run on every file: pre-commit run --all-files
+#
+# CI (.github/workflows/pre-commit.yml) runs these on every file, except
+# codespell, which still finds about 180 old typos, and gitleaks, which has
+# its own workflow.
+
+# Cypress's CyAPI is vendored as is.
+exclude: ^third_party/
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-json
+      - id: check-added-large-files
+        args: ['--maxkb=1000']
+      - id: check-merge-conflict
+      # Some files are CRLF and some LF on purpose; only mixing both in one
+      # file is an error. end-of-file-fixer adds an LF, so on a CRLF file
+      # this hook then asks for a CRLF instead.
+      - id: mixed-line-ending
+        args: ['--fix=no']
+
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.28.0
+    hooks:
+      - id: gitleaks
+
+  # Settings in .codespellrc. It checks whole files, so touching a file with
+  # an old typo in an identifier may need SKIP=codespell for that commit.
+  - repo: https://github.com/codespell-project/codespell
+    rev: v2.4.1
+    hooks:
+      - id: codespell

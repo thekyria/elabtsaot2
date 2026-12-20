@@ -99,4 +99,3 @@ void DeleteCurveDialog::plotSelectedSlot(int plotId){
 
   return;
 }
-

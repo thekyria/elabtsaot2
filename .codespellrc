@@ -1,0 +1,4 @@
+[codespell]
+skip = .git,third_party,build*
+# ans: the return code variable throughout app/
+ignore-words-list = ans

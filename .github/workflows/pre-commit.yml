@@ -1,0 +1,36 @@
+name: pre-commit
+
+# Runs the hooks in .pre-commit-config.yaml on every file.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pre-commit:
+    name: pre-commit hooks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.x'
+
+      - name: Cache hook environments
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pre-commit
+          key: pre-commit-${{ hashFiles('.pre-commit-config.yaml') }}
+
+      - name: Run hooks
+        # codespell still finds old typos across app/ and cyusb/, and
+        # gitleaks has its own workflow (gitleaks.yml).
+        env:
+          SKIP: codespell,gitleaks
+        run: |
+          pip install pre-commit
+          pre-commit run --all-files --show-diff-on-failure

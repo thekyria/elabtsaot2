@@ -10,7 +10,8 @@ The v2 of Elab-TSAOT, a Power System Transient Stability Analysis &amp; Optimiza
   which `cyusb/` builds on (under Cypress's own license)
 
 Each part has its own CI workflow in `.github/workflows/`: `app.yml` and
-`cyusb.yml`.
+`cyusb.yml`. `pre-commit.yml` and `gitleaks.yml` check the whole repository.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to run the checks locally.
 
 ## Building
 
