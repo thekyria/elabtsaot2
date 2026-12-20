@@ -22,6 +22,17 @@ on:
       - '.clang-tidy'
       - '.github/workflows/app.yml'
   workflow_dispatch:
+  # The Release workflow runs this whole workflow and attaches the Windows
+  # package it builds to the release.
+  workflow_call:
+    inputs:
+      ref:
+        description: Commit or tag to build; empty for the triggering commit
+        type: string
+        default: ''
+
+permissions:
+  contents: read
 
 jobs:
   linux:
@@ -29,6 +40,8 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
 
       - name: Install dependencies
         run: |
@@ -63,6 +76,8 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
 
       - name: Install dependencies
         run: |
@@ -96,6 +111,8 @@ jobs:
         shell: msys2 {0}
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
 
       - name: Build CyUSB (64-bit, MSVC)
         # The link to the emulator hardware. cyusb/lib holds 32-bit DLLs, so
@@ -233,6 +250,8 @@ jobs:
         shell: msys2 {0}
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
 
       - uses: msys2/setup-msys2@v2
         with:

@@ -74,6 +74,19 @@ test, for example anything that needs the emulator hardware.
 [`.github/CODEOWNERS`](.github/CODEOWNERS) requests a review from the
 maintainer.
 
+## Releasing
+
+1. In a pull request, run `python3 scripts/prepare-release.py <VERSION>`. It
+   sets the version in `app/CMakeLists.txt` and moves the `[Unreleased]`
+   entries of `CHANGELOG.md` into a `[<VERSION>]` section.
+2. Merge it. The Release workflow (`.github/workflows/release.yml`) runs the
+   App workflow on the merge commit, then tags it `v<VERSION>` and creates
+   the GitHub Release, with that changelog section as the notes and the
+   Windows package and its SHA-256 checksum attached.
+
+Add user-facing changes to the `[Unreleased]` section of `CHANGELOG.md` as
+you make them.
+
 ## Reporting issues
 
 Include what you expected, what happened, steps to reproduce, your platform

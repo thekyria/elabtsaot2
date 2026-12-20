@@ -1,0 +1,49 @@
+# Changelog
+
+All notable changes to ELAB-TSAOT2 are documented here.
+
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and versions follow [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+### Added
+
+- CMake build (`app/CMakeLists.txt`) for Linux and Windows (MSYS2), with Qt 6
+  or Qt 5.15.
+- A runnable 64-bit Windows package built in CI, with Qt 6 and the CyUSB
+  driver wrapper (`CyUSB.dll`).
+- The CyUSB wrapper (`cyusb/`) and the Cypress CyAPI it builds against
+  (`third_party/cypress-cyapi/`) now live in this repository, with their own
+  CMake build and CI.
+- Core tests (`app/tests/`) for power flow, the XML importers and exporters,
+  and scenarios, run with `ctest`.
+- CI on Linux and Windows, clang-tidy (bugprone, clang static analyzer and
+  C++ Core Guidelines checks), codespell, gitleaks, pre-commit and
+  Dependabot.
+- `CONTRIBUTING.md`, `SECURITY.md` and this changelog, and a Release
+  workflow that publishes the Windows package.
+
+### Changed
+
+- Ported from Qt 4 to Qt 5.15 and Qt 6; Windows-only calls replaced.
+- XML schema validation uses libxml2 instead of QtXmlPatterns, and the XML
+  importers use QXmlStreamReader.
+- The repository is split into `app/`, `cyusb/` and `third_party/`.
+- The Windows package leaves out the Qt network plugins.
+
+### Fixed
+
+- USB errors from CyUSB were ignored; they are now reported.
+- The results request dialog buttons did nothing with Qt 6.
+- Bugs found by the tests, clang-tidy and the clang static analyzer,
+  including unchecked return codes, a use of an unset generator pointer, a
+  missing error check in DC power flow fitting, and a memory leak in the
+  node dialog.
+- Typos in comments and messages.
+
+### Removed
+
+- The qmake build: CMake is now the only build.
+
+[Unreleased]: https://github.com/thekyria/elabtsaot2/compare/v2.0.0...HEAD

@@ -10,8 +10,15 @@ The v2 of Elab-TSAOT, a Power System Transient Stability Analysis &amp; Optimiza
   which `cyusb/` builds on (under Cypress's own license)
 
 Each part has its own CI workflow in `.github/workflows/`: `app.yml` and
-`cyusb.yml`. `pre-commit.yml` and `gitleaks.yml` check the whole repository.
-See [CONTRIBUTING.md](CONTRIBUTING.md) for how to run the checks locally.
+`cyusb.yml`. `pre-commit.yml` and `gitleaks.yml` check the whole repository,
+and `release.yml` publishes releases. See [CONTRIBUTING.md](CONTRIBUTING.md)
+for how to run the checks locally.
+
+## Download
+
+[Releases](https://github.com/thekyria/elabtsaot2/releases) carry a 64-bit
+Windows package (`elab-tsaot2-vX.Y.Z-windows-x64.zip`): unzip it and run
+`elab-tsaot2.exe`. [CHANGELOG.md](CHANGELOG.md) lists what changed.
 
 ## Building
 
