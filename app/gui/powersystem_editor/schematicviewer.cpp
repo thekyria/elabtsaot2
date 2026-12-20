@@ -931,4 +931,3 @@ SchematicViewer::_getPointedComponents(QPointF const& p1_t,
 
   return ans;
 }
-

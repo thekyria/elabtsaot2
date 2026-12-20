@@ -4,22 +4,22 @@
 <xs:element name="scenarioSet">
 	<xs:complexType>
 		<xs:sequence>
-		
+
 			<xs:element name="id" type="xs:integer"/>
 			<xs:element name="name" type="xs:string"/>
 			<xs:element name="description" type="xs:string"/>
-			
+
 			<xs:element name="scenario" minOccurs ="0" maxOccurs="unbounded">
 				<xs:complexType>
 					<xs:sequence>
-					
+
 						<xs:element name="extId" type="xs:integer"/>
 						<xs:element name="name" type="xs:string"/>
 						<xs:element name="description" type="xs:string"/>
 						<xs:element name="startTime" type="xs:decimal"/>
 						<xs:element name="stopTime" type="xs:decimal"/>
 						<xs:element name="status" type="xs:integer"/>
-						
+
 						<xs:element name="event" minOccurs ="0" maxOccurs="unbounded">
 							<xs:complexType>
 								<xs:sequence>
@@ -38,11 +38,11 @@
 								</xs:sequence>
 							</xs:complexType>
 						</xs:element>
-					
+
 					</xs:sequence>
 				</xs:complexType>
 			</xs:element>
-			
+
 		</xs:sequence>
 	</xs:complexType>
 </xs:element>

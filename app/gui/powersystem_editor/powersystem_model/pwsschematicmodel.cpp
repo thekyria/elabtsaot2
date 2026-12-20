@@ -676,4 +676,3 @@ PwsSchematicModel::elementByIndex( int type, size_t mdlId ) const{
 
   } // end of switch(type)
 }
-

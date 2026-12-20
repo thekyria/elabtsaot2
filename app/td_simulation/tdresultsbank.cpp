@@ -84,7 +84,7 @@ int TDResultsBank::renameResults( string const& oldTitle,
   return 0;
 }
 
-int TDResultsBank::deleteResults( string const& title ){ 
+int TDResultsBank::deleteResults( string const& title ){
 
   TDResultsBankIterator it;
   it = _resultsDB.find( title );
