@@ -114,7 +114,7 @@ int MapperEditor::init(){
   return 0;
 }
 
-// updt() updats the editors gui (only repaints it) according to the feeder
+// updt() updates the editors gui (only repaints it) according to the feeder
 // backend structures
 void MapperEditor::updt(){
 
@@ -212,7 +212,7 @@ void MapperEditor::mappingPositionClickedSlot( int mapper_tab,
       cout << "at position " << mapper_tab << ","
                              << mapper_row << ","
                              << mapper_col << " ";
-      cout << "succeded!" << endl;
+      cout << "succeeded!" << endl;
 
       updt();
     }

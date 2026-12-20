@@ -246,7 +246,7 @@ void GTDAEditor::cctCheckSlot(){
 //  cout << endl;
   // END OF DEBUG -----
 
-  // Run checkCCT algorith proper
+  // Run checkCCT algorithm proper
   vector<double> cctMin, cctMax;
   timer.Start();
   ans = _tde->checkCCT(scenarios, precision, cctMin, cctMax);

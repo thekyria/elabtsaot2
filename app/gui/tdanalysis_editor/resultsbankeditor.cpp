@@ -82,7 +82,7 @@ ResultsBankEditor::ResultsBankEditor( TDResultsBank* trb, QWidget* parent ) :
   connect( showResultsDetailsAct, SIGNAL(triggered()),
            this, SLOT(showResultsDetailsSlot()) );
 
-  resultsBankEditorToolbar->addSeparator(); // ----- seperator
+  resultsBankEditorToolbar->addSeparator(); // ----- separator
 
   QAction* importResultsAct = new QAction( QIcon(":/images/DBimport.png"), "Import results",
                                            resultsBankEditorToolbar );
@@ -179,7 +179,7 @@ void ResultsBankEditor::deleteSelectedResultsSlot(){
   string title = titleItem->text().toStdString();
   int ans = _trb->deleteResults( title );
   if ( !ans )
-    cout << "TDResults in resultsDB deleted succesfully!" << endl;
+    cout << "TDResults in resultsDB deleted successfully!" << endl;
   else
     cout << "Deleting TDResults failed with code: " << ans << endl;
 

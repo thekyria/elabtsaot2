@@ -275,7 +275,7 @@ void ScenarioEditor::deleteSelectedSlot(){
   if ( ans )
     cout << "Deleting of element failed with code " << ans << endl;
   else
-    cout << "Deleting of element succeded!" << endl;
+    cout << "Deleting of element succeeded!" << endl;
   updt();
 
   return;

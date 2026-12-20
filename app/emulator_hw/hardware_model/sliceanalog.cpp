@@ -867,7 +867,7 @@ int SliceAnalog::nodeCurrentSource(size_t id_ver, size_t id_hor, double seriesR,
   _atomSet[id_ver][id_hor].node.set_imag_pot_current_sw(true);
 
 
-  // Disconnect currenct voltage source, and shunt resistor
+  // Disconnect current voltage source, and shunt resistor
   _atomSet[id_ver][id_hor].node.real_sw_voltage = false;
   _atomSet[id_ver][id_hor].node.imag_sw_voltage = false;
   _atomSet[id_ver][id_hor].node.real_sw_current_shunt = false;

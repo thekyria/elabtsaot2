@@ -66,7 +66,7 @@ class SliceWidget : public QFrame{
 
   // rendering related members
   int _state;
-  static float _step;               // distance between 2 consequtive nodes [px]
+  static float _step;               // distance between 2 consecutive nodes [px]
   static float _scale;
   static float _xref, _yref;        // Global view parameter: reference point
   float _xclick, _yclick;           // Last point clicked (in emulator editor

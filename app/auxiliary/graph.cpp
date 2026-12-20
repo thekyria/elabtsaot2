@@ -298,7 +298,7 @@ graph::planarizeGraph( int vertexCount,
 //    std::cout << " ordering[" << k++ << "]: " << *oi << std::endl;
 //  std::cout << std::endl;
 
-  // ----- Perform Chrobak-Payne straigh line drawing -----
+  // ----- Perform Chrobak-Payne straight line drawing -----
   // Set up a property map to hold the mapping from vertices to coord_t's
   typedef vector< coord_t > straight_line_drawing_storage_t;
   typedef iterator_property_map< straight_line_drawing_storage_t::iterator,

@@ -67,7 +67,7 @@ int PwsMapperModel::init(){
 //    _cols = NULL;
 //  }
 
-  // ----- Initialize mmd model accoring to pws -----
+  // ----- Initialize mmd model according to pws -----
   clear();
   size_t k, n;
   int ans = 0;
@@ -252,7 +252,7 @@ int PwsMapperModel::validate(){
            << "cannot be properly retrieved!" << endl;
       return 40;
     }
-    // Retrive end bus components
+    // Retrieve end bus components
     cdBusF = element( PWSMODELELEMENTTYPE_BUS, pBr->fromBusExtId );
     cdBusT = element( PWSMODELELEMENTTYPE_BUS, pBr->toBusExtId );
 
@@ -397,7 +397,7 @@ int PwsMapperModel::validate(){
 
   }
 
-  // If no rule check faield, mapping is successfully validated!
+  // If no rule check failed, mapping is successfully validated!
   return 0;
 }
 
@@ -624,7 +624,7 @@ int PwsMapperModel::resetMapping(){
     }
   }
 
-  // Alternatively: cycle through all compoments
+  // Alternatively: cycle through all components
   // ...
 
   return ans;
@@ -795,7 +795,7 @@ int PwsMapperModel::unmapComponent( int mapper_tab,
        || mapper_col < 0 || mapper_col >= 2*static_cast<int>(_cols)-1 )
     return 1;
 
-  // Unmap all compoments currently mapped at the specified position
+  // Unmap all components currently mapped at the specified position
   vector< pair<int,unsigned int> > comps;
   PwsMapperModelElement* cd;
   comps = elementsMapped(mapper_tab,mapper_row,mapper_col);
@@ -1424,7 +1424,7 @@ void PwsMapperModel::_hintBus( int mdlId ){
     bool busPosIsSet = false;
     for ( set<size_t>::iterator i = busGensIntIds.begin() ;
           i != busGensIntIds.end() ; ++i ){
-      // In the folloing normally gen should be present so getGen_extId returns
+      // In the following normally gen should be present so getGen_extId returns
       // 'unsigned' int
       genExtId = static_cast<unsigned int>(_pws->getGen_extId(*i));
       cdGen = element(PWSMODELELEMENTTYPE_GEN, genExtId);
@@ -1463,7 +1463,7 @@ void PwsMapperModel::_hintBus( int mdlId ){
     bool busPosIsSet = false;
     for ( set<size_t>::iterator i = busLoadsIntIds.begin() ;
           i != busLoadsIntIds.end() ; ++i ){
-      // In the folloing normally load should be present so getLoad_extId returns
+      // In the following normally load should be present so getLoad_extId returns
       // 'unsigned' int
       loadExtId = static_cast<unsigned int>(_pws->getLoad_extId(*i));
       cdLoad = element(PWSMODELELEMENTTYPE_LOAD, loadExtId);
@@ -1520,7 +1520,7 @@ void PwsMapperModel::_hintBus( int mdlId ){
   unsigned int brExtId;
   for ( set<size_t>::iterator i = busBrIntIds.begin() ;
         i != busBrIntIds.end() ; ++i ){
-    // In the folloing normally branch should be present so getBr_extId returns
+    // In the following normally branch should be present so getBr_extId returns
     // 'unsigned' int
     brExtId = static_cast<unsigned int>(_pws->getBr_extId(*i));
     cdBr = element( PWSMODELELEMENTTYPE_BR, brExtId );

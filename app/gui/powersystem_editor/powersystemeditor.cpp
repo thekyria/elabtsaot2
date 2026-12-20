@@ -167,7 +167,7 @@ int PowersystemEditor::init(){
 
 int PowersystemEditor::init( PwsSchematicModel* smd ){
 
-  // Validate the new schematic model against the currnet powersystem
+  // Validate the new schematic model against the current powersystem
   int ans = smd->validate();
   if ( ans ) return 1;
 
@@ -195,7 +195,7 @@ void PowersystemEditor::resetSchematicSlot(){
   if ( ans )
     cout << "Reset schematic failed with code " << ans << endl;
   else
-    cout << "Reset schematic suceeded!" << endl;
+    cout << "Reset schematic succeeded!" << endl;
 
   // Update the GUI
   updt();
@@ -482,7 +482,7 @@ void PowersystemEditor::validatePowersystem(){
   if( ans )
     cout << "Network validation failed with code " << ans << "." << endl;
   else
-    cout << "Network validation succedeed." << endl;
+    cout << "Network validation succeeded." << endl;
 
   return;
 }

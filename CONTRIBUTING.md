@@ -41,9 +41,9 @@ pre-commit install
 
 The hooks then run on the files of each commit: whitespace, line endings,
 YAML and JSON syntax, large files, merge markers, gitleaks and codespell.
-`pre-commit run --all-files` runs them on everything. codespell still finds
-old typos; if one is in an identifier that your change should not rename,
-commit with `SKIP=codespell`.
+`pre-commit run --all-files` runs them on everything. If codespell flags a
+word that must stay as it is, such as a name in a file format, add it to
+`.codespellrc` rather than skipping the hook.
 
 ### clang-tidy
 

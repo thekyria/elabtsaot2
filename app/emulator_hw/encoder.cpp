@@ -36,7 +36,7 @@ using std::pair;
 void encoder::encodeSliceGPF(Slice const& sl, vector<uint32_t>& sliceConf){
 
   sliceConf.clear();
-  // Vector        | vec.add | cyp.add [num.of.words] corresponing func.
+  // Vector        | vec.add | cyp.add [num.of.words] corresponding func.
   //---------------|---------|-------------------------------------------------
   // adcGain_conf  |   0: 23 |   1: 24 [ 24] detail::encode_GPFADCDACgot
   // adcOffset_conf|  24: 47 |  25: 48 [ 24] detail::encode_GPFADCDACgot
@@ -114,7 +114,7 @@ void encoder::encodeSliceGPF(Slice const& sl, vector<uint32_t>& sliceConf){
 
 void encoder::encodeSliceDCPF(Slice const& sl, vector<uint32_t>& sliceConf){
   sliceConf.clear();
-  // Vector        | vec.add | cyp.add [num.of.words] corresponing func.
+  // Vector        | vec.add | cyp.add [num.of.words] corresponding func.
   //---------------|---------|-------------------------------------------------
   // got_conf      |   0: 47 |   1: 48 [ 48] detail::encode_DCPFgot
   //  none         |  48:338 |  49:339 [291]
@@ -171,7 +171,7 @@ void encoder::encodeSliceDCPF(Slice const& sl, vector<uint32_t>& sliceConf){
 
 void encoder::encodeSliceTD(Slice const& sl, vector<uint32_t>& sliceConf){
   sliceConf.clear();
-  // Vector          | vec.add | cyp.add [num.of.words] corresponing func.
+  // Vector          | vec.add | cyp.add [num.of.words] corresponding func.
   //-----------------|---------|-------------------------------------------------
   // adcgGain_conf   |    0:  23 |    1:  24 [  24] detail::encode_TDADCgGain
   // adcgOffset_conf |   24:  47 |   25:  48 [  24] detail::encode_TDADCgOffset
@@ -949,7 +949,7 @@ void encoder::detail::encode_switches(Slice const& sl, vector<uint32_t>& switche
   atom_sw_status[atom_count].set();
 
   am = sl.ana.getAtom(0,0);
-  // Check physical (should always be ok) existance of EMBRPOS_L branch of
+  // Check physical (should always be ok) existence of EMBRPOS_L branch of
   // atom[0][0]. If so modify atom_sw_status according to current PCB implem.
   atom_sw_status[atom_count][0] = !am->embr_real[EMBRPOS_L].sw_sc();
   atom_sw_status[atom_count][1] = !am->embr_real[EMBRPOS_L].sw_mid();
@@ -957,7 +957,7 @@ void encoder::detail::encode_switches(Slice const& sl, vector<uint32_t>& switche
   atom_sw_status[atom_count][3] = !am->embr_imag[EMBRPOS_L].sw_mid();
 
   am = sl.ana.getAtom(1,0);
-  // Check physical (should always be ok) existance of EMBRPOS_L branch of
+  // Check physical (should always be ok) existence of EMBRPOS_L branch of
   // atom[1][0]. If so modify atom_sw_status according to current PCB implem.
   atom_sw_status[atom_count][4] = !am->embr_real[EMBRPOS_L].sw_sc();
   atom_sw_status[atom_count][5] = !am->embr_real[EMBRPOS_L].sw_mid();
@@ -965,7 +965,7 @@ void encoder::detail::encode_switches(Slice const& sl, vector<uint32_t>& switche
   atom_sw_status[atom_count][7] = !am->embr_imag[EMBRPOS_L].sw_mid();
 
   am = sl.ana.getAtom(2,0);
-  // Check physical (should always be ok) existance of EMBRPOS_L branch of
+  // Check physical (should always be ok) existence of EMBRPOS_L branch of
   // atom[2][0]. If so modify atom_sw_status according to current PCB implem.
   atom_sw_status[atom_count][8] = !am->embr_real[EMBRPOS_L].sw_sc();
   atom_sw_status[atom_count][9] = !am->embr_real[EMBRPOS_L].sw_mid();
@@ -984,7 +984,7 @@ void encoder::detail::encode_switches(Slice const& sl, vector<uint32_t>& switche
   atom_sw_status[atom_count].set();
 
   am = sl.ana.getAtom(0,4);
-  // Check physical (should always be ok) existance of EMBRPOS_D branch of
+  // Check physical (should always be ok) existence of EMBRPOS_D branch of
   // atom[0][4]. If so modify atom_sw_status according to current PCB implem.
   atom_sw_status[atom_count][0] = !am->embr_real[EMBRPOS_D].sw_sc();
   atom_sw_status[atom_count][1] = !am->embr_real[EMBRPOS_D].sw_mid();
@@ -992,7 +992,7 @@ void encoder::detail::encode_switches(Slice const& sl, vector<uint32_t>& switche
   atom_sw_status[atom_count][3] = !am->embr_imag[EMBRPOS_D].sw_mid();
 
   am = sl.ana.getAtom(0,1);
-  // Check physical (should always be ok) existance of EMBRPOS_D branch of
+  // Check physical (should always be ok) existence of EMBRPOS_D branch of
   // atom[0][1]. If so modify atom_sw_status according to current PCB implem.
   atom_sw_status[atom_count][4] = !am->embr_real[EMBRPOS_D].sw_sc();
   atom_sw_status[atom_count][5] = !am->embr_real[EMBRPOS_D].sw_mid();
@@ -1000,7 +1000,7 @@ void encoder::detail::encode_switches(Slice const& sl, vector<uint32_t>& switche
   atom_sw_status[atom_count][7] = !am->embr_imag[EMBRPOS_D].sw_mid();
 
   am = sl.ana.getAtom(0,2);
-  // Check physical (should always be ok) existance of EMBRPOS_D branch of
+  // Check physical (should always be ok) existence of EMBRPOS_D branch of
   // atom[0][2]. If so modify atom_sw_status according to current PCB implem.
   atom_sw_status[atom_count][ 8] = !am->embr_real[EMBRPOS_D].sw_sc();
   atom_sw_status[atom_count][ 9] = !am->embr_real[EMBRPOS_D].sw_mid();
@@ -1008,7 +1008,7 @@ void encoder::detail::encode_switches(Slice const& sl, vector<uint32_t>& switche
   atom_sw_status[atom_count][11] = !am->embr_imag[EMBRPOS_D].sw_mid();
 
   am = sl.ana.getAtom(0,3);
-  // Check physical (should always be ok) existance of EMBRPOS_D branch of
+  // Check physical (should always be ok) existence of EMBRPOS_D branch of
   // atom[0][3]. If so modify atom_sw_status according to current PCB implem.
   atom_sw_status[atom_count][12] = !am->embr_real[EMBRPOS_D].sw_sc();
   atom_sw_status[atom_count][13] = !am->embr_real[EMBRPOS_D].sw_mid();
@@ -1308,7 +1308,7 @@ void encoder::detail::encode_GPFIinit(Slice const& sl, vector<uint32_t>& icar_co
     int32_t mask12 = (1<<12) - 1;
     detail::form_word(Ireal, 12, 7, true, &tempLSB);
     detail::form_word(Iimag, 12, 7, true, &tempMSB);
-    if (calibrated){ // Only if calibration data is available substract one "HARDSUBSTRACT" from the intermediate results
+    if (calibrated){ // Only if calibration data is available subtract one "HARDSUBSTRACT" from the intermediate results
       tempMSB -= HARDSUBSTRACTI; // 09 Mar 2014, HARD-substract from the intermediate result
       tempMSB &= mask12; // masking the intermediate result to 12 bits
       tempLSB -= HARDSUBSTRACTR; // 09 Mar 2014, HARD-substract from the intermediate result
@@ -1355,7 +1355,7 @@ void encoder::detail::encode_GPFIinit(Slice const& sl, vector<uint32_t>& icar_co
     int32_t mask12 = (1<<12) - 1;
     detail::form_word(Ireal, 12, 7, true, &tempLSB);
     detail::form_word(Iimag, 12, 7, true, &tempMSB);
-    if (calibrated){ // Only if calibration data is available substract "HARDSUBSTRACT" from the intermediate results
+    if (calibrated){ // Only if calibration data is available subtract "HARDSUBSTRACT" from the intermediate results
       tempMSB -= HARDSUBSTRACTI; // 09 Mar 2014, HARD-substract from the intermediate result
       tempMSB &= mask12; // masking the intermediate result to 12 bits
       tempLSB -= HARDSUBSTRACTR; // 09 Mar 2014, HARD-substract from the intermediate result
@@ -2067,7 +2067,7 @@ void encoder::detail::encode_TDIinit(Slice const& sl, vector<uint32_t>& iInit_co
     int32_t mask12 = (1<<12) - 1;
     detail::form_word(Ireal, 12, 7, true, &tempLSB);
     detail::form_word(Iimag, 12, 7, true, &tempMSB);
-    if (calibrated){ // Only if calibration data is available substract "HARDSUBSTRACT" from the intermediate results
+    if (calibrated){ // Only if calibration data is available subtract "HARDSUBSTRACT" from the intermediate results
       tempMSB -= HARDSUBSTRACTI; // 04 Jul 2014, HARD-substract from the intermediate result
       tempMSB &= mask12; // masking the intermediate result to 12 bits
       tempLSB -= HARDSUBSTRACTR; // 04 Jul 2014, HARD-substract from the intermediate result
@@ -2108,7 +2108,7 @@ void encoder::detail::encode_TDIinit(Slice const& sl, vector<uint32_t>& iInit_co
     int32_t mask12 = (1<<12) - 1;
     detail::form_word(Ireal, 12, 7, true, &tempLSB);
     detail::form_word(Iimag, 12, 7, true, &tempMSB);
-    if (calibrated){ // Only if calibration data is available substract "HARDSUBSTRACT" from the intermediate results
+    if (calibrated){ // Only if calibration data is available subtract "HARDSUBSTRACT" from the intermediate results
       tempMSB -= HARDSUBSTRACTI; // 04 Jul 2014, HARD-substract from the intermediate result
       tempMSB &= mask12; // masking the intermediate result to 12 bits
       tempLSB -= HARDSUBSTRACTR; // 04 Jul 2014, HARD-substract from the intermediate result
@@ -2149,7 +2149,7 @@ void encoder::detail::encode_TDIinit(Slice const& sl, vector<uint32_t>& iInit_co
     int32_t mask12 = (1<<12) - 1;
     detail::form_word(Ireal, 12, 7, true, &tempLSB);
     detail::form_word(Iimag, 12, 7, true, &tempMSB);
-    if (calibrated){ // Only if calibration data is available substract "HARDSUBSTRACT" from the intermediate results
+    if (calibrated){ // Only if calibration data is available subtract "HARDSUBSTRACT" from the intermediate results
       tempMSB -= HARDSUBSTRACTI; // 04 Jul 2014, HARD-substract from the intermediate result
       tempMSB &= mask12; // masking the intermediate result to 12 bits
       tempLSB -= HARDSUBSTRACTR; // 04 Jul 2014, HARD-substract from the intermediate result
@@ -2190,7 +2190,7 @@ void encoder::detail::encode_TDIinit(Slice const& sl, vector<uint32_t>& iInit_co
     int32_t mask12 = (1<<12) - 1;
     detail::form_word(Ireal, 12, 7, true, &tempLSB );
     detail::form_word(Iimag, 12, 7, true, &tempMSB );
-    if (calibrated){ // Only if calibration data is available substract "HARDSUBSTRACT" from the intermediate results
+    if (calibrated){ // Only if calibration data is available subtract "HARDSUBSTRACT" from the intermediate results
       tempMSB -= HARDSUBSTRACTI; // 04 Jul 2014, HARD-substract from the intermediate result
       tempMSB &= mask12; // masking the intermediate result to 12 bits
       tempLSB -= HARDSUBSTRACTR; // 04 Jul 2014, HARD-substract from the intermediate result

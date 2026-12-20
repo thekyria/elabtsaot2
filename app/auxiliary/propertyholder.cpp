@@ -69,7 +69,7 @@ property_tuples::const_iterator PropertyHolder::_getPropertyTupleFromKey( int ke
     if ( it->first.key == key )
       break;
   }
-  // If property has not been found this would return an interator to .end()
+  // If property has not been found this would return an iterator to .end()
   return it;
 }
 
@@ -79,6 +79,6 @@ property_tuples::iterator PropertyHolder::_getPropertyTupleFromKey( int key ){
     if ( it->first.key == key )
       break;
   }
-  // If property has not been found this would return an interator to .end()
+  // If property has not been found this would return an iterator to .end()
   return it;
 }

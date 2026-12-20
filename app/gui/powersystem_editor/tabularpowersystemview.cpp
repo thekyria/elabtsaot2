@@ -59,7 +59,7 @@ TabularPowersystemView::TabularPowersystemView(int type,
   setCollapsible(0,false);
   setCollapsible(1,false);
 
-  // If the 'editable' flag is set to false then disable editting for the table
+  // If the 'editable' flag is set to false then disable editing for the table
   // view and enable selection by rows
   if ( !editable ){
     _view->setEditTriggers( QAbstractItemView::NoEditTriggers );

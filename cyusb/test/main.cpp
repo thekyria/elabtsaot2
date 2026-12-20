@@ -17,7 +17,7 @@ using std::vector;
 #define VERBOSE 1
 #endif // VERBOSE
 
-// Forward declerations
+// Forward declarations
 int write_test(CyUSB* pusb, int devId,
                unsigned int starting_cypress_address,
                const vector<uint32_t>& data );

@@ -186,7 +186,7 @@ class Emulator {
    * flownet_I:  is the real flow of the flownet; it is measured in pu; eg. in
    *             the case of the simplified power systems (R neglected) it is the
    *             (real or imag) current injected to the node and is measured in
-   *             [pu] (in the curent base); eg. in the case of the DC simplified
+   *             [pu] (in the current base); eg. in the case of the DC simplified
    *             power system it is the active power injected into the node and
    *             is measured in [pu] (in the power base)
    */

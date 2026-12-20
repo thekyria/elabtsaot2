@@ -127,7 +127,7 @@ CalibrationEditor::CalibrationEditor(Emulator* emu, Logger* log, QWidget* parent
   checkCellsAct->setEnabled(false);
 
   potTestAct = new QAction (QIcon(":/images/pottest.png"),
-                            "Check the min and max achived values from potensiomenters",this);
+                            "Check the min and max achieved values from potentiometers",this);
   calibrationEditorToolbar->addAction(potTestAct);
   connect( potTestAct, SIGNAL(triggered()),
            this, SLOT(potTestSlot()) );
@@ -614,7 +614,7 @@ int CalibrationEditor::importFile(QString filename){
 Emulator const* CalibrationEditor::emu() const{ return dynamic_cast<Emulator const*>(_emu); }
 
 void CalibrationEditor::hardReset(){
-  cout<<"Reseting devices"<<endl;
+  cout<<"Resetting devices"<<endl;
   init();
   cout<<"Resetting calibration"<<endl<<endl;
   CalibrationEditor::_softReset();
@@ -627,9 +627,9 @@ void CalibrationEditor::startCalibrationSlot(){
 
   int ans = _emu->validateSliceDeviceAssignement();
   if ( ans )
-    cout << "Cannot validate Slice <-> Devices assignement, try to assign all slices to devices first" << endl;
+    cout << "Cannot validate Slice <-> Devices assignment, try to assign all slices to devices first" << endl;
   else{
-    cout << "Slice <-> Devices assignement validated, proceeding to calibration! " << endl;
+    cout << "Slice <-> Devices assignment validated, proceeding to calibration! " << endl;
     displayCurvesAct->setEnabled(true);
     displayCalibrationDataAct->setEnabled(true);
     setOptionsAct->setEnabled(true);
@@ -640,7 +640,7 @@ void CalibrationEditor::startCalibrationSlot(){
     for ( size_t i = 0 ; i < _cal_emuhw->sliceSet.size() ; ++i ){
       int devId = _emu->sliceDeviceMap(i);
       cout<<endl<<endl<<"Calibration of device "<<devId<<endl;
-      //Reseting before test
+      //Resetting before test
       tempvector.clear();
       tempvector.push_back(2222);
       if ( _emu->usbWrite( devId, START_RESET_LOCATION,tempvector) ){
@@ -893,7 +893,7 @@ void CalibrationEditor::displayCalibrationDataSlot(){
 
   QCheckBox *op0=new QCheckBox("ADC offset");
   QCheckBox *op1=new QCheckBox("DAC gain and offset");
-  QCheckBox *op2=new QCheckBox("Mesured resistor values");
+  QCheckBox *op2=new QCheckBox("Measured resistor values");
   QCheckBox *op4=new QCheckBox("Rwiper of resistors");
   QCheckBox *op5=new QCheckBox("Rab of resistors");
 
@@ -953,18 +953,18 @@ void CalibrationEditor::displayCalibrationDataSlot(){
 void CalibrationEditor::setOptionsSlot(){
 
   QDialog dialog;
-  dialog.setWindowTitle("Debuging settings");
+  dialog.setWindowTitle("Debugging settings");
   dialog.setMinimumSize(400,200);
   QGridLayout dialoglayout;
   dialog.setLayout(&dialoglayout);
-  QLabel voltagelabel(QString("Choose one of these for diplaying the measured voltage for the specific resistor value test"));
+  QLabel voltagelabel(QString("Choose one of these for displaying the measured voltage for the specific resistor value test"));
   QLabel label1(QString("Voltage of %0 kOhm ramp: ").arg(Potentiometer::r_from_tap(_resCode[0])/1000,0,'f',2));
   QCheckBox check1;
   QLabel label2(QString("Voltage of %0 kOhm ramp: ").arg(Potentiometer::r_from_tap(_resCode[1])/1000,0,'f',2));
   QCheckBox check2;
   QLabel label3(QString("Voltage of %0 kOhm ramp: ").arg(Potentiometer::r_from_tap(_resCode[2])/1000,0,'f',2));
   QCheckBox check3;
-  QLabel resistorlabel(QString("Choose one of these for diplaying the measured resistor values for the specific resistor value"));
+  QLabel resistorlabel(QString("Choose one of these for displaying the measured resistor values for the specific resistor value"));
   QLabel label4(QString("%0 kOhm res: ").arg(Potentiometer::r_from_tap(_resCode[0])/1000,0,'f',2));
   QCheckBox check4;
   QLabel label5(QString("%0 kOhm res: ").arg(Potentiometer::r_from_tap(_resCode[1])/1000,0,'f',2));
@@ -975,7 +975,7 @@ void CalibrationEditor::setOptionsSlot(){
   QCheckBox check7;
   QLabel label8("Rerun conversion res test, to check accuracy of calibration: ");
   QCheckBox check8;
-  QLabel label8s("Overide convertion r/i tap value(-1=default): ");
+  QLabel label8s("Override conversion r/i tap value(-1=default): ");
   QSpinBox spin8;
   spin8.setMinimum(-1);
   spin8.setValue(-1);
@@ -1049,7 +1049,7 @@ void CalibrationEditor::setOptionsSlot(){
       cout<<"Rerunning conversion res test "<<endl;
       _options[3]='0';}
     if (spin8.value()!=-1){
-      cout<<"Overinding tap value for convertion resistor in the grid resistors test"<<endl;
+      cout<<"Overinding tap value for conversion resistor in the grid resistors test"<<endl;
       _options[4]='0';
       _conversionResCodeReal=spin8.value();
       _conversionResCodeImag=spin8.value();
@@ -1083,7 +1083,7 @@ void CalibrationEditor::checkCellSlot(){
     cout<<"~~~~~~Running test to find fully working cell~~~~~~"<<endl<<endl;
     QVector<int> realfunctionalcells;
     QVector<int> imagfunctionalcells;
-    for (int cell=0;cell<24;++cell){//It doesnt test the EXT res
+    for (int cell=0;cell<24;++cell){//It does not test the EXT res
       if(calibrationrab[0][cell]<11000&&calibrationrab[0][cell]>9000&&!std::isnan(calibrationrab[0][cell]))
         if(calibrationrab[0][cell+24]<11000&&calibrationrab[0][cell+24]>9000&&!std::isnan(calibrationrab[0][cell+24]))
           if(calibrationrab[0][cell+48]<11000&&calibrationrab[0][cell+48]>9000&&!std::isnan(calibrationrab[0][cell+48]))
@@ -1095,7 +1095,7 @@ void CalibrationEditor::checkCellSlot(){
                       realfunctionalcells.append(cell);
 
     }
-    for (int cell=0;cell<24;++cell){//It doesnt test the EXT res
+    for (int cell=0;cell<24;++cell){//It does not test the EXT res
       if(calibrationrab[1][cell]<11000&&calibrationrab[1][cell]>9000&&!std::isnan(calibrationrab[1][cell]))
         if(calibrationrab[1][cell+24]<11000&&calibrationrab[1][cell+24]>9000&&!std::isnan(calibrationrab[1][cell+24]))
           if(calibrationrab[1][cell+48]<11000&&calibrationrab[1][cell+48]>9000&&!std::isnan(calibrationrab[1][cell+48]))
@@ -1107,11 +1107,11 @@ void CalibrationEditor::checkCellSlot(){
                       imagfunctionalcells.append(cell);
 
     }
-    cout<<"Fully fuctioning real cells: "<<endl;
+    cout<<"Fully functioning real cells: "<<endl;
     for (int i=0;i<realfunctionalcells.size();++i)
       cout<<"  "<<realfunctionalcells[i]+1;
     cout<<endl<<endl;
-    cout<<"Fully fuctioning imag cells: "<<endl;
+    cout<<"Fully functioning imag cells: "<<endl;
     for (int i=0;i<imagfunctionalcells.size();++i)
       cout<<"  "<<imagfunctionalcells[i]+1;
     cout<<endl<<endl;
@@ -1121,7 +1121,7 @@ void CalibrationEditor::checkCellSlot(){
     for (int i=0;i!=8;++i)//Initialize vector
       realfailedcells.append(QVector<int> ());
 
-    for (int cell=0;cell<24;++cell){//It doesnt test the EXT res
+    for (int cell=0;cell<24;++cell){//It does not test the EXT res
       for(int testid=0;testid<8;testid++)
         if(calibrationrab[0][cell+(testid*24)]>11000||calibrationrab[0][cell+(testid*24)]<9000||std::isnan(calibrationrab[0][cell+(testid*24)]))
           realfailedcells[testid].append(cell);
@@ -1132,7 +1132,7 @@ void CalibrationEditor::checkCellSlot(){
     for (int i=0;i!=8;++i)//Initialize vector
       imagfailedcells.append(QVector<int> ());
 
-    for (int cell=0;cell<24;++cell){//It doesnt test the EXT res
+    for (int cell=0;cell<24;++cell){//It does not test the EXT res
       for(int testid=0;testid<8;testid++)
         if(calibrationrab[1][cell+(testid*24)]>11000||calibrationrab[1][cell+(testid*24)]<9000||std::isnan(calibrationrab[1][cell+(testid*24)]))
           imagfailedcells[testid].append(cell);
@@ -1277,7 +1277,7 @@ void CalibrationEditor::potTestErrorSlot(){
     }
     sumtempres=sumtempres/calibrationrw[0].size();
     cout<<endl;
-    cout<<"The avarage relative error of real Rwiper is: "<<sumtempres<<"%"<<endl;
+    cout<<"The average relative error of real Rwiper is: "<<sumtempres<<"%"<<endl;
     cout<<endl<<endl;
 
     sumtempres=0;
@@ -1290,7 +1290,7 @@ void CalibrationEditor::potTestErrorSlot(){
     }
     sumtempres=sumtempres/calibrationrw[1].size();
     cout<<endl;
-    cout<<"The avarage relative error of imag Rwiper is: "<<sumtempres<<"%"<<endl;
+    cout<<"The average relative error of imag Rwiper is: "<<sumtempres<<"%"<<endl;
     cout<<endl<<endl<<endl;
 
     //Relative error at rab
@@ -1304,7 +1304,7 @@ void CalibrationEditor::potTestErrorSlot(){
     }
     sumtempres=sumtempres/calibrationrab[0].size();
     cout<<endl;
-    cout<<"The avarage relative error of real Rab is: "<<sumtempres<<"%"<<endl;
+    cout<<"The average relative error of real Rab is: "<<sumtempres<<"%"<<endl;
     cout<<endl<<endl;
 
     sumtempres=0;
@@ -1317,7 +1317,7 @@ void CalibrationEditor::potTestErrorSlot(){
     }
     sumtempres=sumtempres/calibrationrab[1].size();
     cout<<endl;
-    cout<<"The avarage relative error of imag Rab is: "<<sumtempres<<"%"<<endl;
+    cout<<"The average relative error of imag Rab is: "<<sumtempres<<"%"<<endl;
   }
 }
 
@@ -1422,12 +1422,12 @@ int CalibrationEditor::_ADCcalibration(int devId){
     if (data.at(0)==4444)
       break;
     if (watchdog_timer>30)
-      return 1;//Return 1 if the board doesnt not respont to commands of calibration
+      return 1;//Return 1 if the board does not not respont to commands of calibration
   }
 
 
 
-  //Read the results from FPGA memory,first and last possition is empty
+  //Read the results from FPGA memory,first and last position is empty
   if ( _emu->usbRead( devId, START_OF_RESULTS,385,data) ) return 1; // board not responding
 
 
@@ -1564,12 +1564,12 @@ int CalibrationEditor::_DACcalibration(int devId){
     if (data.at(0)==4444)
       break;
     if (watchdog_timer>30)
-      return 1;//Return 1 if the board doesnt not respont to commands of calibration
+      return 1;//Return 1 if the board does not not respont to commands of calibration
   }
 
 
 
-  //Read the results from FPGA memory,first and last possition is empty
+  //Read the results from FPGA memory,first and last position is empty
   if ( _emu->usbRead( devId, START_OF_RESULTS,385,data) ) return 1; // board not responding
 
 
@@ -1739,11 +1739,11 @@ int CalibrationEditor::_conversionResistorCalibration(int devId){
   std::copy(encodedinput.begin(),encodedinput.end(), std::back_inserter(_confVector));
 
   //Correction of gain for DAC
-  _offsetGainHandling(&encodedinput,1); //insert DAC gain correction!, arround 1
+  _offsetGainHandling(&encodedinput,1); //insert DAC gain correction!, around 1
   std::copy(encodedinput.begin(),encodedinput.end(), std::back_inserter(_confVector));
 
   //Correction of offset for DAC
-  _offsetGainHandling(&encodedinput,2); //insert DAC offset correction!, arround 0
+  _offsetGainHandling(&encodedinput,2); //insert DAC offset correction!, around 0
   std::copy(encodedinput.begin(),encodedinput.end(), std::back_inserter(_confVector));
 
   if(autocheckopt->isChecked()){//Running the default new hardcoded version
@@ -1752,7 +1752,7 @@ int CalibrationEditor::_conversionResistorCalibration(int devId){
     _confVector.append(static_cast<uint32_t>(0));
     _confVector.append(static_cast<uint32_t>(3221225475u));//NIOS + 3 for default options
   }
-  else if(!autocheckopt->isChecked()){ //new ,user inputed parameters
+  else if(!autocheckopt->isChecked()){ //new ,user inputted parameters
     _confVector.append(static_cast<uint32_t>(num_of_values_combobox->value()));
     _confVector.append(static_cast<uint32_t>(second_value_combobox->value()));
     _confVector.append(static_cast<uint32_t>(first_value_combobox->value()));
@@ -1778,11 +1778,11 @@ int CalibrationEditor::_conversionResistorCalibration(int devId){
     if (data.at(0)==4444)
       break;
     if (watchdog_timer>30)
-      return 1;//Return 1 if the board doesnt not respont to commands of calibration
+      return 1;//Return 1 if the board does not not respont to commands of calibration
   }
 
 
-  //Read the results from FPGA memory,first and last possition is empty
+  //Read the results from FPGA memory,first and last position is empty
   vector<uint32_t> data1, data2, data3, data4;
   if ( _emu->usbRead( devId,  START_OF_RESULTS , 400 , data1 ) ) return 1; // board not responding
   if ( _emu->usbRead( devId,  START_OF_RESULTS+400 , 400 , data2 ) ) return 1; // board not responding
@@ -2069,7 +2069,7 @@ int CalibrationEditor::_conversionResistorCalibration(int devId){
   else {
     if (_options[3]=='0')//getting ready for second run of debug test
       _options[3]='1';
-    else if (_options[3]=='1')//reseting the code for the next device
+    else if (_options[3]=='1')//resetting the code for the next device
       _options[3]='0';
     return 0; //Succeed
   }
@@ -2082,7 +2082,7 @@ int CalibrationEditor::_gridResistorCalibration(int devId, int testid ){
   tempvector.push_back(2222);
   if ( _emu->usbWrite( devId, START_RESET_LOCATION,tempvector) ) return 1; // board not responding
 
-  //Need to set the test 7 test 8 of the ext resitor manually because there the data is inputed as one 32bit word
+  //Need to set the test 7 test 8 of the ext resistor manually because there the data is inputted as one 32bit word
   int defaultresistor;
   defaultresistor=_resCode[4];
   //Making the vectors with the tap for the grid resistor test
@@ -2093,7 +2093,7 @@ int CalibrationEditor::_gridResistorCalibration(int devId, int testid ){
       convertionrestapreal[i]=_conversionResCodeReal;
       convertionrestapimag[i]=_conversionResCodeImag;
     }
-    cout<<"Overrided values of tap"<<endl;
+    cout<<"Overridden values of tap"<<endl;
   }
   else{
     for (size_t i=0;i<24;++i){
@@ -2433,11 +2433,11 @@ int CalibrationEditor::_gridResistorCalibration(int devId, int testid ){
   _offsetGainHandling(&encodedinput,0); //insert ADC offset in final ADC ramp setting around 2048 = 2.5V, 0 for ADC offset from store
   std::copy(encodedinput.begin(),encodedinput.end(), std::back_inserter(_confVector));
   //Correction of gain for DAC
-  _offsetGainHandling(&encodedinput,1); //insert DAC gain correction!, arround 1
+  _offsetGainHandling(&encodedinput,1); //insert DAC gain correction!, around 1
   std::copy(encodedinput.begin(),encodedinput.end(), std::back_inserter(_confVector));
 
   //Correction of offset for DAC
-  _offsetGainHandling(&encodedinput,2); //insert DAC offset correction!, arround 0
+  _offsetGainHandling(&encodedinput,2); //insert DAC offset correction!, around 0
   std::copy(encodedinput.begin(),encodedinput.end(), std::back_inserter(_confVector));
 
   if (autocheckopt->isChecked()){//Running the default new hardcoded version
@@ -2446,7 +2446,7 @@ int CalibrationEditor::_gridResistorCalibration(int devId, int testid ){
     _confVector.append(static_cast<uint32_t>(0));
     _confVector.append(static_cast<uint32_t>(3221225475u));//NIOS + 1 for default options
   }
-  else { //Old, user inputed parameters
+  else { //Old, user inputted parameters
     _confVector.append(static_cast<uint32_t>(num_of_values_combobox->value()));
     _confVector.append(static_cast<uint32_t>(second_value_combobox->value()));
     _confVector.append(static_cast<uint32_t>(first_value_combobox->value()));
@@ -2478,7 +2478,7 @@ int CalibrationEditor::_gridResistorCalibration(int devId, int testid ){
       if (data.at(0)==4444)
         break;
       if (watchdog_timer>30)
-        return 1;//Return 1 if the board doesnt not respont to commands of calibration
+        return 1;//Return 1 if the board does not not respont to commands of calibration
     }
   }
   else{
@@ -2492,7 +2492,7 @@ int CalibrationEditor::_gridResistorCalibration(int devId, int testid ){
       if (data.at(0)==4444)
         break;
       if (watchdog_timer>30)
-        return 1;//Return 1 if the board doesnt not respont to commands of calibration
+        return 1;//Return 1 if the board does not not respont to commands of calibration
     }
     tempvector.clear();
     tempvector.push_back(2222);
@@ -2507,10 +2507,10 @@ int CalibrationEditor::_gridResistorCalibration(int devId, int testid ){
         tempvector.push_back(static_cast<uint32_t>(4282384191u));//open all the node switches
       }
       if (testid==1){//P0Chip1-2
-        if(intcount%2==0)//if the is an even number of node then imput this
-          tempvector[switchgroup-1]=static_cast<uint32_t>(3711762239u);//close switch  for the corrent node ,the -1 is because of the vector location
+        if(intcount%2==0)//if the is an even number of node then input this
+          tempvector[switchgroup-1]=static_cast<uint32_t>(3711762239u);//close switch  for the current node ,the -1 is because of the vector location
         else
-          tempvector[switchgroup-1]=static_cast<uint32_t>(4282375484u);//close switch  for the corrent node,the -1 is because of the vector location
+          tempvector[switchgroup-1]=static_cast<uint32_t>(4282375484u);//close switch  for the current node,the -1 is because of the vector location
       }
       else if(testid==4){//P3Chip1-2
         if(intcount%2==0)
@@ -2536,7 +2536,7 @@ int CalibrationEditor::_gridResistorCalibration(int devId, int testid ){
         if (data.at(0)==4444)
           break;
         if (watchdog_timer>30)
-          return 1;//Return 1 if the board doesnt not respont to commands of calibration
+          return 1;//Return 1 if the board does not not respont to commands of calibration
       }
 
       tempvector.clear();
@@ -2549,7 +2549,7 @@ int CalibrationEditor::_gridResistorCalibration(int devId, int testid ){
   }
 
 
-  //Read the results from FPGA memory,first and last possition is empty
+  //Read the results from FPGA memory,first and last position is empty
   vector<uint32_t> data1, data2, data3, data4;
   if ( _emu->usbRead( devId,  START_OF_RESULTS , 400 , data1 ) ) return 1; // board not responding
   if ( _emu->usbRead( devId,  START_OF_RESULTS+400 , 400 , data2 ) ) return 1; // board not responding
@@ -2682,7 +2682,7 @@ int CalibrationEditor::_gridResistorCalibration(int devId, int testid ){
         voltage=decodedresultsreal[i][k];
         if(_options[3]=='6') // If we are running with the default options
           Itemp=(firstvoltage[j]-2.5)/((_lsqResults[0][i+24][rescodet]));//The first 24 is the adc
-        else //a conversion resistor test was rerun, and we use its onwn raw measured results istead the ones of leastsquares
+        else //a conversion resistor test was rerun, and we use its onwn raw measured results instead the ones of leastsquares
           Itemp=(firstvoltage[j]-2.5)/((_rawResults[0][i+72][2]));
         decodedresultsreal[i][k]=(decodedresultsreal[i][k]-2.5)/Itemp;
         firstmeanreal=firstmeanreal+decodedresultsreal[i][k];
@@ -2964,7 +2964,7 @@ void CalibrationEditor::_displayCurve(){
         cout<<"None selected"<<endl;
         return;}
       selection=curvs.currentIndex()-1;
-      cout<<"Curving finnished..."<<endl;
+      cout<<"Curving finished..."<<endl;
       cout<<calibrationnamedata[realorimag][selection].toStdString()<<endl;
 
       QVector<double> normxdata;
@@ -3000,7 +3000,7 @@ void CalibrationEditor::_displayCurve(){
           tempvoltage=startvoltage+i*voltagestep;
           normdata.append(tempvoltage);
         }
-        lsqdata=lsqresults[realorimag][selection-24];//ADC offset doesnt have lsq so 24 less
+        lsqdata=lsqresults[realorimag][selection-24];//ADC offset does not have lsq so 24 less
         temprawresults=rawresults[realorimag][selection];
       }
       else if (id==9||id==0||id==1||id==2||id==3
@@ -3172,7 +3172,7 @@ int CalibrationEditor::_parseRawResults( size_t sliceindex ){
       at->node.real_dac_gain_corr = calibrationgaindata[0][i+24];     // +24 because the first 24 is the adc offset not the DAC/ADC test
       at->node.imag_dac_gain_corr = calibrationgaindata[1][i+24];     // +24 because the first 24 is the adc offset not the DAC/ADC test
 
-      // Convertion Resistor
+      // Conversion Resistor
       at->node.set_real_pot_current_rab(calibrationrab[0][i],updateTap);
       at->node.set_imag_pot_current_rab(calibrationrab[1][i],updateTap);
       at->node.set_real_pot_current_rw(calibrationrw[0][i],updateTap);
@@ -3240,7 +3240,7 @@ int CalibrationEditor::_parseRawResults( size_t sliceindex ){
         at->embr_real[EMBRPOS_L].set_pot_far_rw(calibrationrw[0][i+199],updateTap);
         at->embr_imag[EMBRPOS_L].set_pot_far_rw(calibrationrw[1][i+199],updateTap);
       }
-      if (i==6){ // Have to take right position because EXT doesnt have 24 nodes
+      if (i==6){ // Have to take right position because EXT does not have 24 nodes
         at->embr_real[EMBRPOS_L].set_pot_near_rab(calibrationrab[0][5+192],updateTap);
         at->embr_imag[EMBRPOS_L].set_pot_near_rab(calibrationrab[1][5+192],updateTap);
         at->embr_real[EMBRPOS_L].set_pot_far_rab(calibrationrab[0][5+199],updateTap);
@@ -3251,7 +3251,7 @@ int CalibrationEditor::_parseRawResults( size_t sliceindex ){
         at->embr_real[EMBRPOS_L].set_pot_far_rw(calibrationrw[0][5+199],updateTap);
         at->embr_imag[EMBRPOS_L].set_pot_far_rw(calibrationrw[1][5+199],updateTap);
       }
-      if (i==12){ // Have to take right position because EXT doesnt have 24 nodes
+      if (i==12){ // Have to take right position because EXT does not have 24 nodes
         at->embr_real[EMBRPOS_L].set_pot_near_rab(calibrationrab[0][6+192],updateTap);
         at->embr_imag[EMBRPOS_L].set_pot_near_rab(calibrationrab[1][6+192],updateTap);
         at->embr_real[EMBRPOS_L].set_pot_far_rab(calibrationrab[0][6+199],updateTap);
@@ -3456,7 +3456,7 @@ void CalibrationEditor::_resultsHandling(QVector<uint32_t> const& nodedata,
   int32_t LSB;
   int32_t MSB;
   double temp_double;
-  //It takes the node 1 real and imag bianry values and
+  //It takes the node 1 real and imag binary values and
   //creates 2 vectors with the double values for each
   //decodedresults[n] is the results size2vector of n node with real and imag
   for (int k = 0 ; k < numofSamples ; ++k ){
@@ -3507,7 +3507,7 @@ void CalibrationEditor::_offsetGainHandling( QVector<uint32_t>*encodedinput,
 
         encodedinput->push_back(combined);
     }
-    else if (gainoroffset==1){//1 for gain correction of DAC, arround 1 because we give correction
+    else if (gainoroffset==1){//1 for gain correction of DAC, around 1 because we give correction
       double gaincorrectionreal;
       double gaincorrectionimag;
       gaincorrectionreal = _calibrationGainData.at(0).at(i+24);
@@ -3522,7 +3522,7 @@ void CalibrationEditor::_offsetGainHandling( QVector<uint32_t>*encodedinput,
 
       encodedinput->push_back(combined);
     }
-    else if (gainoroffset==2){//2 for offset correction of DAC, arround 0 because we give correction
+    else if (gainoroffset==2){//2 for offset correction of DAC, around 0 because we give correction
       double offsetcorrectionreal;
       double offsetcorrectionimag;
       offsetcorrectionreal = _calibrationOffsetData.at(0).at(i+24);

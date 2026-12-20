@@ -60,7 +60,7 @@ int io::importProject(string filename_,
 
   QString temp;
   QString tempBuffer;
-  // ----- start '$$' delimeter -----
+  // ----- start '$$' delimiter -----
   bool startDelimeterRead = false;
   while ( !startDelimeterRead ){
     temp = fin.readLine();
@@ -394,7 +394,7 @@ int io::importEncoding(string filename_, size_t sliceId, Emulator& emu, bool for
   }
   file.close(); // Close file
 
-  // If force set, then emu.encoding is resized to accomodate the imported bitstream
+  // If force set, then emu.encoding is resized to accommodate the imported bitstream
   if (force)
     if (emu.encoding.size()<=sliceId)
       emu.encoding.resize(sliceId+1);

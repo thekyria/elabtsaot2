@@ -79,9 +79,9 @@ int guiauxiliary::askDouble(QString const& title, double& value){
   switchesLay.addWidget(&cancel);
   dial.connect( &cancel, SIGNAL(clicked()), &dial, SLOT(reject()) );
 
-  // Excecute dialog
+  // Execute dialog
   if( dial.exec() ){
-    // Dialog excecuted properly
+    // Dialog executed properly
     value = num.value();
     return 0;
   } else{
@@ -118,7 +118,7 @@ int guiauxiliary::askString(QString const& title, std::string& v){
   buttonLay->addWidget(cancelb);
   dialog->connect(cancelb, SIGNAL(clicked()), dialog, SLOT(reject()));
 
-  // Excecute dialog
+  // Execute dialog
   if ( dialog->exec() ){
     // Dialog executed properly
     v = stringForm->text().toStdString();

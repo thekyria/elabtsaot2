@@ -93,7 +93,7 @@ void Scenario::sort_t(){
 
 bool Scenario::checkPwsCompatibility( Powersystem const& pws ) const{
 
-  // for every event in the scenario set make sure that the element refered to
+  // for every event in the scenario set make sure that the element referred to
   // exists in the powersystem
   for ( size_t k = 0 ; k != _eventSet.size() ; ++k ){
     switch ( _eventSet[k].element_type() ){

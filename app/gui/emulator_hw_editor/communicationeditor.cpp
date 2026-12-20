@@ -82,13 +82,13 @@ CommunicationEditor::CommunicationEditor( Emulator* emu, QWidget* parent ) :
            this, SLOT(slicesAssignSlot()) );
 
   QPushButton* slicesClearAssignBut = new QPushButton( QIcon(),
-                                               "Clear assignement", slicesBox );
+                                               "Clear assignment", slicesBox );
   slicesLay->addWidget( slicesClearAssignBut, 2,1 );
   connect( slicesClearAssignBut, SIGNAL(clicked()),
            this, SLOT(slicesClearAssignSlot()) );
 
   QPushButton* slicesValidateBut = new QPushButton( QIcon() ,
-                                            "Validate assignement", slicesBox );
+                                            "Validate assignment", slicesBox );
   slicesLay->addWidget( slicesValidateBut, 3,1 );
   connect( slicesValidateBut, SIGNAL(clicked()),
            this, SLOT(slicesValidateSlot()) );
@@ -193,10 +193,10 @@ void CommunicationEditor::slicesValidateSlot(){
   // tests
   int ans = _emu->validateSliceDeviceAssignement();
   if ( ans )
-    cout << "Slice <-> Devices assignement validation failed with code: "
+    cout << "Slice <-> Devices assignment validation failed with code: "
          << ans << endl;
   else
-    cout << "Slice <-> Devices assignement validated successfully! " << endl;
+    cout << "Slice <-> Devices assignment validated successfully! " << endl;
 
   // Update fitter editor (directly bound to emulator) - to incorporate Vref
   // precalibration results
@@ -223,7 +223,7 @@ void CommunicationEditor::autoAssignSlicesToDevicesSlot(){
   if (ans)
     cout << "Auto-assignment of slices to devices failed with code " << ans << endl;
   else
-    cout << "Slices succesfully auto-assigned to devices!" << endl;
+    cout << "Slices successfully auto-assigned to devices!" << endl;
 
   emit emuChanged(true); // update frontend components
   _updateDevicesList();
@@ -487,7 +487,7 @@ int CommunicationEditor::_deviceViewDialog( USBDevice const& dev ){
   }
   epTable->resizeColumnsToContents();
 
-  // Horizonal button layout
+  // Horizontal button layout
   QHBoxLayout* layButtons = new QHBoxLayout();
   layMain->addLayout( layButtons );
   // Ok button
@@ -499,7 +499,7 @@ int CommunicationEditor::_deviceViewDialog( USBDevice const& dev ){
   layButtons->addWidget( cancel );
   dialog->connect( cancel, SIGNAL(clicked()), dialog, SLOT(reject()) );
 
-  // Excecute dialog
+  // Execute dialog
   if ( dialog->exec() ){
 
     // Find out whether timeout values have been changed

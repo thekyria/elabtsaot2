@@ -18,7 +18,7 @@ int auxiliary::log_vector( std::vector<uint32_t> const& vec,
 
   for (int k = 0 ; k != static_cast<int>(vec.size()) ; ++k){
     if ( ostr.bad() )
-      // Error outputing conf to ostr!
+      // Error outputting conf to ostr!
       return 1;
     ostr.width(4);
     ostr.fill('0');
@@ -67,7 +67,7 @@ int auxiliary::log_vector( std::vector<uint32_t> const& vec,
   if ( ofstr.is_open() ){
     for (int k = 0 ; k != static_cast<int>(vec.size()) ; ++k){
       if ( ofstr.bad() )
-        // Error outputing conf to ofstr!
+        // Error outputting conf to ofstr!
         return 3;
       ofstr.width(4);
       ofstr.fill('0');
