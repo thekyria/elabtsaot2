@@ -362,6 +362,7 @@ int MoteurFengtian::_gpf(Powersystem const& pws, ublas::vector<complex>& V, bool
 
     // Read results for sliceId_
     ans = _emu->usbRead(devId[sliceId_], address, 24, readBuffer);
+    if (ans) return 47; // results not read
     cout << "readBuffer: " << readBuffer << endl;
     // Parse them for sliceId_
     vector<complex> out;
@@ -529,6 +530,7 @@ int MoteurFengtian::_dcpf(Powersystem const& pws, ublas::vector<complex>& V,
 
     // Read results for sliceId_
     ans = _emu->usbRead(devId[sliceId_], address, 24, readBuffer);
+    if (ans) return 44; // results not read
     cout << "readBuffer: " << readBuffer << endl;
 
     // TODO

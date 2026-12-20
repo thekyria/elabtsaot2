@@ -680,7 +680,7 @@ int TDEmulator::do_simulate( Scenario const& sce, TDResults& res ){
       runCodes.push_back( _NIOSStartCodes[sliceId_][runId_] );
       int devId = _emu->sliceDeviceMap(sliceId_);
       ans = _emu->usbWrite( devId, 556, encoding556 );
-//      if ( ans ) // TODO
+      if ( ans ) return 54; // start command not sent
     }
     cout << "TDEmulator::do_simulate(): ";
     cout << "(run " << runId_ << ") ";
@@ -717,6 +717,7 @@ int TDEmulator::do_simulate( Scenario const& sce, TDResults& res ){
           int devId = _emu->sliceDeviceMap(sliceId_);
           // 561 is the address that the FPGA starts writing the requested results to
           ans = _emu->usbRead(devId, 561+startSample, stopSample, readBuffer);
+          if ( ans ) return 55; // results not read
           cout << "TDEmulator::do_simulate(): ";
           cout << "(run " << runId_ << ") ";
           cout << "read dev" <<  devId << " " << timer.Stop() << " s" << endl;
@@ -1100,7 +1101,7 @@ int TDEmulator::do_simulate( Scenario const& sce, TDResults& res ){
       runCodes.push_back( _NIOSStartCodes[sliceId_][runId_] );
       int devId = _emu->sliceDeviceMap(sliceId_);
       ans = _emu->usbWrite( devId, 556, encoding556 );
-//      if ( ans ) // TODO
+      if ( ans ) return 54; // start command not sent
     }
     cout << "TDEmulator::do_simulate(): ";
     cout << "(run " << runId_ << ") ";
@@ -1147,7 +1148,7 @@ int TDEmulator::do_simulate( Scenario const& sce, TDResults& res ){
             if ( ans ) return 60;
             vector<uint32_t> encoding558(1, static_cast<uint32_t>(spyCode));
             ans = _emu->usbWrite(devId, 558, encoding558);
-//            if ( ans ) // todo
+            if ( ans ) return 62; // spy request not sent
             // Wait for the spy to fetch the results
             ans = _waitForSpy(sliceId_, spyCode, 1);
             if ( ans ) return 61;
@@ -1159,6 +1160,7 @@ int TDEmulator::do_simulate( Scenario const& sce, TDResults& res ){
           // Either way read the results back;  561 is the address that the FPGA
           // starts writing the requested results to
           ans = _emu->usbRead(devId, 561+startSample, stopSample, readBuffer);
+          if ( ans ) return 55; // results not read
           cout << "TDEmulator::do_simulate(): ";
           cout << "(run " << runId_ << ") ";
           cout << "read dev" <<  devId << " " << timer.Stop() << " s" << endl;
@@ -1247,7 +1249,7 @@ int TDEmulator::do_simulate( Scenario const& sce, TDResults& res ){
   for ( sliceId_ = 0 ; sliceId_ != _emu->getHwSliceCount() ; ++sliceId_ ){
     int devId = _emu->sliceDeviceMap(sliceId_);
     ans = _emu->usbWrite(devId, 331, encoding331);
-//    if ( ans ) // todo
+    if ( ans ) return 56; // spy encoding not reset
   }
   cout << "TDEmulator::do_simulate(): ";
   cout << "reset spy encoding " << timer.Stop() << " s" << endl;
@@ -1360,7 +1362,7 @@ int TDEmulator::do_checkStability( vector<Scenario> const& scenarios,
     // Write start code to slice
     int devId = _emu->sliceDeviceMap(k);
     ans = _emu->usbWrite( devId, 556, encoding556 );
-//      if ( ans ) // TODO
+    if ( ans ) return 54; // start command not sent
   }
   cout << "TDEmulator::do_checkStability(): ";
   cout << "issue start commands " << timer.Stop() << " s" << endl;
@@ -1597,14 +1599,14 @@ int TDEmulator::do_checkCCT( vector<Scenario> const& scenarios,
     encoding556[0] = 3200;
     int devId = _emu->sliceDeviceMap(0);
     ans = _emu->usbWrite( devId, 556, encoding556 );
-//    if ( ans ) // TODO
+    if ( ans ) return 54; // start command not sent
   } else {
     // Case when there are multiple slices
     for ( size_t k = 0; k != _emu->getHwSliceCount() ; ++k ){
       encoding556[0] = activeSlices[k] ? 3001+k : 6666;
       int devId = _emu->sliceDeviceMap(k);
       ans = _emu->usbWrite( devId, 556, encoding556 );
-//      if ( ans ) // TODO
+      if ( ans ) return 54; // start command not sent
     }
   }
   cout << "TDEmulator::do_checkCCT(): ";
