@@ -503,7 +503,7 @@ int pwsEditorDialogs::loadDialog(Load *load){
   if( dialog.exec() ){
     // Dialog executed properly
     // Determine values to be stored based on dialog widgets
-    unsigned int type;
+    unsigned int type = load->type(); // kept if no button is checked
     if( typeS.isChecked() )
       type = LOADTYPE_CONSTP;
     else if( typeI.isChecked() )

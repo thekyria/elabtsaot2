@@ -7,7 +7,7 @@
 namespace elabtsaot{
 
 struct property {
-    property(){}
+    property() : key(0) {}
     property(int key_, boost::any const& value_)
       { key = key_; value = value_; }
 

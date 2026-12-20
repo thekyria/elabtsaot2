@@ -294,14 +294,9 @@ int io::logPowerSystem(Powersystem const& pws, ostream& ostr){
 
 int io::logPowerSystem(Powersystem const& pws, string const& filename){
 
-  // Convert string fname to char* a
-  char *a=new char[filename.size()+1];
-  a[filename.size()]=0;
-  memcpy(a,filename.c_str(),filename.size());
-
   int ans(0);
   ofstream ofstr;
-  ofstr.open(a, std::ios::trunc);
+  ofstr.open(filename.c_str(), std::ios::trunc);
   if (ofstr.is_open()){
     ans = logPowerSystem(pws,ofstr);
     ofstr.close();
@@ -627,10 +622,8 @@ int io::importCalibrationValues(string filename_, CalibrationEditor* cal){
 
 int io::exportPowersystem( string filename, Powersystem const* pws){
 
-  FILE *f;
-  char name[200];
-  strcpy(name, filename.c_str());
-  f = fopen( name, "w" );
+  FILE *f = fopen( filename.c_str(), "w" );
+  if ( f == NULL ) return 1;
 
   fprintf(f, "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n");
   fprintf(f, "<powersystem xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n");
@@ -760,10 +753,8 @@ int io::exportPowersystem( string filename, Powersystem const* pws){
 
 int io::exportSchematic( string filename, PwsSchematicModel const* smd ){
 
-  FILE *f;
-  char name[200];
-  strcpy(name, filename.c_str());
-  f = fopen( name, "w" );
+  FILE *f = fopen( filename.c_str(), "w" );
+  if ( f == NULL ) return 1;
 
   fprintf(f, "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n");
   fprintf(f, "<schematic xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n");
@@ -840,10 +831,8 @@ int io::exportSchematic( string filename, PwsSchematicModel const* smd ){
 
 int io::exportMapping( string filename, PwsMapperModel const* mmd ){
 
-  FILE *f;
-  char name[200];
-  strcpy(name, filename.c_str());
-  f = fopen( name, "w" );
+  FILE *f = fopen( filename.c_str(), "w" );
+  if ( f == NULL ) return 1;
 
   fprintf(f, "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n");
   fprintf(f, "<mapping xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n");
@@ -920,10 +909,8 @@ int io::exportMapping( string filename, PwsMapperModel const* mmd ){
 
 int io::exportScenarioSet( string filename, ScenarioSet const* scs ){
 
-  FILE *f;
-  char name[200];
-  strcpy(name, filename.c_str());
-  f = fopen( name, "w" );
+  FILE *f = fopen( filename.c_str(), "w" );
+  if ( f == NULL ) return 1;
 
   fprintf(f, "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n");
   fprintf(f, "<scenarioSet xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n");
@@ -987,10 +974,8 @@ int io::exportScenarioSet( string filename, ScenarioSet const* scs ){
 int io::exportTDResults( string filename, TDResults const* res ){
 
   // Open file
-  FILE *f;
-  char name[200];
-  strcpy(name, filename.c_str());
-  f = fopen( name, "w" );
+  FILE *f = fopen( filename.c_str(), "w" );
+  if ( f == NULL ) return 1;
 
   // Retrieve references to TDResults members
   vector<bool> const& dataExists( res->dataExists() );
@@ -1062,12 +1047,10 @@ int io::exportCalibrationValues(std::string filename_, CalibrationEditor* cal){
 
   QString filename(QString::fromStdString(filename_));
   cout << "Exporting to: " << filename.toStdString() << endl;
-  char* cstr;
   string fname = filename.toStdString();
-  cstr = new char [fname.size()+1];
-  strcpy( cstr, fname.c_str() );
-  FILE *f;
-  f = fopen( cstr, "w");
+  char const* cstr = fname.c_str();
+  FILE *f = fopen( cstr, "w");
+  if ( f == NULL ) return 3;
 
   fprintf(f, "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n");
   fprintf(f, "<calibration xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n");
