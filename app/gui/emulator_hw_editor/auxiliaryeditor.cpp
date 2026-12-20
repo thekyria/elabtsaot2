@@ -226,9 +226,9 @@ AuxiliaryEditor::AuxiliaryEditor(Emulator* emu, TDEmulator* tde_hwe, MoteurFengt
   connect( resetEmulationAct, SIGNAL(triggered()),
            this, SLOT(resetEmulationSlot()) );
 
-  // Validate slice device assignement
+  // Validate slice device assignment
   QAction* validateSliceAssignementAct = new QAction( QIcon(":/images/event.png"),
-                                          "Validate slice device assignement",
+                                          "Validate slice device assignment",
                                           auxiliaryEditorToolbar );
   auxiliaryEditorToolbar->addAction( validateSliceAssignementAct );
   connect ( validateSliceAssignementAct, SIGNAL( triggered()),
@@ -440,7 +440,7 @@ void AuxiliaryEditor::importEncodingSlot(){
   QString filename = guiauxiliary::askFileName(QString("tep"),true);
   ans = io::importEncoding(filename.toStdString(), sliceId , *_emu, true);
   if (ans) cout << "Import encoding failed with code " << ans << endl;
-  else cout << "Sucessfully imported encoding!" << endl;
+  else cout << "Successfully imported encoding!" << endl;
 }
 
 void AuxiliaryEditor::hardResetPressedSlot(){
@@ -462,8 +462,8 @@ void AuxiliaryEditor::resetEmulationSlot(){
 
 void AuxiliaryEditor::validateSliceAssignementSlot(){
   int ans = _emu->validateSliceDeviceAssignement();
-  if ( ans ) cout << "Slice-device assignement validation failed with code " <<ans<<endl;
-  else cout << "Slice-device assignement validation was successful!" << endl;
+  if ( ans ) cout << "Slice-device assignment validation failed with code " <<ans<<endl;
+  else cout << "Slice-device assignment validation was successful!" << endl;
 }
 
 void AuxiliaryEditor::validateMappingSlot(){

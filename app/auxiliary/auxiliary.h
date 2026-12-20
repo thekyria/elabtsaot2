@@ -181,7 +181,7 @@ inline int countToFirstDecimal(double num){
 }
 
 inline double deg2rad(double deg){ return deg*M_PI/180; } //!< Degrees to rad converter
-inline double rad2deg(double rad){ return rad*180/M_PI; } //!< Rad to degrees conveter
+inline double rad2deg(double rad){ return rad*180/M_PI; } //!< Rad to degrees converter
 
 /*! Display SHA1 Message Digest array
   Displays the 5 unsigned integers of a SHA1 message digest in human readable

@@ -78,7 +78,7 @@ void SchematicViewer::paintEvent(QPaintEvent* event){
   _translationTransform.translate( _xref , _yref);
   _scalingTransform.reset();
   _scalingTransform.scale( _scale , _scale );
-  // Final tranformation: [translation] followed by a [scaling]
+  // Final transformation: [translation] followed by a [scaling]
   _finalTransform = _scalingTransform * _translationTransform;
   painter.setTransform(_finalTransform);
   // Calculate inverse transform for mouse tracking reasons

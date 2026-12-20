@@ -232,7 +232,7 @@ int TDEngine::_findAnglesStability( vector<vector<double> > const& genAngles,
 
   // Each of the following code blocks needs to update 'genStabilityFlag' taking
   // into account the 'genAngles' input 'threshold' parameter
-  // TODO: consider seperating in functions
+  // TODO: consider separating in functions
   switch ( criterion ){
   case TDE_STABCRITERION_ANGLEDEVIATION:{
     // Find the angle trajectory of the least advanced generator for each time
@@ -338,7 +338,7 @@ bool TDEngine::_findAnglesOverallStability( vector<vector<double> > const& genAn
 
   // Each of the following code blocks needs to update 'genStabilityFlag' taking
   // into account the 'genAngles' input 'threshold' parameter
-  // TODO: consider seperating in functions
+  // TODO: consider separating in functions
   switch ( criterion ){
 
   case TDE_STABCRITERION_ANGLEDEVIATION:{

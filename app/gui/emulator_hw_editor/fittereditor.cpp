@@ -129,14 +129,14 @@ void FitterEditor::updt(){ return fee->updt(); }
 void FitterEditor::resetFittingTDSlot(){
   int ans = _emu->reset(false,EMU_OPTYPE_TD);
   if (ans) cout << "Reset the emulator (GPF/TD) failed with code: " << ans << endl;
-  else     cout << "Reseting the emulator (GPF/TD) succeded" << endl;
+  else     cout << "Resetting the emulator (GPF/TD) succeeded" << endl;
   fee->updt();
 }
 
 void FitterEditor::resetFittingDCPFSlot(){
   int ans = _emu->reset(false,EMU_OPTYPE_DCPF);
   if (ans) cout << "Reset the emulator (DCPF) failed with code: " << ans << endl;
-  else     cout << "Reseting the emulator (DCPF) succeded" << endl;
+  else     cout << "Resetting the emulator (DCPF) succeeded" << endl;
   fee->updt();
 }
 

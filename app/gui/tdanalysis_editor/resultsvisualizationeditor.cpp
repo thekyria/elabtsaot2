@@ -137,7 +137,7 @@ ResultsVisualizationEditor::ResultsVisualizationEditor( TDResultsBank* trb,
 
   resultsVisualizationEditorToolbar->addSeparator(); // --- Separator ---
 
-  // Main horizontal splitter widget (accomodates resultsDBBrowserBox&plotsBox)
+  // Main horizontal splitter widget (accommodates resultsDBBrowserBox&plotsBox)
   QSplitter* mainSplitter = new QSplitter( Qt::Horizontal );
   addWidget( mainSplitter );
 
@@ -187,7 +187,7 @@ void ResultsVisualizationEditor::addPlotSlot(){
   AddPlotDialog dialog( name, tdrpp, true );
   int ans = dialog.exec();
   if ( !ans )
-    // Dialog excecuted properly; so, add plot
+    // Dialog executed properly; so, add plot
     _addPlot ( name, tdrpp );
 
   return;
@@ -309,7 +309,7 @@ void ResultsVisualizationEditor::addCurveToExistingPlotSlot(){
     // There is no time series in the results!
     return;
 
-  // Determing TDResultsPlotProperties required for the curve in question
+  // Determining TDResultsPlotProperties required for the curve in question
   TDResultsPlotProperties tdrpp;
   tdrpp.variable = TDResultIdentifier::variableType( res.identifiers().at(pos).variable );
   tdrpp.units = res.units().at(pos);

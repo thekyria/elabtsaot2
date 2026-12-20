@@ -67,7 +67,7 @@ class PwsMapperModel : public PwsModel{
   //@}
 
   //! Returns component of type 'type' and external index 'extId'; 'mdlId' is
-  //! the mmd componenent model (internal) index of the asked for component
+  //! the mmd component model (internal) index of the asked for component
   PwsMapperModelElement*
   element( int type, unsigned int extId, int* mdlId = 0);
   PwsMapperModelElement const*

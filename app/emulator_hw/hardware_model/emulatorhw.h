@@ -34,12 +34,12 @@ namespace elabtsaot{
   The configuration of the FPGA is based around the softcore CPU Altera NIOS II,
   which is responsible for the initialization and configuration of its
   peripherals as well as of the resistor board. Pipeline stages are implemented
-  as seperate NIOS peripherals. A Cypress CY7C68013a high speed USB (2.0)
+  as separate NIOS peripherals. A Cypress CY7C68013a high speed USB (2.0)
   peripheral controller handles physically the communication with the PC. In
   order for the NIOS II to communicate with the PC a dual port shared memory
   scheme has been employed.
 
-  On the analog grid side, a PCB structure that can accomodate up to 24 nodes
+  On the analog grid side, a PCB structure that can accommodate up to 24 nodes
   has been created (4x6 lattice). The analog grid PCB is mounted on the FPGA PCB
   by using special connectors. The board consists of reconfigurable
   potentiometers and switches, so that different real-world power system

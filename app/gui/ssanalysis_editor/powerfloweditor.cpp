@@ -74,7 +74,7 @@ void PowerFlowEditor::calculateYSlot() const{
 void PowerFlowEditor::powerFlowPowersystemSlot() const{
   int ans = _sse->solvePowerFlow( *_pws);
   if( !ans ){
-    cout << "Power flow succedeed." << endl;
+    cout << "Power flow succeeded." << endl;
     // Update tabular editor to show results
     _tbl->updt();
   }else{

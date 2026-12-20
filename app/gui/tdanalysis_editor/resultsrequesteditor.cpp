@@ -165,7 +165,7 @@ void ResultsRequestEditor::TDRunSlot(){
     return;
   }
 
-  // ----- Excecute the simulations to get the results -----
+  // ----- Execute the simulations to get the results -----
   vector<bool> tdRunSucceded( res.size() );
   for ( k = 0 ; k != res.size() ; ++k ){
     ans = _tde->simulate( _scs->scenarios[resSceIdMap.at(k)], *res[k] );
@@ -189,7 +189,7 @@ void ResultsRequestEditor::TDRunSlot(){
              << " failed with code " << ans << endl;
       else
         cout << "Storing results: " << res[k]->title()
-             << " succeded!" << endl;
+             << " succeeded!" << endl;
     }
   }
 
@@ -287,7 +287,7 @@ void ResultsRequestEditor::CCTTestSlot(){
     }
   }
 
-  // Run checkCCT algorith proper
+  // Run checkCCT algorithm proper
   vector<double> cctMin, cctMax;
   PrecisionTimer timer; timer.Start();
   ans = _tde->checkCCT(scenarios, precision, cctMin, cctMax);

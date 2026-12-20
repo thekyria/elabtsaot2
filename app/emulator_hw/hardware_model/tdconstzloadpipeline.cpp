@@ -43,7 +43,7 @@ int TDConstZLoadPipeline::insert_element( size_t ver_pos, size_t hor_pos,
 
   // Pseudo_id is a priority index calculated as:
   // pseudo_id(ver_id,hor_id) = ver_id*hor_id_max + hor_id (see related func.)
-  // Elements in the pipeline are sorted with incresing pseudo_id, that is
+  // Elements in the pipeline are sorted with increasing pseudo_id, that is
   // first in the pipeline would be stored an el. at pos (0,0), then (0,1) up
   // to (0,hor_id_max-1) then (1,0) [yielding a pseudo_id = hor_id_max] (1,1)
   // and so on

@@ -123,7 +123,7 @@ int NodeDialog::exec(){
 
   QHBoxLayout* groundRabLay = new QHBoxLayout();
   groundLay->addLayout( groundRabLay );
-  QLabel* groundRabLabel = new QLabel("Ground pot lable");
+  QLabel* groundRabLabel = new QLabel("Ground pot label");
   groundRabLay->addWidget( groundRabLabel );
   pot_resistance_rab = new QDoubleSpinBox();
   pot_resistance_rab->setRange( 0.0 , 1000000.0 );
@@ -188,7 +188,7 @@ void NodeDialog::currentPotSlot( int val ){
   pot_current_r->setValue( resVal );
 
   // restore old tap val - actual tap val will be updated only if the dialog is
-  // properly excecuted
+  // properly executed
   _a->node.set_pot_current_tap(oldTap,_real);
 
   return;
@@ -207,7 +207,7 @@ void NodeDialog::groundPotSlot( int val ){
   pot_resistance_r->setValue( resVal );
 
   // restore old tap val - actual tap val will be updated only if the dialog is
-  // properly excecuted
+  // properly executed
   _a->node.set_pot_resistance_tap(oldTap,_real);
 
   return;

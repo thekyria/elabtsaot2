@@ -4,8 +4,7 @@
 # Run on every file: pre-commit run --all-files
 #
 # CI (.github/workflows/pre-commit.yml) runs these on every file, except
-# codespell, which still finds about 180 old typos, and gitleaks, which has
-# its own workflow.
+# gitleaks, which has its own workflow.
 
 # Cypress's CyAPI is vendored as is.
 exclude: ^third_party/
@@ -32,8 +31,7 @@ repos:
     hooks:
       - id: gitleaks
 
-  # Settings in .codespellrc. It checks whole files, so touching a file with
-  # an old typo in an identifier may need SKIP=codespell for that commit.
+  # Settings, and the words it must leave alone, in .codespellrc.
   - repo: https://github.com/codespell-project/codespell
     rev: v2.4.1
     hooks:

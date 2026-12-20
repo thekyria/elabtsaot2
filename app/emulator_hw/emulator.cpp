@@ -629,7 +629,7 @@ int Emulator::autoAssignSlicesToDevices(){
   int ans = initializeUSB();
   if (ans) return 1;
 
-  // Clear current assignemnt
+  // Clear current assignment
   ans = clearSliceDeviceMap();
 
   // Sets number of slices
@@ -696,7 +696,7 @@ int Emulator::autoAssignSlicesToDevices(){
     if (!sliceAssigned) return 4;
   }
 
-  // Validate assignemnt
+  // Validate assignment
   ans = validateSliceDeviceAssignement();
   if (ans) return 5;
 
@@ -1437,7 +1437,7 @@ int Emulator::_verifyEncoding(){
       if ( m == 556 )
         continue;
 
-      // Verify written conf agains theoretically calculated one
+      // Verify written conf against theoretically calculated one
       if ( temp[m] != encoding[k][m] )
         return (k+100);
     }

@@ -154,8 +154,8 @@ int Simulator_sw::do_simulate( Scenario const& sce, TDResults& res){
        Xgen[*][2] -> transient quadrature axis voltage magnitude in [pu]
        Xgen[*][3] -> transient direct axis voltage magnitude in [pu]      */
   vector<vector<double> > Xgen(genCount, vector<double>(4,0.0) );
-  vector<double> Pel(genCount,0.0);                        // Electical power
-  vector<double> Efd(genCount,0.0);                        // Exitation current
+  vector<double> Pel(genCount,0.0);                        // Electrical power
+  vector<double> Efd(genCount,0.0);                        // Excitation current
 
 
   // ***************************************
@@ -363,16 +363,16 @@ int Simulator_sw::do_simulate( Scenario const& sce, TDResults& res){
     // ************************************
     // ********** EVENT HANDLING **********
     // ************************************
-    // Check if next event occures in a smaller step
+    // Check if next event occurs in a smaller step
     if (eventCounter != _sce.getEventSetSize()){
       // Set only if there is an event left
       if ((t+currentTimeStep) >= _sce.getEvent(eventCounter).time()
           && _sce.getEvent(eventCounter).status()){
-        // Event occured to a time smaller that time step
+        // Event occurred to a time smaller that time step
         currentTimeStep=_sce.getEvent(eventCounter).time()-t;
       }
     }
-    // Check if event occured
+    // Check if event occurred
     curEvents.clear();
     for (size_t i=eventCounter;i<_sce.getEventSetSize();++i){
       // Start from eventCounter, not from 0 but the next event, scenario must be in order
@@ -445,7 +445,7 @@ int Simulator_sw::do_simulate( Scenario const& sce, TDResults& res){
         Ibus_store[k].push_back(Ibus(k));
       }
 
-      currentTimeStep = _timeStep; // The event occured, returning to oldstep
+      currentTimeStep = _timeStep; // The event occurred, returning to oldstep
     }
 
 
@@ -677,7 +677,7 @@ void Simulator_sw::_init1p1(complex Sgen, complex Vbus_, double ra, double xq, d
 }
 
 complex Simulator_sw::_calculateCurrent_1p1(complex Vbus_, double delta, double Eq_1, double Ed_1, double ra, double xd_1, double xq_1) const{
-  // Tranform Vbus_ to rotor frame of reference (dq), (counterclockwise) rotating the frame of reference by delta
+  // Transform Vbus_ to rotor frame of reference (dq), (counterclockwise) rotating the frame of reference by delta
   complex Vqd = Vbus_ * exp(complex(0,-delta)); // bus voltage (dq frame)
   double Vq = Vqd.real();     // q-axis bus voltage
   double Vd = Vqd.imag();     // d-axis bus voltage
@@ -711,7 +711,7 @@ complex Simulator_sw::_calculateCurrent_1p1(complex Vbus_, double delta, double 
 }
 
 double Simulator_sw::_calculateActivePower_1p1(complex Vbus_, double delta, complex Iqd) const{
-  // Tranform Vbus_ to rotor frame of reference (dq), (counterclockwise) rotating the frame of reference by delta
+  // Transform Vbus_ to rotor frame of reference (dq), (counterclockwise) rotating the frame of reference by delta
   complex Vqd = Vbus_ * exp(complex(0,-delta)); // bus voltage (dq frame)
   complex S = Vqd * std::conj(Iqd);
   return S.real();
@@ -764,7 +764,7 @@ vector<vector<double> > Simulator_sw::_calculateGeneratorDynamics(
                     ddelta, domega);
       dXgen[i][0] = ddelta;
       dXgen[i][1] = domega;
-      dXgen[i][2] = 0.0; // Eq doesnt change for model 1
+      dXgen[i][2] = 0.0; // Eq does not change for model 1
       break;}
 
     case GENMODEL_1p1:{

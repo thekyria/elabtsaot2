@@ -49,7 +49,7 @@ class PwsSchematicModel : public PwsModel{
   //! Element access
   //@{
   //! Returns component of type 'type' and external index 'extId'; 'mdlId' is
-  //! the mmd componenent model (internal) index of the asked for component
+  //! the mmd component model (internal) index of the asked for component
   PwsSchematicModelElement*
   element( int type, unsigned int extId, int* mdlId = 0);
   PwsSchematicModelElement const*

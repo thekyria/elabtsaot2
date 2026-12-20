@@ -302,7 +302,7 @@ bool TDEmulator::do_isEngineCompatible(Scenario const& sce_) const{
   //   concurrent to the respective "branch-short-ON" event
   if ( branch_3phFault_count > 0 && branch_short_count > 0 )
     return false; // a 3ph fault can only coexist with a branch-trip event
-  // Note: there is no need to check for the coexistance of bus with branch
+  // Note: there is no need to check for the coexistence of bus with branch
   // events as this has been ensured by checks above (element_type & -_extId)
   // So far it has been ensured that a qualitatively acceptable combination of
   // ON events exist.
@@ -503,7 +503,7 @@ int TDEmulator::do_simulate( Scenario const& sce, TDResults& res ){
 
     // Check for generator particularities: if the mechanical starting time of
     // a generator is greater than GEN_MECHSTARTTIME_THRESHOLD, then instead of
-    // the generator pipeline of the correspoding slice, it is placed in the
+    // the generator pipeline of the corresponding slice, it is placed in the
     // const I load pipeline; for those gens a special treatment for results is
     // required
     if ( resultsIdentifiers[k].elementType == TDRESULTS_GENERATOR ){
@@ -926,7 +926,7 @@ int TDEmulator::do_simulate( Scenario const& sce, TDResults& res ){
 
     // Check for generator particularities: if the mechanical starting time of
     // a generator is greater than GEN_MECHSTARTTIME_THRESHOLD, then instead of
-    // the generator pipeline of the correspoding slice, it is placed in the
+    // the generator pipeline of the corresponding slice, it is placed in the
     // const I load pipeline; for those gens a special treatment for results is
     // required
     if ( resultsIdentifiers[k].elementType == TDRESULTS_GENERATOR ){
@@ -1141,7 +1141,7 @@ int TDEmulator::do_simulate( Scenario const& sce, TDResults& res ){
           if (    resultsIdentifiers[resId].elementType == TDRESULTS_GENERATOR
                && (   resultsIdentifiers[resId].variable == TDRESULTS_ANGLE
                    || resultsIdentifiers[resId].variable == TDRESULTS_SPEED ) ){
-            // Provide the results throught the spies mechanism
+            // Provide the results through the spies mechanism
             // Ask the spy to fetch the results
             unsigned int spyCode;
             ans = _getSpyCode( resultsIdentifiers[resId], spyCode );
@@ -2697,7 +2697,7 @@ int TDEmulator::_encodeMultiScenarios( vector<Scenario> scenarios,
   // ----- Modify encoding -----
   for ( size_t k = 0 ; k != _emu->getHwSliceCount() ; ++k ){
 
-    // Scenario change options (sceChange is guarranteed to be of size 3)
+    // Scenario change options (sceChange is guaranteed to be of size 3)
     _emu->encoding[k][551] = static_cast<uint32_t>(sceChange[0]);
     _emu->encoding[k][552] = static_cast<uint32_t>(sceChange[1]);
     _emu->encoding[k][553] = static_cast<uint32_t>(sceChange[2]);
@@ -2837,7 +2837,7 @@ int TDEmulator::_encodeMultiCCT( vector<Scenario> const& scenarios,
 
   // ----- Determine maxFaultIt -----
   if ( maxFault < 0 )
-    // maxFault has not been succesfully determined so quit!
+    // maxFault has not been successfully determined so quit!
     return 3;
   double maxFaultItD = maxFault/intTimeStepValue;
   uint32_t maxFaultIt = static_cast<uint32_t>(auxiliary::round(maxFaultItD));
@@ -2898,7 +2898,7 @@ int TDEmulator::_encodeMultiCCT( vector<Scenario> const& scenarios,
   // ----- Modify encoding -----
   for ( size_t k = 0 ; k != _emu->getHwSliceCount() ; ++k ){
 
-    // Scenario change options (sceChange is guarranteed to be of size 3)
+    // Scenario change options (sceChange is guaranteed to be of size 3)
     _emu->encoding[k][551] = static_cast<uint32_t>(sceChange[0]);
     _emu->encoding[k][552] = static_cast<uint32_t>(sceChange[1]);
     _emu->encoding[k][553] = static_cast<uint32_t>(sceChange[2]);
@@ -3535,7 +3535,7 @@ int TDEmulator::_waitForResults( vector<uint32_t> const& runCodes, double timeou
 }
 
 // According to Guillaume Lanz as of July 2012 this takes approximately 200us
-// from the FPGA to copmlete
+// from the FPGA to complete
 int TDEmulator::_waitForSpy( size_t sliceId,
                              uint32_t spyCode,
                              double timeout ){

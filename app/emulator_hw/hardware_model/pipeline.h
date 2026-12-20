@@ -23,7 +23,7 @@ namespace elabtsaot{
   Base class used as parent by the calculation pipelines of the digital part
   (FPGA) of a hardware emulator slice.
 
-  Generally, a pipeline performes calculations for different power systems
+  Generally, a pipeline performs calculations for different power systems
   elements. Elements to be calculated in the pipeline are positioned on the
   analog lattice (of an emulator slice) according to values of the vector
   _position.
@@ -31,7 +31,7 @@ namespace elabtsaot{
   Elements in the pipeline are stored in rising pseudo_id order. Pseudo_id is a
   priority index calculated as:
   pseudo_id(ver_id,hor_id) = ver_id*hor_id_max + hor_id (see related func.)
-  Elements in the pipeline are sorted with incresing pseudo_id, that is
+  Elements in the pipeline are sorted with increasing pseudo_id, that is
   first in the pipeline would be stored an el. at pos (0,0), then (0,1) up
   to (0,hor_id_max-1) then (1,0) [yielding a pseudo_id = hor_id_max] (1,1)
   and so on.
@@ -89,7 +89,7 @@ class Pipeline {
   /*! Pseudo_id is a priority index calculated as:
     pseudo_id(ver_id,hor_id) = ver_id*hor_id_max + hor_id
 
-    Elements in the pipeline are sorted with incresing pseudo_id, that is
+    Elements in the pipeline are sorted with increasing pseudo_id, that is
     first in the pipeline would be stored an el. at pos (0,0), then (0,1) up
     to (0,hor_id_max-1) then (1,0) [yielding a pseudo_id = hor_id_max] (1,1)
     and so on.

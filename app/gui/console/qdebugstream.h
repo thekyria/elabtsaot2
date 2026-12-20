@@ -46,7 +46,7 @@ class QDebugStream : public std::basic_streambuf<char> {
 
   //! Reference to the redirected stream
   std::ostream& m_stream;
-  //! Old rdbuf of the redirected stream - stored for reseting purposes after
+  //! Old rdbuf of the redirected stream - stored for resetting purposes after
   //! the QDebugStream has been destroyed
   std::streambuf* m_old_buf;
   //! Auxiliary string

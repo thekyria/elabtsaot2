@@ -392,7 +392,7 @@ int PwsSchematicModel::addGenElement( Generator gen, bool overwrite, int* mdlId 
   if (mdlId)
     *mdlId = tempMdlId;
 
-  // Retrive the model element of the bus of the generator
+  // Retrieve the model element of the bus of the generator
   PwsSchematicModelElement const* cdBus;
   cdBus = element(PWSMODELELEMENTTYPE_BUS, gen.busExtId );
   if( cdBus == NULL )
@@ -430,7 +430,7 @@ int PwsSchematicModel::addLoadElement( Load load,
   if (mdlId)
     *mdlId = tempMdlId;
 
-  // Retrive the model element of the bus of the load
+  // Retrieve the model element of the bus of the load
   PwsSchematicModelElement const* cdBus;
   cdBus = element(PWSMODELELEMENTTYPE_BUS, load.busExtId );
   if( cdBus == NULL )

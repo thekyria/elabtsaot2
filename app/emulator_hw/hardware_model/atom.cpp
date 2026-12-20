@@ -10,14 +10,14 @@ using std::numeric_limits;
 Atom::Atom() :
     embr_real(EMBRPOS_UL+1), embr_imag(EMBRPOS_UL+1), embr_exist(EMBRPOS_UL+1, false){
 
-  // In initialization list and hereunder: emulator branch physical existance
+  // In initialization list and hereunder: emulator branch physical existence
   // vector is initialized to false for all positions but EMBRPOS_U, EMBRPOS_UR,
   // EMBRPOS_R
   embr_exist[EMBRPOS_U ] = true;
   embr_exist[EMBRPOS_UR] = true;
   embr_exist[EMBRPOS_R ] = true;
 
-  // In initialization list: emulator branch virtual existance vector is
+  // In initialization list: emulator branch virtual existence vector is
   // initialized to false for all positions
 }
 

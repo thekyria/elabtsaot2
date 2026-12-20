@@ -27,10 +27,9 @@ jobs:
           key: pre-commit-${{ hashFiles('.pre-commit-config.yaml') }}
 
       - name: Run hooks
-        # codespell still finds old typos across app/ and cyusb/, and
         # gitleaks has its own workflow (gitleaks.yml).
         env:
-          SKIP: codespell,gitleaks
+          SKIP: gitleaks
         run: |
           pip install pre-commit
           pre-commit run --all-files --show-diff-on-failure

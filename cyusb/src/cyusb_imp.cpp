@@ -14,7 +14,7 @@ void CYUSBAPI CyUSB_impl::destroy(){
   }
   _dev.clear();
 
-  // Clear all other memebers
+  // Clear all other members
   _inEndpoint.clear();
   _outEndpoint.clear();
   _rdComBuf.clear();

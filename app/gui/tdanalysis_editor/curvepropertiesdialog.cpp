@@ -220,7 +220,7 @@ void CurvePropertiesDialog::plotSelectedSlot(int plotId){
   // Initialize according to new _formCurve current index
   curveSelectedSlot( _formCurve->currentIndex() );
 
-  _formCurve->blockSignals(false); // Reenable _formCurve signals
+  _formCurve->blockSignals(false); // Re-enable _formCurve signals
   return;
 }
 

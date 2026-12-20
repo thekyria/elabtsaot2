@@ -39,7 +39,7 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
   _translationTransform.translate( _xref , _yref);
   _scalingTransform.reset();
   _scalingTransform.scale( _scale , _scale );
-  // Final tranformation: [translation] followed by a [scaling]
+  // Final transformation: [translation] followed by a [scaling]
   _finalTransform = _scalingTransform * _translationTransform;
   painter.setTransform(_finalTransform);
   // Calculate inverse transform for mouse tracking reasons
@@ -668,7 +668,7 @@ void MapperSliceWidget::mousePressEvent(QMouseEvent *event){
     if ( yblock == static_cast<int>(_rows)-1 ){
       // Top-row atom embr EMBRPOS_L (actually EMBRPOS_L embrs can exist only on
       // first-column atoms and are interslice)
-      // This embr dows not physically exist!
+      // This embr does not physically exist!
     } else {
       // Normal embr EMBRPOS_L (actually EMBRPOS_L embrs can exist only on
       // first-column atoms and are interslice)
