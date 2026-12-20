@@ -28,7 +28,7 @@ std::streambuf::int_type QDebugStream::overflow(int_type v) {
 }
 
 std::streamsize QDebugStream::xsputn(char const* p, std::streamsize n) {
-  m_string.append(p, p + n);
+  m_string.append(p, static_cast<size_t>(n));
 
   size_t pos = 0;
   while (pos != std::string::npos) {

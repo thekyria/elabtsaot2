@@ -19,6 +19,8 @@ EPFL
 #include "tdconstiloadpipeline.h"
 #include "tdconstploadpipeline.h"
 
+#include <array>
+
 #define MAX_VERATOMCOUNT 4 //!< Default vertical number of atoms
 #define MAX_HORATOMCOUNT 6 //!< Default horizontal number of atoms
 
@@ -48,9 +50,11 @@ class SliceDigital{
   TDConstILoadPipeline pipe_TDiload;
   TDConstPLoadPipeline pipe_TDpload;
 
-  NodeInjectionType injectionTypes[MAX_VERATOMCOUNT][MAX_HORATOMCOUNT]{};
-  double VInjections[MAX_VERATOMCOUNT][MAX_HORATOMCOUNT]{};
-  double IInjections[MAX_VERATOMCOUNT][MAX_HORATOMCOUNT]{};
+  template <typename T>
+  using AtomGrid = std::array<std::array<T, MAX_HORATOMCOUNT>, MAX_VERATOMCOUNT>;
+  AtomGrid<NodeInjectionType> injectionTypes{};
+  AtomGrid<double> VInjections{};
+  AtomGrid<double> IInjections{};
 };
 
 } // end of namespace elabtsaot

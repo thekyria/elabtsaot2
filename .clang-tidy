@@ -11,8 +11,6 @@
 #   constants, register codes and pixel geometry; naming each adds noise.
 # - owning-memory: needs gsl::owner<>; Qt widgets are owned by their parent,
 #   which the check cannot see.
-# - pro-bounds-* and avoid-c-arrays: buffers passed to C APIs (CyAPI, SHA-1)
-#   and fixed lookup tables; the alternatives need GSL or C++20 std::span.
 # - pro-type-vararg: the text exporters write with fprintf; rewriting them
 #   risks changing the file formats.
 # - macro-usage and macro-to-enum: constants are macros throughout; turning
@@ -30,8 +28,6 @@ Checks: >-
   -clang-analyzer-security.insecureAPI.strcpy,
   -cppcoreguidelines-avoid-magic-numbers,
   -cppcoreguidelines-owning-memory,
-  -cppcoreguidelines-pro-bounds-*,
-  -cppcoreguidelines-avoid-c-arrays,
   -cppcoreguidelines-pro-type-vararg,
   -cppcoreguidelines-macro-usage,
   -cppcoreguidelines-macro-to-enum,

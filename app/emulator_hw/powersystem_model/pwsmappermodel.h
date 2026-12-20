@@ -99,7 +99,8 @@ class PwsMapperModel final : public PwsModel{
 
  private:
 
-  void _destroy();
+  //! Sizes _hints and _mask for the emulator, all MAPHINT_INACTIVE
+  void _resetHintsAndMask();
   void _hintBus( int mdlId );
   void _hintBranch(int mdlId );
   void _hintGenerator( int mdlId );
@@ -128,10 +129,10 @@ class PwsMapperModel final : public PwsModel{
     (EMBRPOS_R) branch to the horizontally next node; [2*k,2*m+1,2*n+1] is the
     (EMBRPOS_UR) branch to the diagonally next node.
   */
-  int*** _hints;
+  std::vector<std::vector<std::vector<int> > > _hints;
   //! Matrix that contains mapping information stemming from a single rule
   //! The _mask is then merged with _hints
-  int*** _mask;
+  std::vector<std::vector<std::vector<int> > > _mask;
 
 };
 

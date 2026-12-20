@@ -1,5 +1,7 @@
 
 #include "emulator.h"
+
+#include <array>
 using namespace elabtsaot;
 
 #include "powersystem.h"
@@ -387,8 +389,8 @@ int Emulator::nodeSetDCPF(size_t id_tab, size_t id_ver, size_t id_hor, Bus bus){
      * The latter value for R, respect limits for Vdac_max and Ipu_max */
     double realVmax = NODE_DAC_MAXOUT-slc->ana.real_voltage_ref.out();
     double seriesR = realVmax /(_maxIpu*_ratioI);
-    slc->dig.injectionTypes[id_ver][id_hor] = NODE_IINJECTION;
-    slc->dig.IInjections[id_ver][id_hor] = bus.P; // Ideally i would like to have bus.P*_ratioI here
+    slc->dig.injectionTypes.at(id_ver).at(id_hor) = NODE_IINJECTION;
+    slc->dig.IInjections.at(id_ver).at(id_hor) = bus.P; // Ideally i would like to have bus.P*_ratioI here
                                                   // but Guillaume is expecting value in [pu]
     slc->ana.nodeCurrentSource(id_ver,id_hor, seriesR, -1); // result ignored: check below is disabled
 //    if (ans) return 23;
@@ -396,8 +398,8 @@ int Emulator::nodeSetDCPF(size_t id_tab, size_t id_ver, size_t id_hor, Bus bus){
 
   // Slack bus
   else {
-    slc->dig.injectionTypes[id_ver][id_hor] = NODE_VINJECTION;
-    slc->dig.VInjections[id_ver][id_hor] = bus.theta*_ratioV;
+    slc->dig.injectionTypes.at(id_ver).at(id_hor) = NODE_VINJECTION;
+    slc->dig.VInjections.at(id_ver).at(id_hor) = bus.theta*_ratioV;
     ans = slc->ana.nodeVoltageSource(id_ver, id_hor, -1);
     if (ans) return 32;
   }
@@ -600,25 +602,25 @@ int Emulator::autoAssignSlicesToDevices(){
 
   // The default number of slices and default names for them
   size_t const MAX_SLICE_COUNT = 4;
-  string const SLICE_NAMES_OLD[MAX_SLICE_COUNT] = {
+  std::array<string, MAX_SLICE_COUNT> const SLICE_NAMES_OLD = {
                                                     "Emulator 1",
                                                     "Emulator 2",
                                                     "Emulator 3",
                                                     "Emulator 4"
                                                   };
-  string const SLICE_NAMES_NEW[MAX_SLICE_COUNT] = {
+  std::array<string, MAX_SLICE_COUNT> const SLICE_NAMES_NEW = {
                                                     "Emulator 5",
                                                     "Emulator 6",
                                                     "Emulator 7",
                                                     "Emulator 8"
                                                   };
-  wstring const SLICE_PRODUCT_OLD[MAX_SLICE_COUNT] = {
+  std::array<wstring, MAX_SLICE_COUNT> const SLICE_PRODUCT_OLD = {
                                                     L"Emulator 1",
                                                     L"Emulator 2",
                                                     L"Emulator 3",
                                                     L"Emulator 4"
                                                      };
-  wstring const SLICE_PRODUCT_NEW[MAX_SLICE_COUNT] = {
+  std::array<wstring, MAX_SLICE_COUNT> const SLICE_PRODUCT_NEW = {
                                                     L"Emulator 5",
                                                     L"Emulator 6",
                                                     L"Emulator 7",
@@ -647,8 +649,8 @@ int Emulator::autoAssignSlicesToDevices(){
       // First 4 slices
       if (k<MAX_SLICE_COUNT){
         // OLD names/product labels ("Emulator 1-4")
-        if (    !_usb->devices[m].deviceName.compare( SLICE_NAMES_OLD[k] )
-             || !_usb->devices[m].product.compare( SLICE_PRODUCT_OLD[k] ) ){
+        if (    !_usb->devices[m].deviceName.compare( SLICE_NAMES_OLD.at(k) )
+             || !_usb->devices[m].product.compare( SLICE_PRODUCT_OLD.at(k) ) ){
           // name or product label of device m matches the expected one (OLD)
           // for slice k
           assignSliceToDevice( k, static_cast<int>(m) );
@@ -657,8 +659,8 @@ int Emulator::autoAssignSlicesToDevices(){
         }
 
         // NEW names/product labels ("Emulator 5-8")
-        if (    !_usb->devices[m].deviceName.compare( SLICE_NAMES_NEW[k] )
-             || !_usb->devices[m].product.compare( SLICE_PRODUCT_NEW[k] ) ){
+        if (    !_usb->devices[m].deviceName.compare( SLICE_NAMES_NEW.at(k) )
+             || !_usb->devices[m].product.compare( SLICE_PRODUCT_NEW.at(k) ) ){
           // name or product label of device m matches the expected one (NEW)
           // for slice k
           assignSliceToDevice( k, static_cast<int>(m) );
@@ -669,8 +671,8 @@ int Emulator::autoAssignSlicesToDevices(){
 
       // Following 4 slices (can only be matched against NEW names/product labels)
       else if ( MAX_SLICE_COUNT <= k && k < 2*MAX_SLICE_COUNT ){
-        if (    !_usb->devices[m].deviceName.compare( SLICE_NAMES_NEW[k-MAX_SLICE_COUNT] )
-             || !_usb->devices[m].product.compare( SLICE_PRODUCT_NEW[k-MAX_SLICE_COUNT] ) ){
+        if (    !_usb->devices[m].deviceName.compare( SLICE_NAMES_NEW.at(k-MAX_SLICE_COUNT) )
+             || !_usb->devices[m].product.compare( SLICE_PRODUCT_NEW.at(k-MAX_SLICE_COUNT) ) ){
           // name or product label of device m matches the expected one (NEW)
           // for slice k
           assignSliceToDevice( k, static_cast<int>(m) );

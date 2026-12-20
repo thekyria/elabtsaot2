@@ -484,7 +484,7 @@ int MoteurFengtian::_dcpf(Powersystem const& pws, ublas::vector<complex>& V,
     Slice* sl = &_emu->emuhw()->sliceSet[sliceId_];
     for (size_t k(0); k<MAX_VERATOMCOUNT; k++){
       for (size_t m(0); m!=MAX_HORATOMCOUNT; ++m){
-        if (sl->dig.injectionTypes[k][m]==NODE_IINJECTION){
+        if (sl->dig.injectionTypes.at(k).at(m)==NODE_IINJECTION){
           empty[sliceId_]=false;
           k=MAX_VERATOMCOUNT; // to break the outer loop
           break;              // to break the inner loop

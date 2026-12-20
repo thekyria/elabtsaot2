@@ -1434,7 +1434,7 @@ void encoder::detail::encode_DCPFgot(Slice const& sl, vector<uint32_t>& got_conf
     for (size_t m(0);m!=MAX_HORATOMCOUNT;++m){
       // An element is added into the P-node pipeline only if there is a
       // non-zero IInjection at the position [k][m]
-      if (sl.dig.injectionTypes[k][m]==NODE_IINJECTION){
+      if (sl.dig.injectionTypes.at(k).at(m)==NODE_IINJECTION){
         Atom const* am = sl.ana.getAtom(k,m);
 
         // gain
@@ -1496,7 +1496,7 @@ void encoder::detail::encode_DCPFpositions(Slice const& sl,
     for (size_t m(0);m!=MAX_HORATOMCOUNT;++m){
       // An element is added into the P-node pipeline only if there is a
       // non-zero IInjection at the position [k][m]
-      if (sl.dig.injectionTypes[k][m]==NODE_IINJECTION){
+      if (sl.dig.injectionTypes.at(k).at(m)==NODE_IINJECTION){
         // update position for Ielements'th P-node (5 bits: [0 unused] 1-24 [-31 unused])
         temp5bit = static_cast<int32_t>(k*MAX_HORATOMCOUNT+m+1);
         temp5bit &= mask5bit;
@@ -1523,7 +1523,7 @@ void encoder::detail::encode_DCPFpositions(Slice const& sl,
     for (size_t m(0);m!=MAX_HORATOMCOUNT;++m){
       // An element is added into the th-node pipeline only if there is a
       // non-zero VInjection at position [k][m]
-      if (sl.dig.injectionTypes[k][m]==NODE_VINJECTION){
+      if (sl.dig.injectionTypes.at(k).at(m)==NODE_VINJECTION){
         // update position for Velements'th th-node (5 bits: [0 unused] 1-24 [-31 unused])
         temp5bit = static_cast<int32_t>(k*MAX_HORATOMCOUNT+m+1);
         temp5bit &= mask5bit;
@@ -1579,13 +1579,13 @@ void encoder::detail::encode_DCPFI(Slice const& sl, vector<uint32_t>& i_conf){
   for (size_t k(0); k!=MAX_VERATOMCOUNT; ++k){
     for (size_t m(0); m!=MAX_HORATOMCOUNT; ++m){
       size_t nodeId = static_cast<size_t>(k*MAX_HORATOMCOUNT+m+1);
-      if (sl.dig.injectionTypes[k][m]==NODE_IINJECTION){
+      if (sl.dig.injectionTypes.at(k).at(m)==NODE_IINJECTION){
         // see Emulator::nodeSetDCPF for what is written in IInjections
-        detail::form_word(sl.dig.IInjections[k][m], 12, 7, true, &temp);
+        detail::form_word(sl.dig.IInjections.at(k).at(m), 12, 7, true, &temp);
         i_conf[nodeId] = temp;
-      } else if (sl.dig.injectionTypes[k][m]==NODE_VINJECTION){
+      } else if (sl.dig.injectionTypes.at(k).at(m)==NODE_VINJECTION){
         // The corrected DAC code has to be written in i_conf, if the node is a V injection
-        double realV = sl.dig.VInjections[k][m]+sl.ana.real_voltage_ref.out();
+        double realV = sl.dig.VInjections.at(k).at(m)+sl.ana.real_voltage_ref.out();
         // Node DAC value 4095 is max tap setting, giving 5Volts * 4095/4096 as max V out
         double Vmax = NODE_DAC_MAXOUT*(pow(2,NODE_DAC_RES)-1)/pow(2,NODE_DAC_RES);
         double normalizedRealV = realV/Vmax; // [0,1]
@@ -1613,7 +1613,7 @@ void encoder::detail::encode_DCPFauxiliary(Slice const& sl,
   bool empty(true);
   for (size_t k(0); k<MAX_VERATOMCOUNT; k++){
     for (size_t m(0); m!=MAX_HORATOMCOUNT; ++m){
-      if (sl.dig.injectionTypes[k][m]==NODE_IINJECTION){
+      if (sl.dig.injectionTypes.at(k).at(m)==NODE_IINJECTION){
         empty=false;
         k=MAX_VERATOMCOUNT; // to break the outer loop
         break;              // to break the inner loop

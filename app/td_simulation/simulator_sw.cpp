@@ -1,5 +1,7 @@
 
 #include "simulator_sw.h"
+
+#include <array>
 using namespace elabtsaot;
 
 #include "auxiliary.h"
@@ -812,12 +814,12 @@ vector<vector<double> > Simulator_sw::_rungeKutta(ublas::matrix<complex,ublas::c
   //         1/2 0   0   0
   //         0   1/2 0   0
   //         0   0   1   0   ];
-  double RKcoef_a[4][4] = { {0  , 0  , 0, 0},
+  std::array<std::array<double, 4>, 4> const RKcoef_a = {{ {0  , 0  , 0, 0},
                             {0.5, 0  , 0, 0},
                             {0  , 0.5, 0, 0},
-                            {0  , 0  , 1, 0} };
+                            {0  , 0  , 1, 0} }};
   //   b = [ 1/6 2/6 2/6 1/6 ];
-  double RKcoef_b[4] = { 1.0/6.0, 2.0/6.0, 2.0/6.0, 1.0/6.0 };
+  std::array<double, 4> const RKcoef_b = { 1.0/6.0, 2.0/6.0, 2.0/6.0, 1.0/6.0 };
 
   // ----- Initialization of variables -----
   size_t genCount = _pwsLocal.getGenCount();

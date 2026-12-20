@@ -12,6 +12,7 @@ EPFL
 #ifndef AUXILIARY_H
 #define AUXILIARY_H
 
+#include <array> // std::array
 #include <vector> // std::vector
 #include <string> // std::string
 #include <sstream> // std::stringstream
@@ -136,14 +137,6 @@ inline std::string dec2bin(unsigned int n){
   return result;
 }
 
-//! Converts the std::string argument to a char array
-inline char* str2chararr(std::string const& str){
-  char* a = new char[str.size()+1];
-  a[str.size()]=0;
-  memcpy(a,str.c_str(),str.size());
-  return a;
-}
-
 inline int str2int (std::string const& str) {
   std::stringstream ss(str);
   int n = 0;
@@ -178,12 +171,15 @@ inline int countToFirstDecimal(double num){
 inline double deg2rad(double deg){ return deg*M_PI/180; } //!< Degrees to rad converter
 inline double rad2deg(double rad){ return rad*180/M_PI; } //!< Rad to degrees converter
 
+//! SHA1 message digest: 5 unsigned ints
+using SHA1Digest = std::array<unsigned int, 5>;
+
 /*! Display SHA1 Message Digest array
   Displays the 5 unsigned integers of a SHA1 message digest in human readable
   form
   \param sha1_digest SHA1 message digest of 5 unsigned ints
   \return integer exit code; 0 when successful */
-inline int displaySHA1(unsigned int* sha1_digest) {
+inline int displaySHA1(SHA1Digest const& sha1_digest) {
 
   std::ios::fmtflags flags{};
 
@@ -192,8 +188,8 @@ inline int displaySHA1(unsigned int* sha1_digest) {
   flags = std::cout.setf(std::ios::hex|std::ios::uppercase,std::ios::basefield);
   std::cout.setf(std::ios::uppercase);
 
-  for(int i = 0; i < 5 ; i++)
-    std::cout << sha1_digest[i] << ' ';
+  for(unsigned int const word : sha1_digest)
+    std::cout << word << ' ';
   std::cout << std::endl;
 
   std::cout.setf(flags);
@@ -205,7 +201,7 @@ inline int displaySHA1(unsigned int* sha1_digest) {
   \param sha1_digest SHA1 message digest of 5 unsigned ints
   \return std::string containing the 5 unsigned integers of the SHA1 message
           digest in human readable form */
-inline std::string SHA1toStr( unsigned int* sha1_digest ){
+inline std::string SHA1toStr( SHA1Digest const& sha1_digest ){
 
   std::stringstream ss;
   std::ios::fmtflags flags{};
@@ -213,8 +209,8 @@ inline std::string SHA1toStr( unsigned int* sha1_digest ){
   flags = ss.setf(std::ios::hex|std::ios::uppercase,std::ios::basefield);
   ss.setf(std::ios::uppercase);
 
-  for(int i = 0; i < 5 ; i++)
-    ss << sha1_digest[i] << ' ';
+  for(unsigned int const word : sha1_digest)
+    ss << word << ' ';
   ss << std::endl;
 
   ss.setf(flags);

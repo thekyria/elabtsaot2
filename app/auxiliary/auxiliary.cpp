@@ -56,13 +56,9 @@ int auxiliary::log_vector( std::vector<uint32_t> const& vec,
                            std::string const& mode,
                            std::string const& fname) {
 
-  // Convert string fname to char* a
-  char* a = new char[fname.size()+1];
-  a[fname.size()]=0;
-  memcpy(a,fname.c_str(),fname.size());
 
   std::ofstream ofstr;
-  ofstr.open( a , std::ios::trunc);
+  ofstr.open( fname, std::ios::trunc);
   if ( ofstr.is_open() ){
     for (int k = 0 ; k != static_cast<int>(vec.size()) ; ++k){
       if ( ofstr.bad() )

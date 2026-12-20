@@ -1,5 +1,16 @@
 
 #include "cyusb_imp.h"
+
+namespace {
+
+// CyAPI (CCyUSBDevice::EndPoints) and this DLL's C-style API hand over raw
+// arrays without their sizes. They are indexed only through here.
+template <typename T>
+T& rawAt(T* array, size_t k){
+  return array[k]; // NOLINT(cppcoreguidelines-pro-bounds-pointer-arithmetic)
+}
+
+} // namespace
 //#include <algorithm>
 //using std::copy;
 
@@ -73,8 +84,8 @@ int CYUSBAPI CyUSB_impl::init(){
     if ( _dev.at(k)->EndPointCount() != 5 ){
       return 2;
     }
-    _inEndpoint.push_back( (CCyUSBEndPoint *) _dev.at(k)->EndPoints[4] );
-    _outEndpoint.push_back( (CCyUSBEndPoint *) _dev.at(k)->EndPoints[3] );
+    _inEndpoint.push_back( rawAt(_dev.at(k)->EndPoints, 4) );
+    _outEndpoint.push_back( rawAt(_dev.at(k)->EndPoints, 3) );
   }
   return 0;
 }
@@ -359,7 +370,7 @@ int CYUSBAPI CyUSB_impl::endpoint_address(int devId, int epId, int* ans){
   if ( epId < 0 || epId >= _dev.at(devId)->EndPointCount() )
     return 4;
 
-  *ans = static_cast<int>( _dev[devId]->EndPoints[epId]->Address );
+  *ans = static_cast<int>( rawAt(_dev[devId]->EndPoints, static_cast<size_t>(epId))->Address );
 
   return 0;
 }
@@ -375,7 +386,7 @@ int CYUSBAPI CyUSB_impl::endpoint_attributes(int devId, int epId, int* ans){
   if ( epId < 0 || epId >= _dev.at(devId)->EndPointCount() )
     return 4;
 
-  *ans = static_cast<int>( _dev[devId]->EndPoints[epId]->Attributes );
+  *ans = static_cast<int>( rawAt(_dev[devId]->EndPoints, static_cast<size_t>(epId))->Attributes );
 
   return 0;
 }
@@ -391,7 +402,7 @@ int CYUSBAPI CyUSB_impl::endpoint_isIn(int devId, int epId, bool* ans){
   if ( epId < 0 || epId >= _dev.at(devId)->EndPointCount() )
     return 4;
 
-  *ans = _dev[devId]->EndPoints[epId]->bIn;
+  *ans = rawAt(_dev[devId]->EndPoints, static_cast<size_t>(epId))->bIn;
 
   return 0;
 }
@@ -407,7 +418,7 @@ int CYUSBAPI CyUSB_impl::endpoint_maxPacketSize(int devId, int epId, int* ans){
   if ( epId < 0 || epId >= _dev.at(devId)->EndPointCount() )
     return 4;
 
-  *ans = static_cast<int>( _dev[devId]->EndPoints[epId]->MaxPktSize );
+  *ans = static_cast<int>( rawAt(_dev[devId]->EndPoints, static_cast<size_t>(epId))->MaxPktSize );
 
   return 0;
 }
@@ -423,7 +434,7 @@ int CYUSBAPI CyUSB_impl::endpoint_lastErrorCode(int devId, int epId, unsigned lo
   if ( epId < 0 || epId >= _dev.at(devId)->EndPointCount() )
     return 4;
 
-  *ans = static_cast<unsigned long>( _dev[devId]->EndPoints[epId]->NtStatus );
+  *ans = static_cast<unsigned long>( rawAt(_dev[devId]->EndPoints, static_cast<size_t>(epId))->NtStatus );
 
   return 0;
 }
@@ -439,7 +450,7 @@ int CYUSBAPI CyUSB_impl::endpoint_timeout(int devId, int epId, unsigned long* an
   if ( epId < 0 || epId >= _dev.at(devId)->EndPointCount() )
     return 4;
 
-  *ans = static_cast<unsigned long>( _dev[devId]->EndPoints[epId]->TimeOut );
+  *ans = static_cast<unsigned long>( rawAt(_dev[devId]->EndPoints, static_cast<size_t>(epId))->TimeOut );
 
   return 0;
 }
@@ -455,7 +466,7 @@ int CYUSBAPI CyUSB_impl::set_endpoint_timeout(int devId, int epId, unsigned long
   if ( epId < 0 || epId >= _dev.at(devId)->EndPointCount() )
     return 4;
 
-  _dev[devId]->EndPoints[epId]->TimeOut = static_cast<ULONG>(val);
+  rawAt(_dev[devId]->EndPoints, static_cast<size_t>(epId))->TimeOut = static_cast<ULONG>(val);
 
   return 0;
 }
@@ -482,7 +493,7 @@ int CYUSBAPI CyUSB_impl::addWriteCommand(int devId,
   _wrComBuf[devId].push_back( word_count );
   _wrComBuf[devId].push_back( start_address );
   for ( unsigned int k = 0 ; k != word_count; ++k )
-    _wrComBuf[devId].push_back( p_data[k] );
+    _wrComBuf[devId].push_back( rawAt(p_data, k) );
 
   return 0;
 }
@@ -552,13 +563,13 @@ int CYUSBAPI CyUSB_impl::sendData(int devId,
     outlen = 0;
   outlen += 2*static_cast<long>( _wrComBuf[devId].size() );
 
-  unsigned short* temp_out = new unsigned short[outlen/2];
+  // Never empty, so that data() is a valid buffer even when outlen is 0
+  vector<unsigned short> temp_out( outlen > 0 ? static_cast<size_t>(outlen/2) : 1 );
   for ( long k = 0 ; k != outlen/2 ; ++k )
     temp_out[k] = _toSendData[devId][k];
   //copy(_toSendData[devId].begin(), _toSendData[devId].begin()+outlen, temp_out);
   // NOLINTNEXTLINE(cppcoreguidelines-pro-type-reinterpret-cast): CyAPI takes the buffer as bytes
-  _outEndpoint[devId]->XferData( reinterpret_cast<UCHAR*>(temp_out), outlen );
-  delete[] temp_out;
+  _outEndpoint[devId]->XferData( reinterpret_cast<UCHAR*>(temp_out.data()), outlen );
 
   // If a read command has already been issued
   if( _rdComBuf[devId].size() > 0 ){
@@ -566,7 +577,7 @@ int CYUSBAPI CyUSB_impl::sendData(int devId,
     size_t numberOfReadCommands = _rdComBuf[devId].size()/2;
     inlen = 2*static_cast<long>( _gpifCount[devId] );
     // NOLINTNEXTLINE(cppcoreguidelines-pro-type-reinterpret-cast): CyAPI takes the buffer as bytes
-    _inEndpoint[devId]->XferData( reinterpret_cast<UCHAR*>(_inData), inlen );
+    _inEndpoint[devId]->XferData( reinterpret_cast<UCHAR*>(_inData.data()), inlen );
 
     // apo prin SortInData ////////////
     int CurrentPos = 0;
@@ -574,7 +585,7 @@ int CYUSBAPI CyUSB_impl::sendData(int devId,
       int word_count = _rdComBuf[devId][2*k];
       CurrentPos += 2;
       for ( int m = 0; m < word_count ; ++m ) {
-        p_readData[(readData_dim1*k)+m] = _inData[CurrentPos++];
+        rawAt(p_readData, (readData_dim1*k)+m) = _inData.at(CurrentPos++);
       }
     }
     ////////////////////////////////////

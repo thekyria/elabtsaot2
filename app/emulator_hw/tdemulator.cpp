@@ -1,5 +1,7 @@
 
 #include "tdemulator.h"
+
+#include <array>
 using namespace elabtsaot;
 
 #include "powersystem.h"
@@ -35,7 +37,7 @@ using std::bitset;
 #define DBL_E 0.0000001
 #define DOUBLE_EQ(x,v) ((((v) - DBL_E) < (x)) && ((x) < ((v) + DBL_E)))
 
-static const double INT_TSTEP_VALUES[] = { 0.000061035,
+static const std::array<double, 8> INT_TSTEP_VALUES = { 0.000061035,
                                            0.000122070,
                                            0.000244140,
                                            0.000488281,
@@ -55,9 +57,7 @@ enum TDEmulatorProperties{
 TDEmulator::TDEmulator(Powersystem const* pws, Emulator* emu, Logger* log) :
   TDEngine(pws, "Hardware simulator", 0.0, log),
   _emu(emu),
-  _int_tstep_values( INT_TSTEP_VALUES,
-                     INT_TSTEP_VALUES
-                     + sizeof(INT_TSTEP_VALUES)/sizeof(INT_TSTEP_VALUES[0]) ){
+  _int_tstep_values( INT_TSTEP_VALUES.begin(), INT_TSTEP_VALUES.end() ){
 
   // Initialize set of supported results
 //  _supportedResults.clear();
