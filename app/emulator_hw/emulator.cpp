@@ -650,7 +650,7 @@ int Emulator::autoAssignSlicesToDevices(){
              || !_usb->devices[m].product.compare( SLICE_PRODUCT_OLD[k] ) ){
           // name or product label of device m matches the expected one (OLD)
           // for slice k
-          assignSliceToDevice( k, m );
+          assignSliceToDevice( k, static_cast<int>(m) );
           sliceAssigned = true;
           break;
         }
@@ -660,7 +660,7 @@ int Emulator::autoAssignSlicesToDevices(){
              || !_usb->devices[m].product.compare( SLICE_PRODUCT_NEW[k] ) ){
           // name or product label of device m matches the expected one (NEW)
           // for slice k
-          assignSliceToDevice( k, m );
+          assignSliceToDevice( k, static_cast<int>(m) );
           sliceAssigned = true;
           break;
         }
@@ -672,7 +672,7 @@ int Emulator::autoAssignSlicesToDevices(){
              || !_usb->devices[m].product.compare( SLICE_PRODUCT_NEW[k-MAX_SLICE_COUNT] ) ){
           // name or product label of device m matches the expected one (NEW)
           // for slice k
-          assignSliceToDevice( k, m );
+          assignSliceToDevice( k, static_cast<int>(m) );
           sliceAssigned = true;
           break;
         }
@@ -1414,9 +1414,9 @@ int Emulator::_verifyEncoding(){
     // Verify data written
     int ans = _usb->read( devId,  1 , encoding[k].size(), temp );
     if (ans)
-      return k;
+      return static_cast<int>(k);
     if ( temp.size() != encoding[k].size() )
-      return (k+10);
+      return static_cast<int>(k+10);
     for ( size_t m = 0; m != temp.size(); ++m ){
 
       // Prevision for stop code 'hole' in encoding
@@ -1425,7 +1425,7 @@ int Emulator::_verifyEncoding(){
 
       // Verify written conf against theoretically calculated one
       if ( temp[m] != encoding[k][m] )
-        return (k+100);
+        return static_cast<int>(k+100);
     }
   }
 

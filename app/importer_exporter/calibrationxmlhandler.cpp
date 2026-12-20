@@ -54,7 +54,7 @@ int CalibrationXMLHandler::importXML(){
     bool flagfound = false;
 
     for(size_t k=0; k!= static_cast<size_t>(_cal->_master_store.size()); ++k){
-      if (_cal->_master_store[k]->deviceName.toStdString() == name){
+      if (_cal->_master_store[static_cast<int>(k)]->deviceName.toStdString() == name){
         devid = k; //Device found
         flagfound = true;
         break;
@@ -68,11 +68,11 @@ int CalibrationXMLHandler::importXML(){
     }
 
     //Resize to accept both real and imag
-    _cal->_master_store[devid]->nameData.resize(2);
-    _cal->_master_store[devid]->offsetData.resize(2);
-    _cal->_master_store[devid]->gainData.resize(2);
-    _cal->_master_store[devid]->rab.resize(2);
-    _cal->_master_store[devid]->rw.resize(2);
+    _cal->_master_store[static_cast<int>(devid)]->nameData.resize(2);
+    _cal->_master_store[static_cast<int>(devid)]->offsetData.resize(2);
+    _cal->_master_store[static_cast<int>(devid)]->gainData.resize(2);
+    _cal->_master_store[static_cast<int>(devid)]->rab.resize(2);
+    _cal->_master_store[static_cast<int>(devid)]->rw.resize(2);
 
 
     cout << "Importing device: " << devid << " with name " <<  name << endl;
@@ -106,48 +106,48 @@ int CalibrationXMLHandler::importXML(){
         QString nodeid(node.namedItem("Id").toElement().text());
         n5 = node.namedItem("Data"); //Data
         for (size_t ri = 0; ri!=static_cast<size_t>(REAL_IMAG.size()); ++ri){
-          realimag = n5.namedItem(REAL_IMAG[ri]);
+          realimag = n5.namedItem(REAL_IMAG[static_cast<int>(ri)]);
 
-          test = realimag.namedItem(TEST_NAMES[i]);
+          test = realimag.namedItem(TEST_NAMES[static_cast<int>(i)]);
 
           if (!test.isNull()){
-            QString testname(TEST_NAMES[i]);
+            QString testname(TEST_NAMES[static_cast<int>(i)]);
             data = test.namedItem("Offset");
             if (!data.isNull()){
-              _cal->_master_store[devid]->nameData[ri].append(testname.append(" ").append(REAL_IMAG[ri]).append(" ").append(" of node ").append(nodeid));
-              _cal->_master_store[devid]->offsetData[ri].append(data.toElement().text().toDouble());
+              _cal->_master_store[static_cast<int>(devid)]->nameData[static_cast<int>(ri)].append(testname.append(" ").append(REAL_IMAG[static_cast<int>(ri)]).append(" ").append(" of node ").append(nodeid));
+              _cal->_master_store[static_cast<int>(devid)]->offsetData[static_cast<int>(ri)].append(data.toElement().text().toDouble());
             }
             data = test.namedItem("Gain");
             if (!data.isNull()){//Only second has gain, the first is just 0
-              _cal->_master_store[devid]->gainData[ri].append(data.toElement().text().toDouble());
+              _cal->_master_store[static_cast<int>(devid)]->gainData[static_cast<int>(ri)].append(data.toElement().text().toDouble());
             }else if(data.isNull() && i ==0){
-              _cal->_master_store[devid]->gainData[ri].append(0); //Zero for the first test
+              _cal->_master_store[static_cast<int>(devid)]->gainData[static_cast<int>(ri)].append(0); //Zero for the first test
             }
 
             data = test.namedItem("rab");
             if (!data.isNull()){
-              _cal->_master_store[devid]->nameData[ri].append(testname.append(" ").append(REAL_IMAG[ri]).append(" ").append(" of node ").append(nodeid));
-              _cal->_master_store[devid]->rab[ri].append(data.toElement().text().toDouble());
+              _cal->_master_store[static_cast<int>(devid)]->nameData[static_cast<int>(ri)].append(testname.append(" ").append(REAL_IMAG[static_cast<int>(ri)]).append(" ").append(" of node ").append(nodeid));
+              _cal->_master_store[static_cast<int>(devid)]->rab[static_cast<int>(ri)].append(data.toElement().text().toDouble());
             }
             data = test.namedItem("rw");
             if (!data.isNull()){
-              _cal->_master_store[devid]->rw[ri].append(data.toElement().text().toDouble());
+              _cal->_master_store[static_cast<int>(devid)]->rw[static_cast<int>(ri)].append(data.toElement().text().toDouble());
             }
           }
         }
         node = node.nextSibling(); //Next Node
       }
     }
-    imported[devid] = true; //Set the flag as imported
+    imported[static_cast<int>(devid)] = true; //Set the flag as imported
     n2 = n2.nextSibling(); //Next device
   }
   for (size_t k=0; k!=static_cast<size_t>(imported.size()); ++k){
-    if (!imported.at(k)){
-      cout << "Device " << _cal->_master_store.at(k)->deviceName.toStdString() << " was not found in XML file";
+    if (!imported.at(static_cast<int>(k))){
+      cout << "Device " << _cal->_master_store.at(static_cast<int>(k))->deviceName.toStdString() << " was not found in XML file";
       cout << ", default values will be used for it." << endl;
     }
     else{
-      cout << "Device " << _cal->_master_store.at(k)->deviceName.toStdString() << " was found in XML file and is imported" << endl;
+      cout << "Device " << _cal->_master_store.at(static_cast<int>(k))->deviceName.toStdString() << " was found in XML file and is imported" << endl;
     }
   }
   return 0;

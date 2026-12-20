@@ -41,9 +41,9 @@ int EmulatorBranchDialog::exec(){
   fLay->addRow(QString("Near potentiometer switch"), potNearSwForm);
   // Near potentiometer tap setting
   potNearTapForm = new QSpinBox();
-  potNearTapForm->setRange(0,_embrLocal.pot_near_tap_max());
+  potNearTapForm->setRange(0,static_cast<int>(_embrLocal.pot_near_tap_max()));
   potNearTapForm->setSingleStep(1);
-  potNearTapForm->setValue(_embrLocal.pot_near_tap());
+  potNearTapForm->setValue(static_cast<int>(_embrLocal.pot_near_tap()));
   fLay->addRow((QString("Near potentiometer tap setting"), potNearTapForm));
   connect(potNearTapForm, SIGNAL(valueChanged(int)), this, SLOT(nearPotSlot(int)));
   // Near potentiometer resistor
@@ -60,9 +60,9 @@ int EmulatorBranchDialog::exec(){
   fLay->addRow(QString("Far potentiometer switch"), potFarSwForm);
   // Far potentiometer tap setting
   potFarTapForm = new QSpinBox();
-  potFarTapForm->setRange(0,_embrLocal.pot_far_tap_max());
+  potFarTapForm->setRange(0,static_cast<int>(_embrLocal.pot_far_tap_max()));
   potFarTapForm->setSingleStep(1);
-  potFarTapForm->setValue(_embrLocal.pot_far_tap());
+  potFarTapForm->setValue(static_cast<int>(_embrLocal.pot_far_tap()));
   fLay->addRow((QString("Far potentiometer tap setting"), potFarTapForm));
   connect(potFarTapForm, SIGNAL(valueChanged(int)), this, SLOT(farPotSlot(int)));
   // Far potentiometer resistor

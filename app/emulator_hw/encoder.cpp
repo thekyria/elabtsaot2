@@ -268,14 +268,14 @@ void encoder::encodeSliceTD(Slice const& sl, vector<uint32_t>& sliceConf){
 
 // Auxiliary functions
 void encoder::stamp_NIOS_confirm(uint32_t& word, uint32_t confirm_stamp){ word|=confirm_stamp; }
-void encoder::stamp_NIOS_confirm( int32_t& word, uint32_t confirm_stamp){ word|=confirm_stamp; }
+void encoder::stamp_NIOS_confirm( int32_t& word, uint32_t confirm_stamp){ word|=static_cast<int32_t>(confirm_stamp); }
 
 void encoder::detail::encode_vref( Slice const& sl, vector<uint32_t>& vref_conf ){
   vref_conf.clear();
 
   // Retrieve ref DAC tap setting
-  int32_t tempVrefReal = sl.ana.real_voltage_ref.tap();
-  int32_t tempVrefImag = sl.ana.imag_voltage_ref.tap();
+  int32_t tempVrefReal = static_cast<int32_t>(sl.ana.real_voltage_ref.tap());
+  int32_t tempVrefImag = static_cast<int32_t>(sl.ana.imag_voltage_ref.tap());
 
   // Push back to conf vector
   vref_conf.push_back(static_cast<uint32_t>(tempVrefReal)); // Real Vref Q16.0 [0,5)
@@ -1591,8 +1591,8 @@ void encoder::detail::encode_DCPFI(Slice const& sl, vector<uint32_t>& i_conf){
         double VtapD = normalizedRealV*(pow(2,NODE_DAC_RES)-1); // convert to tap (double)
         VtapD = auxiliary::round(VtapD); // round double
         temp = static_cast<int32_t>(VtapD); // cast into uint
-        temp -= - pow(2,NODE_DAC_RES)/2; // subtract midrange (2048) Guillaume requires that!
-        if (temp<0) temp+=pow(2,NODE_DAC_RES); // bring into [0,4095] range
+        temp -= - static_cast<int32_t>(pow(2,NODE_DAC_RES)/2); // subtract midrange (2048) Guillaume requires that!
+        if (temp<0) temp+=static_cast<int32_t>(pow(2,NODE_DAC_RES)); // bring into [0,4095] range
         temp &= mask12bit;
         i_conf[nodeId] = static_cast<uint32_t>(temp);
       }
@@ -2486,7 +2486,7 @@ int encoder::detail::form_word( double val,
   int64_t limit_s_hi = (+1LL << (total_bits-1) ) - 1LL;
   int64_t limit_s_lo = (-2LL << (total_bits-2) );
   int64_t mask = limit_u;
-  int64_t tempword = static_cast<int64_t>( val * ( 1LL << decimal_bits) );
+  int64_t tempword = static_cast<int64_t>( val * static_cast<double>( 1LL << decimal_bits) );
   if (isSigned){
     if ( tempword > limit_s_hi )
       tempword = limit_s_hi;

@@ -17,13 +17,13 @@ TabularPowersystemInterface::TabularPowersystemInterface(int type,
 int TabularPowersystemInterface::rowCount(QModelIndex const& index) const{
   switch( _type ){
   case PWSMODELELEMENTTYPE_BUS: // Buses
-    return _pws->getBusCount();
+    return static_cast<int>(_pws->getBusCount());
   case PWSMODELELEMENTTYPE_BR: // Branches
-    return _pws->getBranchCount();
+    return static_cast<int>(_pws->getBranchCount());
   case PWSMODELELEMENTTYPE_GEN: // Generators
-    return _pws->getGenCount();
+    return static_cast<int>(_pws->getGenCount());
   case PWSMODELELEMENTTYPE_LOAD: // Loads
-    return _pws->getLoadCount();
+    return static_cast<int>(_pws->getLoadCount());
   default:
     break;
   }

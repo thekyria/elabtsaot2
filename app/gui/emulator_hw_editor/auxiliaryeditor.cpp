@@ -341,10 +341,10 @@ void AuxiliaryEditor::rawReadFromDeviceSlot(){
 
   switch ( target ){
   case RawReadFromDeviceDialogTarget_toConsole:
-    auxiliary::log_vector( rddata, startAddress, mode, cout );
+    auxiliary::log_vector( rddata, static_cast<int>(startAddress), mode, cout );
     break;
   case RawReadFromDeviceDialogTarget_toFile:
-    auxiliary::log_vector( rddata, startAddress, mode, fname );
+    auxiliary::log_vector( rddata, static_cast<int>(startAddress), mode, fname );
   default:
     // Do nothing!
     break;
@@ -437,7 +437,7 @@ void AuxiliaryEditor::logPowersystemEncodingSlot(){
 void AuxiliaryEditor::importEncodingSlot(){
   int sliceId(-1);
 //  int ans = guiauxiliary::askInt("Select slice",sliceId,-1,_emu->encoding.size()-1);
-  int ans = guiauxiliary::askInt("Select slice",sliceId,-1,_emu->getHwSliceCount()-1);
+  int ans = guiauxiliary::askInt("Select slice",sliceId,-1,static_cast<int>(_emu->getHwSliceCount()-1));
   if (ans || sliceId<0) return;
   QString filename = guiauxiliary::askFileName(QString("tep"),true);
   ans = io::importEncoding(filename.toStdString(), sliceId , *_emu, true);

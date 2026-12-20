@@ -230,8 +230,8 @@ void PowersystemEditor::removeSelectedElements(){
   int type;
   unsigned int extId;
   for(unsigned int k = 0 ; static_cast<int>(k)!=selectedElements.size() ; ++k){
-    type = selectedElements.at(k).first;
-    extId = selectedElements.at(k).second;
+    type = selectedElements.at(static_cast<int>(k)).first;
+    extId = selectedElements.at(static_cast<int>(k)).second;
     switch ( type ){
     case PWSMODELELEMENTTYPE_BUS:
       _pws->deleteBus( extId , true );

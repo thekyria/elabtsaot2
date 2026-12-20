@@ -100,5 +100,5 @@ void TabularPowersystemView::expandView(){
 }
 
 void TabularPowersystemView::viewClickedSlot(QModelIndex index){
-  emit viewClicked(_type, index);
+  emit viewClicked(static_cast<int>(_type), index);
 }

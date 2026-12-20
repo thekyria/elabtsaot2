@@ -74,7 +74,7 @@ Console::~Console(){
 }
 
 void Console::notifyProgress(double val){
-  progressBar->setValue( val );
+  progressBar->setValue( static_cast<int>(val) );
   progressBar->update();
   return;
 }

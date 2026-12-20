@@ -1011,7 +1011,7 @@ void Simulator_sw::_storeTDResults(vector<double> const& time_store,
 }
 
 void Simulator_sw::_parseBusFault(Event &event){
-  int busExtId = event.element_extId();
+  int busExtId = static_cast<int>(event.element_extId());
   int busIntId = _pwsLocal.getBus_intId(busExtId);
   Bus* bus = _pwsLocal.getBus(busIntId);
 
@@ -1036,9 +1036,9 @@ void Simulator_sw::_parseBusFault(Event &event){
         if (busIntId==_busintid[i]){
           bus->Gsh = _oldgsh[i];
           bus->Bsh = _oldbsh[i];
-          _busintid.erase(_busintid.begin()+i);
-          _oldgsh.erase(_oldgsh.begin()+i);
-          _oldbsh.erase(_oldbsh.begin()+i);
+          _busintid.erase(_busintid.begin()+static_cast<std::ptrdiff_t>(i));
+          _oldgsh.erase(_oldgsh.begin()+static_cast<std::ptrdiff_t>(i));
+          _oldbsh.erase(_oldbsh.begin()+static_cast<std::ptrdiff_t>(i));
         }
       }
     }
@@ -1130,7 +1130,7 @@ int Simulator_sw::_parseBrFault(Event &event){
         newfromline->extId = maxextidfrombr+1;
         newfromline->status = true;
         newfromline->fromBusExtId = branchofevent->fromBusExtId;
-        newfromline->toBusExtId = maxextid+1;//the fault bus extid
+        newfromline->toBusExtId = static_cast<int>(maxextid+1);//the fault bus extid
         newfromline->R = branchofevent->R*loc;
         newfromline->X = branchofevent->X*loc;
         newfromline->Bfrom = branchofevent->Bfrom*loc;
@@ -1154,7 +1154,7 @@ int Simulator_sw::_parseBrFault(Event &event){
         newtoline->extId = maxextidtobr+2;
         newtoline->status = true;
         newtoline->toBusExtId = branchofevent->toBusExtId;
-        newtoline->fromBusExtId = maxextid+1;
+        newtoline->fromBusExtId = static_cast<int>(maxextid+1);
         newtoline->R = branchofevent->R*(1-loc);
         newtoline->X = branchofevent->X*(1-loc);
         newtoline->Bfrom = branchofevent->Bfrom*(1-loc);
@@ -1185,9 +1185,9 @@ int Simulator_sw::_parseBrFault(Event &event){
           if(_pwsLocal.getBus_intId(branchofevent->fromBusExtId)==_br_frombus_intid[i]){
             busofevent->Gsh = _br_frombus_oldgsh[i];
             busofevent->Bsh = _br_frombus_oldbsh[i];
-            _br_frombus_intid.erase(_br_frombus_intid.begin()+i);
-            _br_frombus_oldgsh.erase(_br_frombus_oldgsh.begin()+i);
-            _br_frombus_oldbsh.erase(_br_frombus_oldbsh.begin()+i);
+            _br_frombus_intid.erase(_br_frombus_intid.begin()+static_cast<std::ptrdiff_t>(i));
+            _br_frombus_oldgsh.erase(_br_frombus_oldgsh.begin()+static_cast<std::ptrdiff_t>(i));
+            _br_frombus_oldbsh.erase(_br_frombus_oldbsh.begin()+static_cast<std::ptrdiff_t>(i));
           }
         }
       }
@@ -1202,9 +1202,9 @@ int Simulator_sw::_parseBrFault(Event &event){
           if(_pwsLocal.getBus_intId(branchofevent->toBusExtId)==_br_tobus_intid[i]){
             busofevent->Gsh = _br_tobus_oldgsh[i];
             busofevent->Bsh = _br_tobus_oldbsh[i];
-            _br_tobus_intid.erase(_br_tobus_intid.begin()+i);
-            _br_tobus_oldgsh.erase(_br_tobus_oldgsh.begin()+i);
-            _br_tobus_oldbsh.erase(_br_tobus_oldbsh.begin()+i);
+            _br_tobus_intid.erase(_br_tobus_intid.begin()+static_cast<std::ptrdiff_t>(i));
+            _br_tobus_oldgsh.erase(_br_tobus_oldgsh.begin()+static_cast<std::ptrdiff_t>(i));
+            _br_tobus_oldbsh.erase(_br_tobus_oldbsh.begin()+static_cast<std::ptrdiff_t>(i));
           }
         }
       }
@@ -1226,8 +1226,8 @@ int Simulator_sw::_parseBrFault(Event &event){
             if (ans) return 10;
 
             // Remove the fault entry
-            _br_branchoffault_extid.erase(_br_branchoffault_extid.begin()+i);
-            _br_faultbus_extid.erase(_br_faultbus_extid.begin()+i);
+            _br_branchoffault_extid.erase(_br_branchoffault_extid.begin()+static_cast<std::ptrdiff_t>(i));
+            _br_faultbus_extid.erase(_br_faultbus_extid.begin()+static_cast<std::ptrdiff_t>(i));
 
             branchofevent->status = true;
           }
@@ -1254,8 +1254,8 @@ int Simulator_sw::_parseBrFault(Event &event){
           if(ans) return 12;
 
           // Remove the fault entry
-          _br_branchoffault_extid.erase(_br_branchoffault_extid.begin()+i);
-          _br_faultbus_extid.erase(_br_faultbus_extid.begin()+i);
+          _br_branchoffault_extid.erase(_br_branchoffault_extid.begin()+static_cast<std::ptrdiff_t>(i));
+          _br_faultbus_extid.erase(_br_faultbus_extid.begin()+static_cast<std::ptrdiff_t>(i));
         }
       }
 

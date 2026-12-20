@@ -97,10 +97,10 @@ void SchematicViewer::mousePressEvent(QMouseEvent* event){
   QPointF temp;
   if ( _isInvertible ){
     temp = _inverseTransform.map( event->localPos() );
-    _xclick = temp.x();
-    _yclick = temp.y();
-    _xmouse = temp.x();
-    _ymouse = temp.y();
+    _xclick = static_cast<float>(temp.x());
+    _yclick = static_cast<float>(temp.y());
+    _xmouse = static_cast<float>(temp.x());
+    _ymouse = static_cast<float>(temp.y());
   } else{
     // Should never happen!
     return;
@@ -145,8 +145,8 @@ void SchematicViewer::mouseMoveEvent(QMouseEvent* event){
 
   if ( _isInvertible ){
     QPointF temp = _inverseTransform.map( event->localPos() );
-    _xmouse = temp.x();
-    _ymouse = temp.y();
+    _xmouse = static_cast<float>(temp.x());
+    _ymouse = static_cast<float>(temp.y());
   } else{
     // Should never happen!
     return;
@@ -172,8 +172,8 @@ void SchematicViewer::mouseReleaseEvent(QMouseEvent* event){
 
   if ( _isInvertible ){
     QPointF temp = _inverseTransform.map( event->localPos() );
-    _xmouse = temp.x();
-    _ymouse = temp.y();
+    _xmouse = static_cast<float>(temp.x());
+    _ymouse = static_cast<float>(temp.y());
   } else{
     // Should never happen!
     return;
@@ -225,17 +225,17 @@ void SchematicViewer::wheelEvent(QWheelEvent* event){
     // Pan view
     if (horizontal){
       // Scroll horizontally
-      _xref += numSteps * 5;
+      _xref += static_cast<float>(numSteps * 5);
     } else{ // vertical
       // Scroll vertically
-      _yref += numSteps * 5;
+      _yref += static_cast<float>(numSteps * 5);
     }
     break;
 
   case SCHVIEW_STATE_PREZOOM:
   case SCHVIEW_STATE_ZOOM:
     // Zoom view
-    _scale += numSteps * SCALESTEP;
+    _scale = static_cast<float>(_scale + numSteps * SCALESTEP);
     if ( _scale < SCALEMIN ){
       // Check zoom out limits
       _scale = SCALEMIN;
@@ -455,7 +455,7 @@ void SchematicViewer::zoomFit(){
   // Set _xref, _yref and _scale
   _xref = -minx;
   _yref = -miny;
-  _scale = min( width()/(maxx-minx) , height()/(maxy-miny) );
+  _scale = min( static_cast<float>(width())/(maxx-minx) , static_cast<float>(height())/(maxy-miny) );
   // Saturate _scale to its bounds
   if( _scale > SCALEMAX )
     _scale = SCALEMAX;
@@ -498,17 +498,17 @@ void SchematicViewer::_drawGrid(QPainter& painter){
   newTransform.reset();
   painter.setTransform( newTransform );
 
-  float xstart = fmod(_xref,GRID)*_scale;
+  float xstart = static_cast<float>(fmod(_xref,GRID)*_scale);
   if( xstart<0 )
     xstart += GRID*_scale;
-  float ystart = fmod(_yref,GRID)*_scale;
+  float ystart = static_cast<float>(fmod(_yref,GRID)*_scale);
   if( ystart<0 )
     ystart += GRID*_scale;
   // Integer loop counters: a float one adds up rounding errors
   float const step = GRID*_scale;
-  for( int i = 0; xstart + i*step < width(); ++i )
-    for( int j = 0; ystart + j*step < height(); ++j )
-      painter.drawPoint(xstart + i*step, ystart + j*step);
+  for( int i = 0; xstart + static_cast<float>(i)*step < static_cast<float>(width()); ++i )
+    for( int j = 0; ystart + static_cast<float>(j)*step < static_cast<float>(height()); ++j )
+      painter.drawPoint(static_cast<int>(xstart + static_cast<float>(i)*step), static_cast<int>(ystart + static_cast<float>(j)*step));
 
   painter.setTransform( oldTransform );
 }
@@ -571,10 +571,10 @@ void SchematicViewer::_drawBus( QPainter& painter,
   busBrush.setStyle(Qt::SolidPattern);
   busBrush.setColor(QColor(0,0,0));
   painter.setBrush(busBrush);
-  painter.drawRect( busCd.x1, busCd.y1, busCd.x2-busCd.x1, busCd.y2-busCd.y1 );
+  painter.drawRect( static_cast<int>(busCd.x1), static_cast<int>(busCd.y1), static_cast<int>(busCd.x2-busCd.x1), static_cast<int>(busCd.y2-busCd.y1) );
   float xmax = max(busCd.x1, busCd.x2);
   float ymid = (busCd.y1 + busCd.y2)/2;
-  painter.drawText( QPoint( xmax+15, ymid ), pBus->name.c_str() );
+  painter.drawText( QPoint( static_cast<int>(xmax+15), static_cast<int>(ymid) ), pBus->name.c_str() );
 
   // Restore painter's old brush
   painter.setBrush( oldBrush );
@@ -597,8 +597,8 @@ void SchematicViewer::_drawBranch( QPainter& painter,
     return;
 
   // Draw component
-  QPoint P0( brCd.x1, brCd.y1 );
-  QPoint P1( brCd.x2, brCd.y2 );
+  QPoint P0( static_cast<int>(brCd.x1), static_cast<int>(brCd.y1) );
+  QPoint P1( static_cast<int>(brCd.x2), static_cast<int>(brCd.y2) );
   painter.drawLine( P0, P1 );
   painter.drawText( (P0+P1)/2 , QString::number(pBr->extId) );
 
@@ -627,25 +627,25 @@ void SchematicViewer::_drawGenerator( QPainter& painter,
 //  if ( (genCd.x2 - genCd.x1 == 20) && (genCd.y2 - genCd.y1 == -25) ){
   if ( (genCd.x2 >= genCd.x1) && (genCd.y2 < genCd.y1) ){
     // Up orientation
-    P0 = QPoint( genCd.x1 + 10, genCd.y1 );
+    P0 = QPoint( static_cast<int>(genCd.x1 + 10), static_cast<int>(genCd.y1) );
     P1 = P0 + QPoint(   0 , -10);
     P2 = P0 + QPoint(   0 , -17);
 //  } else if ( (genCd.x2 - genCd.x1 == 25) && (genCd.y2 - genCd.y1 == 20) ){
   } else if ( (genCd.x2 >= genCd.x1) && (genCd.y2 >= genCd.y1) ){
     // Right orientation
-    P0 = QPoint( genCd.x1, genCd.y1 + 10 );
+    P0 = QPoint( static_cast<int>(genCd.x1), static_cast<int>(genCd.y1 + 10) );
     P1 = P0 + QPoint(  10 ,   0);
     P2 = P0 + QPoint(  17 ,   0);
 //  } else if ( (genCd.x2 - genCd.x1 == -20) && (genCd.y2 - genCd.y1 == 25) ){
   } else if ( (genCd.x2 < genCd.x1) && (genCd.y2 >= genCd.y1) ){
     // Down orientation
-    P0 = QPoint( genCd.x1 - 10, genCd.y1 );
+    P0 = QPoint( static_cast<int>(genCd.x1 - 10), static_cast<int>(genCd.y1) );
     P1 = P0 + QPoint(   0 ,  10);
     P2 = P0 + QPoint(   0 ,  17);
 //  } else if ( (genCd.x2 - genCd.x1 == -25) && (genCd.y2 - genCd.y1 == -20) ){
   } else if ( (genCd.x2 < genCd.x1) && (genCd.y2 < genCd.y1) ){
     // Left orientation
-    P0 = QPoint( genCd.x1, genCd.y1 - 10 );
+    P0 = QPoint( static_cast<int>(genCd.x1), static_cast<int>(genCd.y1 - 10) );
     P1 = P0 + QPoint( -10 ,   0);
     P2 = P0 + QPoint( -17 ,   0);
   } else {
@@ -656,7 +656,7 @@ void SchematicViewer::_drawGenerator( QPainter& painter,
   painter.drawEllipse( QPointF(P2) , 7.0, 7.0 );
   float xmax = max(genCd.x1, genCd.x2);
   float ymid = (genCd.y1 + genCd.y2) / 2;
-  painter.drawText( QPoint(xmax + 15, ymid ), pGen->name.c_str() );
+  painter.drawText( QPoint(static_cast<int>(xmax + 15), static_cast<int>(ymid) ), pGen->name.c_str() );
 
   return;
 }
@@ -683,28 +683,28 @@ void SchematicViewer::_drawLoad( QPainter& painter,
 //  if ( (genCd.x2 - genCd.x1 == 20) && (genCd.y2 - genCd.y1 == -25) ){
   if ( (loadCd.x2 >= loadCd.x1) && (loadCd.y2 < loadCd.y1) ){
     // Up orientation
-    P0 = QPoint( loadCd.x1 + 10, loadCd.y1 );
+    P0 = QPoint( static_cast<int>(loadCd.x1 + 10), static_cast<int>(loadCd.y1) );
     P1 = P0 + QPoint(  -8 , -10 );
     P2 = P0 + QPoint(   8 , -10 );
     P3 = P0 + QPoint(   0 , -24 );
 //  } else if ( (genCd.x2 - genCd.x1 == 25) && (genCd.y2 - genCd.y1 == 20) ){
   } else if ( (loadCd.x2 >= loadCd.x1) && (loadCd.y2 >= loadCd.y1) ){
     // Right orientation
-    P0 = QPoint( loadCd.x1 , loadCd.y1 - 10 );
+    P0 = QPoint( static_cast<int>(loadCd.x1) , static_cast<int>(loadCd.y1 - 10) );
     P1 = P0 + QPoint(  10 ,   8 );
     P2 = P0 + QPoint(  10 ,  -8 );
     P3 = P0 + QPoint(  24 ,   0 );
 //  } else if ( (genCd.x2 - genCd.x1 == -20) && (genCd.y2 - genCd.y1 == 25) ){
   } else if ( (loadCd.x2 < loadCd.x1) && (loadCd.y2 >= loadCd.y1) ){
     // Down orientation
-    P0 = QPoint( loadCd.x1 - 10 , loadCd.y1 );
+    P0 = QPoint( static_cast<int>(loadCd.x1 - 10) , static_cast<int>(loadCd.y1) );
     P1 = P0 + QPoint(  -8 ,  10 );
     P2 = P0 + QPoint(   8 ,  10 );
     P3 = P0 + QPoint(   0 ,  24 );
 //  } else if ( (genCd.x2 - genCd.x1 == -25) && (genCd.y2 - genCd.y1 == -20) ){
   } else if ( (loadCd.x2 < loadCd.x1) && (loadCd.y2 < loadCd.y1) ){
     // Left orientation
-    P0 = QPoint( loadCd.x1 , loadCd.y1 + 10 );
+    P0 = QPoint( static_cast<int>(loadCd.x1) , static_cast<int>(loadCd.y1 + 10) );
     P1 = P0 + QPoint( -10 ,   8 );
     P2 = P0 + QPoint( -10 ,  -8 );
     P3 = P0 + QPoint( -24 ,   0 );
@@ -719,7 +719,7 @@ void SchematicViewer::_drawLoad( QPainter& painter,
   painter.drawLine(P2,P3);
   float xmax = max(loadCd.x1, loadCd.x2);
   float ymid = (loadCd.y1 + loadCd.y2)/2;
-  painter.drawText( QPoint(xmax + 15, ymid), QString("LD%1").arg(pLoad->extId) );
+  painter.drawText( QPoint(static_cast<int>(xmax + 15), static_cast<int>(ymid)), QString("LD%1").arg(pLoad->extId) );
 
   return;
 }
@@ -736,7 +736,7 @@ void SchematicViewer::_drawSelectionMarkers(QPainter& painter){
 
   if( _state == SCHVIEW_STATE_SELECT ){
     // Draw selection rectangle, if applicable
-    painter.drawRect( _xclick , _yclick , _xmouse-_xclick , _ymouse-_yclick );
+    painter.drawRect( static_cast<int>(_xclick) , static_cast<int>(_yclick) , static_cast<int>(_xmouse-_xclick) , static_cast<int>(_ymouse-_yclick) );
 
   } else{
     PwsSchematicModelElement const* cd;
@@ -757,7 +757,7 @@ void SchematicViewer::_drawSelectionMarkers(QPainter& painter){
         float bot = qMax( cd->y1, cd->y2 );
         float lef = qMin( cd->x1, cd->x2 );
         float rig = qMax( cd->x1, cd->x2 );
-        QRect rect = QRect( QPoint(lef-2,top-2), QPoint(rig+2,bot+2) );
+        QRect rect = QRect( QPoint(static_cast<int>(lef-2),static_cast<int>(top-2)), QPoint(static_cast<int>(rig+2),static_cast<int>(bot+2)) );
 
         // Draw selection rectangle
         painter.drawRect( rect );
@@ -770,7 +770,7 @@ void SchematicViewer::_drawSelectionMarkers(QPainter& painter){
         if( cd->type != PWSMODELELEMENTTYPE_BR )
           continue;
 
-        QLine* line = new QLine(cd->x1, cd->y1, cd->x2, cd->y2);
+        QLine* line = new QLine(static_cast<int>(cd->x1), static_cast<int>(cd->y1), static_cast<int>(cd->x2), static_cast<int>(cd->y2));
         int oldWidth = pen->width();
         pen->setWidth( 5 );
         painter.setPen( *pen );
@@ -816,14 +816,14 @@ pair<int,int> SchematicViewer::_getPointedComponent(QPointF const& p_t){
 
     // Distance of a point (x,y) from the line passing through {(x1,y1),(y1,y2)}
     // d = abs( (x2-x1)(y1-y)-(x1-x)(y2-y1) ) / sqrt( (x2-x1)^2 + (y2-y1)^2 )
-    float d = abs( (cd->x2-cd->x1)*(cd->y1-p_t.y()) - (cd->x1-p_t.x())*(cd->y2-cd->y1) )
-              / sqrt( pow(cd->x2-cd->x1,2) + pow(cd->y2-cd->y1,2) );
+    float d = static_cast<float>(abs( (cd->x2-cd->x1)*(cd->y1-p_t.y()) - (cd->x1-p_t.x())*(cd->y2-cd->y1) )
+              / sqrt( pow(cd->x2-cd->x1,2) + pow(cd->y2-cd->y1,2) ));
     // Find pmid1 - the 25% point of the line (from p1 to p2)
-    float xmid1 = 0.75*cd->x1 + 0.25*cd->x2;
-    float ymid1 = 0.75*cd->y1 + 0.25*cd->y2;
+    float xmid1 = static_cast<float>(0.75*cd->x1 + 0.25*cd->x2);
+    float ymid1 = static_cast<float>(0.75*cd->y1 + 0.25*cd->y2);
     // Find pmid2 - the 75% point of the line (from p1 to p2)
-    float xmid2 = 0.25*cd->x1 + 0.75*cd->x2;
-    float ymid2 = 0.25*cd->y1 + 0.75*cd->y2;
+    float xmid2 = static_cast<float>(0.25*cd->x1 + 0.75*cd->x2);
+    float ymid2 = static_cast<float>(0.25*cd->y1 + 0.75*cd->y2);
     // Find bounding box of pmid1 and pmid2 and augment it by 5 to each direction
     float xmin = min(xmid1, xmid2); xmin -= 5.0;
     float ymin = min(ymid1, ymid2); ymin -= 5.0;
@@ -842,8 +842,8 @@ pair<int,int> SchematicViewer::_getPointedComponent(QPointF const& p_t){
     cd = _smd->elementByIndex(PWSMODELELEMENTTYPE_GEN, mdlId);
 
     // Calculate distance from generator's center
-    float d = sqrt( pow(p_t.x()-(cd->x1+cd->x2)/2 ,2)
-                    + pow(p_t.y()-(cd->y1+cd->y2)/2,2) );
+    float d = static_cast<float>(sqrt( pow(p_t.x()-(cd->x1+cd->x2)/2 ,2)
+                    + pow(p_t.y()-(cd->y1+cd->y2)/2,2) ));
     if( d < 6 )
       return ans =  pair<int,int>(PWSMODELELEMENTTYPE_GEN, cd->extId);
   }
@@ -853,8 +853,8 @@ pair<int,int> SchematicViewer::_getPointedComponent(QPointF const& p_t){
     cd = _smd->elementByIndex(PWSMODELELEMENTTYPE_LOAD, mdlId);
 
     // Calculate distance from loads's center
-    float d = sqrt( pow(p_t.x()-(cd->x1+cd->x2)/2 ,2)
-                    + pow(p_t.y()-(cd->y1+cd->y2)/2,2) );
+    float d = static_cast<float>(sqrt( pow(p_t.x()-(cd->x1+cd->x2)/2 ,2)
+                    + pow(p_t.y()-(cd->y1+cd->y2)/2,2) ));
     if( d < 6 )
       return ans =  pair<int,int>(PWSMODELELEMENTTYPE_LOAD, cd->extId);
   }
@@ -875,10 +875,10 @@ SchematicViewer::_getPointedComponents(QPointF const& p1_t,
 
   // Find bounding box of the selection
   float sel_xmin, sel_ymin, sel_xmax, sel_ymax;
-  sel_xmin = min(p1_t.x(), p2_t.x());
-  sel_ymin = min(p1_t.y(), p2_t.y());
-  sel_xmax = max(p1_t.x(), p2_t.x());
-  sel_ymax = max(p1_t.y(), p2_t.y());
+  sel_xmin = static_cast<float>(min(p1_t.x(), p2_t.x()));
+  sel_ymin = static_cast<float>(min(p1_t.y(), p2_t.y()));
+  sel_xmax = static_cast<float>(max(p1_t.x(), p2_t.x()));
+  sel_ymax = static_cast<float>(max(p1_t.y(), p2_t.y()));
 
   PwsSchematicModelElement const* cd;
   size_t mdlId;

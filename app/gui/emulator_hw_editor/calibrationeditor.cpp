@@ -562,14 +562,14 @@ int CalibrationEditor::init(){
     References_Imag->at(i)->setDisabled(true);
   }
   for (size_t i=0;i<_emu->getUSBDevicesCount();++i){
-    devices_set->at(i)->setChecked(true);
-    devices_set->at(i)->setText(QString::fromStdWString(_emu->getUSBDevices().at(i).product));
-    devices_set_labels->at(i)->setText(QString::fromStdWString(_emu->getUSBDevices().at(i).product));
-    References_Real->at(i)->setEnabled(true);
-    References_Imag->at(i)->setEnabled(true);
+    devices_set->at(static_cast<int>(i))->setChecked(true);
+    devices_set->at(static_cast<int>(i))->setText(QString::fromStdWString(_emu->getUSBDevices().at(i).product));
+    devices_set_labels->at(static_cast<int>(i))->setText(QString::fromStdWString(_emu->getUSBDevices().at(i).product));
+    References_Real->at(static_cast<int>(i))->setEnabled(true);
+    References_Imag->at(static_cast<int>(i))->setEnabled(true);
     //Initialize the storing of all active devices
     deviceCalibrationData* dd = new deviceCalibrationData;
-    dd->devId = i;
+    dd->devId = static_cast<int>(i);
     dd->deviceName = QString::fromStdWString(_emu->getUSBDevices().at(i).product);
     _master_store.append(dd);
   }
@@ -586,8 +586,8 @@ void CalibrationEditor::updt(){
   for (size_t i(0); i<_cal_emuhw->sliceSet.size(); ++i){
     int devId = _emu->sliceDeviceMap(i);
     if (devId<0) continue;
-    References_Real->at(devId)->setValue(_emu->emuhw()->sliceSet[i].ana.real_voltage_ref.tap());
-    References_Imag->at(devId)->setValue(_emu->emuhw()->sliceSet[i].ana.imag_voltage_ref.tap());
+    References_Real->at(devId)->setValue(static_cast<int>(_emu->emuhw()->sliceSet[i].ana.real_voltage_ref.tap()));
+    References_Imag->at(devId)->setValue(static_cast<int>(_emu->emuhw()->sliceSet[i].ana.imag_voltage_ref.tap()));
   }
 }
 
@@ -802,14 +802,14 @@ void CalibrationEditor::startCalibrationSlot(){
 
 
       //Saving device data
-      _master_store.at(i)->nameData=_calibrationNameData;
-      _master_store.at(i)->offsetData=_calibrationOffsetData;
-      _master_store.at(i)->gainData=_calibrationGainData;
-      _master_store.at(i)->id=_calibrationId;
-      _master_store.at(i)->rab=_calibrationRab;
-      _master_store.at(i)->rw=_calibrationRw;
-      _master_store.at(i)->rawResults=_rawResults;
-      _master_store.at(i)->lsqResults=_lsqResults;
+      _master_store.at(static_cast<int>(i))->nameData=_calibrationNameData;
+      _master_store.at(static_cast<int>(i))->offsetData=_calibrationOffsetData;
+      _master_store.at(static_cast<int>(i))->gainData=_calibrationGainData;
+      _master_store.at(static_cast<int>(i))->id=_calibrationId;
+      _master_store.at(static_cast<int>(i))->rab=_calibrationRab;
+      _master_store.at(static_cast<int>(i))->rw=_calibrationRw;
+      _master_store.at(static_cast<int>(i))->rawResults=_rawResults;
+      _master_store.at(static_cast<int>(i))->lsqResults=_lsqResults;
       _softReset();//erasing the temp vector of device
       _log->notifyProgress(100);
     }
@@ -887,7 +887,7 @@ void CalibrationEditor::displayCalibrationDataSlot(){
 
   QSpinBox *dev = new QSpinBox;
   dev->setMinimum(0);
-  dev->setMaximum(_emu->getUSBDevicesCount()-1);
+  dev->setMaximum(static_cast<int>(_emu->getUSBDevicesCount()-1));
   QLabel *devlabel = new QLabel;
   devlabel->setText("Device data to display");
   QHBoxLayout *devlayout = new QHBoxLayout;
@@ -1050,14 +1050,14 @@ void CalibrationEditor::checkCellSlot(){
   for (size_t devId=0;devId<_emu->getUSBDevicesCount();++devId){
     cout<<endl<<"Cell check of device "<<devId<<endl;
     //Reinitialize
-    QVector <QVector<QString> > calibrationnamedata = _master_store.at(devId)->nameData;
-    QVector <QVector<double> > calibrationoffsetdata = _master_store.at(devId)->offsetData;
-    QVector <QVector<double> > calibrationgaindata = _master_store.at(devId)->gainData;
-    QVector <QVector<int> > calibrationid = _master_store.at(devId)->id;
-    QVector <QVector<double> > calibrationrab = _master_store.at(devId)->rab;
-    QVector <QVector<double> > calibrationrw = _master_store.at(devId)->rw;
-    QVector <QVector <QVector<double> > > rawresults = _master_store.at(devId)->rawResults;
-    QVector <QVector <QVector<double> > > lsqresults = _master_store.at(devId)->lsqResults;
+    QVector <QVector<QString> > calibrationnamedata = _master_store.at(static_cast<int>(devId))->nameData;
+    QVector <QVector<double> > calibrationoffsetdata = _master_store.at(static_cast<int>(devId))->offsetData;
+    QVector <QVector<double> > calibrationgaindata = _master_store.at(static_cast<int>(devId))->gainData;
+    QVector <QVector<int> > calibrationid = _master_store.at(static_cast<int>(devId))->id;
+    QVector <QVector<double> > calibrationrab = _master_store.at(static_cast<int>(devId))->rab;
+    QVector <QVector<double> > calibrationrw = _master_store.at(static_cast<int>(devId))->rw;
+    QVector <QVector <QVector<double> > > rawresults = _master_store.at(static_cast<int>(devId))->rawResults;
+    QVector <QVector <QVector<double> > > lsqresults = _master_store.at(static_cast<int>(devId))->lsqResults;
 
     if (calibrationnamedata.size()==0){
       cout<<"None test was run"<<endl;
@@ -1216,9 +1216,9 @@ void CalibrationEditor::potTestSlot(){
   for (size_t devId=0;devId<_emu->getUSBDevicesCount();++devId){
     cout<<endl<<"Potentiometer test of dev "<<devId<<endl;
     //Reinitialize
-    QVector <QVector<QString> > calibrationnamedata = _master_store.at(devId)->nameData;
-    QVector <QVector<double> > calibrationrab = _master_store.at(devId)->rab;
-    QVector <QVector<double> > calibrationrw = _master_store.at(devId)->rw;
+    QVector <QVector<QString> > calibrationnamedata = _master_store.at(static_cast<int>(devId))->nameData;
+    QVector <QVector<double> > calibrationrab = _master_store.at(static_cast<int>(devId))->rab;
+    QVector <QVector<double> > calibrationrw = _master_store.at(static_cast<int>(devId))->rw;
     if (calibrationnamedata.size()==0){
       cout<<"None test was run"<<endl;
       return;
@@ -1245,9 +1245,9 @@ void CalibrationEditor::potTestErrorSlot(){
   for (size_t devId=0;devId<_emu->getUSBDevicesCount();++devId){
     cout<<endl<<"Potentiometer error of dev "<<devId<<endl;
     //Reinitialize
-    QVector <QVector<QString> > calibrationnamedata = _master_store.at(devId)->nameData;
-    QVector <QVector<double> > calibrationrab = _master_store.at(devId)->rab;
-    QVector <QVector<double> > calibrationrw = _master_store.at(devId)->rw;
+    QVector <QVector<QString> > calibrationnamedata = _master_store.at(static_cast<int>(devId))->nameData;
+    QVector <QVector<double> > calibrationrab = _master_store.at(static_cast<int>(devId))->rab;
+    QVector <QVector<double> > calibrationrw = _master_store.at(static_cast<int>(devId))->rw;
     if (calibrationnamedata.size()==0){
       cout<<"None test was run"<<endl;
       return;
@@ -2082,8 +2082,8 @@ int CalibrationEditor::_gridResistorCalibration(int devId, int testid ){
   }
   else{
     for (size_t i=0;i<24;++i){
-      convertionrestapreal[i]=Potentiometer::tap_from_r(Potentiometer::r_from_tap(_resCode[2]),_calibrationRab[0][i],_calibrationRw[0][i]);//rescode[2] because we want the 8kohm
-      convertionrestapimag[i]=Potentiometer::tap_from_r(Potentiometer::r_from_tap(_resCode[2]),_calibrationRab[1][i],_calibrationRw[1][i]);
+      convertionrestapreal[i]=Potentiometer::tap_from_r(Potentiometer::r_from_tap(_resCode[2]),_calibrationRab[0][static_cast<int>(i)],_calibrationRw[0][static_cast<int>(i)]);//rescode[2] because we want the 8kohm
+      convertionrestapimag[i]=Potentiometer::tap_from_r(Potentiometer::r_from_tap(_resCode[2]),_calibrationRab[1][static_cast<int>(i)],_calibrationRw[1][static_cast<int>(i)]);
     }
   }
 
@@ -2664,7 +2664,7 @@ int CalibrationEditor::_gridResistorCalibration(int devId, int testid ){
         rescodet=convertionrestapreal[i];
 
         if(_options[3]=='6') // If we are running with the default options
-          Itemp=(firstvoltage[j]-2.5)/((_lsqResults[0][i+24][rescodet]));//The first 24 is the adc
+          Itemp=(firstvoltage[j]-2.5)/((_lsqResults[0][i+24][static_cast<int>(rescodet)]));//The first 24 is the adc
         else //a conversion resistor test was rerun, and we use its onwn raw measured results instead the ones of leastsquares
           Itemp=(firstvoltage[j]-2.5)/((_rawResults[0][i+72][2]));
         decodedresultsreal[i][k]=(decodedresultsreal[i][k]-2.5)/Itemp;
@@ -2673,7 +2673,7 @@ int CalibrationEditor::_gridResistorCalibration(int devId, int testid ){
         //imag
         rescodet=convertionrestapimag[i];
         if(_options[3]=='6')
-          Itemp=(firstvoltage[j]-2.5)/((_lsqResults[1][i+24][rescodet]));
+          Itemp=(firstvoltage[j]-2.5)/((_lsqResults[1][i+24][static_cast<int>(rescodet)]));
         else
           Itemp=(firstvoltage[j]-2.5)/((_rawResults[1][i+72][2]));
         decodedresultsimag[i][k]=(decodedresultsimag[i][k]-2.5)/Itemp;
@@ -2687,7 +2687,7 @@ int CalibrationEditor::_gridResistorCalibration(int devId, int testid ){
         //real
         rescodet=convertionrestapreal[i];
         if(_options[3]=='6')
-          Itemp=(secondvoltage[j]-2.5)/((_lsqResults[0][i+24][rescodet]));
+          Itemp=(secondvoltage[j]-2.5)/((_lsqResults[0][i+24][static_cast<int>(rescodet)]));
         else
           Itemp=(secondvoltage[j]-2.5)/((_rawResults[0][i+72][2]));
         decodedresultsreal[i][k]=(decodedresultsreal[i][k]-2.5)/Itemp;
@@ -2696,7 +2696,7 @@ int CalibrationEditor::_gridResistorCalibration(int devId, int testid ){
         //imag
         rescodet=convertionrestapimag[i];
         if(_options[3]=='6')
-          Itemp=(secondvoltage[j]-2.5)/((_lsqResults[1][i+24][rescodet]));
+          Itemp=(secondvoltage[j]-2.5)/((_lsqResults[1][i+24][static_cast<int>(rescodet)]));
         else
           Itemp=(secondvoltage[j]-2.5)/((_rawResults[1][i+72][2]));
         decodedresultsimag[i][k]=(decodedresultsimag[i][k]-2.5)/Itemp;
@@ -2878,7 +2878,7 @@ void CalibrationEditor::_displayCurve(){
   predoptions.addWidget(&op2);
   QSpinBox *dev = new QSpinBox;
   dev->setMinimum(0);
-  dev->setMaximum(_emu->getUSBDevicesCount()-1);
+  dev->setMaximum(static_cast<int>(_emu->getUSBDevicesCount()-1));
   QLabel *devlabel = new QLabel;
   devlabel->setText("Device data to display");
   QHBoxLayout *devlayout = new QHBoxLayout;
@@ -3441,7 +3441,7 @@ void CalibrationEditor::_resultsHandling(QVector<uint32_t> const& nodedata,
     MSB = static_cast<int32_t>( nodedata[k] & 0xFFFF0000 );
 
     if ( LSB & bit16 ) // get sign
-      LSB |= signExpansionL;
+      LSB |= static_cast<int32_t>(signExpansionL);
     temp_double = static_cast<double>(LSB) / (1<<14);
     (*decodedresultsreal)[node].append(temp_double+2.5);//real
     temp_double = static_cast<double>(MSB) / (1<<30);

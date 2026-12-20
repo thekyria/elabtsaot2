@@ -13,13 +13,13 @@ TabularMapperInterface::TabularMapperInterface(int type,
 int TabularMapperInterface::rowCount(QModelIndex const& index) const{
   switch( _type ){
   case PWSMODELELEMENTTYPE_BUS: // Buses
-    return _mmd->busElements_size();
+    return static_cast<int>(_mmd->busElements_size());
   case PWSMODELELEMENTTYPE_BR: // Branches
-    return _mmd->branchElements_size();
+    return static_cast<int>(_mmd->branchElements_size());
   case PWSMODELELEMENTTYPE_GEN: // Generators
-    return _mmd->genElements_size();
+    return static_cast<int>(_mmd->genElements_size());
   case PWSMODELELEMENTTYPE_LOAD: // Loads
-    return _mmd->loadElements_size();
+    return static_cast<int>(_mmd->loadElements_size());
   default:
     break;
   }

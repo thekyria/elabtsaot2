@@ -64,10 +64,10 @@ void SliceWidget::mousePressEvent(QMouseEvent *event){
   QPointF temp;
   if ( _isInvertible ){
     temp = _inverseTransform.map( event->localPos() );
-    _xclick = temp.x();
-    _yclick = temp.y();
-    _xmouse = temp.x();
-    _ymouse = temp.y();
+    _xclick = static_cast<float>(temp.x());
+    _yclick = static_cast<float>(temp.y());
+    _xmouse = static_cast<float>(temp.x());
+    _ymouse = static_cast<float>(temp.y());
   } else{
     // Should never happen!
     return;
@@ -91,8 +91,8 @@ void SliceWidget::mouseMoveEvent(QMouseEvent *event){
 
   if ( _isInvertible ){
     QPointF temp = _inverseTransform.map( event->localPos() );
-    _xmouse = temp.x();
-    _ymouse = temp.y();
+    _xmouse = static_cast<float>(temp.x());
+    _ymouse = static_cast<float>(temp.y());
   } else{
     // Should never happen!
     return;
@@ -118,8 +118,8 @@ void SliceWidget::mouseReleaseEvent(QMouseEvent *event){
 
   if ( _isInvertible ){
     QPointF temp = _inverseTransform.map( event->localPos() );
-    _xmouse = temp.x();
-    _ymouse = temp.y();
+    _xmouse = static_cast<float>(temp.x());
+    _ymouse = static_cast<float>(temp.y());
   } else{
     // Should never happen!
     return;
@@ -163,17 +163,17 @@ void SliceWidget::wheelEvent(QWheelEvent* event){
     // Pan view
     if (horizontal){
       // Scroll horizontally
-      _xref += numSteps * 5;
+      _xref += static_cast<float>(numSteps * 5);
     } else{ // vertical
       // Scroll vertically
-      _yref += numSteps * 5;
+      _yref += static_cast<float>(numSteps * 5);
     }
     break;
 
   case SLWSTATE_PREZOOM:
   case SLWSTATE_ZOOM:
     // Zoom view
-    _scale += numSteps * SCALESTEP;
+    _scale = static_cast<float>(_scale + numSteps * SCALESTEP);
     if ( _scale < SCALEMIN ){
       // Check zoom out limits
       _scale = SCALEMIN;

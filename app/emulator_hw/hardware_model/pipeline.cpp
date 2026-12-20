@@ -30,7 +30,7 @@ int Pipeline::search_element(size_t row, size_t col) const{
     if ( _position[k] == make_pair((int) row, (int) col) ) {
       // element at atom set pos (row,col) has been found at pipeline
       // pos k
-      found_index = k;
+      found_index = static_cast<int>(k);
       break;
     }
     if ( _position[k] == make_pair( -1,-1 ) )

@@ -61,7 +61,7 @@ int ResultsRequestDetailsDialog::exec(){
   dataTable = new QTableWidget();
   layoutMain->addWidget( dataTable );
   dataTable->setColumnCount( _request ? 4 : 5 );
-  dataTable->setRowCount( _res->dataExists().size() );
+  dataTable->setRowCount( static_cast<int>(_res->dataExists().size()) );
   QList<QString> labelList;
   // Column 0
   if ( _request )
@@ -92,28 +92,28 @@ int ResultsRequestDetailsDialog::exec(){
       existsItem->setFlags( Qt::ItemIsSelectable );
 //    else // _request
 //    existsItem->setFlags( Qt::ItemIsEditable );
-    dataTable->setItem( k, 0, existsItem );
+    dataTable->setItem( static_cast<int>(k), 0, existsItem );
 
     QTableWidgetItem* nameItem;
     nameItem = new QTableWidgetItem( QString::fromStdString( _res->names().at(k)) );
     nameItem->setFlags( Qt::ItemIsSelectable );
-    dataTable->setItem( k, 1, nameItem );
+    dataTable->setItem( static_cast<int>(k), 1, nameItem );
 
     QTableWidgetItem* unitItem;
     unitItem = new QTableWidgetItem( QString::fromStdString( _res->units().at(k)) );
     unitItem->setFlags( Qt::ItemIsSelectable );
-    dataTable->setItem( k, 2, unitItem );
+    dataTable->setItem( static_cast<int>(k), 2, unitItem );
 
     QTableWidgetItem* extIdItem;
     extIdItem = new QTableWidgetItem( QString::number(_res->identifiers().at(k).extId) );
     extIdItem->setFlags( Qt::ItemIsSelectable );
-    dataTable->setItem( k, 3, extIdItem );
+    dataTable->setItem( static_cast<int>(k), 3, extIdItem );
 
     if ( !_request ){
       QTableWidgetItem* dataCountItem;
       dataCountItem = new QTableWidgetItem( QString::number( _res->data().at(k).size()) );
       dataCountItem->setFlags( Qt::ItemIsSelectable );
-      dataTable->setItem( k, 4, dataCountItem );
+      dataTable->setItem( static_cast<int>(k), 4, dataCountItem );
     }
   }
   dataTable->resizeColumnsToContents();
@@ -157,7 +157,7 @@ int ResultsRequestDetailsDialog::exec(){
     _res->set_footer( footerForm->toPlainText().toStdString() );
     if ( _request )
       for ( size_t k = 0 ; k != _res->dataExists().size() ; ++k )
-        _res->set_dataExists(k, (dataTable->item(k,0)->checkState()==Qt::Checked));
+        _res->set_dataExists(k, (dataTable->item(static_cast<int>(k),0)->checkState()==Qt::Checked));
     return 0;
   } else {
     // Dialog cancelled or not executed correctly

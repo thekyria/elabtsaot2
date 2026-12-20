@@ -135,7 +135,7 @@ inline std::string dec2bin(unsigned int n){
 
   unsigned index = size;
   do {
-    result[--index] = '0' + (n & 1);
+    result[--index] = static_cast<char>('0' + (n & 1));
   } while (n >>= 1);
 
   return std::string(result + index, result + size);

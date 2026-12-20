@@ -171,7 +171,7 @@ graph::planarizeGraph( int vertexCount,
 //    }
 //    std::cout << std::endl;
 
-    int vertexCount_new = num_vertices(g);
+    int vertexCount_new = static_cast<int>(num_vertices(g));
     vector<pair<int,int> > e_new;
     for ( tie(ei, ei_end) = edges(g); ei != ei_end; ++ei ){
       int fr = static_cast<int>(source(*ei, g));
@@ -428,7 +428,7 @@ bool graph::isPlanar( Powersystem const& pws ){
   if ( vertexCount <= 0 )
     return false; // Planarization of an empty powersystem is trivial!
 
-  return graph::isPlanar(vertexCount, edges);
+  return graph::isPlanar(static_cast<int>(vertexCount), edges);
 }
 
 bool graph::isPlanar( int vertexCount, std::vector<std::pair<int,int> > e ){

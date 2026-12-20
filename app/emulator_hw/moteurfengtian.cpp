@@ -281,7 +281,7 @@ int MoteurFengtian::_gpf(Powersystem const& pws, ublas::vector<complex>& V, bool
   int32_t tempTol = (tempMSB<<16) | (tempLSB);
   // --- max iteration
   int32_t mask7 = (1<<7)-1;
-  int32_t tempMaxIter = maxIterCount;
+  int32_t tempMaxIter = static_cast<int32_t>(maxIterCount);
   tempMaxIter &= mask7;
   for (size_t k(0); k!=sliceCount; ++k){
     _emu->encoding[k][GPF_ADDR_BETA-1]    = tempBeta;
@@ -436,9 +436,9 @@ void MoteurFengtian::_parseVoltage(vector<uint32_t> const& val, vector<complex>&
     int32_t LSB = static_cast<int32_t>( val[k]&0x0000FFFF );
     int32_t MSB = static_cast<int32_t>( (val[k]&0xFFFF0000)>>16 );
     if (LSB&bit16) // get sign
-      LSB |= signExpansionL;
+      LSB |= static_cast<int32_t>(signExpansionL);
     if (MSB&bit16) // get sign
-      MSB |= signExpansionL;
+      MSB |= static_cast<int32_t>(signExpansionL);
 
     double temp_real = static_cast<double>(LSB) / static_cast<double>(1<<14);
     double temp_imag = static_cast<double>(MSB) / static_cast<double>(1<<14);

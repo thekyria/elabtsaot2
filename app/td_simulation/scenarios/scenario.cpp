@@ -331,7 +331,7 @@ int Scenario::removeEvent(size_t id){
   if ( id >= _eventSet.size() )
     return 1;
 
-  _eventSet.erase( _eventSet.begin() + id );
+  _eventSet.erase( _eventSet.begin() + static_cast<std::ptrdiff_t>(id) );
   return 0;
 }
 Event* Scenario::getRawEvent(unsigned id){ return &_eventSet[id]; }

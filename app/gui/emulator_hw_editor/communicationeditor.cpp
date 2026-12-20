@@ -139,7 +139,7 @@ void CommunicationEditor::devicesViewSlot(){
 
 
 void CommunicationEditor::slicesSetSlot(){
-  int sliceCount = _emu->getHwSliceCount();
+  int sliceCount = static_cast<int>(_emu->getHwSliceCount());
   int ans = guiauxiliary::askInt("Set slice count", sliceCount, 0,4);
   if (ans) return;
 
@@ -413,7 +413,7 @@ int CommunicationEditor::_deviceViewDialog( USBDevice const& dev ){
   USBControlerDriverLay->addWidget( USBControlerDriverVal );
   USBControlerDriverVal->setRange( numeric_limits<int>::min(), numeric_limits<int>::max() );
   USBControlerDriverVal->setReadOnly( true );
-  USBControlerDriverVal->setValue( dev.USBControlerDriver );
+  USBControlerDriverVal->setValue( static_cast<int>(dev.USBControlerDriver) );
 
   QHBoxLayout* vendorIdLay = new QHBoxLayout();
   layMain->addLayout( vendorIdLay );
@@ -430,7 +430,7 @@ int CommunicationEditor::_deviceViewDialog( USBDevice const& dev ){
   layMain->addWidget( epLabel );
   QTableWidget* epTable = new QTableWidget(dialog);
   layMain->addWidget( epTable );
-  epTable->setRowCount( dev.endpoints.size() );
+  epTable->setRowCount( static_cast<int>(dev.endpoints.size()) );
   epTable->setColumnCount( 7 );
   QList<QString> epLabelList;
   epLabelList.push_back( QString("#") );
@@ -451,39 +451,39 @@ int CommunicationEditor::_deviceViewDialog( USBDevice const& dev ){
     QTableWidgetItem* epIdItem;
     epIdItem = new QTableWidgetItem( QString::number(k) );
     epIdItem->setFlags( Qt::ItemIsSelectable );
-    epTable->setItem( k , 0, epIdItem);
+    epTable->setItem( static_cast<int>(k) , 0, epIdItem);
 
     QTableWidgetItem* epAddressItem;
     epAddressItem = new QTableWidgetItem( QString::number(dev.endpoints[k].address) );
     epAddressItem->setFlags( Qt::ItemIsSelectable );
-    epTable->setItem( k , 1, epAddressItem);
+    epTable->setItem( static_cast<int>(k) , 1, epAddressItem);
 
     QTableWidgetItem* epAttributesItem;
     epAttributesItem = new QTableWidgetItem( QString::number(dev.endpoints[k].attributes) );
     epAttributesItem->setFlags( Qt::ItemIsSelectable );
-    epTable->setItem( k , 2, epAttributesItem);
+    epTable->setItem( static_cast<int>(k) , 2, epAttributesItem);
 
     QTableWidgetItem* epIsInItem;
     epIsInItem = new QTableWidgetItem();
 //    epIsInItem = new QTableWidgetItem( QString::number(dev.endpoints[k].isIn) );
     epIsInItem->setCheckState( dev.endpoints[k].isIn ? Qt::Checked : Qt::Unchecked );
     epIsInItem->setFlags( Qt::ItemIsSelectable );
-    epTable->setItem( k , 3, epIsInItem);
+    epTable->setItem( static_cast<int>(k) , 3, epIsInItem);
 
     QTableWidgetItem* epMaxPacketSizeItem;
     epMaxPacketSizeItem = new QTableWidgetItem( QString::number(dev.endpoints[k].maxPacketSize) );
     epMaxPacketSizeItem->setFlags( Qt::ItemIsSelectable );
-    epTable->setItem( k , 4, epMaxPacketSizeItem);
+    epTable->setItem( static_cast<int>(k) , 4, epMaxPacketSizeItem);
 
     QTableWidgetItem* epLastErrorCodeItem;
     epLastErrorCodeItem = new QTableWidgetItem( QString::number(dev.endpoints[k].lastErrorCode) );
     epLastErrorCodeItem->setFlags( Qt::ItemIsSelectable );
-    epTable->setItem( k , 5, epLastErrorCodeItem);
+    epTable->setItem( static_cast<int>(k) , 5, epLastErrorCodeItem);
 
     QTableWidgetItem* epTimeoutItem;
     epTimeoutItem = new QTableWidgetItem( QString::number(dev.endpoints[k].timeout) );
 //    epTimeoutItem->setFlags( Qt::ItemIsEditable );
-    epTable->setItem( k , 6, epTimeoutItem);
+    epTable->setItem( static_cast<int>(k) , 6, epTimeoutItem);
   }
   epTable->resizeColumnsToContents();
 
@@ -505,7 +505,7 @@ int CommunicationEditor::_deviceViewDialog( USBDevice const& dev ){
     // Find out whether timeout values have been changed
     for ( size_t k = 0; k != dev.endpoints.size(); ++k ){
       bool ok;
-      int newTimeoutVal = epTable->item( k, 6)->text().toInt(&ok);
+      int newTimeoutVal = epTable->item( static_cast<int>(k), 6)->text().toInt(&ok);
       if ( !ok || (newTimeoutVal < 0) ){
         cout << "Timeout value for endpoint " << k;
         cout << " set to invalid value!" << endl;

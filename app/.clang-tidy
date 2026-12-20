@@ -1,12 +1,7 @@
-# clang-tidy settings for app/: the root .clang-tidy, minus checks that the
-# 2015 code base fails in bulk. CI (.github/workflows/app.yml) runs clang-tidy
-# on app/ with these settings, so new findings of every other check fail it.
-# Counts are from clang-tidy 18 when these were turned off; re-enable a check
-# once its findings are fixed.
-# - narrowing-conversions (520): int/size_t/double mixes throughout.
+# clang-tidy settings for app/: the root .clang-tidy plus an option for the
+# Windows maths header. CI (.github/workflows/app.yml) runs clang-tidy on app/
+# with these settings, so any new finding fails it.
 InheritParentConfig: true
-Checks: >-
-  -bugprone-narrowing-conversions
 CheckOptions:
   # Asks the Windows <cmath> for M_PI and friends; it must have this name.
   bugprone-reserved-identifier.AllowedIdentifiers: '_USE_MATH_DEFINES'

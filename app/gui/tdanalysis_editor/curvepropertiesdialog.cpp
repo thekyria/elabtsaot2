@@ -285,9 +285,9 @@ void CurvePropertiesDialog::chooseColorSlot(){
 void CurvePropertiesDialog::_setColor( QColor const& color ){
   _color = color;
   int const THRESHOLD = 105;
-  int BackgroundDelta =   (_color.red() * 0.299)
+  int BackgroundDelta =   static_cast<int>((_color.red() * 0.299)
                         + (_color.green() * 0.587)
-                        + (_color.blue() * 0.114);
+                        + (_color.blue() * 0.114));
   QColor textColor = QColor((255- BackgroundDelta < THRESHOLD) ? Qt::black : Qt::white);
 
   QString const COLOR_STYLE("QPushButton { background-color : %1; color : %2; }");

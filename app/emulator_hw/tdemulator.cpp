@@ -137,7 +137,7 @@ int TDEmulator::resetEmulation( bool waitForAck ){
 //    resetData.push_back( static_cast<uint32_t>(0) );
 //    resetData.push_back( static_cast<uint32_t>(0) );
     int ans = _emu->usbWrite( k, 556, resetData );
-    if ( ans ) return k;
+    if ( ans ) return static_cast<int>(k);
 
     cout << "TDEmulator::resetEmulation(): ";
     cout << "write reset command to dev" << k << " " << timer.Stop() << " s" << endl;
@@ -216,8 +216,8 @@ bool TDEmulator::do_isEngineCompatible(Scenario const& sce_) const{
     if ( !events[k].status() ) continue;
     // Determine the type (bus=0 or branch=1) and the extId of the faulted elem.
     if ( element_type == -1 && element_extId == -1 ){
-      element_type = events[k].element_type();
-      element_extId = events[k].element_extId();
+      element_type = static_cast<int>(events[k].element_type());
+      element_extId = static_cast<int>(events[k].element_extId());
       continue;
     }
     // Check if an event refers to an element not identical to the original
@@ -237,7 +237,7 @@ bool TDEmulator::do_isEngineCompatible(Scenario const& sce_) const{
     if ( !events[k].status() ) continue;
     // Determine the event type
     if ( event_type == -1 ){
-      event_type = events[k].event_type();
+      event_type = static_cast<int>(events[k].event_type());
       continue;
     }
     // Check if all the events are of the same type (or extra trip events)
@@ -919,7 +919,7 @@ int TDEmulator::do_simulate( Scenario const& sce, TDResults& res ){
          && resultsIdentifiers[k].variable == TDRESULTS_TIME ){
       resultsData.clear();
       for ( size_t m = startSample ; m != stopSample ; ++m )
-        resultsData.push_back( m*_timeStep);
+        resultsData.push_back( static_cast<double>(m)*_timeStep);
       res.set_data( k, resultsData );
       resultsReady[k] = true;
       continue;
@@ -1346,7 +1346,7 @@ int TDEmulator::do_checkStability( vector<Scenario> const& scenarios,
   timer.Start();
 
   // --------------- Write start commands ---------------
-  vector<int> stopCodes(_emu->getHwSliceCount(), 9000+sceRunCount);
+  vector<int> stopCodes(_emu->getHwSliceCount(), static_cast<int>(9000+sceRunCount));
   vector<uint32_t> encoding556(1, 0);
   for (size_t k = 0 ; k != _emu->getHwSliceCount() ; ++k ){
     // Determine start code for slice k
@@ -1419,7 +1419,7 @@ int TDEmulator::do_checkStability( vector<Scenario> const& scenarios,
         // So for each one of the gens in the pipeline retrieve its mapping
         // position
         pair<int,int> genPipePos = sl->dig.pipe_TDgen.position().at( genPipeId );
-        MappingPosition genMapPos( 2*sliceId,
+        MappingPosition genMapPos( static_cast<int>(2*sliceId),
                                    2*genPipePos.first,
                                    2*genPipePos.second );
 
@@ -1580,7 +1580,7 @@ int TDEmulator::do_checkCCT( vector<Scenario> const& scenarios,
   // Check whether we have a situation like: active, active, inactive, active
   // which is not allowed
   int lastActive = 0;
-  for ( int k = activeSlices.size()-1 ; k > 0 ; --k ){
+  for ( int k = static_cast<int>(activeSlices.size()-1) ; k > 0 ; --k ){
     if ( activeSlices[k] ){
       lastActive = k;
     } else {
@@ -1613,7 +1613,7 @@ int TDEmulator::do_checkCCT( vector<Scenario> const& scenarios,
   // Wait for stop codes (ACK that multiCCT analysis has been finished)
   vector<int> stopCodes( _emu->getHwSliceCount(), -1 );
   size_t lastPerturbed(0);
-  for ( int k = scePerSlice.size()-1 ; k > 0  ; --k ){
+  for ( int k = static_cast<int>(scePerSlice.size()-1) ; k > 0  ; --k ){
     if ( scePerSlice[k] > 0 ){
       lastPerturbed = k;
       break;
@@ -1626,7 +1626,7 @@ int TDEmulator::do_checkCCT( vector<Scenario> const& scenarios,
   double itCount = stopTime/intTimeStepValue;
   double timePerRun = itCount * (2*REALTIME_PER_ITERATION); // safety factor of *2
   double runsPerSce = ceil(log2(maxFault/precision));
-  double timeout = sceRunCount*runsPerSce*timePerRun;
+  double timeout = static_cast<double>(sceRunCount)*runsPerSce*timePerRun;
 //  cout << "TDEmulator::do_checkCCT(): timeout = " << timeout << endl; // DEBUG
   ans = _waitForStopCodes( stopCodes, timeout );
   if ( ans ){
@@ -1802,10 +1802,10 @@ void TDEmulator::_encodeTimeOptions(){
     // all pipelines of any slice
     for ( size_t k = 0 ; k != _emu->getHwSliceCount() ; ++k ){
       Slice* sl = &_emu->emuhw()->sliceSet[k];
-      int genMetric = 107 + sl->dig.pipe_TDgen.element_count();
+      int genMetric = static_cast<int>(107 + sl->dig.pipe_TDgen.element_count());
       if ( genMetric > maxMetric )
         maxMetric = genMetric;
-      int iloadMetric = 76 + sl->dig.pipe_TDzload.element_count();
+      int iloadMetric = static_cast<int>(76 + sl->dig.pipe_TDzload.element_count());
       if ( iloadMetric > maxMetric )
         maxMetric = iloadMetric;
     }
@@ -3530,7 +3530,7 @@ int TDEmulator::_waitForSpy( size_t sliceId,
                              uint32_t spyCode,
                              double timeout ){
   vector<int> stopCodes( _emu->getHwSliceCount(), -1 );
-  stopCodes[sliceId] = spyCode;
+  stopCodes[sliceId] = static_cast<int>(spyCode);
   return _waitForStopCodes( stopCodes, timeout );
 }
 
@@ -3554,7 +3554,7 @@ void TDEmulator::_parseGenAngles( vector<uint32_t> const& resultsRead,
   for ( size_t k = 0 ; k != resultsRead.size() ; ++k ){
     int32_t temp_int32 = static_cast<int32_t>( resultsRead[k] );
     if ( temp_int32 & bit22 ) // get sign
-      temp_int32 |= signExpansion;
+      temp_int32 |= static_cast<int32_t>(signExpansion);
     curr_res = static_cast<double>(temp_int32) / static_cast<double>(1<<20);
     if ( unfold ){
       if ( (curr_res-last_res) <= -ANGLERES_FOLDLIMIT )
@@ -3587,7 +3587,7 @@ void TDEmulator::_parseGenSpeeds( vector<uint32_t> const& resultsRead,
   for ( size_t k = 0 ; k != resultsRead.size() ; ++k ){
     int32_t temp_int32 = static_cast<int32_t>( resultsRead[k] );
     if ( temp_int32 & bit14 ) // get sign
-      temp_int32 |= signExpansion;
+      temp_int32 |= static_cast<int32_t>(signExpansion);
     double temp_double = static_cast<double>(temp_int32) / static_cast<double>(1<<12);
     ys.push_back( temp_double );
   }
@@ -3609,7 +3609,7 @@ void TDEmulator::_parseGenPmec( vector<uint32_t> const& resultsRead,
   for ( size_t k = 0 ; k != resultsRead.size() ; ++k ){
     int32_t temp_int32 = static_cast<int32_t>( resultsRead[k] );
     if ( temp_int32 & bit18 ) // get sign
-      temp_int32 |= signExpansion;
+      temp_int32 |= static_cast<int32_t>(signExpansion);
     double temp_double = static_cast<double>(temp_int32) / static_cast<double>(1<<13);
     ys.push_back( temp_double );
   }
@@ -3633,7 +3633,7 @@ void TDEmulator::_parseVoltage( vector<uint32_t> const& resultsRead,
     int32_t LSB = static_cast<int32_t>( resultsRead[k] & 0x0000FFFF );
     int32_t MSB = static_cast<int32_t>( resultsRead[k] & 0xFFFF0000 );
     if ( LSB & bit16 ) // get sign
-      LSB |= signExpansionL;
+      LSB |= static_cast<int32_t>(signExpansionL);
     double temp_double = static_cast<double>(LSB) / static_cast<double>(1<<14);
     ys1.push_back( temp_double );
     temp_double = static_cast<double>(MSB) / static_cast<double>(1<<30);
@@ -3658,7 +3658,7 @@ void TDEmulator::_parseVoltage( vector<uint32_t> const& resultsRead,
     int32_t LSB = static_cast<int32_t>( resultsRead[k] & 0x0000FFFF );
     int32_t MSB = static_cast<int32_t>( resultsRead[k] & 0xFFFF0000 );
     if ( LSB & bit16 ) // get sign
-      LSB |= signExpansionL;
+      LSB |= static_cast<int32_t>(signExpansionL);
 
     double temp_double;
     if ( realPart )
@@ -3687,7 +3687,7 @@ void TDEmulator::_parseCurrent( vector<uint32_t> const& resultsRead,
     int32_t LSB = static_cast<int32_t>( resultsRead[k] & 0x0000FFFF );
     int32_t MSB = static_cast<int32_t>( resultsRead[k] & 0xFFFF0000 );
     if ( LSB & bit16 ) // get sign
-      LSB |= signExpansionL;
+      LSB |= static_cast<int32_t>(signExpansionL);
 
     double temp_double = static_cast<double>(LSB) / static_cast<double>(1<<11);
     ys1.push_back( temp_double );
@@ -3714,7 +3714,7 @@ void TDEmulator::_parseCurrent( vector<uint32_t> const& resultsRead,
     int32_t LSB = static_cast<int32_t>( resultsRead[k] & 0x0000FFFF );
     int32_t MSB = static_cast<int32_t>( resultsRead[k] & 0xFFFF0000 );
     if ( LSB & bit16 ) // get sign
-      LSB |= signExpansionL;
+      LSB |= static_cast<int32_t>(signExpansionL);
 
     double temp_double;
     if ( realPart )

@@ -245,7 +245,7 @@ void ResultsRequestEditor::checkStabilitySlot(){
       }
     }
 
-    QTreeWidgetItem* treeItem = _rootItem->child(k);
+    QTreeWidgetItem* treeItem = _rootItem->child(static_cast<int>(k));
     treeItem->setTextAlignment(7, Qt::AlignCenter);
     if ( tempPwsStable ){
       treeItem->setBackground(7,Qt::green);
@@ -311,7 +311,7 @@ void ResultsRequestEditor::CCTTestSlot(){
 
   // Update GUI
   for ( size_t k = 0 ; k != scenarios.size() ; ++k ){
-    QTreeWidgetItem* treeItem = _rootItem->child(k);
+    QTreeWidgetItem* treeItem = _rootItem->child(static_cast<int>(k));
     // Lower CCT  boundary found
     treeItem->setTextAlignment(8,Qt::AlignCenter);
 //    treeItem->setBackground(8,Qt::lightGray);

@@ -40,10 +40,10 @@ void SchematicMover::mousePressEvent(QMouseEvent* event){
   QPointF temp;
   if ( _isInvertible ){
     temp = _inverseTransform.map( event->localPos() );
-    _xclick = temp.x();
-    _yclick = temp.y();
-    _xmouse = temp.x();
-    _ymouse = temp.y();
+    _xclick = static_cast<float>(temp.x());
+    _yclick = static_cast<float>(temp.y());
+    _xmouse = static_cast<float>(temp.x());
+    _ymouse = static_cast<float>(temp.y());
   } else{
     // Should never happen!
     return;
@@ -87,8 +87,8 @@ void SchematicMover::mouseMoveEvent(QMouseEvent* event){
 
   if ( _isInvertible ){
     QPointF temp = _inverseTransform.map( event->localPos() );
-    _xmouse = temp.x();
-    _ymouse = temp.y();
+    _xmouse = static_cast<float>(temp.x());
+    _ymouse = static_cast<float>(temp.y());
   } else{
     // Should never happen!
     return;
@@ -137,7 +137,7 @@ void SchematicMover::mouseMoveEvent(QMouseEvent* event){
       busElMap = _pws->getBusBrMap(busIntId);
       for ( i = busElMap.begin() ; i != busElMap.end() ; ++i ){
         Branch const* pBr;
-        elExtId = _pws->getBr_extId( *i );
+        elExtId = static_cast<int>(_pws->getBr_extId( *i ));
         if ( _pws->getBranch( elExtId, pBr ) )
           cout << "Powersystem::getBranch() failed" << endl;
 
@@ -160,7 +160,7 @@ void SchematicMover::mouseMoveEvent(QMouseEvent* event){
       // --- Move all generators attached to the bus ---
       busElMap = _pws->getBusGenMap(busIntId);
       for ( i = busElMap.begin() ; i != busElMap.end() ; ++i ){
-        elExtId = _pws->getGen_extId( *i );
+        elExtId = static_cast<int>(_pws->getGen_extId( *i ));
         cdEl = _smd->element( PWSMODELELEMENTTYPE_GEN, elExtId );
         if ( cdEl == NULL )
           cout << "Gen update failed! extId="<< elExtId << endl;
@@ -174,7 +174,7 @@ void SchematicMover::mouseMoveEvent(QMouseEvent* event){
       // --- Move all loads attached to the bus ---
       busElMap = _pws->getBusLoadMap(busIntId);
       for ( i = busElMap.begin() ; i != busElMap.end() ; ++i ){
-        elExtId = _pws->getLoad_extId( *i );
+        elExtId = static_cast<int>(_pws->getLoad_extId( *i ));
         cdEl = _smd->element( PWSMODELELEMENTTYPE_LOAD, elExtId );
         if ( cdEl == NULL )
           cout << "Load update failed! extId="<< elExtId << endl;
@@ -201,8 +201,8 @@ void SchematicMover::mouseReleaseEvent(QMouseEvent* event){
 
   if ( _isInvertible ){
     QPointF temp = _inverseTransform.map( event->localPos() );
-    _xmouse = temp.x();
-    _ymouse = temp.y();
+    _xmouse = static_cast<float>(temp.x());
+    _ymouse = static_cast<float>(temp.y());
   } else{
     // Should never happen!
     return;
@@ -259,17 +259,17 @@ void SchematicMover::wheelEvent(QWheelEvent* event){
     // Pan view
     if (horizontal){
       // Scroll horizontally
-      _xref += numSteps * 5;
+      _xref += static_cast<float>(numSteps * 5);
     } else{ // vertical
       // Scroll vertically
-      _yref += numSteps * 5;
+      _yref += static_cast<float>(numSteps * 5);
     }
     break;
 
   case SCHMOVE_STATE_PREZOOM:
   case SCHMOVE_STATE_ZOOM:
     // Zoom view
-    _scale += numSteps * SCALESTEP;
+    _scale = static_cast<float>(_scale + numSteps * SCALESTEP);
     if ( _scale < SCALEMIN ){
       // Check zoom out limits
       _scale = SCALEMIN;

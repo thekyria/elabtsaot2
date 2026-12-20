@@ -37,7 +37,7 @@ int MapperEmulatorEditor::init(){
     // In the tab add the slice widget for emulator slice k
     MapperSliceWidget* sliceCore;
     sliceCore = new MapperSliceWidget( &_emuhw->sliceSet[k], _pws, _mmd,
-                                       _emuhw->sliceSet.size(), this );
+                                       static_cast<int>(_emuhw->sliceSet.size()), this );
     connect( sliceCore, SIGNAL(mappingPositionClicked(int,int,int)),
              this, SIGNAL(mappingPositionClicked(int,int,int)) );
     _slices.push_back( sliceCore );

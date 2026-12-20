@@ -102,7 +102,7 @@ void ResultsBankEditor::updt(){
 
   int k = 0;
   TDResultsBankConstIterator it;
-  _resultsDBTable->setRowCount( _trb->getResultsDBCount() );
+  _resultsDBTable->setRowCount( static_cast<int>(_trb->getResultsDBCount()) );
   for ( it = _trb->getResultsDBBegin() ; it != _trb->getResultsDBEnd() ; ++it ){
 
     // Retrieve results at current position of the iterator

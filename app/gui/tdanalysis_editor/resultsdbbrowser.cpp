@@ -103,7 +103,7 @@ int ResultsDBBrowser::getSelectedResults( TDResultsBankConstIterator* it,
     // Result data was not found in TDResults
     return 5;
 
-  *pos = k;
+  *pos = static_cast<int>(k);
   *it = tempIt;
 
   return 0;

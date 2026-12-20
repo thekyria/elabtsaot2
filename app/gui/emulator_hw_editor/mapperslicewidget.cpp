@@ -59,12 +59,12 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
   // ----
   ndm_tab = 2*_sliceIndex;
   for(size_t k = 0; k != _rows; ++k){
-    ndm_row = 2*k;
+    ndm_row = static_cast<int>(2*k);
     for(size_t m = 0; m != _cols; ++m){
-      ndm_col = 2*m;
+      ndm_col = static_cast<int>(2*m);
 
       // ----- Draw node -----
-      nodeOrigin[k][m] = QPointF( (m+1)*_step, (_rows - k)*_step );
+      nodeOrigin[k][m] = QPointF( static_cast<float>(m+1)*_step, static_cast<float>(_rows - k)*_step );
 
       label.clear();
       elementsMapped = _mmd->elementsMapped( ndm_tab, ndm_row, ndm_col);
@@ -556,8 +556,8 @@ void MapperSliceWidget::mousePressEvent(QMouseEvent *event){
   */
 
   // Get which block was clicked
-  int xblock = floor((_xclick + 5)/_step) - 1;
-  int yblock = (_rows - 1) - floor((_yclick - 5) / _step);
+  int xblock = static_cast<int>(floor((_xclick + 5)/_step) - 1);
+  int yblock = static_cast<int>(static_cast<double>(_rows - 1) - floor((_yclick - 5) / _step));
   if ( yblock >= -1 && yblock <= static_cast<int>(_rows)-1 )
     if ( xblock == -1)
       xblock = 0;
@@ -574,8 +574,8 @@ void MapperSliceWidget::mousePressEvent(QMouseEvent *event){
 
   // Get block relative coordinates; origin at node center, x increasing to
   // EMBRPOS_R and y increasing to EMBRPOS_U
-  float xrel = _xclick - (xblock+1)*_step;
-  float yrel = - (_yclick - (_rows-yblock)*_step);
+  float xrel = _xclick - static_cast<float>(xblock+1)*_step;
+  float yrel = - (_yclick - static_cast<float>(_rows-yblock)*_step);
 
   // Find out what was clicked (if anything), in mapper coordinates (like hints)
   int mapper_tab = -1;

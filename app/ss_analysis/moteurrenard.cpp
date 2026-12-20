@@ -186,7 +186,7 @@ int MoteurRenard::do_solvePowerFlow(Powersystem const& pws, vector<complex>& V) 
     permutation_matrix<size_t>* pm = new permutation_matrix<size_t>(J.size1());
     vector<double> dx = F;
     BOOST_TRY{
-      int ans = lu_factorize(J,*pm);
+      int ans = static_cast<int>(lu_factorize(J,*pm));
       if (ans) return ans;
       lu_substitute(J,*pm,dx);
     }BOOST_CATCH(ublas::singular const& ex){

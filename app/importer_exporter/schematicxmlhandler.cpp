@@ -33,22 +33,22 @@ bool SchematicXMLHandler::characters(QString const& ch){
   }
   ok = true; // maybe redundant?
   if ( _tags.contains("x1") ){
-    _el->x1 = val.toDouble(&ok);
+    _el->x1 = static_cast<float>(val.toDouble(&ok));
     if ( !ok ) cout << "'x1' tag parsing error!" << endl;
   }
   ok = true; // maybe redundant?
   if ( _tags.contains("y1") ){
-    _el->y1 = val.toDouble(&ok);
+    _el->y1 = static_cast<float>(val.toDouble(&ok));
     if ( !ok ) cout << "'y1' tag parsing error!" << endl;
   }
   ok = true; // maybe redundant?
   if ( _tags.contains("x2") ){
-    _el->x2 = val.toDouble(&ok);
+    _el->x2 = static_cast<float>(val.toDouble(&ok));
     if ( !ok ) cout << "'x2' tag parsing error!" << endl;
   }
   ok = true; // maybe redundant?
   if ( _tags.contains("y2") ){
-    _el->y2 = val.toDouble(&ok);
+    _el->y2 = static_cast<float>(val.toDouble(&ok));
     if ( !ok ) cout << "'y2' tag parsing error!" << endl;
   }
 

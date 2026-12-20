@@ -317,7 +317,7 @@ int TDResults::getTimePosition() const{
   for ( size_t k = 0 ; k != dataExists().size() ; ++k ){
     if ( identifiers().at(k).elementType == TDRESULTS_OTHER
          && identifiers().at(k).variable == TDRESULTS_TIME ){
-      ans = k;
+      ans = static_cast<int>(k);
       break;
     }
   }

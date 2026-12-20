@@ -195,7 +195,7 @@ int Powersystem::deleteBus(unsigned int busExtId, bool recursive){
 
   // Delete busIntId'th element of the _busSet
   size_t busIntId = _busIdBimap.left.at(busExtId);
-  _busSet.erase(_busSet.begin()+busIntId);
+  _busSet.erase(_busSet.begin()+static_cast<std::ptrdiff_t>(busIntId));
 
   // Update _busIdBimap & _busXXMap's
   _rebuildBusIdBimap();
@@ -218,7 +218,7 @@ int Powersystem::deleteBranch(unsigned int brExtId){
 
   // Delete brIntId'th element of the _brSet
   size_t brIntId = _brIdBimap.left.at(brExtId);
-  _brSet.erase(_brSet.begin()+brIntId);
+  _brSet.erase(_brSet.begin()+static_cast<std::ptrdiff_t>(brIntId));
 
   // Update _brIdBimap & _busBrMap
   _rebuildBrIdBimap();
@@ -238,7 +238,7 @@ int Powersystem::deleteGen(unsigned int genExtId){
 
   // Delete genIntId'th element of the vector
   size_t genIntId = _genIdBimap.left.at(genExtId);
-  _genSet.erase(_genSet.begin()+genIntId);
+  _genSet.erase(_genSet.begin()+static_cast<std::ptrdiff_t>(genIntId));
 
   // Update _genIdBimap & _busGenMap
   _rebuildGenIdBimap();
@@ -259,7 +259,7 @@ int Powersystem::deleteLoad(unsigned int loadExtId){
 
   // Delete loadIntId'th element of the vector
   size_t loadIntId = _loadIdBimap.left.at(loadExtId);
-  _loadSet.erase(_loadSet.begin()+loadIntId);
+  _loadSet.erase(_loadSet.begin()+static_cast<std::ptrdiff_t>(loadIntId));
 
   // Update _loadIdBimap & _busLoadMap
   _rebuildLoadIdBimap();
@@ -377,7 +377,7 @@ int Powersystem::getBus_intId(unsigned int extId) const{
     return -1;
   } else{
     // Element found; return its internal index
-    return _busIdBimap.left.at( extId );
+    return static_cast<int>(_busIdBimap.left.at( extId ));
   }
 }
 int Powersystem::getBr_intId(unsigned int extId) const{
@@ -386,7 +386,7 @@ int Powersystem::getBr_intId(unsigned int extId) const{
     return -1;
   } else{
     // Element found; return its internal index
-    return _brIdBimap.left.at( extId );
+    return static_cast<int>(_brIdBimap.left.at( extId ));
   }
 }
 int Powersystem::getGen_intId(unsigned int extId) const{
@@ -395,7 +395,7 @@ int Powersystem::getGen_intId(unsigned int extId) const{
     return -1;
   } else{
     // Element found; return its internal index
-    return _genIdBimap.left.at( extId );
+    return static_cast<int>(_genIdBimap.left.at( extId ));
   }
 }
 int Powersystem::getLoad_intId(unsigned int extId) const{
@@ -404,7 +404,7 @@ int Powersystem::getLoad_intId(unsigned int extId) const{
     return -1;
   } else{
     // Element found; return its internal index
-    return _loadIdBimap.left.at( extId );
+    return static_cast<int>(_loadIdBimap.left.at( extId ));
   }
 }
 

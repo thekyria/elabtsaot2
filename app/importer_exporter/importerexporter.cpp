@@ -541,7 +541,7 @@ int io::importTDResults( string filename_, TDResults* res ){
       identifiers.push_back( tempTdri );
     }
   }
-  int numberOfVariables = dataExists.size();
+  int numberOfVariables = static_cast<int>(dataExists.size());
   data.resize( numberOfVariables );
 
   // ----- data section -----
@@ -1074,13 +1074,13 @@ int io::exportCalibrationValues(std::string filename_, CalibrationEditor* cal){
 
   for(size_t devid = 0; devid != cal->emu()->getUSBDevicesCount(); ++devid){
     //Check the names' vector for existence of data
-    if (cal->_master_store.at(devid)->nameData.size()==0){
+    if (cal->_master_store.at(static_cast<int>(devid))->nameData.size()==0){
       cout<<"None test was run, aborting..."<<endl;
       fclose(f);
       remove(cstr);
       return 2;
     }
-    if (cal->_master_store.at(devid)->nameData[0].size()!=254){
+    if (cal->_master_store.at(static_cast<int>(devid))->nameData[0].size()!=254){
       cout<<"Run all tests before exporting, aborting..."<<endl;
       fclose(f);
       remove(cstr);
@@ -1095,11 +1095,11 @@ int io::exportCalibrationValues(std::string filename_, CalibrationEditor* cal){
     // As well as the gain offset vector are only 48 size long since they have only two test
     // The resistor tests should they are full, they have 254 values for each(real/imag)
 
-    QVector <QVector<double> > offsets = cal->_master_store.at(devid)->offsetData;
-    QVector <QVector<double> > gains = cal->_master_store.at(devid)->gainData;
-    QVector <QVector<double> > rab = cal->_master_store.at(devid)->rab;
-    QVector <QVector<double> > rw = cal->_master_store.at(devid)->rw;
-    QString devName = cal->_master_store.at(devid)->deviceName;
+    QVector <QVector<double> > offsets = cal->_master_store.at(static_cast<int>(devid))->offsetData;
+    QVector <QVector<double> > gains = cal->_master_store.at(static_cast<int>(devid))->gainData;
+    QVector <QVector<double> > rab = cal->_master_store.at(static_cast<int>(devid))->rab;
+    QVector <QVector<double> > rw = cal->_master_store.at(static_cast<int>(devid))->rw;
+    QString devName = cal->_master_store.at(static_cast<int>(devid))->deviceName;
 
     QVector <QString> TestNames;
     TestNames.append("ADC");             //0
@@ -1118,16 +1118,16 @@ int io::exportCalibrationValues(std::string filename_, CalibrationEditor* cal){
       REAL_IMAG.append("Real");
       REAL_IMAG.append("Imag");
       for (size_t ri = 0; ri!=static_cast<size_t>(REAL_IMAG.size()); ++ri){
-        fprintf(f, "\t\t\t\t\t<%s>\n", REAL_IMAG[ri].toStdString().c_str());
+        fprintf(f, "\t\t\t\t\t<%s>\n", REAL_IMAG[static_cast<int>(ri)].toStdString().c_str());
         // ---------- ADC offset -------
         fprintf(f, "\t\t\t\t\t\t<%s>\n", TestNames[0].toStdString().c_str());
-        fprintf(f, "\t\t\t\t\t\t\t<%s> %.12f </%s>\n", string("Offset").c_str(), offsets[ri][node] , string("Offset").c_str());
+        fprintf(f, "\t\t\t\t\t\t\t<%s> %.12f </%s>\n", string("Offset").c_str(), offsets[static_cast<int>(ri)][static_cast<int>(node)] , string("Offset").c_str());
         fprintf(f, "\t\t\t\t\t\t</%s>\n", TestNames[0].toStdString().c_str());
 
         // ---------- ADC/DAC offset gain-------
         fprintf(f, "\t\t\t\t\t\t<%s>\n", TestNames[1].toStdString().c_str());
-        fprintf(f, "\t\t\t\t\t\t\t<%s> %.12f </%s>\n", string("Offset").c_str() , offsets[ri][node+24] , string("Offset").c_str());
-        fprintf(f, "\t\t\t\t\t\t\t<%s> %.12f </%s>\n", string("Gain").c_str() , gains[ri][node+24] , string("Gain").c_str());
+        fprintf(f, "\t\t\t\t\t\t\t<%s> %.12f </%s>\n", string("Offset").c_str() , offsets[static_cast<int>(ri)][static_cast<int>(node+24)] , string("Offset").c_str());
+        fprintf(f, "\t\t\t\t\t\t\t<%s> %.12f </%s>\n", string("Gain").c_str() , gains[static_cast<int>(ri)][static_cast<int>(node+24)] , string("Gain").c_str());
         fprintf(f, "\t\t\t\t\t\t</%s>\n", TestNames[1].toStdString().c_str());
 
         QVector <QString> RESISTORS;
@@ -1147,55 +1147,55 @@ int io::exportCalibrationValues(std::string filename_, CalibrationEditor* cal){
 
         for (int rt = 0; rt!= (RESISTORS.size()-2); ++rt){ //Remove the ext
           fprintf(f, "\t\t\t\t\t\t<%s>\n", RESISTORS[rt].toStdString().c_str());
-          fprintf(f, "\t\t\t\t\t\t\t<rab> %.12f </rab>\n", rab[ri][node+static_cast<size_t>(rt)*24]);
-          fprintf(f, "\t\t\t\t\t\t\t<rw> %.12f </rw>\n", rw[ri][node+static_cast<size_t>(rt)*24]);
+          fprintf(f, "\t\t\t\t\t\t\t<rab> %.12f </rab>\n", rab[static_cast<int>(ri)][static_cast<int>(node+static_cast<size_t>(rt)*24)]);
+          fprintf(f, "\t\t\t\t\t\t\t<rw> %.12f </rw>\n", rw[static_cast<int>(ri)][static_cast<int>(node+static_cast<size_t>(rt)*24)]);
           fprintf(f, "\t\t\t\t\t\t</%s>\n", RESISTORS[rt].toStdString().c_str());
         }
 
         if (node==0 || node==1 || node==2 || node==3 || node==4){
           // ---------- P0P2EXT Resistor------- There are only in 7 nodes
           fprintf(f, "\t\t\t\t\t\t<%s>\n", RESISTORS[8].toStdString().c_str());
-          fprintf(f, "\t\t\t\t\t\t\t<rab> %.12f </rab>\n", rab[ri][node+192]);
-          fprintf(f, "\t\t\t\t\t\t\t<rw> %.12f </rw>\n", rw[ri][node+192]);
+          fprintf(f, "\t\t\t\t\t\t\t<rab> %.12f </rab>\n", rab[static_cast<int>(ri)][static_cast<int>(node+192)]);
+          fprintf(f, "\t\t\t\t\t\t\t<rw> %.12f </rw>\n", rw[static_cast<int>(ri)][static_cast<int>(node+192)]);
           fprintf(f, "\t\t\t\t\t\t</%s>\n", RESISTORS[8].toStdString().c_str());
 
           // ---------- P1P3EXT Resistor------- There are only in 7 nodes
           fprintf(f, "\t\t\t\t\t\t<%s>\n", RESISTORS[9].toStdString().c_str());
-          fprintf(f, "\t\t\t\t\t\t\t<rab> %.12f </rab>\n", rab[ri][node+199]);
-          fprintf(f, "\t\t\t\t\t\t\t<rw> %.12f </rw>\n", rw[ri][node+199]);
+          fprintf(f, "\t\t\t\t\t\t\t<rab> %.12f </rab>\n", rab[static_cast<int>(ri)][static_cast<int>(node+199)]);
+          fprintf(f, "\t\t\t\t\t\t\t<rw> %.12f </rw>\n", rw[static_cast<int>(ri)][static_cast<int>(node+199)]);
           fprintf(f, "\t\t\t\t\t\t</%s>\n", RESISTORS[9].toStdString().c_str());
 
         }
         if (node==6){
           // ---------- P0P2EXT Resistor------- There are only in 7 nodes
           fprintf(f, "\t\t\t\t\t\t<%s>\n", RESISTORS[8].toStdString().c_str());
-          fprintf(f, "\t\t\t\t\t\t\t<rab> %.12f </rab>\n", rab[ri][5+192]);
-          fprintf(f, "\t\t\t\t\t\t\t<rw> %.12f </rw>\n", rw[ri][5+192]);
+          fprintf(f, "\t\t\t\t\t\t\t<rab> %.12f </rab>\n", rab[static_cast<int>(ri)][5+192]);
+          fprintf(f, "\t\t\t\t\t\t\t<rw> %.12f </rw>\n", rw[static_cast<int>(ri)][5+192]);
           fprintf(f, "\t\t\t\t\t\t</%s>\n", RESISTORS[8].toStdString().c_str());
 
           // ---------- P1P3EXT Resistor------- There are only in 7 nodes
           fprintf(f, "\t\t\t\t\t\t<%s>\n", RESISTORS[9].toStdString().c_str());
-          fprintf(f, "\t\t\t\t\t\t\t<rab> %.12f </rab>\n", rab[ri][5+199]);
-          fprintf(f, "\t\t\t\t\t\t\t<rw> %.12f </rw>\n", rw[ri][5+199]);
+          fprintf(f, "\t\t\t\t\t\t\t<rab> %.12f </rab>\n", rab[static_cast<int>(ri)][5+199]);
+          fprintf(f, "\t\t\t\t\t\t\t<rw> %.12f </rw>\n", rw[static_cast<int>(ri)][5+199]);
           fprintf(f, "\t\t\t\t\t\t</%s>\n", RESISTORS[9].toStdString().c_str());
 
         }
         if (node==12){
           // ---------- P0P2EXT Resistor------- There are only in 7 nodes
           fprintf(f, "\t\t\t\t\t\t<%s>\n", RESISTORS[8].toStdString().c_str());
-          fprintf(f, "\t\t\t\t\t\t\t<rab> %.12f </rab>\n", rab[ri][6+192]);
-          fprintf(f, "\t\t\t\t\t\t\t<rw> %.12f </rw>\n", rw[ri][6+192]);
+          fprintf(f, "\t\t\t\t\t\t\t<rab> %.12f </rab>\n", rab[static_cast<int>(ri)][6+192]);
+          fprintf(f, "\t\t\t\t\t\t\t<rw> %.12f </rw>\n", rw[static_cast<int>(ri)][6+192]);
           fprintf(f, "\t\t\t\t\t\t</%s>\n", RESISTORS[8].toStdString().c_str());
 
 
           // ---------- P1P3EXT Resistor------- There are only in 7 nodes
           fprintf(f, "\t\t\t\t\t\t<%s>\n", RESISTORS[9].toStdString().c_str());
-          fprintf(f, "\t\t\t\t\t\t\t<rab> %.12f </rab>\n", rab[ri][6+199]);
-          fprintf(f, "\t\t\t\t\t\t\t<rw> %.12f </rw>\n", rw[ri][6+199]);
+          fprintf(f, "\t\t\t\t\t\t\t<rab> %.12f </rab>\n", rab[static_cast<int>(ri)][6+199]);
+          fprintf(f, "\t\t\t\t\t\t\t<rw> %.12f </rw>\n", rw[static_cast<int>(ri)][6+199]);
           fprintf(f, "\t\t\t\t\t\t</%s>\n", RESISTORS[9].toStdString().c_str());
 
         }
-        fprintf(f, "\t\t\t\t\t</%s>\n", REAL_IMAG[ri].toStdString().c_str());
+        fprintf(f, "\t\t\t\t\t</%s>\n", REAL_IMAG[static_cast<int>(ri)].toStdString().c_str());
       } //Real Imag write finish here
       fprintf(f, "\t\t\t\t</Data>\n");
       fprintf(f, "\t\t\t</Node>\n");

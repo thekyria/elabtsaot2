@@ -65,7 +65,7 @@ int NodeDialog::exec(){
   currentTapLay->addWidget( currentTapLabel );
   pot_current_tap = new QSpinBox();
   pot_current_tap->setRange( 0, 256 );
-  pot_current_tap->setValue( _a->node.pot_current_tap(_real) );
+  pot_current_tap->setValue( static_cast<int>(_a->node.pot_current_tap(_real)) );
   currentTapLay->addWidget( pot_current_tap );
   connect( pot_current_tap, SIGNAL(valueChanged(int)),
            this, SLOT(currentPotSlot(int)) );
@@ -106,7 +106,7 @@ int NodeDialog::exec(){
   groundTapLay->addWidget( groundTapLabel );
   pot_resistance_tap = new QSpinBox();
   pot_resistance_tap->setRange( 0, 256 );
-  pot_resistance_tap->setValue( _a->node.pot_resistance_tap(_real) );
+  pot_resistance_tap->setValue( static_cast<int>(_a->node.pot_resistance_tap(_real)) );
   groundTapLay->addWidget( pot_resistance_tap );
   connect( pot_resistance_tap, SIGNAL(valueChanged(int)),
            this, SLOT(groundPotSlot(int)) );
@@ -179,7 +179,7 @@ int NodeDialog::exec(){
 void NodeDialog::currentPotSlot( int val ){
 
   // save old tap val for restoring later
-  int oldTap = _a->node.pot_current_tap(_real);
+  int oldTap = static_cast<int>(_a->node.pot_current_tap(_real));
 
   // change tap val in order to get resistor val of the pot
   if ( _a->node.set_pot_current_tap(val,_real) )
@@ -198,7 +198,7 @@ void NodeDialog::currentPotSlot( int val ){
 void NodeDialog::groundPotSlot( int val ){
 
   // save old tap val for restoring later
-  int oldTap = _a->node.pot_resistance_tap(_real);
+  int oldTap = static_cast<int>(_a->node.pot_resistance_tap(_real));
 
   // change tap val in order to get resistor val of the pot
   if ( _a->node.set_pot_resistance_tap(val,_real) )
