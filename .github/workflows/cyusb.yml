@@ -41,7 +41,7 @@ jobs:
         arch: [Win32, x64]
         config: [Release, Debug]
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       - name: Configure
         run: cmake -S . -B build -A ${{ matrix.arch }} -DCYUSB_WARNINGS_AS_ERRORS=ON
@@ -63,7 +63,7 @@ jobs:
     name: cyusb MinGW compile check
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       - name: Install MinGW-w64
         run: |
@@ -85,7 +85,7 @@ jobs:
     name: cyusb cppcheck
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       - name: Install cppcheck
         run: |
@@ -105,7 +105,7 @@ jobs:
     name: cyusb clang-tidy
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       - name: Install clang-tidy and MinGW-w64 headers
         run: |
@@ -130,7 +130,7 @@ jobs:
     name: cyusb EditorConfig
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       # Exclusions (third-party files) are in cyusb/.editorconfig-checker.json.
       - uses: editorconfig-checker/action-editorconfig-checker@main
@@ -142,7 +142,7 @@ jobs:
     name: cyusb no committed build artifacts
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       # lib/ holds the intended prebuilt binaries; anything that looks like
       # build output elsewhere fails the job.
