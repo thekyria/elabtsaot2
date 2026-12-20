@@ -32,7 +32,7 @@ using std::complex;
 using std::bitset;
 
 #define DBL_E 0.0000001
-#define DOUBLE_EQ(x,v) (((v - DBL_E) < x) && (x <( v + DBL_E)))
+#define DOUBLE_EQ(x,v) ((((v) - DBL_E) < (x)) && ((x) < ((v) + DBL_E)))
 
 static const double INT_TSTEP_VALUES[] = { 0.000061035,
                                            0.000122070,
@@ -562,7 +562,7 @@ int TDEmulator::do_simulate( Scenario const& sce, TDResults& res ){
 
   // --------------- Determine emulation runs needed ----------------
   // --------------- for results requested           ----------------
-  vector<vector<unsigned int> > _NIOSStartCodes; // start code for each emulator slice
+  vector<vector<unsigned int> > _niosStartCodes; // start code for each emulator slice
   // ( number_of_slices x number_of_emulation_runs )
   // contains all the start codes corresponding to each slice for all the
   // emulation runs required to retrieve all the requested results. e.g.
@@ -578,8 +578,8 @@ int TDEmulator::do_simulate( Scenario const& sce, TDResults& res ){
   // any more results are required from the slice in question.
   // According to Guillaume Lanz and as of Mar 2012, the best way to go is input
   // the last start code at that slice. So XXXX(1) would be 1112
-  _NIOSStartCodes.clear();
-  _NIOSStartCodes.resize( _emu->getHwSliceCount() );
+  _niosStartCodes.clear();
+  _niosStartCodes.resize( _emu->getHwSliceCount() );
   // The retrievalInfo map contains information on how which results correspond
   // to which request, in the retrieval phase (follows shortly after).
   map<size_t,TDResultsRetrievalInfo> retrievalInfo;
@@ -602,8 +602,8 @@ int TDEmulator::do_simulate( Scenario const& sce, TDResults& res ){
     // Check whether start code has already been registered for the slice in qst
     bool startCodeFound = false;
     unsigned int startCodeFoundRun;
-    for ( size_t m = 0; m != _NIOSStartCodes[sliceId].size() ; ++m ){
-      if ( _NIOSStartCodes[sliceId][m] == startCode ){
+    for ( size_t m = 0; m != _niosStartCodes[sliceId].size() ; ++m ){
+      if ( _niosStartCodes[sliceId][m] == startCode ){
         startCodeFound = true;
         startCodeFoundRun = m;
         break; // so respective request was found at position [m]
@@ -611,44 +611,44 @@ int TDEmulator::do_simulate( Scenario const& sce, TDResults& res ){
     }
     TDResultsRetrievalInfo temp;
     if ( !startCodeFound ){
-      _NIOSStartCodes[sliceId].push_back(startCode);
+      _niosStartCodes[sliceId].push_back(startCode);
       temp.sliceId = sliceId;
-      temp.runId = _NIOSStartCodes[sliceId].size()-1;
+      temp.runId = _niosStartCodes[sliceId].size()-1;
     } else { // startCodeFound
       temp.sliceId = sliceId;
       temp.runId = startCodeFoundRun;
     }
     retrievalInfo.insert(pair<size_t,TDResultsRetrievalInfo>(k,temp));
   }
-  // Precondition _NIOSStartCodes as explained
+  // Precondition _niosStartCodes as explained
   size_t numberOfRuns = 0;
-  for ( size_t k = 0 ; k != _NIOSStartCodes.size() ; ++k ){
-    if ( _NIOSStartCodes[k].size() > numberOfRuns )
-      numberOfRuns = _NIOSStartCodes[k].size();
-    if ( _NIOSStartCodes[k].size() == 0 ){
+  for ( size_t k = 0 ; k != _niosStartCodes.size() ; ++k ){
+    if ( _niosStartCodes[k].size() > numberOfRuns )
+      numberOfRuns = _niosStartCodes[k].size();
+    if ( _niosStartCodes[k].size() == 0 ){
       Slice* sl = &_emu->emuhw()->sliceSet[k];
       if (    sl->dig.pipe_gen.element_count()   == 0   // if all sl pipelines are
            && sl->dig.pipe_zload.element_count() == 0   // empty then start code is
            && sl->dig.pipe_iload.element_count() == 0   // 6666 == slice in HiZ
            && sl->dig.pipe_pload.element_count() == 0 )
-        _NIOSStartCodes[k].push_back( 6666 );
+        _niosStartCodes[k].push_back( 6666 );
       else                                          // if sl is not empty then
-        _NIOSStartCodes[k].push_back( 1111 );       // put a placeholder start
+        _niosStartCodes[k].push_back( 1111 );       // put a placeholder start
                                                     // code to have the sl start
     }
   }
-  for ( size_t k = 0 ; k != _NIOSStartCodes.size() ; ++k ){
-    unsigned int lastStartCode = _NIOSStartCodes[k].at(_NIOSStartCodes[k].size()-1);
-    for ( size_t m = _NIOSStartCodes[k].size() ; m < numberOfRuns ; ++m ){
-      _NIOSStartCodes[k].push_back(lastStartCode);
+  for ( size_t k = 0 ; k != _niosStartCodes.size() ; ++k ){
+    unsigned int lastStartCode = _niosStartCodes[k].at(_niosStartCodes[k].size()-1);
+    for ( size_t m = _niosStartCodes[k].size() ; m < numberOfRuns ; ++m ){
+      _niosStartCodes[k].push_back(lastStartCode);
     }
   }
 
   // ---- DEBUG COUT
-//  for ( size_t k = 0 ; k != _NIOSStartCodes.size() ; ++k ){
+//  for ( size_t k = 0 ; k != _niosStartCodes.size() ; ++k ){
 //    cout << "_NIOSStartCode[" << k << "]: ";
-//    for ( size_t m = 0 ; m != _NIOSStartCodes[k].size() ; ++m ){
-//      cout << _NIOSStartCodes[k][m] << " ";
+//    for ( size_t m = 0 ; m != _niosStartCodes[k].size() ; ++m ){
+//      cout << _niosStartCodes[k][m] << " ";
 //    }
 //    cout << endl;
 //  }
@@ -676,8 +676,8 @@ int TDEmulator::do_simulate( Scenario const& sce, TDResults& res ){
     runCodes.clear();
     for ( sliceId_ = 0 ; sliceId_ != _emu->getHwSliceCount() ; ++sliceId_ ){
       encoding556.clear();
-      encoding556.push_back( _NIOSStartCodes[sliceId_][runId_] );
-      runCodes.push_back( _NIOSStartCodes[sliceId_][runId_] );
+      encoding556.push_back( _niosStartCodes[sliceId_][runId_] );
+      runCodes.push_back( _niosStartCodes[sliceId_][runId_] );
       int devId = _emu->sliceDeviceMap(sliceId_);
       ans = _emu->usbWrite( devId, 556, encoding556 );
       if ( ans ) return 54; // start command not sent
@@ -985,7 +985,7 @@ int TDEmulator::do_simulate( Scenario const& sce, TDResults& res ){
 
   // --------------- Determine emulation runs needed ----------------
   // --------------- for results requested           ----------------
-  vector<vector<unsigned int> > _NIOSStartCodes;
+  vector<vector<unsigned int> > _niosStartCodes;
   // ( number_of_slices x number_of_emulation_runs )
   // contains all the start codes corresponding to each slice for all the
   // emulation runs required to retrieve all the requested results. e.g.
@@ -1001,8 +1001,8 @@ int TDEmulator::do_simulate( Scenario const& sce, TDResults& res ){
   // any more results are required from the slice in question. So in order to
   // have the slice started NEUTRAL_STARTCODE code should be written
 
-  _NIOSStartCodes.clear();
-  _NIOSStartCodes.resize( _emu->getHwSliceCount() );
+  _niosStartCodes.clear();
+  _niosStartCodes.resize( _emu->getHwSliceCount() );
   // The retrievalInfo map contains information on which results correspond
   // to which request, in the retrieval phase (follows shortly after).
   map<size_t,TDResultsRetrievalInfo> retrievalInfo;
@@ -1026,8 +1026,8 @@ int TDEmulator::do_simulate( Scenario const& sce, TDResults& res ){
     // question
     bool startCodeFound = false;
     size_t startCodeFoundRun;
-    for ( size_t m = 0; m != _NIOSStartCodes[sliceId].size() ; ++m ){
-      if ( _NIOSStartCodes[sliceId][m] == startCode ){
+    for ( size_t m = 0; m != _niosStartCodes[sliceId].size() ; ++m ){
+      if ( _niosStartCodes[sliceId][m] == startCode ){
         // Respective request was found at position [m]
         startCodeFound = true;
         startCodeFoundRun = m;
@@ -1036,41 +1036,41 @@ int TDEmulator::do_simulate( Scenario const& sce, TDResults& res ){
     }
     TDResultsRetrievalInfo temp;
     if ( !startCodeFound ){
-      _NIOSStartCodes[sliceId].push_back(startCode);
+      _niosStartCodes[sliceId].push_back(startCode);
       temp.sliceId = sliceId;
-      temp.runId = _NIOSStartCodes[sliceId].size()-1;
+      temp.runId = _niosStartCodes[sliceId].size()-1;
     } else { // startCodeFound
       temp.sliceId = sliceId;
       temp.runId = startCodeFoundRun;
     }
     retrievalInfo.insert(pair<size_t,TDResultsRetrievalInfo>(k,temp));
   }
-  // Precondition _NIOSStartCodes as explained
+  // Precondition _niosStartCodes as explained
   size_t numberOfRuns = 0;
-  for ( size_t k = 0 ; k != _NIOSStartCodes.size() ; ++k ){
-    if ( _NIOSStartCodes[k].size() > numberOfRuns )
-      numberOfRuns = _NIOSStartCodes[k].size();
-    if ( _NIOSStartCodes[k].size() == 0 ){
+  for ( size_t k = 0 ; k != _niosStartCodes.size() ; ++k ){
+    if ( _niosStartCodes[k].size() > numberOfRuns )
+      numberOfRuns = _niosStartCodes[k].size();
+    if ( _niosStartCodes[k].size() == 0 ){
       Slice* sl = &_emu->emuhw()->sliceSet[k];
       if (    sl->dig.pipe_TDgen.element_count()   == 0   // if all sl pipelines are
            && sl->dig.pipe_TDzload.element_count() == 0   // empty then start code is
            && sl->dig.pipe_TDiload.element_count() == 0   // 6666 == slice in HiZ
            && sl->dig.pipe_TDpload.element_count() == 0 )
-        _NIOSStartCodes[k].push_back( 6666 );
+        _niosStartCodes[k].push_back( 6666 );
       else                                          // if sl is not empty then
-        _NIOSStartCodes[k].push_back( NEUTRAL_STARTCODE ); // put a placeholder
+        _niosStartCodes[k].push_back( NEUTRAL_STARTCODE ); // put a placeholder
                                               // start code to have the sl start
     }
   }
-  for ( size_t k = 0 ; k != _NIOSStartCodes.size() ; ++k )
-    for ( size_t m = _NIOSStartCodes[k].size() ; m < numberOfRuns ; ++m )
-      _NIOSStartCodes[k].push_back( NEUTRAL_STARTCODE );
+  for ( size_t k = 0 ; k != _niosStartCodes.size() ; ++k )
+    for ( size_t m = _niosStartCodes[k].size() ; m < numberOfRuns ; ++m )
+      _niosStartCodes[k].push_back( NEUTRAL_STARTCODE );
 
   // ---- DEBUG COUT
-//  for ( size_t k = 0 ; k != _NIOSStartCodes.size() ; ++k ){
+//  for ( size_t k = 0 ; k != _niosStartCodes.size() ; ++k ){
 //    cout << "_NIOSStartCode[" << k << "]: ";
-//    for ( size_t m = 0 ; m != _NIOSStartCodes[k].size() ; ++m ){
-//      cout << _NIOSStartCodes[k][m] << " ";
+//    for ( size_t m = 0 ; m != _niosStartCodes[k].size() ; ++m ){
+//      cout << _niosStartCodes[k][m] << " ";
 //    }
 //    cout << endl;
 //  }
@@ -1097,8 +1097,8 @@ int TDEmulator::do_simulate( Scenario const& sce, TDResults& res ){
     // Write start commands to all slices
     runCodes.clear();
     for ( sliceId_ = 0 ; sliceId_ != _emu->getHwSliceCount() ; ++sliceId_ ){
-      encoding556[0] = _NIOSStartCodes[sliceId_][runId_];
-      runCodes.push_back( _NIOSStartCodes[sliceId_][runId_] );
+      encoding556[0] = _niosStartCodes[sliceId_][runId_];
+      runCodes.push_back( _niosStartCodes[sliceId_][runId_] );
       int devId = _emu->sliceDeviceMap(sliceId_);
       ans = _emu->usbWrite( devId, 556, encoding556 );
       if ( ans ) return 54; // start command not sent
@@ -1245,7 +1245,7 @@ int TDEmulator::do_simulate( Scenario const& sce, TDResults& res ){
   _emu->encoding[*][336] (cyp.add 333) -> 0
   _emu->encoding[*][337] (cyp.add 334) -> 0
   _emu->encoding[*][338] (cyp.add 335) -> 0 */
-  vector<uint32_t> encoding331( 2*4, 0 );
+  vector<uint32_t> encoding331( 8, 0 );
   for ( sliceId_ = 0 ; sliceId_ != _emu->getHwSliceCount() ; ++sliceId_ ){
     int devId = _emu->sliceDeviceMap(sliceId_);
     ans = _emu->usbWrite(devId, 331, encoding331);

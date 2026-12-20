@@ -20,15 +20,16 @@ NodeDialog::NodeDialog(Atom* a, bool real, QWidget* parent) :
 
 int NodeDialog::exec(){
 
-  QDialog* dialog = new QDialog();
-  dialog->setWindowTitle("Node dialog");
+  // On the stack, so that it and its widgets are freed on return
+  QDialog dialog;
+  dialog.setWindowTitle("Node dialog");
   QVBoxLayout* mainLay = new QVBoxLayout();
-  dialog->setLayout(mainLay);
+  dialog.setLayout(mainLay);
 
   // ----- Image -----
-  QImage* img = new QImage(":/images/node_model.png");
+  QImage img(":/images/node_model.png");
   QLabel* labelImg = new QLabel();
-  labelImg->setPixmap( QPixmap::fromImage(*img) );
+  labelImg->setPixmap( QPixmap::fromImage(img) );
   mainLay->addWidget( labelImg );
 
   QHBoxLayout* bottomLay = new QHBoxLayout();
@@ -142,13 +143,13 @@ int NodeDialog::exec(){
 
   QPushButton* ok = new QPushButton("Ok");
   buttonsLay->addWidget( ok );
-  connect( ok, SIGNAL(clicked()), dialog, SLOT(accept()) );
+  connect( ok, SIGNAL(clicked()), &dialog, SLOT(accept()) );
 
   QPushButton* cancel = new QPushButton("Cancel");
   buttonsLay->addWidget( cancel );
-  connect( cancel, SIGNAL(clicked()), dialog, SLOT(reject()));
+  connect( cancel, SIGNAL(clicked()), &dialog, SLOT(reject()));
 
-  if (dialog->exec()){
+  if (dialog.exec()){
     // Dialog executed properly
     if (_real){
       _a->node.real_sw_voltage = sw_voltage->isChecked();

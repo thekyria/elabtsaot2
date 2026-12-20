@@ -2003,11 +2003,13 @@ void PwsMapperModel::_hintLoad( int mdlId ){
   // Available places are all free ones
   for(unsigned i=0; i<_tabs; i++){
     for(unsigned j=0; j<_rows; j++){
-      for(unsigned k=0; k<_cols; k++)
+      for(unsigned k=0; k<_cols; k++){
+        int& hint = _hints[size_t(2)*i][size_t(2)*j][size_t(2)*k];
         if( elementsMapped(2*i,2*j,2*k).size()!=0 )
-          _hints[2*i][2*j][2*k] = MAPHINT_INACTIVE;
+          hint = MAPHINT_INACTIVE;
         else
-          _hints[2*i][2*j][2*k] = MAPHINT_ACTIVEVALID;
+          hint = MAPHINT_ACTIVEVALID;
+      }
     }
   }
 }

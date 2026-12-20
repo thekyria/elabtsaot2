@@ -307,14 +307,14 @@ int MoteurFengtian::_gpf(Powersystem const& pws, ublas::vector<complex>& V, bool
   if (ans) return 42;
 
   // Determine the start codes
-  vector<unsigned int> _NIOSStartCodes(sliceCount,0); // start code for each emulator slice
+  vector<unsigned int> _niosStartCodes(sliceCount,0); // start code for each emulator slice
   for (size_t sliceId_(0); sliceId_!=sliceCount; ++sliceId_){
     Slice* sl = &_emu->emuhw()->sliceSet[sliceId_];
     if (   sl->dig.pipe_GPFPQ.element_count()   ==0
         && sl->dig.pipe_GPFslack.element_count()==0)  // if all pipelines empty
-      _NIOSStartCodes[sliceId_] = GPF_WRCODE_HIZ; // then start code=6666 (==slice in HiZ)
+      _niosStartCodes[sliceId_] = GPF_WRCODE_HIZ; // then start code=6666 (==slice in HiZ)
     else
-      _NIOSStartCodes[sliceId_] = GPF_WRCODE_START; // if not empty normal start
+      _niosStartCodes[sliceId_] = GPF_WRCODE_START; // if not empty normal start
   }
 
   // Write the start codes
@@ -322,8 +322,8 @@ int MoteurFengtian::_gpf(Powersystem const& pws, ublas::vector<complex>& V, bool
   size_t address(GPF_ADDR_START);
   vector<uint32_t> encoding605(1);
   for (size_t sliceId_(0); sliceId_!=sliceCount; ++sliceId_){
-    cout << "slice: " << sliceId_ << " start_code: " << _NIOSStartCodes[sliceId_] << endl;
-    encoding605[0] = _NIOSStartCodes[sliceId_];
+    cout << "slice: " << sliceId_ << " start_code: " << _niosStartCodes[sliceId_] << endl;
+    encoding605[0] = _niosStartCodes[sliceId_];
     ans = _emu->usbWrite(devId[sliceId_], address, encoding605);
   }
   if (ans) return 43;
@@ -477,7 +477,7 @@ int MoteurFengtian::_dcpf(Powersystem const& pws, ublas::vector<complex>& V,
 
   // Determine whether a slice is empty or not
   cout << "Determining empty slices ... " << endl;
-  vector<unsigned int> _NIOSStartCodes(sliceCount,0); // start code for each emulator slice
+  vector<unsigned int> _niosStartCodes(sliceCount,0); // start code for each emulator slice
   vector<bool> empty(sliceCount, true);
   for (size_t sliceId_(0); sliceId_!=sliceCount; ++sliceId_){
     Slice* sl = &_emu->emuhw()->sliceSet[sliceId_];
@@ -495,9 +495,9 @@ int MoteurFengtian::_dcpf(Powersystem const& pws, ublas::vector<complex>& V,
   cout << "Determining start codes ... " << endl;
   for (size_t sliceId_(0); sliceId_!=sliceCount; ++sliceId_){
     if (empty[sliceId_])                             // if all pipelines empty
-      _NIOSStartCodes[sliceId_] = DCPF_WRCODE_HIZ;   // then slice in HiZ)
+      _niosStartCodes[sliceId_] = DCPF_WRCODE_HIZ;   // then slice in HiZ)
     else                                             // if not empty
-      _NIOSStartCodes[sliceId_] = DCPF_WRCODE_START; // normal start
+      _niosStartCodes[sliceId_] = DCPF_WRCODE_START; // normal start
   }
 
   // Write the start codes
@@ -505,8 +505,8 @@ int MoteurFengtian::_dcpf(Powersystem const& pws, ublas::vector<complex>& V,
   size_t address(DCPF_ADDR_START);
   vector<uint32_t> encoding605(1);
   for (size_t sliceId_(0); sliceId_!=sliceCount; ++sliceId_){
-    cout << "slice: " << sliceId_ << " start_code: " << _NIOSStartCodes[sliceId_] << endl;
-    encoding605[0] = _NIOSStartCodes[sliceId_];
+    cout << "slice: " << sliceId_ << " start_code: " << _niosStartCodes[sliceId_] << endl;
+    encoding605[0] = _niosStartCodes[sliceId_];
     ans = _emu->usbWrite(devId[sliceId_], address, encoding605);
   }
   if (ans) return 43;

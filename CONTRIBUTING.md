@@ -48,8 +48,16 @@ word that must stay as it is, such as a name in a file format, add it to
 ### clang-tidy
 
 `.clang-tidy` holds the settings, and `app/.clang-tidy` turns off a few
-checks the old code fails in bulk. qmake writes no compile database, so
-record one with [Bear](https://github.com/rizsotto/Bear):
+checks the old code fails in bulk. The CMake build writes
+`compile_commands.json` itself:
+
+```bash
+cmake -S app -B build-cmake
+clang-tidy -p build-cmake app/path/to/file.cpp
+```
+
+qmake writes no compile database, so with qmake record one with
+[Bear](https://github.com/rizsotto/Bear):
 
 ```bash
 mkdir build && cd build

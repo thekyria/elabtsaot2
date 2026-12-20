@@ -100,9 +100,9 @@ MainWindow::MainWindow(Powersystem*& pws,
            this, SLOT(showAuxiliary()) );
   _net = new PowersystemEditor( _pws, _emu->mmd(), this );
   _net->init();
-  _SSanl = new SSAnalysisEditor( _pws, sse, sse_mrn, sse_mlp, sse_fen, this );
+  _ssAnl = new SSAnalysisEditor( _pws, sse, sse_mrn, sse_mlp, sse_fen, this );
   _sce = new ScenarioEditor( _scs, _pws, this );
-  _TDanl = new TDAnalysisEditor( _net->smd(), _scs, tde, tde_hwe, tde_swe, trb, this );
+  _tdAnl = new TDAnalysisEditor( _net->smd(), _scs, tde, tde_hwe, tde_swe, trb, this );
 //  connect( _anl, SIGNAL(mmdChanged()), this, SLOT(mmdChangedSlot()) );
 //  connect( _anl, SIGNAL(emuChanged(bool)), this, SLOT(emuChangedSlot(bool)) );
   // Hardware related editors
@@ -204,9 +204,9 @@ MainWindow::MainWindow(Powersystem*& pws,
   /* Indexes of topStack internal list widgets
     0 | splash | splash screen
     1 | _net   | power system editor
-    2 | _SSanl | Steady State analysis editor
+    2 | _ssAnl | Steady State analysis editor
     3 | _sce   | scenario editor
-    4 | _TDanl | Time Domain analysis editor
+    4 | _tdAnl | Time Domain analysis editor
     5 | _com   | communication editor
     6 | _cal   | calibration editor
     7 | _map   | mapper editor
@@ -219,9 +219,9 @@ MainWindow::MainWindow(Powersystem*& pws,
                          "background-position: center center;"
                          "background-repeat: no-repeat;" );
   topStack->addWidget( _net );   // powersystem editor -> 1
-  topStack->addWidget( _SSanl ); // steady state analysis editor -> 2
+  topStack->addWidget( _ssAnl ); // steady state analysis editor -> 2
   topStack->addWidget( _sce );   // scenario editor -> 3
-  topStack->addWidget( _TDanl ); // analysis editor -> 4
+  topStack->addWidget( _tdAnl ); // analysis editor -> 4
   // Hardware specific editors
   topStack->addWidget( _com );   // communication editor -> 5
   topStack->addWidget( _cal );   // calibration editor -> 6
@@ -438,11 +438,11 @@ void MainWindow::importPowersystem( QString const& filename ){
     return;
   }
   // Update SSAnalysisEditor - according to _pws changes
-  _SSanl->updt();
+  _ssAnl->updt();
   // Update MapperEditor _map - according to _emu.mmd changes
   _map->updt();
   // Initialize TDAnalysisEditor - for updating the GTDEditor
-  ans = _TDanl->init();
+  ans = _tdAnl->init();
   if ( ans ){
     cout << "Analysis editor initialization error " << ans << endl;
     return;

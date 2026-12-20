@@ -91,9 +91,9 @@ class TDEngine : public PropertyHolder {
                                             int criterion, double threshold );
 
   Powersystem const* _pws;
-  std::string _TDdescription;
+  std::string _tdDescription;
   double _timeStep;
-  Logger* _TDlog;
+  Logger* _tdLog;
 
  private:
 

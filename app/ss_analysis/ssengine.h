@@ -24,8 +24,8 @@ class SSEngine : public PropertyHolder {
   int solvePowerFlow(Powersystem& pws) const;
 
  protected:
-  std::string _SSdescription;
-  Logger* _SSlog;
+  std::string _ssDescription;
+  Logger* _ssLog;
 
  private:
   virtual int do_solvePowerFlow(Powersystem const& pws, ublas::vector<complex>& V) const = 0;

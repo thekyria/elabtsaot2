@@ -140,7 +140,7 @@ void SHA1::ProcessMessageBlock() {
      */
     for(t = 0; t < 16; t++)
     {
-        W[t] = ((unsigned) Message_Block[t * 4]) << 24;
+        W[t] = ((unsigned) Message_Block[static_cast<size_t>(t) * 4]) << 24;
         W[t] |= ((unsigned) Message_Block[t * 4 + 1]) << 16;
         W[t] |= ((unsigned) Message_Block[t * 4 + 2]) << 8;
         W[t] |= ((unsigned) Message_Block[t * 4 + 3]);

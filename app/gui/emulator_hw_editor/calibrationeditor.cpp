@@ -536,18 +536,18 @@ CalibrationEditor::CalibrationEditor(Emulator* emu, Logger* log, QWidget* parent
   _resCode.append(203);
   //First and second value setter
 
-  _DACCodeFirst.append(1229);
-  _DACCodeFirst.append(819);
-  _DACCodeFirst.append(656);
-  _DACCodeFirst.append(819);
-  _DACCodeFirst.append(1229);
-  _DACCodeFirst.append(1229);
-  _DACCodeSecond.append(2866);
-  _DACCodeSecond.append(3276);
-  _DACCodeSecond.append(3439);
-  _DACCodeSecond.append(3276);
-  _DACCodeSecond.append(2866);
-  _DACCodeSecond.append(2866);
+  _dacCodeFirst.append(1229);
+  _dacCodeFirst.append(819);
+  _dacCodeFirst.append(656);
+  _dacCodeFirst.append(819);
+  _dacCodeFirst.append(1229);
+  _dacCodeFirst.append(1229);
+  _dacCodeSecond.append(2866);
+  _dacCodeSecond.append(3276);
+  _dacCodeSecond.append(3439);
+  _dacCodeSecond.append(3276);
+  _dacCodeSecond.append(2866);
+  _dacCodeSecond.append(2866);
 }
 
 CalibrationEditor::~CalibrationEditor(){ delete _cal_emuhw; }
@@ -649,7 +649,7 @@ void CalibrationEditor::startCalibrationSlot(){
       }
       if (chk0->isChecked()){
         cout<<"Running ADC calibration..."<<endl;
-        int ans = _ADCcalibration(devId);
+        int ans = _adcCalibration(devId);
         if (ans==1){
           cout<<"Emulator board "<<_emu->getUSBDevices().at(devId).deviceName<<" failed to respond, please do a hardware reset"<<endl;
           _softReset();
@@ -660,7 +660,7 @@ void CalibrationEditor::startCalibrationSlot(){
       _log->notifyProgress(5);
       if (chk1->isChecked()){
         cout<<"Running DAC calibration..."<<endl;
-        int ans = _DACcalibration(devId);
+        int ans = _dacCalibration(devId);
         if (ans==1){
           cout<<"Emulator board "<<_emu->getUSBDevices().at(devId).deviceName<<" failed to respond, please do a hardware reset"<<endl;
           _softReset();
@@ -1350,7 +1350,7 @@ void CalibrationEditor::calibrationImportSlot(){
 }
 
 
-int CalibrationEditor::_ADCcalibration(int devId){
+int CalibrationEditor::_adcCalibration(int devId){
   vector<uint32_t> tempvector;
   //Reset Prior the test
   tempvector.clear();
@@ -1490,7 +1490,7 @@ int CalibrationEditor::_ADCcalibration(int devId){
   return 0; //Succeed
 }
 
-int CalibrationEditor::_DACcalibration(int devId){
+int CalibrationEditor::_dacCalibration(int devId){
   vector<uint32_t> tempvector;
   //Reset Prior the test
   tempvector.clear();
@@ -1800,17 +1800,17 @@ int CalibrationEditor::_conversionResistorCalibration(int devId){
 
   if (autocheckopt->isChecked()){
 
-    firstvoltage.append((double)_DACCodeFirst[0]/4096*5);
-    secondvoltage.append((double)_DACCodeSecond[0]/4096*5);
+    firstvoltage.append((double)_dacCodeFirst[0]/4096*5);
+    secondvoltage.append((double)_dacCodeSecond[0]/4096*5);
 
 
-    firstvoltage.append((double)_DACCodeFirst[1]/4096*5);
-    secondvoltage.append((double)_DACCodeSecond[1]/4096*5);
+    firstvoltage.append((double)_dacCodeFirst[1]/4096*5);
+    secondvoltage.append((double)_dacCodeSecond[1]/4096*5);
 
 
 
-    firstvoltage.append((double)_DACCodeFirst[2]/4096*5);
-    secondvoltage.append((double)_DACCodeSecond[2]/4096*5);
+    firstvoltage.append((double)_dacCodeFirst[2]/4096*5);
+    secondvoltage.append((double)_dacCodeSecond[2]/4096*5);
 
   }
   else { //user defined values
@@ -1837,12 +1837,12 @@ int CalibrationEditor::_conversionResistorCalibration(int devId){
   idealresistorramp.append(Potentiometer::r_from_tap(_resCode[0]));
   idealresistorramp.append(Potentiometer::r_from_tap(_resCode[1]));
   idealresistorramp.append(Potentiometer::r_from_tap(_resCode[2]));
-  _P3Res.clear();
-  _P1Res.clear();
+  _p3Res.clear();
+  _p1Res.clear();
   //Initialize the resistor vectors,2rows(real,imag)x24nodes=48inside vectors
   for (int i=0;i<24;++i){
-    _P3Res.append(QVector<double>(3));
-    _P1Res.append(QVector<double>(3));
+    _p3Res.append(QVector<double>(3));
+    _p1Res.append(QVector<double>(3));
   }
   QVector<uint32_t> tempnodedata;
   QVector<uint32_t> tempnodesdata(data.begin(), data.end());
@@ -1933,8 +1933,8 @@ int CalibrationEditor::_conversionResistorCalibration(int devId){
       secondmeanimag=secondmeanimag/10;
 
 
-      _P3Res[i][j]=(firstmeanreal+secondmeanreal)/2;
-      _P1Res[i][j]=(firstmeanimag+secondmeanimag)/2;
+      _p3Res[i][j]=(firstmeanreal+secondmeanreal)/2;
+      _p1Res[i][j]=(firstmeanimag+secondmeanimag)/2;
 
       if (_options[1]=='0'){
         if (j==0){//store only the 0.9kohm values
@@ -1957,8 +1957,8 @@ int CalibrationEditor::_conversionResistorCalibration(int devId){
   if (_options[0]=='6'&&_options[1]=='6'){
     for (int i=0;i<24;++i)
     {
-      _rawResults[0].append(_P3Res[i]);
-      _rawResults[1].append(_P1Res[i]);
+      _rawResults[0].append(_p3Res[i]);
+      _rawResults[1].append(_p1Res[i]);
 
     }
   }
@@ -1977,11 +1977,11 @@ int CalibrationEditor::_conversionResistorCalibration(int devId){
     tempresreal.clear();
     tempresimag.clear();
     for (int j=0;j<3;++j){
-      tempresreal.append(_P3Res.at(i).at(j));
-      tempresimag.append(_P1Res.at(i).at(j));
+      tempresreal.append(_p3Res.at(i).at(j));
+      tempresimag.append(_p1Res.at(i).at(j));
     }
-//    cout<<"Conversion resistor (Real/P3): "<<i+1<<" Value1: "<<_P3Res.at(i).at(0)<<" Value2: "<<_P3Res.at(i).at(1)<<" Value3: "<<_P3Res.at(i).at(2)<<endl;
-//    cout<<"Conversion resistor (Imag/P1): "<<i+1<<" Value1: "<<_P1Res.at(i).at(0)<<" Value2: "<<_P1Res.at(i).at(1)<<" Value3: "<<_P1Res.at(i).at(2)<<endl;
+//    cout<<"Conversion resistor (Real/P3): "<<i+1<<" Value1: "<<_p3Res.at(i).at(0)<<" Value2: "<<_p3Res.at(i).at(1)<<" Value3: "<<_p3Res.at(i).at(2)<<endl;
+//    cout<<"Conversion resistor (Imag/P1): "<<i+1<<" Value1: "<<_p1Res.at(i).at(0)<<" Value2: "<<_p1Res.at(i).at(1)<<" Value3: "<<_p1Res.at(i).at(2)<<endl;
     //First for the real part
     alpha=0.0;
     beta=0.0;
@@ -2567,17 +2567,17 @@ int CalibrationEditor::_gridResistorCalibration(int devId, int testid ){
 
   if (autocheckopt->isChecked()){
 
-    firstvoltage.append((double)_DACCodeFirst[3]/4096*5);
-    secondvoltage.append((double)_DACCodeSecond[3]/4096*5);
+    firstvoltage.append((double)_dacCodeFirst[3]/4096*5);
+    secondvoltage.append((double)_dacCodeSecond[3]/4096*5);
 
 
-    firstvoltage.append((double)_DACCodeFirst[4]/4096*5);
-    secondvoltage.append((double)_DACCodeSecond[4]/4096*5);
+    firstvoltage.append((double)_dacCodeFirst[4]/4096*5);
+    secondvoltage.append((double)_dacCodeSecond[4]/4096*5);
 
 
 
-    firstvoltage.append((double)_DACCodeFirst[5]/4096*5);
-    secondvoltage.append((double)_DACCodeSecond[5]/4096*5);
+    firstvoltage.append((double)_dacCodeFirst[5]/4096*5);
+    secondvoltage.append((double)_dacCodeSecond[5]/4096*5);
 
   }
   else { //user defined values
@@ -3550,8 +3550,8 @@ void CalibrationEditor::_softReset(){
   _calibrationId.clear();
   _rawResults.clear();
   _lsqResults.clear();
-  _P3Res.clear();
-  _P1Res.clear();
+  _p3Res.clear();
+  _p1Res.clear();
   gainlabel->clear();
   offsetlabel->clear();
   resistorlabel->clear();

@@ -492,9 +492,11 @@ void SchematicViewer::_drawGrid(QPainter& painter){
   float ystart = fmod(_yref,GRID)*_scale;
   if( ystart<0 )
     ystart += GRID*_scale;
-  for( float x = xstart; x < width(); x += GRID*_scale )
-    for( float y = ystart; y < height(); y += GRID*_scale )
-      painter.drawPoint(x,y);
+  // Integer loop counters: a float one adds up rounding errors
+  float const step = GRID*_scale;
+  for( int i = 0; xstart + i*step < width(); ++i )
+    for( int j = 0; ystart + j*step < height(); ++j )
+      painter.drawPoint(xstart + i*step, ystart + j*step);
 
   painter.setTransform( oldTransform );
 }

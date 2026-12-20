@@ -24,11 +24,11 @@ using std::numeric_limits;
 TDEngine::TDEngine( Powersystem const* pws,
                     std::string const& description,
                     double timeStep, Logger* log ) :
-  _pws(pws), _TDdescription(description), _timeStep(timeStep), _TDlog(log){}
+  _pws(pws), _tdDescription(description), _timeStep(timeStep), _tdLog(log){}
 
-void TDEngine::setLogger(Logger* log){ _TDlog = log; }
+void TDEngine::setLogger(Logger* log){ _tdLog = log; }
 
-std::string TDEngine::getDescription() const{ return _TDdescription; }
+std::string TDEngine::getDescription() const{ return _tdDescription; }
 
 bool TDEngine::isEngineCompatible(Scenario const& sce) const{
   return do_isEngineCompatible(sce);

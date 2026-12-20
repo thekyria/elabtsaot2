@@ -22,7 +22,7 @@ using std::stringstream;
 #define SCE_DEFSTOPTIME 5.0
 #endif // SCE_DEFSTOPTIME
 #define DBL_EPSILON 0.0000001
-#define DOUBLE_EQ(x,v) (((v - DBL_EPSILON) < x) && (x <( v + DBL_EPSILON)))
+#define DOUBLE_EQ(x,v) ((((v) - DBL_EPSILON) < (x)) && ((x) < ((v) + DBL_EPSILON)))
 
 Scenario::Scenario(unsigned int extId,
                    string name,
@@ -197,7 +197,7 @@ bool Scenario::checkCCTCompatibility() const{
 bool Scenario::checkTSACompatibility() const{
 
   size_t k;
-  bool _TSACompatible = false;
+  bool _tsaCompatible = false;
   // ----------------------- Check TSA compatibility --------------------------
   // A scenario in order to be compatible with TSA analysis, it must contain a
   // any number of NON 3-phase fault events (even 0)
@@ -207,9 +207,9 @@ bool Scenario::checkTSACompatibility() const{
   // any number of NON 3-phase fault events (even 0)
   unsigned int element_type = 0, element_extId = 0;
 //  if ( _eventSet.size() > 1 )
-//    _TSACompatible = true;
+//    _tsaCompatible = true;
 //  else
-//    _TSACompatible = false;
+//    _tsaCompatible = false;
 
   // Search for the first fault on event
   bool fault_on_found = false;
@@ -311,8 +311,8 @@ bool Scenario::checkTSACompatibility() const{
       break;
     }
   }
-  _TSACompatible = fault_on_found && fault_off_found && no_more_faults;
-  return _TSACompatible;
+  _tsaCompatible = fault_on_found && fault_off_found && no_more_faults;
+  return _tsaCompatible;
 }
 
 int Scenario::insertEvent(Event const& ev){

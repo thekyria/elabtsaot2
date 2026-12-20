@@ -39,6 +39,24 @@ and set any of `QWT_PATH`, `BOOST_PATH`, `LAPACK_PATH`, `LIBXML2_PATH` or
 `BOOST_LIB_SUFFIX` (for example `-mt`), as described in
 `app/elabtsaot2config.pri`.
 
+### CMake
+
+`app/CMakeLists.txt` builds the same application and tests with CMake 3.19
+or later. It sits beside the qmake files for now, and CI builds both.
+
+```
+cmake -S app -B build-cmake -DCMAKE_BUILD_TYPE=Release
+cmake --build build-cmake
+ctest --test-dir build-cmake
+```
+
+It prefers Qt 6; pass `-DELABTSAOT2_QT_VERSION=5` for Qt 5. Libraries are
+found in the default locations or through `CMAKE_PREFIX_PATH`, and
+`-DQWT_PATH=...` points at a Qwt installed from source. On Windows,
+`-DELABTSAOT2_CYUSB=ON -DCYUSB_PATH=...` links CyUSB, as `CONFIG+=cyusb`
+does with qmake. On MSYS2, also install `cmake` and `ninja` and add
+`-G Ninja`.
+
 ### Linux (Debian/Ubuntu)
 
 ```
