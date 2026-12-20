@@ -135,6 +135,8 @@ class TestCore : public QObject {
   void schematicXmlRoundTrip();
   void mappingXmlRoundTrip();
   void scenarioSetXmlRoundTrip();
+  void exportsHandleBadAndLongPaths();
+  void scenarioTsaCompatibility();
 };
 
 void TestCore::powerFlowTwoBus_data() {
@@ -418,6 +420,53 @@ void TestCore::scenarioSetXmlRoundTrip() {
   QCOMPARE(back.serialize(), scs.serialize());
   QCOMPARE(io::exportScenarioSet(second.toStdString(), &back), 0);
   QCOMPARE(readAll(second), readAll(first));
+}
+
+void TestCore::exportsHandleBadAndLongPaths() {
+  Powersystem pws = threeBusSystem();
+  QTemporaryDir dir;
+  QVERIFY(dir.isValid());
+
+  // A file that cannot be created gives an error code, not a crash
+  std::string missing = dir.filePath("no/such/dir/pws.xml").toStdString();
+  QVERIFY(io::exportPowersystem(missing, &pws) != 0);
+  QVERIFY(io::exportScenarioSet(missing, nullptr) != 0);
+
+  // Paths longer than the 200-byte buffer the exporters used to copy into
+  QString sub = QString(120, QChar('d'));
+  QVERIFY(QDir(dir.path()).mkdir(sub));
+  QString path = dir.filePath(sub + "/" + QString(100, QChar('f')) + ".xml");
+  QVERIFY(path.size() > 220);
+  QCOMPARE(io::exportPowersystem(path.toStdString(), &pws), 0);
+  Powersystem back("empty", 1, 1);
+  QCOMPARE(io::importPowersystem(path.toStdString(), &back), 0);
+  QCOMPARE(back.getBusCount(), pws.getBusCount());
+}
+
+void TestCore::scenarioTsaCompatibility() {
+  Event faultOn("on", 0.1, EVENT_ELEMENT_TYPE_BRANCH, 2,
+                EVENT_EVENTTYPE_BRFAULT, true, 0.5);
+  Event faultOff("off", 0.2, EVENT_ELEMENT_TYPE_BRANCH, 2,
+                 EVENT_EVENTTYPE_BRFAULT, false);
+  Event otherOff("off", 0.2, EVENT_ELEMENT_TYPE_BRANCH, 3,
+                 EVENT_EVENTTYPE_BRFAULT, false);
+
+  Scenario empty;
+  QVERIFY(!empty.checkTSACompatibility());
+
+  Scenario onOnly;
+  onOnly.insertEvent(faultOn);
+  QVERIFY(!onOnly.checkTSACompatibility());
+
+  Scenario onOff;
+  onOff.insertEvent(faultOn);
+  onOff.insertEvent(faultOff);
+  QVERIFY(onOff.checkTSACompatibility());
+
+  Scenario wrongOff;
+  wrongOff.insertEvent(faultOn);
+  wrongOff.insertEvent(otherOff);
+  QVERIFY(!wrongOff.checkTSACompatibility());
 }
 
 QTEST_GUILESS_MAIN(TestCore)

@@ -205,7 +205,7 @@ bool Scenario::checkTSACompatibility() const{
   // any number of NON 3-phase fault events (even 0)
   // 2: an OFF event for the same fault event as 1
   // any number of NON 3-phase fault events (even 0)
-  unsigned int element_type, event_type, element_extId;
+  unsigned int element_type = 0, element_extId = 0;
 //  if ( _eventSet.size() > 1 )
 //    _TSACompatible = true;
 //  else
@@ -219,7 +219,6 @@ bool Scenario::checkTSACompatibility() const{
          (_eventSet[k].event_type() == EVENT_EVENTTYPE_BUSFAULT) &&
          (_eventSet[k].bool_arg() == true) ){
       element_type = _eventSet[k].element_type(); // = EVENT_ELEMENT_TYPE_BUS;
-      event_type = _eventSet[k].event_type();
       element_extId = _eventSet[k].element_extId();
       fault_on_found = true;
       break;
@@ -229,12 +228,14 @@ bool Scenario::checkTSACompatibility() const{
          (_eventSet[k].event_type() == EVENT_EVENTTYPE_BRFAULT) &&
          (_eventSet[k].bool_arg() == true) ){
       element_type = _eventSet[k].element_type(); // = EVENT_ELEMENT_TYPE_BUS;
-      event_type = _eventSet[k].event_type();
       element_extId = _eventSet[k].element_extId();
       fault_on_found = true;
       break;
     }
   }
+  if ( !fault_on_found )
+    return false;
+
   // Search for the fault OFF event that corresponds to the previously found
   // fault ON event; if a different fault event is encountered then scenario is
   // flagged as non-TSA compatible

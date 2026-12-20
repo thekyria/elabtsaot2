@@ -75,6 +75,9 @@ void TabularMapperEditor::viewClicked(int type, QModelIndex index){
 
     extId = loadView->getComponentExtId( index );
     break;
+
+  default:
+    return; // not an element type of these views
   }
 
   emit componentSelected( type, extId );

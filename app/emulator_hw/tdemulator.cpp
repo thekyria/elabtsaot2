@@ -2590,7 +2590,7 @@ int TDEmulator::_encodeMultiScenarios( vector<Scenario> scenarios,
   vector<size_t> incompatibleScenariosIds;
   vector<unsigned int> stopStartIter( scenarios.size() );
   vector<unsigned int> switchConf( scenarios.size() );
-  unsigned int stopSample; // stopSample is the number of samples requested to
+  unsigned int stopSample = 0; // stopSample is the number of samples requested to
                            // to be computed for each multi scenario run
   // NOTE: In the way stopSample is updated hereunder, it is overwritten always
   // by the stopSample corresponding to stop time of the last scenario in
@@ -2634,6 +2634,9 @@ int TDEmulator::_encodeMultiScenarios( vector<Scenario> scenarios,
     stopStartIter[k] = stopStartIter_;
     switchConf[k] = switchConf_;
   }
+  // Without any scenario to run, stopSample is not set and there is nothing
+  // to encode
+  if ( incompatibleScenariosIds.size() == scenarios.size() ) return 2;
 
   /* Multi-scenarios are executed one after the other, with the perturbation
   being situated on different slices, in case of multi-slice emulator set-ups.
