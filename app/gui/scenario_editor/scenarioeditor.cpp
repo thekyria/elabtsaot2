@@ -548,6 +548,8 @@ void ScenarioEditor::itemChanged( QTreeWidgetItem* item, int column ){
     evn->set_description(item->data(15,Qt::DisplayRole).toString().toStdString());
     break;
 
+  default:
+    break;
   }
   scenariosTree->blockSignals(false);
 

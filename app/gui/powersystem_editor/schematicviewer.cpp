@@ -132,6 +132,8 @@ void SchematicViewer::mousePressEvent(QMouseEvent* event){
     _state = SCHVIEW_STATE_ZOOM;
     break;
 
+  default:
+    break;
   } // end of switch(_state)
 
   repaint();
@@ -157,6 +159,8 @@ void SchematicViewer::mouseMoveEvent(QMouseEvent* event){
     _yref += (_ymouse - _yclick);
     break;
 
+  default:
+    break;
   } // end of switch(case)
 
   repaint();
@@ -191,6 +195,8 @@ void SchematicViewer::mouseReleaseEvent(QMouseEvent* event){
     _state = SCHVIEW_STATE_IDLE;
     break;
 
+  default:
+    break;
   } // end of switch( _state )
 
   repaint();
@@ -239,6 +245,8 @@ void SchematicViewer::wheelEvent(QWheelEvent* event){
     }
     break;
 
+  default:
+    break;
   } // end of switch(_state)
 
   event->accept();
@@ -258,6 +266,8 @@ void SchematicViewer::keyPressEvent(QKeyEvent* event){
       _state = SCHVIEW_STATE_PREZOOM;
     break;
 
+  default:
+    break;
   } // end of switch( _state )
 
   return QFrame::keyPressEvent(event);
@@ -276,6 +286,8 @@ void SchematicViewer::keyReleaseEvent(QKeyEvent* event){
   case SCHVIEW_STATE_ZOOM:
     if( event->key()==Qt::Key_Control )
       _state = SCHVIEW_STATE_IDLE;
+    break;
+  default:
     break;
   } // end of switch( _state )
 

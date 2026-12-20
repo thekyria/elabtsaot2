@@ -334,7 +334,7 @@ int Emulator::nodeSetGPF(size_t id_tab, size_t id_ver, size_t id_hor, Bus bus){
     // Connect analog node as current source
     double Vmax = std::min(Vmaxreal,Vmaximag);
     double seriesR = Vmax/(_maxIpu*_ratioI);
-    ans = slc->ana.nodeCurrentSource(id_ver,id_hor, seriesR, -1);
+    slc->ana.nodeCurrentSource(id_ver,id_hor, seriesR, -1); // result ignored: check below is disabled
 //    if (ans) return 23;
   }
 
@@ -389,7 +389,7 @@ int Emulator::nodeSetDCPF(size_t id_tab, size_t id_ver, size_t id_hor, Bus bus){
     slc->dig.injectionTypes[id_ver][id_hor] = NODE_IINJECTION;
     slc->dig.IInjections[id_ver][id_hor] = bus.P; // Ideally i would like to have bus.P*_ratioI here
                                                   // but Guillaume is expecting value in [pu]
-    ans = slc->ana.nodeCurrentSource(id_ver,id_hor, seriesR, -1);
+    slc->ana.nodeCurrentSource(id_ver,id_hor, seriesR, -1); // result ignored: check below is disabled
 //    if (ans) return 23;
   }
 
@@ -404,11 +404,10 @@ int Emulator::nodeSetDCPF(size_t id_tab, size_t id_ver, size_t id_hor, Bus bus){
 }
 
 int Emulator::nodeSetTD(size_t id_tab, size_t id_ver, size_t id_hor, Generator const& gen){
-  int ans = 0;
   Slice* slc = &_emuhw->sliceSet[id_tab];
 
   // Disconnect everything from the node
-  ans |= slc->dig.remove(id_ver,id_hor);
+  slc->dig.remove(id_ver,id_hor);
   slc->ana.nodeDisconnect(id_ver,id_hor);
 
   double Vmaxreal = slc->ana.real_voltage_ref.out_max()- slc->ana.real_voltage_ref.out();
@@ -630,7 +629,7 @@ int Emulator::autoAssignSlicesToDevices(){
   if (ans) return 1;
 
   // Clear current assignment
-  ans = clearSliceDeviceMap();
+  clearSliceDeviceMap();
 
   // Sets number of slices
   size_t deviceCount = _usb->devices.size();
@@ -920,6 +919,7 @@ int Emulator::autoFitting(EmulatorOpType opType, vector<string>* outputMsg){
     break;
   case EMU_OPTYPE_DCPF:
     ans = _fitBusesDCPF(outputMsg);
+    if (ans) return ans;
     break;
   case EMU_OPTYPE_TD:
     // ----- Fit generators -----

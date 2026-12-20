@@ -378,6 +378,7 @@ int TDEmulator::do_setTimeStep( double seconds, double* pMismatch ){
   double intTimeStepValue = _int_tstep_values[intTStepOption];
   int NIOSSampleRate = static_cast<int>( auxiliary::round(seconds/intTimeStepValue) );
   ans = _setNIOSSampleRate(NIOSSampleRate); // actually register NIOSSampleRate
+  if (ans) return 3;
 
   // Update _timeStep
   _timeStep = intTimeStepValue * static_cast<double>(NIOSSampleRate);
@@ -933,6 +934,7 @@ int TDEmulator::do_simulate( Scenario const& sce, TDResults& res ){
 
       Generator const* pGen;
       ans = _pws->getGenerator( resultsIdentifiers[k].extId, pGen );
+      if (ans) return 57;
       if ( pGen->M < GEN_MECHSTARTTIME_THRESHOLD )
         // Gen is a 'normal' gen, treated in the gen pipeline
         continue;
@@ -1441,13 +1443,7 @@ int TDEmulator::do_checkStability( vector<Scenario> const& scenarios,
     }
   }
 
-  // Update results stability maps with results for the slack gen
-  for ( size_t sceRunId = 0 ; sceRunId != sceRunCount ; ++sceRunId ){
-    // Scenario that run sceRunId'th (as encoded by _encodeMultiScenarios)
-    // corresponds to input argument 'scenarios' scenario index as per
-    // newSceIndex
-    size_t sceId = newSceIndex.at(sceRunId);
-  }
+  // TODO: update results stability maps with results for the slack gen
   cout << "TDEmulator::do_checkStability(): ";
   cout << "parse results " << timer.Stop() << " s" << endl;
 

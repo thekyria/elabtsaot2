@@ -74,6 +74,8 @@ void SchematicMover::mousePressEvent(QMouseEvent* event){
     _state = SCHMOVE_STATE_ZOOM;
     break;
 
+  default:
+    break;
   } // end of switch(_state)
 
   repaint();
@@ -99,7 +101,7 @@ void SchematicMover::mouseMoveEvent(QMouseEvent* event){
     _yref += (_ymouse - _yclick);
     break;
 
-  case SCHMOVE_STATE_MOVE:
+  case SCHMOVE_STATE_MOVE: {
     int k;
     PwsSchematicModelElement* cdBus;
     PwsSchematicModelElement* cdEl;
@@ -184,7 +186,10 @@ void SchematicMover::mouseMoveEvent(QMouseEvent* event){
       }
     }
     break;
+  }
 
+  default:
+    break;
   } // end of switch(case)
 
   repaint();
@@ -223,6 +228,8 @@ void SchematicMover::mouseReleaseEvent(QMouseEvent* event){
     _state = SCHMOVE_STATE_IDLE;
     break;
 
+  default:
+    break;
   } // end of switch( _state )
 
   repaint();
@@ -272,6 +279,8 @@ void SchematicMover::wheelEvent(QWheelEvent* event){
     }
     break;
 
+  default:
+    break;
   } // end of switch(_state)
 
   event->accept();

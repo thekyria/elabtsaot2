@@ -157,7 +157,7 @@ int PowersystemEditor::init(){
 
   // Update other models associated with the powersyste
   if (_pwsModel0)
-    ans = _pwsModel0->init();
+    _pwsModel0->init();
 
   // Update the GUI
   updt();
@@ -244,6 +244,8 @@ void PowersystemEditor::removeSelectedElements(){
       break;
     case PWSMODELELEMENTTYPE_LOAD:
       _pws->deleteLoad( extId );
+      break;
+    default:
       break;
     }
 
@@ -333,6 +335,8 @@ void PowersystemEditor::editElement(){
         return;
       break; }
 
+    default:
+      break;
     }
   }
 

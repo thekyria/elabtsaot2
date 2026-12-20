@@ -429,6 +429,8 @@ void AuxiliaryEditor::logPowersystemEncodingSlot(){
   case LogEncodingDialogTarget_toFile:
     auxiliary::log_vector( _emu->encoding.at(sliceId), 1, mode, fname );
     break;
+  default:
+    break;
   }
 }
 
@@ -436,7 +438,7 @@ void AuxiliaryEditor::importEncodingSlot(){
   int sliceId(-1);
 //  int ans = guiauxiliary::askInt("Select slice",sliceId,-1,_emu->encoding.size()-1);
   int ans = guiauxiliary::askInt("Select slice",sliceId,-1,_emu->getHwSliceCount()-1);
-  if (sliceId<0) return;
+  if (ans || sliceId<0) return;
   QString filename = guiauxiliary::askFileName(QString("tep"),true);
   ans = io::importEncoding(filename.toStdString(), sliceId , *_emu, true);
   if (ans) cout << "Import encoding failed with code " << ans << endl;

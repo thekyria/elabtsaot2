@@ -219,7 +219,7 @@ int Potentiometer::tap_from_r( double r,
                                double rw,
                                bool swA,
                                unsigned int resolution ){
-  double n, n1, n2, tap, A, B, C, D;
+  double n, n2, tap, A, B, C, D;
   unsigned int tap_max = pow(2, resolution);
 
   if ( swA ){
@@ -251,7 +251,6 @@ int Potentiometer::tap_from_r( double r,
       // Negative determinant! Cannot find a solution
       return -3;
 
-    n1 = (-B + sqrt(D))/(2.0*A);
     n2 = (-B - sqrt(D))/(2.0*A);
 
     // DEBUG

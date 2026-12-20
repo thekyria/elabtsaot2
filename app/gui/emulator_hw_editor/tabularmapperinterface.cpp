@@ -20,6 +20,8 @@ int TabularMapperInterface::rowCount(QModelIndex const& index) const{
     return _mmd->genElements_size();
   case PWSMODELELEMENTTYPE_LOAD: // Loads
     return _mmd->loadElements_size();
+  default:
+    break;
   }
 
   return 0;
@@ -35,6 +37,8 @@ int TabularMapperInterface::columnCount(QModelIndex const& index) const{
     return 6;
   case PWSMODELELEMENTTYPE_LOAD: // Loads
     return 6;
+  default:
+    break;
   }
 
   return 0;
@@ -62,6 +66,8 @@ QVariant TabularMapperInterface::data(QModelIndex const& index,
     case  3: return _mmd->elementByIndex(PWSMODELELEMENTTYPE_BUS, index.row())->tab;
     case  4: return _mmd->elementByIndex(PWSMODELELEMENTTYPE_BUS, index.row())->row;
     case  5: return _mmd->elementByIndex(PWSMODELELEMENTTYPE_BUS, index.row())->col;
+    default:
+      break;
     }
     break;
   }
@@ -74,6 +80,8 @@ QVariant TabularMapperInterface::data(QModelIndex const& index,
     case  3: return _mmd->elementByIndex(PWSMODELELEMENTTYPE_BR, index.row())->tab;
     case  4: return _mmd->elementByIndex(PWSMODELELEMENTTYPE_BR, index.row())->row;
     case  5: return _mmd->elementByIndex(PWSMODELELEMENTTYPE_BR, index.row())->col;
+    default:
+      break;
     }
     break;
   }
@@ -86,6 +94,8 @@ QVariant TabularMapperInterface::data(QModelIndex const& index,
     case  3: return _mmd->elementByIndex(PWSMODELELEMENTTYPE_GEN, index.row())->tab;
     case  4: return _mmd->elementByIndex(PWSMODELELEMENTTYPE_GEN, index.row())->row;
     case  5: return _mmd->elementByIndex(PWSMODELELEMENTTYPE_GEN, index.row())->col;
+    default:
+      break;
     }
     break;
   }
@@ -98,6 +108,8 @@ QVariant TabularMapperInterface::data(QModelIndex const& index,
     case  3: return _mmd->elementByIndex(PWSMODELELEMENTTYPE_LOAD, index.row())->tab;
     case  4: return _mmd->elementByIndex(PWSMODELELEMENTTYPE_LOAD, index.row())->row;
     case  5: return _mmd->elementByIndex(PWSMODELELEMENTTYPE_LOAD, index.row())->col;
+    default:
+      break;
     }
     break;
   }
@@ -131,6 +143,8 @@ bool TabularMapperInterface::setData( QModelIndex const& index,
     case 4:
     case 5:
       break;
+    default:
+      break;
     }
     break;
   }
@@ -143,6 +157,8 @@ bool TabularMapperInterface::setData( QModelIndex const& index,
     case 3:
     case 4:
     case 5:
+      break;
+    default:
       break;
     }
     break;
@@ -157,6 +173,8 @@ bool TabularMapperInterface::setData( QModelIndex const& index,
     case 4:
     case 5:
       break;
+    default:
+      break;
     }
     break;
   }
@@ -169,6 +187,8 @@ bool TabularMapperInterface::setData( QModelIndex const& index,
     case 3:
     case 4:
     case 5:
+      break;
+    default:
       break;
     }
     break;
@@ -204,6 +224,8 @@ QVariant TabularMapperInterface::headerData(int section,
     case  3: return "tab";
     case  4: return "row";
     case  5: return "col";
+    default:
+      break;
     }
     break;
   }
@@ -216,6 +238,8 @@ QVariant TabularMapperInterface::headerData(int section,
     case  3: return "tab";
     case  4: return "row";
     case  5: return "col";
+    default:
+      break;
     }
     break;
   }
@@ -228,6 +252,8 @@ QVariant TabularMapperInterface::headerData(int section,
     case  3: return "tab";
     case  4: return "row";
     case  5: return "col";
+    default:
+      break;
     }
     break;
   }
@@ -240,6 +266,8 @@ QVariant TabularMapperInterface::headerData(int section,
     case  3: return "tab";
     case  4: return "row";
     case  5: return "col";
+    default:
+      break;
     }
     break;
   }

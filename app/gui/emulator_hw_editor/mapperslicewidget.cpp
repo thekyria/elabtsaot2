@@ -108,6 +108,8 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
             label.append( " " );
           }
           break; }
+        default:
+          break;
         }
       }
       _drawNode( painter, nodeOrigin[k][m], k, m,

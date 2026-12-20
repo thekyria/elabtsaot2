@@ -90,6 +90,8 @@ bool Simulator_sw::do_isEngineCompatible(Scenario const& sce) const{
       case EVENT_EVENTTYPE_BUSFAULT:
         evCompatible = true;
         break;
+      default:
+        break;
       }
       break;
 
@@ -104,6 +106,8 @@ bool Simulator_sw::do_isEngineCompatible(Scenario const& sce) const{
       case EVENT_EVENTTYPE_BRSHORT:
         evCompatible = false;
         break;
+      default:
+        break;
       }
       break;
 
@@ -111,6 +115,8 @@ bool Simulator_sw::do_isEngineCompatible(Scenario const& sce) const{
     case EVENT_ELEMENT_TYPE_LOAD:
     case EVENT_ELEMENT_TYPE_OTHER:
       evCompatible = false;
+      break;
+    default:
       break;
     }
 
@@ -249,6 +255,8 @@ int Simulator_sw::do_simulate( Scenario const& sce, TDResults& res){
       Pel[i] = Pel_;
 
       break;}
+    default:
+      break;
     }
   }
 
@@ -487,18 +495,15 @@ void Simulator_sw::_augmentYForLoads(ublas::matrix<complex,ublas::column_major>&
     complex S0 = complex(load->Pdemand,load->Qdemand);
     double P0 = S0.real();
     double Q0 = S0.imag();
-    double f0 = _pwsLocal.baseF;
 
     // Current state
     double P = P0 * std::pow(Vm/Vm0, load->Vexpa); // *(1+load->kpf*(f-f0))
     double Q = Q0 * std::pow(Vm/Vm0, load->Vexpb); // *(1+load->kpf*(f-f0))
     complex S(P,Q);
     complex I = std::conj(S/V);
-    double Im = std::abs(I);
 
     // Compute resulting Y
     complex Y = I/V;
-    double Ym = std::abs(Y);
 
     complex Ytemp;
     switch ( load->type() ){
@@ -510,6 +515,8 @@ void Simulator_sw::_augmentYForLoads(ublas::matrix<complex,ublas::column_major>&
       break;
     case LOADTYPE_CONSTZ:
       Ytemp = std::conj(S0)/std::abs(V0)/std::abs(V0);
+      break;
+    default:
       break;
     }
     augY.at_element(busIntId,busIntId) += Y;
@@ -557,6 +564,8 @@ ublas::vector<complex> Simulator_sw::_calculateNortonCurrents(vector<vector<doub
       double Ed_1 = Xgen[i][3];
       IN_1(busIntId) += _calculateNortonCurrent_1p1(Eq_1, Ed_1, delta, gen->ra, gen->xq_1);
       break;}
+    default:
+      break;
     }
   }
   return IN_1;
@@ -584,6 +593,8 @@ vector<double> Simulator_sw::_calculateGeneratorPowers(ublas::vector<complex> co
       complex Iqd = _calculateCurrent_1p1(Vbus_, Xgen[i][0], Xgen[i][2], Xgen[i][3], gen->ra, gen->xd_1, gen->xq_1);
       Pel[i] = _calculateActivePower_1p1(Vbus_, Xgen[i][0], Iqd);;
       break;}
+    default:
+      break;
     }
   }
   return Pel;
@@ -784,6 +795,8 @@ vector<vector<double> > Simulator_sw::_calculateGeneratorDynamics(
       dXgen[i][2] = dEq_1;
       dXgen[i][3] = dEd_1;
       break;}
+    default:
+      break;
     }
   }
   return dXgen;
@@ -838,6 +851,8 @@ vector<vector<double> > Simulator_sw::_rungeKutta(ublas::matrix<complex,ublas::c
       XgenNew[k][2] = Xgen[k][2] + stepSize*RKcoef_a[1][0]*Kgen1[k][2];
       XgenNew[k][3] = Xgen[k][3] + stepSize*RKcoef_a[1][0]*Kgen1[k][3];
       break;
+    default:
+      break;
     }
   }
 
@@ -858,6 +873,8 @@ vector<vector<double> > Simulator_sw::_rungeKutta(ublas::matrix<complex,ublas::c
       XgenNew[k][1] = Xgen[k][1] + stepSize*(RKcoef_a[2][0]*Kgen1[k][1] + RKcoef_a[2][1]*Kgen2[k][1]);
       XgenNew[k][2] = Xgen[k][2] + stepSize*(RKcoef_a[2][0]*Kgen1[k][2] + RKcoef_a[2][1]*Kgen2[k][2]);
       XgenNew[k][3] = Xgen[k][3] + stepSize*(RKcoef_a[2][0]*Kgen1[k][3] + RKcoef_a[2][1]*Kgen2[k][3]);
+      break;
+    default:
       break;
     }
   }
@@ -880,6 +897,8 @@ vector<vector<double> > Simulator_sw::_rungeKutta(ublas::matrix<complex,ublas::c
       XgenNew[k][2] = Xgen[k][2] + stepSize*(RKcoef_a[3][0]*Kgen1[k][2] + RKcoef_a[3][1]*Kgen2[k][2] + RKcoef_a[3][2]*Kgen3[k][2]);
       XgenNew[k][3] = Xgen[k][3] + stepSize*(RKcoef_a[3][0]*Kgen1[k][3] + RKcoef_a[3][1]*Kgen2[k][3] + RKcoef_a[3][2]*Kgen3[k][3]);
       break;
+    default:
+      break;
     }
   }
 
@@ -900,6 +919,8 @@ vector<vector<double> > Simulator_sw::_rungeKutta(ublas::matrix<complex,ublas::c
       XgenNew[k][1] = Xgen[k][1] + stepSize*(  RKcoef_b[0]*Kgen1[k][1] + RKcoef_b[1]*Kgen2[k][1] + RKcoef_b[2]*Kgen3[k][1] + RKcoef_b[3]*Kgen4[k][1] );
       XgenNew[k][2] = Xgen[k][2] + stepSize*(  RKcoef_b[0]*Kgen1[k][2] + RKcoef_b[1]*Kgen2[k][2] + RKcoef_b[2]*Kgen3[k][2] + RKcoef_b[3]*Kgen4[k][2] );
       XgenNew[k][3] = Xgen[k][3] + stepSize*(  RKcoef_b[0]*Kgen1[k][3] + RKcoef_b[1]*Kgen2[k][3] + RKcoef_b[2]*Kgen3[k][3] + RKcoef_b[3]*Kgen4[k][3] );
+      break;
+    default:
       break;
     }
   }
@@ -946,6 +967,8 @@ void Simulator_sw::_storeTDResults(vector<double> const& time_store,
         for (size_t k(0); k!=Ibus_store[busIntId].size(); ++k)
           temp.push_back(Ibus_store[busIntId][k].imag());
         break;
+      default:
+        break;
       }
       break;}
 
@@ -973,12 +996,16 @@ void Simulator_sw::_storeTDResults(vector<double> const& time_store,
       case TDRESULTS_VOLTAGE_D_TR:
         temp = ed_tr_store[genIntId];
         break;
+      default:
+        break;
       }
       break;}
 
     case TDRESULTS_OTHER:
       if (tdri.variable==TDRESULTS_TIME)
         temp = time_store;
+      break;
+    default:
       break;
     }
     res.set_data(i,temp);
@@ -1017,6 +1044,8 @@ void Simulator_sw::_parseBusFault(Event &event){
         }
       }
     }
+    break;
+  default:
     break;
   }
 }

@@ -464,18 +464,6 @@ CalibrationEditor::CalibrationEditor(Emulator* emu, Logger* log, QWidget* parent
   zoomer->setEnabled(true);
 
 
-  double offsetvalue;
-  double gainvalue;
-  double res1;
-  double res2;
-  double res3;
-  double res4;
-  offsetvalue=0;
-  gainvalue=0;
-  res1=0.00 ;
-  res2=0.00;
-  res3=0.00;
-  res4=0.00;
   offsetlabel = new QLabel;
   //  offsetlabel->setText(QString ("Offset: %0").arg(offsetvalue));
   //  offsetlabel->setFont(labfont);
@@ -2673,13 +2661,11 @@ int CalibrationEditor::_gridResistorCalibration(int devId, int testid ){
       firstmeanimag=0;
       secondmeanimag=0;
       //First value
-      double voltage;
       for (int k=0;k<10;++k){
         //real
 
         rescodet=convertionrestapreal[i];
 
-        voltage=decodedresultsreal[i][k];
         if(_options[3]=='6') // If we are running with the default options
           Itemp=(firstvoltage[j]-2.5)/((_lsqResults[0][i+24][rescodet]));//The first 24 is the adc
         else //a conversion resistor test was rerun, and we use its onwn raw measured results instead the ones of leastsquares
@@ -2702,7 +2688,6 @@ int CalibrationEditor::_gridResistorCalibration(int devId, int testid ){
       //Second value
       for (int k=10;k<20;++k){
         //real
-        voltage=decodedresultsreal[i][k];
         rescodet=convertionrestapreal[i];
         if(_options[3]=='6')
           Itemp=(secondvoltage[j]-2.5)/((_lsqResults[0][i+24][rescodet]));

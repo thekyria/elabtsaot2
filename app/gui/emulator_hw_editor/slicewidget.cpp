@@ -80,6 +80,8 @@ void SliceWidget::mousePressEvent(QMouseEvent *event){
   case SLWSTATE_PREZOOM:
     _state = SLWSTATE_ZOOM;
     break;
+  default:
+    break;
   }
 
   QFrame::mousePressEvent(event);
@@ -103,6 +105,8 @@ void SliceWidget::mouseMoveEvent(QMouseEvent *event){
     _yref += (_ymouse - _yclick);
     break;
 
+  default:
+    break;
   } // end of switch(case)
 
   repaint();
@@ -131,6 +135,8 @@ void SliceWidget::mouseReleaseEvent(QMouseEvent *event){
     _state = SLWSTATE_PREZOOM;
     break;
 
+  default:
+    break;
   } // end of switch( _state )
 
   QFrame::mouseReleaseEvent(event);
@@ -176,6 +182,8 @@ void SliceWidget::wheelEvent(QWheelEvent* event){
       _scale = SCALEMAX;
     }
     break;
+  default:
+    break;
   } // end of switch(_state)
 
   event->accept();
@@ -195,6 +203,8 @@ void SliceWidget::keyPressEvent(QKeyEvent *event){
       _state = SLWSTATE_PREZOOM;
     break;
 
+  default:
+    break;
   } // end of switch( _state )
 
   return QFrame::keyPressEvent(event);
@@ -214,6 +224,8 @@ void SliceWidget::keyReleaseEvent(QKeyEvent *event){
   case SLWSTATE_ZOOM:
     if( event->key()==Qt::Key_Control )
       _state = SLWSTATE_IDLE;
+    break;
+  default:
     break;
   } // end of switch( _state )
 

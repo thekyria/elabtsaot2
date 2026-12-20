@@ -671,6 +671,8 @@ void PwsMapperModel::hintComponent(int type, int mdlId){
   case PWSMODELELEMENTTYPE_LOAD:
     _hintLoad( mdlId );
     break;
+  default:
+    break;
   }
 }
 
@@ -726,6 +728,8 @@ int PwsMapperModel::mapComponent( int type, unsigned int extId,
     if (mdlId >= static_cast<int>(loadElements_size()) )
       // Invalid input argument!
       return 3;
+    break;
+  default:
     break;
   }
 

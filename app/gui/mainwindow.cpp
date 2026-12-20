@@ -387,11 +387,11 @@ void MainWindow::emuChangedSlot(bool complete){
   // editors (rebuild the respective GUI)
   if (complete){
     // Update calibration editor (directly bound to the emulator)
-    int ans = _cal->init(); // TODO check when to use _cal->init()/updt()
+    _cal->init(); // TODO check when to use _cal->init()/updt()
     _cal->updt();           // TODO check when to use _cal->init()/updt()
 
     // Reinitialize mapper editor (directly bound to emulator)
-    ans = _map->init();
+    int ans = _map->init();
     if (ans) cout << "Updating mapper editor failed with code " << ans << endl;
     else     cout << "Mapper editor successfully updated" << endl;
 
@@ -482,6 +482,7 @@ void MainWindow::importMapping(const QString& filename){
     return;
   }
   ans = _emu->validateMapping();
+  if ( ans ) cout << "Mapping validation failed with code " << ans << endl;
 
   // ----- Update frontend (GUI) components -----
   _map->updt(); // Update MapperEditor _map - according to mmd changes

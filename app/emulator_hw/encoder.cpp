@@ -1057,7 +1057,6 @@ void encoder::detail::encode_GPFADCDACgot(Slice const& sl,
       real_gain = sl.ana.ADCGain;
     }
 
-    temp = 0;
     detail::form_word(imag_gain, 13, 10, true, &tempMSB);
     detail::form_word(real_gain, 13, 10, true, &tempLSB);
     temp = (tempMSB << 13) | (tempLSB);
@@ -1083,7 +1082,6 @@ void encoder::detail::encode_GPFADCDACgot(Slice const& sl,
       real_offset = sl.ana.ADCOffset;
     }
 
-    temp = 0;
     tempMSB = static_cast<int32_t>(auxiliary::round(imag_offset/NODE_DAC_MAXOUT*pow(2,12)));
     tempMSB &= mask12;
     tempLSB = static_cast<int32_t>(auxiliary::round(real_offset/NODE_DAC_MAXOUT*pow(2,12)));
@@ -1441,7 +1439,6 @@ void encoder::detail::encode_DCPFgot(Slice const& sl, vector<uint32_t>& got_conf
         // gain
         double imag_gain = sl.ana.ADCGain * am->node.imag_adc_gain_corr;
         double real_gain = sl.ana.ADCGain * am->node.real_adc_gain_corr;
-        temp = 0;
         detail::form_word(imag_gain, 13, 10, true, &tempMSB);
         detail::form_word(real_gain, 13, 10, true, &tempLSB);
         temp = (tempMSB << 13) | (tempLSB);
@@ -1450,7 +1447,6 @@ void encoder::detail::encode_DCPFgot(Slice const& sl, vector<uint32_t>& got_conf
         // offset
         double imag_offset = sl.ana.ADCOffset + am->node.imag_adc_offset_corr;
         double real_offset = sl.ana.ADCOffset + am->node.real_adc_offset_corr;
-        temp = 0;
         tempMSB = static_cast<int32_t>(auxiliary::round(imag_offset/DAC_DEF_OUTMAX*pow(2,12)));
         tempMSB &= mask12;
         tempLSB = static_cast<int32_t>(auxiliary::round(real_offset/DAC_DEF_OUTMAX*pow(2,12)));
@@ -1543,7 +1539,6 @@ void encoder::detail::encode_DCPFpositions(Slice const& sl,
   // Flush remaining entries into thpos_conf
   if (temp!=0){
     thpos_conf.push_back(static_cast<uint32_t>(temp));
-    temp=0;
   }
   thpos_conf.resize(4,0);
   stamp_NIOS_confirm(thpos_conf.back()); // stamp NIOS confirmation on the last word of thpos_conf
@@ -1664,7 +1659,6 @@ void encoder::detail::encode_TDADCgGain(Slice const& sl, vector<uint32_t>& adcgG
       real_gain = sl.ana.ADCGain;
     }
 
-    temp = 0;
     detail::form_word(imag_gain, 13, 10, true, &tempMSB);
     detail::form_word(real_gain, 13, 10, true, &tempLSB);
     temp = (tempMSB << 13) | (tempLSB);
@@ -1698,7 +1692,6 @@ void encoder::detail::encode_TDADCgOffset(Slice const& sl, vector<uint32_t>& adc
       real_offset = sl.ana.ADCOffset;
     }
 
-    temp = 0;
     tempMSB = static_cast<int32_t>( auxiliary::round(imag_offset/DAC_DEF_OUTMAX*pow(2,12)) );
     tempMSB &= mask12;
     tempLSB = static_cast<int32_t>( auxiliary::round(real_offset/DAC_DEF_OUTMAX*pow(2,12)) );
@@ -1733,7 +1726,6 @@ void encoder::detail::encode_TDADCzGain(Slice const& sl, vector<uint32_t>& adczG
       real_gain = sl.ana.ADCGain;
     }
 
-    temp = 0;
     detail::form_word( imag_gain, 13, 10, true, &tempMSB );
     detail::form_word( real_gain, 13, 10, true, &tempLSB);
     temp = (tempMSB << 13) | (tempLSB);
@@ -1765,7 +1757,6 @@ void encoder::detail::encode_TDADCzOffset(Slice const& sl, vector<uint32_t>& adc
       real_offset = sl.ana.ADCOffset;
     }
 
-    temp = 0;
     tempMSB = static_cast<int32_t>( auxiliary::round(imag_offset/DAC_DEF_OUTMAX*pow(2,12)) );
     tempMSB &= mask12;
     tempLSB = static_cast<int32_t>( auxiliary::round(real_offset/DAC_DEF_OUTMAX*pow(2,12)) );
@@ -1800,7 +1791,6 @@ void encoder::detail::encode_TDADCiGain(Slice const& sl, vector<uint32_t>& adciG
       real_gain = sl.ana.ADCGain;
     }
 
-    temp = 0;
     detail::form_word( imag_gain, 13, 10, true, &tempMSB );
     detail::form_word( real_gain, 13, 10, true, &tempLSB);
     temp = (tempMSB << 13) | (tempLSB);
@@ -1832,7 +1822,6 @@ void encoder::detail::encode_TDADCiOffset(Slice const& sl, vector<uint32_t>& adc
       real_offset = sl.ana.ADCOffset;
     }
 
-    temp = 0;
     tempMSB = static_cast<int32_t>(auxiliary::round(imag_offset/DAC_DEF_OUTMAX*pow(2,12)));
     tempMSB &= mask12;
     tempLSB = static_cast<int32_t>(auxiliary::round(real_offset/DAC_DEF_OUTMAX*pow(2,12)));
@@ -2302,7 +2291,6 @@ void encoder::detail::encode_TDpositions(Slice const& sl, vector<uint32_t>& pos_
   // flush remaining entries into pos_conf
   if ( (k+1)%6 != 0 ){
     pos_conf.push_back( static_cast<uint32_t> (temp) );
-    temp = 0;
   }
 
   // ***** const P load positions *****
@@ -2330,7 +2318,6 @@ void encoder::detail::encode_TDpositions(Slice const& sl, vector<uint32_t>& pos_
   // flush remaining entries into pos_conf
   if ( (k+1)%6 != 0 ){
     pos_conf.push_back( static_cast<uint32_t> (temp) );
-    temp = 0;
   }
 
   // ***** const I load positions *****
@@ -2358,7 +2345,6 @@ void encoder::detail::encode_TDpositions(Slice const& sl, vector<uint32_t>& pos_
   // flush remaining entries into pos_conf
   if ( (k+1)%6 != 0 ){
     pos_conf.push_back( static_cast<uint32_t> (temp) );
-    temp = 0;
   }
 
   // stamp NIOS confirmation on the last word of pos_conf

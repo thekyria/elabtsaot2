@@ -113,6 +113,8 @@ int PwsModel::remElement( int type, unsigned int extId ){
   case PWSMODELELEMENTTYPE_LOAD:
     _loadElements.erase( _loadElements.begin()+mdlId );
     break;
+  default:
+    break;
   }
 
   return 0;

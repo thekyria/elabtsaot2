@@ -109,6 +109,8 @@ void SchematicEditor::mousePressEvent(QMouseEvent* event){
     _state = SCHEDIT_STATE_IDLE; }
     break;
 
+  default:
+    break;
   } // end of switch(_state)
 
   repaint();
@@ -134,7 +136,7 @@ void SchematicEditor::mouseMoveEvent(QMouseEvent* event){
     _yref += (_ymouse - _yclick);
     break;
 
-  case SCHEDIT_STATE_MOVE:
+  case SCHEDIT_STATE_MOVE: {
     int k;
     PwsSchematicModelElement* cdBus;
     PwsSchematicModelElement* cdEl;
@@ -219,7 +221,10 @@ void SchematicEditor::mouseMoveEvent(QMouseEvent* event){
       }
     }
     break;
+  }
 
+  default:
+    break;
   } // end of switch(case)
 
   repaint();
@@ -258,6 +263,8 @@ void SchematicEditor::mouseReleaseEvent(QMouseEvent* event){
     _state = SCHEDIT_STATE_IDLE;
     break;
 
+  default:
+    break;
   } // end of switch( _state )
 
   repaint();
@@ -312,6 +319,8 @@ void SchematicEditor::wheelEvent(QWheelEvent* event){
     }
     break;
 
+  default:
+    break;
   } // end of switch(_state)
 
   event->accept();
