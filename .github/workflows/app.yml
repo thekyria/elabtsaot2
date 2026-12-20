@@ -36,19 +36,13 @@ jobs:
           sudo apt-get install -y --no-install-recommends \
             qtbase5-dev libqt5svg5-dev libqt5opengl5-dev libqwt-qt5-dev \
             libboost-dev libboost-timer-dev liblapack-dev libblas-dev \
-            libxml2-dev pkg-config
+            libxml2-dev pkg-config ninja-build
 
       - name: Configure
-        run: |
-          # /usr/bin/qmake may be qtchooser or Qt 6, so use Qt 5's directly
-          QMAKE=/usr/lib/qt5/bin/qmake
-          "$QMAKE" -v
-          mkdir build
-          cd build
-          "$QMAKE" ../app/elab-tsaot2.pro CONFIG+=release CONFIG-=debug_and_release
+        run: cmake -S app -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DELABTSAOT2_QT_VERSION=5
 
       - name: Build
-        run: make -C build -k -j"$(nproc)"
+        run: cmake --build build
 
       - name: Start-up check
         # The app should start and keep running until the timeout stops it
@@ -61,33 +55,8 @@ jobs:
           echo "exit code $code"
           test "$code" -eq 124
 
-      - name: Build tests
-        run: |
-          mkdir build-tests
-          cd build-tests
-          /usr/lib/qt5/bin/qmake ../app/tests/tests.pro CONFIG+=release CONFIG-=debug_and_release
-          make -j"$(nproc)"
-
       - name: Run tests
-        run: make -C build-tests check
-
-      # The CMake build, side by side with qmake until it replaces it
-      - name: CMake build
-        run: |
-          cmake -S app -B build-cmake -DCMAKE_BUILD_TYPE=Release -DELABTSAOT2_QT_VERSION=5
-          cmake --build build-cmake --parallel
-
-      - name: CMake start-up check
-        run: |
-          set +e
-          QT_QPA_PLATFORM=offscreen timeout 15 build-cmake/elab-tsaot2
-          code=$?
-          set -e
-          echo "exit code $code"
-          test "$code" -eq 124
-
-      - name: CMake tests
-        run: ctest --test-dir build-cmake --output-on-failure
+        run: ctest --test-dir build --output-on-failure
 
   clang-tidy:
     name: clang-tidy (Ubuntu, Qt 5)
@@ -101,21 +70,19 @@ jobs:
           sudo apt-get install -y --no-install-recommends \
             qtbase5-dev libqt5svg5-dev libqt5opengl5-dev libqwt-qt5-dev \
             libboost-dev libboost-timer-dev liblapack-dev libblas-dev \
-            libxml2-dev pkg-config bear clang-tidy
+            libxml2-dev pkg-config ninja-build clang-tidy
           clang-tidy --version
 
-      - name: Build with a compile database
-        # qmake writes no compile_commands.json, so bear records it from the
-        # build. The build also generates the moc and ui headers.
+      - name: Build
+        # CMake writes the compile database (compile_commands.json); the build
+        # generates the moc files the sources need.
         run: |
-          mkdir build
-          cd build
-          /usr/lib/qt5/bin/qmake ../app/elab-tsaot2.pro CONFIG+=release CONFIG-=debug_and_release
-          bear -- make -j"$(nproc)"
+          cmake -S app -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DELABTSAOT2_QT_VERSION=5
+          cmake --build build
 
       - name: Run clang-tidy
         # Settings: .clang-tidy, and app/.clang-tidy on top of it. Only app/
-        # sources, not the generated moc files in build/.
+        # sources, tests included, not the generated files in build/.
         run: |
           python3 -c 'import json, sys; print("\n".join(sorted(e["file"] for e in json.load(open("build/compile_commands.json")) if e["file"].startswith(sys.argv[1]))))' "$PWD/app/" > tidy-files.txt
           echo "$(wc -l < tidy-files.txt) files"
@@ -149,7 +116,6 @@ jobs:
           update: true
           pacboy: >-
             gcc:p
-            make:p
             cmake:p
             ninja:p
             qt6-base:p
@@ -162,28 +128,15 @@ jobs:
 
       - name: Configure
         run: |
-          QMAKE=$(command -v qmake6 || command -v qmake-qt6)
-          "$QMAKE" -v
-          # MSYS2 may name the Boost libraries with a -mt tag
-          SUFFIX=
-          if ls "$MINGW_PREFIX"/lib/libboost_timer-mt.* >/dev/null 2>&1; then
-            SUFFIX=-mt
-          fi
-          mkdir build
-          cd build
-          "$QMAKE" ../app/elab-tsaot2.pro CONFIG+=release CONFIG-=debug_and_release \
-            BOOST_LIB_SUFFIX=$SUFFIX CONFIG+=cyusb CYUSB_PATH="$(cygpath -m "$PWD/../cyusb-x64")"
-          cd ..
-          mkdir build-tests
-          cd build-tests
-          "$QMAKE" ../app/tests/tests.pro CONFIG+=release CONFIG-=debug_and_release \
-            BOOST_LIB_SUFFIX=$SUFFIX
+          cmake -S app -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DELABTSAOT2_QT_VERSION=6 \
+            -DELABTSAOT2_CYUSB=ON -DCYUSB_PATH="$(cygpath -m "$PWD/cyusb-x64")"
 
       - name: Build
         run: |
-          mingw32-make -C build -k -j"$(nproc)"
-          # Put CyUSB.dll next to the executable, where Windows looks first
-          cp cyusb-x64/lib/CyUSB.dll "$(dirname "$(find build -name 'elab-tsaot2.exe' | head -n 1)")/"
+          cmake --build build
+          # Put CyUSB.dll next to the executables (the application and the
+          # tests both link it), where Windows looks first
+          cp cyusb-x64/lib/CyUSB.dll build/
 
       - name: Start-up check
         # The app should start and keep running until the timeout stops it
@@ -191,10 +144,8 @@ jobs:
         # checks that CyUSB.dll loads and that its initialisation runs and
         # copes with no device.
         run: |
-          EXE=$(find build -name 'elab-tsaot2.exe' | head -n 1)
-          echo "Running $EXE"
           set +e
-          QT_QPA_PLATFORM=offscreen timeout 15 "$EXE" > startup.txt 2>&1
+          QT_QPA_PLATFORM=offscreen timeout 15 build/elab-tsaot2.exe > startup.txt 2>&1
           code=$?
           set -e
           cat startup.txt
@@ -207,49 +158,8 @@ jobs:
             exit 1
           fi
 
-      - name: Build tests
-        run: mingw32-make -C build-tests -j"$(nproc)"
-
       - name: Run tests
-        # Not "make check": under MSYS2 its rule starts with a bare "cd",
-        # which changes to the home folder before running tst_core.exe. The
-        # results go to a file, as Qt Test's console output does not show
-        # in this shell; the exit code is the number of failed tests.
-        run: |
-          EXE=$(find build-tests -name 'tst_core.exe' | head -n 1)
-          set +e
-          "$EXE" -o tst_core.txt,txt
-          code=$?
-          set -e
-          cat tst_core.txt
-          exit $code
-
-      # The CMake build, side by side with qmake until it replaces it. Also
-      # with CyUSB; the tests link it too, so CyUSB.dll goes next to both.
-      - name: CMake build
-        run: |
-          cmake -S app -B build-cmake -G Ninja -DCMAKE_BUILD_TYPE=Release \
-            -DELABTSAOT2_QT_VERSION=6 \
-            -DELABTSAOT2_CYUSB=ON -DCYUSB_PATH="$(cygpath -m "$PWD/cyusb-x64")"
-          cmake --build build-cmake
-          cp cyusb-x64/lib/CyUSB.dll build-cmake/
-
-      - name: CMake start-up check
-        run: |
-          set +e
-          QT_QPA_PLATFORM=offscreen timeout 15 build-cmake/elab-tsaot2.exe > startup-cmake.txt 2>&1
-          code=$?
-          set -e
-          cat startup-cmake.txt
-          echo "exit code $code"
-          test "$code" -eq 124
-          if ! grep -q "^USB: CyUSB" startup-cmake.txt; then
-            echo "No CyUSB initialisation message: was the app built with CyUSB?"
-            exit 1
-          fi
-
-      - name: CMake tests
-        run: ctest --test-dir build-cmake --output-on-failure
+        run: ctest --test-dir build --output-on-failure
 
       - name: Package
         # A self-contained folder: the application, the Qt libraries and
@@ -257,7 +167,7 @@ jobs:
         run: |
           PKG=dist/elab-tsaot2
           mkdir -p "$PKG"
-          cp "$(find build -name 'elab-tsaot2.exe' | head -n 1)" "$PKG/"
+          cp build/elab-tsaot2.exe "$PKG/"
           cp cyusb-x64/lib/CyUSB.dll "$PKG/"
           cp LICENSE README.md "$PKG/"
           # Qwt is not a Qt module, so name the Qt modules it uses as well.
@@ -330,7 +240,6 @@ jobs:
           update: true
           pacboy: >-
             gcc:p
-            make:p
             cmake:p
             ninja:p
             qt5-base:p
@@ -342,66 +251,19 @@ jobs:
             pkgconf:p
 
       - name: Configure
-        run: |
-          QMAKE=$(command -v qmake-qt5 || command -v qmake)
-          "$QMAKE" -v
-          SUFFIX=
-          if ls "$MINGW_PREFIX"/lib/libboost_timer-mt.* >/dev/null 2>&1; then
-            SUFFIX=-mt
-          fi
-          mkdir build
-          cd build
-          "$QMAKE" ../app/elab-tsaot2.pro CONFIG+=release CONFIG-=debug_and_release \
-            BOOST_LIB_SUFFIX=$SUFFIX
-          cd ..
-          mkdir build-tests
-          cd build-tests
-          "$QMAKE" ../app/tests/tests.pro CONFIG+=release CONFIG-=debug_and_release \
-            BOOST_LIB_SUFFIX=$SUFFIX
+        run: cmake -S app -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DELABTSAOT2_QT_VERSION=5
 
       - name: Build
-        run: mingw32-make -C build -k -j"$(nproc)"
+        run: cmake --build build
 
       - name: Start-up check
         run: |
-          EXE=$(find build -name 'elab-tsaot2.exe' | head -n 1)
-          echo "Running $EXE"
           set +e
-          QT_QPA_PLATFORM=offscreen timeout 15 "$EXE"
+          QT_QPA_PLATFORM=offscreen timeout 15 build/elab-tsaot2.exe
           code=$?
           set -e
           echo "exit code $code"
           test "$code" -eq 124
-
-      - name: Build tests
-        run: mingw32-make -C build-tests -j"$(nproc)"
 
       - name: Run tests
-        # See the packaging job for why this does not use "make check"
-        run: |
-          EXE=$(find build-tests -name 'tst_core.exe' | head -n 1)
-          set +e
-          "$EXE" -o tst_core.txt,txt
-          code=$?
-          set -e
-          cat tst_core.txt
-          exit $code
-
-      # The CMake build, side by side with qmake until it replaces it
-      - name: CMake build
-        run: |
-          cmake -S app -B build-cmake -G Ninja -DCMAKE_BUILD_TYPE=Release \
-            -DELABTSAOT2_QT_VERSION=5
-          cmake --build build-cmake
-
-      - name: CMake start-up check
-        run: |
-          set +e
-          QT_QPA_PLATFORM=offscreen timeout 15 build-cmake/elab-tsaot2.exe
-          code=$?
-          set -e
-          echo "exit code $code"
-          test "$code" -eq 124
-
-      - name: CMake tests
-        run: ctest --test-dir build-cmake --output-on-failure
+        run: ctest --test-dir build --output-on-failure

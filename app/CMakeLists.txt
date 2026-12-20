@@ -5,10 +5,6 @@
 #   cmake --build build
 #   ctest --test-dir build
 #
-# This builds the same thing as elab-tsaot2.pro and tests/tests.pro, which
-# still work. Until qmake goes, keep the file lists below in step with
-# elab-tsaot2.pri.
-#
 # Libraries are found in the default locations, or through
 # CMAKE_PREFIX_PATH. QWT_PATH points at a Qwt installed from source.
 cmake_minimum_required(VERSION 3.19)

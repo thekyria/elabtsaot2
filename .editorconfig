@@ -26,5 +26,5 @@ indent_size = 2
 [*.{c,cpp,h}]
 indent_size = 2
 
-[{CMakeLists.txt,*.pro,*.pri}]
+[{CMakeLists.txt,*.cmake}]
 indent_size = 2

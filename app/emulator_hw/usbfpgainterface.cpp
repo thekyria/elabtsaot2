@@ -45,8 +45,8 @@ USBFPGAInterface::~USBFPGAInterface(){
 int USBFPGAInterface::init(){
 
 #ifndef ELABTSAOT2_CYUSB
-  std::cerr << "USB: built without CyUSB support (qmake CONFIG+=cyusb"
-               " or CMake -DELABTSAOT2_CYUSB=ON)" << std::endl;
+  std::cerr << "USB: built without CyUSB support (-DELABTSAOT2_CYUSB=ON)"
+            << std::endl;
   return 1;
 #else
   if ( !_dev ){
@@ -208,7 +208,7 @@ int USBFPGAInterface::set_endpoint_timeout( size_t deviceId,
                                             size_t endpointId,
                                             unsigned long timeoutVal ){
 #ifndef ELABTSAOT2_CYUSB
-  return 1; // built without CyUSB support (qmake CONFIG+=cyusb or CMake -DELABTSAOT2_CYUSB=ON)
+  return 1; // built without CyUSB support (-DELABTSAOT2_CYUSB=ON)
 #else
   return _dev->set_endpoint_timeout( deviceId, endpointId, timeoutVal );
 #endif // ELABTSAOT2_CYUSB
@@ -218,7 +218,7 @@ int USBFPGAInterface::write( size_t devId,
                              unsigned int starting_cypress_address,
                              vector<uint32_t> data ){
 #ifndef ELABTSAOT2_CYUSB
-  return 1; // built without CyUSB support (qmake CONFIG+=cyusb or CMake -DELABTSAOT2_CYUSB=ON)
+  return 1; // built without CyUSB support (-DELABTSAOT2_CYUSB=ON)
 #else
 
   if ( devId >= devices.size() )
@@ -305,7 +305,7 @@ int USBFPGAInterface::read( size_t devId,
                             size_t words_to_read,
                             vector<uint32_t>& read_buffer ){
 #ifndef ELABTSAOT2_CYUSB
-  return 1; // built without CyUSB support (qmake CONFIG+=cyusb or CMake -DELABTSAOT2_CYUSB=ON)
+  return 1; // built without CyUSB support (-DELABTSAOT2_CYUSB=ON)
 #else
 
   if ( devId >= devices.size() )

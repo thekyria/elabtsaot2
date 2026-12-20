@@ -5,7 +5,7 @@ change.
 
 ## Layout
 
-- `app/`: the application (C++, Qt, qmake), with its tests in `app/tests/`
+- `app/`: the application (C++, Qt, CMake), with its tests in `app/tests/`
 - `cyusb/`: the CyUSB wrapper DLL (C++, MSVC, CMake)
 - `third_party/cypress-cyapi/`: Cypress's CyAPI, vendored as is
 
@@ -18,10 +18,9 @@ Linux and for Windows with MSYS2, and how to run the tests in `app/tests/`.
 Before opening a pull request, build the application and run the tests:
 
 ```bash
-mkdir build-tests && cd build-tests
-qmake ../app/tests/tests.pro
-make
-make check
+cmake -S app -B build
+cmake --build build
+ctest --test-dir build --output-on-failure
 ```
 
 When you change behaviour in the application's core, add or update a test in
@@ -48,22 +47,13 @@ word that must stay as it is, such as a name in a file format, add it to
 ### clang-tidy
 
 `.clang-tidy` holds the settings, and `app/.clang-tidy` turns off a few
-checks the old code fails in bulk. The CMake build writes
-`compile_commands.json` itself:
+checks the old code fails in bulk. The CMake build writes the compile
+database (`compile_commands.json`) that clang-tidy reads:
 
 ```bash
-cmake -S app -B build-cmake
-clang-tidy -p build-cmake app/path/to/file.cpp
-```
-
-qmake writes no compile database, so with qmake record one with
-[Bear](https://github.com/rizsotto/Bear):
-
-```bash
-mkdir build && cd build
-qmake ../app/elab-tsaot2.pro
-bear -- make
-clang-tidy -p . ../app/path/to/file.cpp
+cmake -S app -B build
+cmake --build build
+clang-tidy -p build app/path/to/file.cpp
 ```
 
 ## Code style
