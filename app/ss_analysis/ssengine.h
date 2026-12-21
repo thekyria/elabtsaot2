@@ -23,11 +23,10 @@ class SSEngine : public PropertyHolder {
   void setLogger(Logger* log);
   int solvePowerFlow(Powersystem& pws) const;
 
- protected:
+ private:
   std::string _ssDescription;
   Logger* _ssLog;
 
- private:
   virtual int do_solvePowerFlow(Powersystem const& pws, ublas::vector<complex>& V) const = 0;
 };
 
