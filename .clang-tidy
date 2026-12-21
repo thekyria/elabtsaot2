@@ -13,7 +13,9 @@
 #   which the check cannot see.
 # - pro-type-vararg: the text exporters write with fprintf; rewriting them
 #   risks changing the file formats.
-# - prefer-member-initializer: being fixed by hand.
+# - prefer-member-initializer: most findings are Qt widgets created in
+#   constructor bodies. Moving them to the init list changes creation
+#   order (and so tab order), and some read members the body sets first.
 # - non-private-member-variables-in-classes: the power system data classes
 #   and the viewer base classes expose members by design.
 Checks: >-

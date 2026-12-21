@@ -22,15 +22,14 @@ struct property_type {
                   int dataType_,
                   boost::any const& defaultValue_,
                   boost::any const& minValue_,
-                  boost::any const& maxValue_ ){
-      key = key_;
-      name = name_;
-      description = description_;
-      dataType = dataType_;
-      defaultValue = defaultValue_;
-      minValue = minValue_;
-      maxValue = maxValue_;
-    }
+                  boost::any const& maxValue_ ) :
+        key(key_),
+        name(name_),
+        description(description_),
+        dataType(dataType_),
+        defaultValue(defaultValue_),
+        minValue(minValue_),
+        maxValue(maxValue_) {}
 
     int key{};
     std::string name;
