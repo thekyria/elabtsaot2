@@ -112,8 +112,8 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
           break;
         }
       }
-      _drawNode( painter, nodeOrigin[k][m], k, m,
-                 hints[ndm_tab][ndm_row][ndm_col], label);
+      _drawMapperNode( painter, nodeOrigin[k][m], k, m,
+                       hints[ndm_tab][ndm_row][ndm_col], label);
 
       // ----- Draw atom emulator branches -----
       Atom const* am = _slc->ana.getAtom(k,m);
@@ -705,9 +705,9 @@ void MapperSliceWidget::mousePressEvent(QMouseEvent *event){
   return;
 }
 
-void MapperSliceWidget::_drawNode(QPainter& painter, QPointF p,
-                                  unsigned int row, unsigned int col, int hint,
-                                  QString const& label){
+void MapperSliceWidget::_drawMapperNode(QPainter& painter, QPointF p,
+                                        unsigned int row, unsigned int col, int hint,
+                                        QString const& label){
 
   QString nodeLabel;
   QPointF nodeLabelOffset = QPointF( 10, 15 );

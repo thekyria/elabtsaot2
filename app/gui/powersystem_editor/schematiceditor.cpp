@@ -1,5 +1,7 @@
 
 #include "schematiceditor.h"
+
+#include "qtcompat.h"
 using namespace elabtsaot;
 
 #include "powersystem.h"
@@ -32,7 +34,7 @@ void SchematicEditor::mousePressEvent(QMouseEvent* event){
 
   QPointF temp;
   if ( _isInvertible ){
-    temp = _inverseTransform.map( event->localPos() );
+    temp = _inverseTransform.map( eventPosition(event) );
     _xclick = static_cast<float>(temp.x());
     _yclick = static_cast<float>(temp.y());
     _xmouse = static_cast<float>(temp.x());
@@ -115,7 +117,7 @@ void SchematicEditor::mousePressEvent(QMouseEvent* event){
 void SchematicEditor::mouseMoveEvent(QMouseEvent* event){
 
   if ( _isInvertible ){
-    QPointF temp = _inverseTransform.map( event->localPos() );
+    QPointF temp = _inverseTransform.map( eventPosition(event) );
     _xmouse = static_cast<float>(temp.x());
     _ymouse = static_cast<float>(temp.y());
   } else{
@@ -229,7 +231,7 @@ void SchematicEditor::mouseMoveEvent(QMouseEvent* event){
 void SchematicEditor::mouseReleaseEvent(QMouseEvent* event){
 
   if ( _isInvertible ){
-    QPointF temp = _inverseTransform.map( event->localPos() );
+    QPointF temp = _inverseTransform.map( eventPosition(event) );
     _xmouse = static_cast<float>(temp.x());
     _ymouse = static_cast<float>(temp.y());
   } else{

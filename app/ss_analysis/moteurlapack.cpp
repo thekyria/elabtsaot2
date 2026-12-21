@@ -131,7 +131,7 @@ int MoteurLapack::do_solvePowerFlow(Powersystem const& pws, vector<complex>& V) 
   V.resize(N); // V.clear();
   vector<complex> Sset(N);
   vector<double> Va(N), Vm(N);
-  size_t Npv(0), Npq(0), Nsl(0);
+  size_t Npv(0), Npq(0);
   std::vector<size_t> pv, pq, sl;
   for (size_t k=0;k!=N;++k){
     Bus const* bus = pws.getBus(k);
@@ -154,7 +154,6 @@ int MoteurLapack::do_solvePowerFlow(Powersystem const& pws, vector<complex>& V) 
       Npq++;
       pq.push_back(k);
     } else if (bus->type==BUSTYPE_SLACK){
-      Nsl++;
       sl.push_back(k);
     }
   }

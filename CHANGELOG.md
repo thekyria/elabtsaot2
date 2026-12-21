@@ -23,6 +23,8 @@ and versions follow [Semantic Versioning](https://semver.org/).
   Dependabot.
 - `CONTRIBUTING.md`, `SECURITY.md` and this changelog, and a Release
   workflow that publishes the Windows package.
+- CMake option `ELABTSAOT2_WERROR` to treat compiler warnings as errors;
+  CI builds with it on.
 
 ### Changed
 

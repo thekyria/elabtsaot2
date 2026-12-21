@@ -1,5 +1,7 @@
 
 #include "tabularpowersysteminterface.h"
+
+#include "qtcompat.h"
 using namespace elabtsaot;
 
 #include "powersystem.h"
@@ -14,7 +16,7 @@ TabularPowersystemInterface::TabularPowersystemInterface(int type,
                                                          QObject *parent) :
     QAbstractTableModel(parent), _type(type), _pws(pws){}
 
-int TabularPowersystemInterface::rowCount(QModelIndex const& index) const{
+int TabularPowersystemInterface::rowCount(QModelIndex const& /*parent*/) const{
   switch( _type ){
   case PWSMODELELEMENTTYPE_BUS: // Buses
     return static_cast<int>(_pws->getBusCount());
@@ -31,7 +33,7 @@ int TabularPowersystemInterface::rowCount(QModelIndex const& index) const{
   return 0;
 }
 
-int TabularPowersystemInterface::columnCount(QModelIndex const& index) const{
+int TabularPowersystemInterface::columnCount(QModelIndex const& /*parent*/) const{
   switch( _type ){
   case PWSMODELELEMENTTYPE_BUS: // Buses
     return 10;
@@ -178,26 +180,16 @@ bool TabularPowersystemInterface::setData(QModelIndex const& index,
       return false;
 
     switch(index.column()){
-    case 0: if(v.convert(QVariant::Int))
-        bus->extId = v.toInt(); break;
-    case 1: if(v.convert(QVariant::String))
-        bus->name = v.toString().toStdString(); break;
-    case 2: if(v.convert(QVariant::Int))
-        bus->type = v.toInt(); break;
-    case 3: if(v.convert(QVariant::Double))
-        bus->Gsh = v.toFloat(); break;
-    case 4: if(v.convert(QVariant::Double))
-        bus->Bsh = v.toFloat(); break;
-    case 5: if(v.convert(QVariant::Double))
-        bus->baseKV = v.toFloat(); break;
-    case 6: if(v.convert(QVariant::Double))
-        bus->P = v.toFloat(); break;
-    case 7: if(v.convert(QVariant::Double))
-        bus->Q = v.toFloat(); break;
-    case 8: if(v.convert(QVariant::Double))
-        bus->V = v.toFloat(); break;
-    case 9: if(v.convert(QVariant::Double))
-        bus->theta = v.toFloat(); break;
+    case 0: if (convertVariant(v, QMetaType::Int)) { bus->extId = v.toInt(); } break;
+    case 1: if (convertVariant(v, QMetaType::QString)) { bus->name = v.toString().toStdString(); } break;
+    case 2: if (convertVariant(v, QMetaType::Int)) { bus->type = v.toInt(); } break;
+    case 3: if (convertVariant(v, QMetaType::Double)) { bus->Gsh = v.toFloat(); } break;
+    case 4: if (convertVariant(v, QMetaType::Double)) { bus->Bsh = v.toFloat(); } break;
+    case 5: if (convertVariant(v, QMetaType::Double)) { bus->baseKV = v.toFloat(); } break;
+    case 6: if (convertVariant(v, QMetaType::Double)) { bus->P = v.toFloat(); } break;
+    case 7: if (convertVariant(v, QMetaType::Double)) { bus->Q = v.toFloat(); } break;
+    case 8: if (convertVariant(v, QMetaType::Double)) { bus->V = v.toFloat(); } break;
+    case 9: if (convertVariant(v, QMetaType::Double)) { bus->theta = v.toFloat(); } break;
     default:
       break;
     }
@@ -211,30 +203,18 @@ bool TabularPowersystemInterface::setData(QModelIndex const& index,
       return false;
 
     switch(index.column()){
-    case  0: if(v.convert(QVariant::Int))
-        branch->extId = v.toInt(); break;
-    case  1: if(v.convert(QVariant::Int))
-        branch->status = v.toBool(); break;
-    case  2: if(v.convert(QVariant::Int))
-        branch->fromBusExtId = v.toInt(); break;
-    case  3: if(v.convert(QVariant::Int))
-        branch->toBusExtId = v.toInt(); break;
-    case  4: if(v.convert(QVariant::Double))
-        branch->R = v.toFloat(); break;
-    case  5: if(v.convert(QVariant::Double))
-        branch->X = v.toFloat(); break;
-    case  6: if(v.convert(QVariant::Double))
-        branch->Bfrom = v.toFloat(); break;
-    case  7: if(v.convert(QVariant::Double))
-        branch->Bto = v.toFloat(); break;
-    case  8: if(v.convert(QVariant::Double))
-        branch->Gfrom = v.toFloat(); break;
-    case  9: if(v.convert(QVariant::Double))
-        branch->Gto = v.toFloat(); break;
-    case 10: if(v.convert(QVariant::Double))
-        branch->Xratio = v.toDouble(); break;
-    case 11: if(v.convert(QVariant::Double))
-        branch->Xshift = v.toDouble(); break;
+    case  0: if (convertVariant(v, QMetaType::Int)) { branch->extId = v.toInt(); } break;
+    case  1: if (convertVariant(v, QMetaType::Int)) { branch->status = v.toBool(); } break;
+    case  2: if (convertVariant(v, QMetaType::Int)) { branch->fromBusExtId = v.toInt(); } break;
+    case  3: if (convertVariant(v, QMetaType::Int)) { branch->toBusExtId = v.toInt(); } break;
+    case  4: if (convertVariant(v, QMetaType::Double)) { branch->R = v.toFloat(); } break;
+    case  5: if (convertVariant(v, QMetaType::Double)) { branch->X = v.toFloat(); } break;
+    case  6: if (convertVariant(v, QMetaType::Double)) { branch->Bfrom = v.toFloat(); } break;
+    case  7: if (convertVariant(v, QMetaType::Double)) { branch->Bto = v.toFloat(); } break;
+    case  8: if (convertVariant(v, QMetaType::Double)) { branch->Gfrom = v.toFloat(); } break;
+    case  9: if (convertVariant(v, QMetaType::Double)) { branch->Gto = v.toFloat(); } break;
+    case 10: if (convertVariant(v, QMetaType::Double)) { branch->Xratio = v.toDouble(); } break;
+    case 11: if (convertVariant(v, QMetaType::Double)) { branch->Xshift = v.toDouble(); } break;
     default:
       break;
     }
@@ -248,14 +228,10 @@ bool TabularPowersystemInterface::setData(QModelIndex const& index,
       return false;
 
     switch(index.column()){
-    case  0: if(v.convert(QVariant::Int))
-        gen->extId=v.toInt(); break;
-    case  1: if(v.convert(QVariant::Int))
-        gen->status=v.toBool(); break;
-    case  2: if(v.convert(QVariant::String))
-        gen->name=v.toString().toStdString(); break;
-    case  3: if(v.convert(QVariant::Int))
-        gen->busExtId=v.toInt(); break;
+    case  0: if (convertVariant(v, QMetaType::Int)) { gen->extId=v.toInt(); } break;
+    case  1: if (convertVariant(v, QMetaType::Int)) { gen->status=v.toBool(); } break;
+    case  2: if (convertVariant(v, QMetaType::QString)) { gen->name=v.toString().toStdString(); } break;
+    case  3: if (convertVariant(v, QMetaType::Int)) { gen->busExtId=v.toInt(); } break;
 //    case  4: if(v.convert(QVariant::Double))
 //        gen->Pgen=v.toFloat(); break;
 //    case  5: if(v.convert(QVariant::Double))
@@ -264,36 +240,21 @@ bool TabularPowersystemInterface::setData(QModelIndex const& index,
 //        gen->Vss=complex<double>(v.toFloat(),gen->Vss.imag()); break;
 //    case  7: if(v.convert(QVariant::Double))
 //        gen->Vss=complex<double>(gen->Vss.real(),v.toFloat()); break;
-    case  8: if(v.convert(QVariant::Int))
-        gen->model=v.toInt(); break;
-    case  9: if(v.convert(QVariant::Double))
-        gen->xl=v.toFloat(); break;
-    case 10: if(v.convert(QVariant::Double))
-        gen->ra=v.toFloat(); break;
-    case 11: if(v.convert(QVariant::Double))
-        gen->xd=v.toFloat(); break;
-    case 12: if(v.convert(QVariant::Double))
-        gen->xd_1=v.toFloat(); break;
-    case 13: if(v.convert(QVariant::Double))
-        gen->xd_2=v.toFloat(); break;
-    case 14: if(v.convert(QVariant::Double))
-        gen->Td0_1=v.toFloat(); break;
-    case 15: if(v.convert(QVariant::Double))
-        gen->Td0_2=v.toFloat(); break;
-    case 16: if(v.convert(QVariant::Double))
-        gen->xq=v.toFloat(); break;
-    case 17: if(v.convert(QVariant::Double))
-        gen->xq_1=v.toFloat(); break;
-    case 18: if(v.convert(QVariant::Double))
-        gen->xq_2=v.toFloat(); break;
-    case 19: if(v.convert(QVariant::Double))
-        gen->Tq0_1=v.toFloat(); break;
-    case 20: if(v.convert(QVariant::Double))
-        gen->Tq0_2=v.toFloat(); break;
-    case 21: if(v.convert(QVariant::Double))
-        gen->M=v.toFloat(); break;
-    case 22: if(v.convert(QVariant::Double))
-        gen->D=v.toFloat(); break;
+    case  8: if (convertVariant(v, QMetaType::Int)) { gen->model=v.toInt(); } break;
+    case  9: if (convertVariant(v, QMetaType::Double)) { gen->xl=v.toFloat(); } break;
+    case 10: if (convertVariant(v, QMetaType::Double)) { gen->ra=v.toFloat(); } break;
+    case 11: if (convertVariant(v, QMetaType::Double)) { gen->xd=v.toFloat(); } break;
+    case 12: if (convertVariant(v, QMetaType::Double)) { gen->xd_1=v.toFloat(); } break;
+    case 13: if (convertVariant(v, QMetaType::Double)) { gen->xd_2=v.toFloat(); } break;
+    case 14: if (convertVariant(v, QMetaType::Double)) { gen->Td0_1=v.toFloat(); } break;
+    case 15: if (convertVariant(v, QMetaType::Double)) { gen->Td0_2=v.toFloat(); } break;
+    case 16: if (convertVariant(v, QMetaType::Double)) { gen->xq=v.toFloat(); } break;
+    case 17: if (convertVariant(v, QMetaType::Double)) { gen->xq_1=v.toFloat(); } break;
+    case 18: if (convertVariant(v, QMetaType::Double)) { gen->xq_2=v.toFloat(); } break;
+    case 19: if (convertVariant(v, QMetaType::Double)) { gen->Tq0_1=v.toFloat(); } break;
+    case 20: if (convertVariant(v, QMetaType::Double)) { gen->Tq0_2=v.toFloat(); } break;
+    case 21: if (convertVariant(v, QMetaType::Double)) { gen->M=v.toFloat(); } break;
+    case 22: if (convertVariant(v, QMetaType::Double)) { gen->D=v.toFloat(); } break;
     default:
       break;
     }
@@ -307,10 +268,8 @@ bool TabularPowersystemInterface::setData(QModelIndex const& index,
       return false;
 
     switch(index.column()){
-    case 0: if(v.convert(QVariant::Int))
-        load->extId = v.toInt(); break;
-    case 1: if(v.convert(QVariant::Int))
-        load->busExtId = v.toInt(); break;
+    case 0: if (convertVariant(v, QMetaType::Int)) { load->extId = v.toInt(); } break;
+    case 1: if (convertVariant(v, QMetaType::Int)) { load->busExtId = v.toInt(); } break;
 //    case 2: if(v.convert(QVariant::Double))
 //        load->Pdemand = v.toFloat(); break;
 //    case 3: if(v.convert(QVariant::Double))
@@ -319,14 +278,10 @@ bool TabularPowersystemInterface::setData(QModelIndex const& index,
 //        load->Vss=complex<double>(v.toFloat(),load->Vss.imag()); break;
 //    case 5: if(v.convert(QVariant::Double))
 //        load->Vss=complex<double>(load->Vss.real(),v.toFloat()); break;
-    case 6: if(v.convert(QVariant::Double))
-        load->Vexpa = v.toFloat(); break;
-    case 7: if(v.convert(QVariant::Double))
-        load->Vexpb = v.toFloat(); break;
-    case 8: if(v.convert(QVariant::Double))
-        load->kpf = v.toFloat(); break;
-    case 9: if(v.convert(QVariant::Double))
-        load->kqf = v.toFloat(); break;
+    case 6: if (convertVariant(v, QMetaType::Double)) { load->Vexpa = v.toFloat(); } break;
+    case 7: if (convertVariant(v, QMetaType::Double)) { load->Vexpb = v.toFloat(); } break;
+    case 8: if (convertVariant(v, QMetaType::Double)) { load->kpf = v.toFloat(); } break;
+    case 9: if (convertVariant(v, QMetaType::Double)) { load->kqf = v.toFloat(); } break;
     default:
       break;
     }

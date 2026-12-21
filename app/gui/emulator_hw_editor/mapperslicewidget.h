@@ -41,10 +41,10 @@ class MapperSliceWidget : public SliceWidget {
 
  private:
 
-  void _drawNode( QPainter& painter, QPointF p,
-                  unsigned int row, unsigned int col,
-                  int hint,
-                  QString const& label = "[]" );
+  void _drawMapperNode( QPainter& painter, QPointF p,
+                        unsigned int row, unsigned int col,
+                        int hint,
+                        QString const& label = "[]" );
   void _drawMapperBranch( QPainter& painter, QPointF p, QPointF q,
                           int hint,
                           QString const& label = "[]" );

@@ -204,9 +204,10 @@ int USBFPGAInterface::init(){
 #endif // ELABTSAOT2_CYUSB
 }
 
-int USBFPGAInterface::set_endpoint_timeout( size_t deviceId,
-                                            size_t endpointId,
-                                            unsigned long timeoutVal ){
+// Without CyUSB the parameters below go unused.
+int USBFPGAInterface::set_endpoint_timeout( [[maybe_unused]] size_t deviceId,
+                                            [[maybe_unused]] size_t endpointId,
+                                            [[maybe_unused]] unsigned long timeoutVal ){
 #ifndef ELABTSAOT2_CYUSB
   return 1; // built without CyUSB support (-DELABTSAOT2_CYUSB=ON)
 #else
@@ -214,9 +215,9 @@ int USBFPGAInterface::set_endpoint_timeout( size_t deviceId,
 #endif // ELABTSAOT2_CYUSB
 }
 
-int USBFPGAInterface::write( size_t devId,
-                             unsigned int starting_cypress_address,
-                             vector<uint32_t> data ){
+int USBFPGAInterface::write( [[maybe_unused]] size_t devId,
+                             [[maybe_unused]] unsigned int starting_cypress_address,
+                             [[maybe_unused]] vector<uint32_t> data ){
 #ifndef ELABTSAOT2_CYUSB
   return 1; // built without CyUSB support (-DELABTSAOT2_CYUSB=ON)
 #else
@@ -300,10 +301,10 @@ int USBFPGAInterface::write( size_t devId,
 #endif // ELABTSAOT2_CYUSB
 }
 
-int USBFPGAInterface::read( size_t devId,
-                            unsigned int starting_cypress_address,
-                            size_t words_to_read,
-                            vector<uint32_t>& read_buffer ){
+int USBFPGAInterface::read( [[maybe_unused]] size_t devId,
+                            [[maybe_unused]] unsigned int starting_cypress_address,
+                            [[maybe_unused]] size_t words_to_read,
+                            [[maybe_unused]] vector<uint32_t>& read_buffer ){
 #ifndef ELABTSAOT2_CYUSB
   return 1; // built without CyUSB support (-DELABTSAOT2_CYUSB=ON)
 #else

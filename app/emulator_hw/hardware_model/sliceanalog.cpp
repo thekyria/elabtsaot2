@@ -19,9 +19,9 @@ constexpr auto DEFGOTGAIN = 1.25; //!< Default GOT gain level [Volt]
 constexpr auto DEFGOTOFFSET = 2.5; //!< Default GOT offset [Volt]
 
 SliceAnalog::SliceAnalog() :
-  _atomSet(VERTICALNUMBEROFATOMS, std::vector<Atom>(HORIZONTALNUMBEROFATOMS,Atom())),
   real_voltage_ref(DAC_DEF_TAP, DAC_DEF_RESOLUTION, DAC_DEF_OUTMIN, DAC_DEF_OUTMAX),
-  imag_voltage_ref(DAC_DEF_TAP, DAC_DEF_RESOLUTION, DAC_DEF_OUTMIN, DAC_DEF_OUTMAX) {}
+  imag_voltage_ref(DAC_DEF_TAP, DAC_DEF_RESOLUTION, DAC_DEF_OUTMIN, DAC_DEF_OUTMAX),
+  _atomSet(VERTICALNUMBEROFATOMS, std::vector<Atom>(HORIZONTALNUMBEROFATOMS,Atom())) {}
 
 int SliceAnalog::reset(bool complete){
   int ans = 0;

@@ -2,6 +2,12 @@
 #include "graph.h"
 using namespace elabtsaot;
 
+// GCC reports a false -Wmaybe-uninitialized inside the Boost planarity code
+// at -O2 and above.
+#if defined(__GNUC__) && !defined(__clang__)
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wmaybe-uninitialized"
+#endif
 #include <boost/graph/adjacency_list.hpp>
 #include <boost/graph/properties.hpp>
 #include <boost/graph/graph_traits.hpp>
@@ -15,6 +21,18 @@ using namespace elabtsaot;
 #include <boost/graph/planar_canonical_ordering.hpp>
 #include <boost/graph/chrobak_payne_drawing.hpp>
 #include <boost/graph/is_straight_line_drawing.hpp>
+#if defined(__GNUC__) && !defined(__clang__)
+#pragma GCC diagnostic pop
+#endif
+#include <boost/version.hpp>
+
+// Boost 1.93 moved the planar graph helpers into boost::graph and deprecated
+// the boost:: ones.
+#if BOOST_VERSION >= 109300
+namespace planar = boost::graph;
+#else
+namespace planar = boost;
+#endif
 
 //#include <vector>
 using std::vector;
@@ -84,7 +102,7 @@ graph::planarizeGraph( int vertexCount,
 //  std::cout << connectedComponents << std::endl;
 
   if ( static_cast<int>(connectedComponents) != 1 ){
-    make_connected(g);
+    planar::make_connected(g);
 
 //    // Update the number of the connected components
 //    connectedComponents = connected_components(g, &component[0]);
@@ -197,7 +215,7 @@ graph::planarizeGraph( int vertexCount,
 //  std::cout << std::endl;
 
   // ---------- Make graph biconnected planar ----------
-  make_biconnected_planar( g, embedding);
+  planar::make_biconnected_planar( g, embedding);
 
   // Renew edge indexes - as some extra edges have been added
   edge_count = 0;
@@ -242,7 +260,7 @@ graph::planarizeGraph( int vertexCount,
 //  std::cout << std::endl;
 
   // ---------- Make graph maximal planar ----------
-  make_maximal_planar( g, embedding);
+  planar::make_maximal_planar( g, embedding);
 
   // Renew edge indexes - as some extra edges have been added
   edge_count = 0;

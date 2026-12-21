@@ -10,7 +10,7 @@ TabularMapperInterface::TabularMapperInterface(int type,
     QAbstractTableModel(parent),
     _type(type), _mmd(mmd) {}
 
-int TabularMapperInterface::rowCount(QModelIndex const& index) const{
+int TabularMapperInterface::rowCount(QModelIndex const& /*parent*/) const{
   switch( _type ){
   case PWSMODELELEMENTTYPE_BUS: // Buses
     return static_cast<int>(_mmd->busElements_size());
@@ -27,7 +27,7 @@ int TabularMapperInterface::rowCount(QModelIndex const& index) const{
   return 0;
 }
 
-int TabularMapperInterface::columnCount(QModelIndex const& index) const{
+int TabularMapperInterface::columnCount(QModelIndex const& /*parent*/) const{
   switch( _type ){
   case PWSMODELELEMENTTYPE_BUS: // Buses
   case PWSMODELELEMENTTYPE_BR: // Branches

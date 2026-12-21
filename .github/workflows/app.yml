@@ -52,10 +52,11 @@ jobs:
             libxml2-dev pkg-config ninja-build
 
       - name: Configure
-        run: cmake -S app -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DELABTSAOT2_QT_VERSION=5
+        run: cmake -S app -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DELABTSAOT2_QT_VERSION=5 -DELABTSAOT2_WERROR=ON
 
       - name: Build
-        run: cmake --build build
+        # -k 0: keep going after a failure, so one run shows every error
+        run: cmake --build build -- -k 0
 
       - name: Start-up check
         # The app should start and keep running until the timeout stops it
@@ -146,11 +147,12 @@ jobs:
       - name: Configure
         run: |
           cmake -S app -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DELABTSAOT2_QT_VERSION=6 \
-            -DELABTSAOT2_CYUSB=ON -DCYUSB_PATH="$(cygpath -m "$PWD/cyusb-x64")"
+            -DELABTSAOT2_WERROR=ON -DELABTSAOT2_CYUSB=ON -DCYUSB_PATH="$(cygpath -m "$PWD/cyusb-x64")"
 
       - name: Build
+        # -k 0: keep going after a failure, so one run shows every error
         run: |
-          cmake --build build
+          cmake --build build -- -k 0
           # Put CyUSB.dll next to the executables (the application and the
           # tests both link it), where Windows looks first
           cp cyusb-x64/lib/CyUSB.dll build/
@@ -270,10 +272,11 @@ jobs:
             pkgconf:p
 
       - name: Configure
-        run: cmake -S app -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DELABTSAOT2_QT_VERSION=5
+        run: cmake -S app -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DELABTSAOT2_QT_VERSION=5 -DELABTSAOT2_WERROR=ON
 
       - name: Build
-        run: cmake --build build
+        # -k 0: keep going after a failure, so one run shows every error
+        run: cmake --build build -- -k 0
 
       - name: Start-up check
         run: |
