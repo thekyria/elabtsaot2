@@ -270,7 +270,6 @@ int Simulator_sw::do_simulate( Scenario const& sce, TDResults& res){
   // *********************************
   // *********** MAIN LOOP ***********
   // *********************************
-  long int iterationCount = 0;
   size_t eventCounter = 0;
 
   // Result stores
@@ -302,7 +301,6 @@ int Simulator_sw::do_simulate( Scenario const& sce, TDResults& res){
     if (t+currentTimeStep > stopTime)
       currentTimeStep = stopTime-t;
 
-//    cout << "ITERATION: " << iterationCount << endl;
 //    cout << "TIME: " << t << endl;
 
     // ************************************
@@ -469,7 +467,6 @@ int Simulator_sw::do_simulate( Scenario const& sce, TDResults& res){
     if (_tdLog!=NULL) _tdLog->notifyProgress(100*t/stopTime);
     auxiliary::stayAlive();
     t += currentTimeStep;
-    ++iterationCount;
   } // end of MAIN LOOP
 
   // Store all the computed data to TDresults to the user request
