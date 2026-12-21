@@ -23,9 +23,7 @@ constexpr auto SCALESTEP = 0.1;
 SliceWidget::SliceWidget( Slice const* slc, QWidget* parent) :
     QFrame(parent),
     _slc(slc),
-    _sliceIndex(slc->sliceIndex),
-    _state(SLWSTATE_IDLE),
-    _isInvertible(true) {
+    _sliceIndex(slc->sliceIndex) {
 
   // Initialization of slice related internal variables
   _slc->ana.size(_rows,_cols);

@@ -10,10 +10,7 @@ using std::complex;
 using std::stringstream;
 
 Load::Load() :
-    extId(0), busExtId(-1),
-    Pdemand(0), Qdemand(0),
-    Vss(complex<double>(1,0)),
-    Vexpa(0), Vexpb(0), kpf(0), kqf(0) {} // corresponding to Pload
+    Vss(complex<double>(1,0)) {}
 
 string Load::serialize() const{
   stringstream ss;

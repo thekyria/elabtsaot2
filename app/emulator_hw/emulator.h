@@ -198,8 +198,8 @@ class Emulator {
   double _maxIpu;   //!< Maximum current [pu] output by a pipeline
   std::map<size_t, int> _sliceDeviceMap;
   // Internal state machine variables
-  int _state;
-  int _state_calibration;
+  int _state{EMU_STATE_START};
+  int _state_calibration{EMU_CALSTATE_YES};
 
 };
 

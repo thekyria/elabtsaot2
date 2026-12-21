@@ -18,7 +18,7 @@ using std::stringstream;
 using std::complex;
 
 ScenarioSet::ScenarioSet() :
-    _extId(0), _name("Default scenario set"), _description("") {}
+    _name("Default scenario set"), _description("") {}
 
 void ScenarioSet::reset(){
   scenarios.clear();

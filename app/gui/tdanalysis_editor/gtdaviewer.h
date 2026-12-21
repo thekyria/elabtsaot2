@@ -56,7 +56,7 @@ class GTDAViewer : public SchematicViewer {
 
   Powersystem const* _pws;
   PwsSchematicModel const* _smd;
-  int _mode;
+  int _mode{GTDAVIEWER_MODE_IDLE};
 
   std::map<unsigned int,std::map<unsigned int,bool> > _brGenStab;
   std::map<unsigned int, std::pair<double,double> > _cctMap;

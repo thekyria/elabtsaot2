@@ -49,10 +49,10 @@ class PowersystemXMLHandler : public XmlStreamHandler{
   // ------------ variables ------------
   Powersystem* _p_ps;     // pointer to a virgin powersystem to be created by
                           // parsing the xml file
-  Bus* _p_bus;
-  Branch* _p_br;
-  Generator* _p_gen;
-  Load* _p_load;
+  Bus* _p_bus{nullptr};
+  Branch* _p_br{nullptr};
+  Generator* _p_gen{nullptr};
+  Load* _p_load{nullptr};
   QVector<QString> _tags; // Keep track of tags that apply in a any moment
 
 };

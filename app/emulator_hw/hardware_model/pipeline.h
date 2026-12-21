@@ -101,7 +101,7 @@ class Pipeline {
 
   std::vector<std::string> _stages; //!< Names of the pipeline stages
   size_t _elementCountMax; //!< Maximum element count in this pipeline
-  size_t _elementCount;    //!< Current element count in this pipeline
+  size_t _elementCount{0}; //!< Current element count in this pipeline
   size_t _verIdMax;        //!< Maximum number of rows (topology)
   size_t _horIdMax;        //!< Maximum number of columns (topology)
 

@@ -10,7 +10,7 @@ using namespace elabtsaot;
 using std::complex;
 
 PowersystemXMLHandler::PowersystemXMLHandler( Powersystem* p_ps ) :
-    _p_ps(p_ps), _p_bus(0), _p_br(0), _p_gen(0), _p_load(0){
+    _p_ps(p_ps) {
 
   _p_ps->clear();
 }

@@ -46,8 +46,6 @@ SchematicViewer::SchematicViewer( Powersystem const* pws,
                                   PwsSchematicModel const* smd,
                                   QWidget* parent ) :
     QFrame(parent),
-    _state(SCHVIEW_STATE_IDLE),
-    _scale(1), _xref(0), _yref(0), _isInvertible(true),
     _pws(pws), _smd(smd){
   setFocusPolicy(Qt::ClickFocus);
   setMinimumHeight(200);

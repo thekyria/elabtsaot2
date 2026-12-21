@@ -115,7 +115,7 @@ class PwsMapperModel final : public PwsModel{
   // ------------ variables ------------
   EmulatorHw const* _emuhw;
 
-  size_t _tabs, _rows, _cols; //! Tab, row and column count of the _emuhw
+  size_t _tabs{0}, _rows{0}, _cols{0}; //! Tab, row and column count of the _emuhw
   //! Matrix that contains mapping information
   /*!
     Size of the matrix is [ 2x_tabs X 2x_rows X 2x_cols ]. Each cell takes

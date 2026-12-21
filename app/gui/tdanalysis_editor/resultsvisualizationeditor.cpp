@@ -43,7 +43,7 @@ using std::endl;
 
 ResultsVisualizationEditor::ResultsVisualizationEditor( TDResultsBank* trb,
                                                         QWidget* parent ) :
-    QSplitter( Qt::Vertical, parent ), _trb(trb), _resultsDBBrowserShown(false){
+    QSplitter( Qt::Vertical, parent ), _trb(trb) {
 
   // ----- Raw results tab toolbar -----
   QToolBar* resultsVisualizationEditorToolbar = new QToolBar(this);

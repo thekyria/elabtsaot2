@@ -102,7 +102,7 @@ class Powersystem {
   void _rebuildBusGenMap();
   void _rebuildBusLoadMap();
 
-  int _status;
+  int _status{PWSSTATUS_INIT};
   std::vector<Bus> _busSet;
   std::vector<Branch> _brSet;
   std::vector<Generator> _genSet;

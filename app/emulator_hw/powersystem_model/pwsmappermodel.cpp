@@ -24,8 +24,7 @@ constexpr auto VERBOSE_MMD = 0;
 
 PwsMapperModel::PwsMapperModel( Powersystem const* pws, EmulatorHw const* emuhw ) :
     PwsModel(pws),
-    _emuhw(emuhw),
-    _tabs(0), _rows(0), _cols(0) {
+    _emuhw(emuhw) {
   init();
 }
 

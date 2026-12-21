@@ -61,7 +61,7 @@ class ResultsVisualizationEditor : public QSplitter{
   std::vector<QwtPlot*> _plots;
   std::map<QwtPlot*, TDResultsPlotProperties> _plotPropertiesMap;
 
-  bool _resultsDBBrowserShown;
+  bool _resultsDBBrowserShown{false};
   ResultsDBBrowser* resultsDBBrowser;
   QAction* showResultsDBBrowserAct;
   QGroupBox* resultsDBBrowserBox;

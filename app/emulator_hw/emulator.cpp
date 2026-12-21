@@ -56,9 +56,7 @@ Emulator::Emulator(Powersystem const* pws) :
     _ratioZ(DEFAULT_RATIOZ),
     _ratioV(DEFAULT_RATIOV),
     _ratioI(_ratioV/_ratioZ),
-    _maxIpu(DEFAULT_MAXI_PU),
-    _state(EMU_STATE_START),
-    _state_calibration(EMU_CALSTATE_YES) {
+    _maxIpu(DEFAULT_MAXI_PU) {
 
   // Initialize voltage references precalibration measurements map
   // This map corresponds to (real, imag) tap settings required for emulator

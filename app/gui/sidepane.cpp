@@ -8,7 +8,7 @@ using namespace elabtsaot;
 #include <QLabel>
 
 SidePane::SidePane(QWidget *parent) :
-    QSplitter(Qt::Vertical, parent), _isHwShown(true){
+    QSplitter(Qt::Vertical, parent) {
 
   // Spacing Widget
   setFixedWidth(100);

@@ -13,8 +13,7 @@
 #   which the check cannot see.
 # - pro-type-vararg: the text exporters write with fprintf; rewriting them
 #   risks changing the file formats.
-# - use-default-member-init and prefer-member-initializer: style only;
-#   constructors keep defaults next to the .cpp-local constants they use.
+# - prefer-member-initializer: being fixed by hand.
 # - non-private-member-variables-in-classes: the power system data classes
 #   and the viewer base classes expose members by design.
 Checks: >-
@@ -27,7 +26,6 @@ Checks: >-
   -cppcoreguidelines-avoid-magic-numbers,
   -cppcoreguidelines-owning-memory,
   -cppcoreguidelines-pro-type-vararg,
-  -cppcoreguidelines-use-default-member-init,
   -cppcoreguidelines-prefer-member-initializer,
   -cppcoreguidelines-non-private-member-variables-in-classes
 WarningsAsErrors: '*'

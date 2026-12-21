@@ -25,7 +25,7 @@ Scenario::Scenario(unsigned int extId,
                    string description,
                    bool status) :
     _extId(extId), _name(name), _description(description),
-    _startTime(0), _stopTime(SCE_DEFSTOPTIME),
+    _stopTime(SCE_DEFSTOPTIME),
     _status(status) {}
 
 string Scenario::serialize() const{

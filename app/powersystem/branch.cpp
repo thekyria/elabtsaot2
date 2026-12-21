@@ -7,8 +7,7 @@ using std::string;
 #include <sstream>
 using std::stringstream;
 
-Branch::Branch() : status(true), fromBusExtId(-1), toBusExtId(-1),
-  R(0), X(0), Bfrom(0), Bto(0), Gfrom(0), Gto(0), Xratio(0), Xshift(0) {}
+Branch::Branch() {}
 
 
 string Branch::serialize() const{
