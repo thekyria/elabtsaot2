@@ -175,12 +175,14 @@ int Emulator::preconditionEmulator(EmulatorOpType opType){
     cout << "Emulator::_preconditionEmulator(): ";
     cout << "initialize usb " << timer.Stop() << " s" << endl;
     timer.Start();
+    [[fallthrough]];
   case EMU_STATE_USBINIT:
     ans = autoAssignSlicesToDevices(); // would change _state to EMU_STATE_SLCDEVASSIGNED
     if (ans) return 11;
     cout << "Emulator::_preconditionEmulator(): ";
     cout << "auto assign slices to devices " << timer.Stop() << " s" << endl;
     timer.Start();
+    [[fallthrough]];
   case EMU_STATE_SLCDEVASSIGNED:
     ans = autoMapping();
     if (ans) return 12;
@@ -192,6 +194,7 @@ int Emulator::preconditionEmulator(EmulatorOpType opType){
     cout << "Emulator::_preconditionEmulator(): ";
     cout << "validate mapping " << timer.Stop() << " s" << endl;
     timer.Start();
+    [[fallthrough]];
 
   case EMU_STATE_MAPOK:
     ans = autoFitting(opType);
@@ -204,6 +207,7 @@ int Emulator::preconditionEmulator(EmulatorOpType opType){
     cout << "Emulator::_preconditionEmulator(): ";
     cout << "validate fitting " << timer.Stop() << " s" << endl;
     timer.Start();
+    [[fallthrough]];
   case EMU_STATE_FITOK:
     ans = encodePowersystem(opType);
     if (ans) return 16; // would change _state to EMU_STATE_PWSENCODED

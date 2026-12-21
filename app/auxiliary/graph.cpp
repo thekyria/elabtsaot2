@@ -2,6 +2,12 @@
 #include "graph.h"
 using namespace elabtsaot;
 
+// GCC reports a false -Wmaybe-uninitialized inside the Boost planarity code
+// at -O2 and above.
+#if defined(__GNUC__) && !defined(__clang__)
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wmaybe-uninitialized"
+#endif
 #include <boost/graph/adjacency_list.hpp>
 #include <boost/graph/properties.hpp>
 #include <boost/graph/graph_traits.hpp>
@@ -15,6 +21,9 @@ using namespace elabtsaot;
 #include <boost/graph/planar_canonical_ordering.hpp>
 #include <boost/graph/chrobak_payne_drawing.hpp>
 #include <boost/graph/is_straight_line_drawing.hpp>
+#if defined(__GNUC__) && !defined(__clang__)
+#pragma GCC diagnostic pop
+#endif
 
 //#include <vector>
 using std::vector;

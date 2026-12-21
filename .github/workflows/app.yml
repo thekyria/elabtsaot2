@@ -52,7 +52,7 @@ jobs:
             libxml2-dev pkg-config ninja-build
 
       - name: Configure
-        run: cmake -S app -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DELABTSAOT2_QT_VERSION=5
+        run: cmake -S app -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DELABTSAOT2_QT_VERSION=5 -DELABTSAOT2_WERROR=ON
 
       - name: Build
         run: cmake --build build
@@ -146,7 +146,7 @@ jobs:
       - name: Configure
         run: |
           cmake -S app -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DELABTSAOT2_QT_VERSION=6 \
-            -DELABTSAOT2_CYUSB=ON -DCYUSB_PATH="$(cygpath -m "$PWD/cyusb-x64")"
+            -DELABTSAOT2_WERROR=ON -DELABTSAOT2_CYUSB=ON -DCYUSB_PATH="$(cygpath -m "$PWD/cyusb-x64")"
 
       - name: Build
         run: |
@@ -270,7 +270,7 @@ jobs:
             pkgconf:p
 
       - name: Configure
-        run: cmake -S app -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DELABTSAOT2_QT_VERSION=5
+        run: cmake -S app -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DELABTSAOT2_QT_VERSION=5 -DELABTSAOT2_WERROR=ON
 
       - name: Build
         run: cmake --build build

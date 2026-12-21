@@ -654,7 +654,9 @@ void Simulator_sw::_dynamics_0p0(complex Vbus_,
 ////////////////////////////////////////////////////////////////////////////////
 /// 1p1 model related functions
 ////////////////////////////////////////////////////////////////////////////////
-void Simulator_sw::_init1p1(complex Sgen, complex Vbus_, double ra, double xq, double xd, double xq_1, double xd_1, double baseF,
+// xd_1 is unused: the transient circuit below (Padiyar fig. 12.4) uses xq_1
+// for both axes, which assumes xd_1 == xq_1.
+void Simulator_sw::_init1p1(complex Sgen, complex Vbus_, double ra, double xq, double xd, double xq_1, [[maybe_unused]] double xd_1, double baseF,
                             double& delta, double& omega, double& Eq_1, double& Ed_1, double& Efd, double& Pel_) const{
   // Steady-state and transient impedances
   complex Z(ra,xq);           // steady state impedance

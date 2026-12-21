@@ -120,7 +120,7 @@ int AddPlotDialog::exec(){
   return 0;
 }
 
-void AddPlotDialog::variableChangedSlot(int newIndex){
+void AddPlotDialog::variableChangedSlot(int /*newIndex*/){
 
   bool ok = true;
   int variable = variableCombo->itemData( variableCombo->currentIndex() ).toInt(&ok);

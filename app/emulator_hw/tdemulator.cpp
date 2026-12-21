@@ -2220,6 +2220,7 @@ int TDEmulator::_encodeScenarioBase( Scenario const& sce_,
     switch ( error_type ){
     case 4: // branch 3ph fault with trip
       switchConf |= ( 1 << 10 ); // branch tripped
+      [[fallthrough]];
     case 0: // bus 3ph fault translated to branch 3 ph fault
     case 1: // bus 3ph fault translated to branch 3 ph fault
     case 2: // branch 3 ph fault
@@ -2233,6 +2234,7 @@ int TDEmulator::_encodeScenarioBase( Scenario const& sce_,
 
     case 7: // branch short-circuit with trip
       switchConf |= ( 1 << 10 ); // branch tripped
+      [[fallthrough]];
     case 5: // branch short-circuit
     case 6: // branch short-circuit
       switch ( row ){
@@ -2252,6 +2254,7 @@ int TDEmulator::_encodeScenarioBase( Scenario const& sce_,
     switch ( error_type ){
     case 4: // branch 3ph fault with trip
       switchConf |= ( 1 << 10 ); // branch tripped
+      [[fallthrough]];
     case 0: // bus 3ph fault translated to branch 3 ph fault
     case 1: // bus 3ph fault translated to branch 3 ph fault
     case 2: // branch 3 ph fault
@@ -2266,6 +2269,7 @@ int TDEmulator::_encodeScenarioBase( Scenario const& sce_,
 
     case 7: // branch short-circuit with trip
       switchConf |= ( 1 << 10 ); // branch tripped
+      [[fallthrough]];
     case 5: // branch short-circuit
     case 6: // branch short-circuit
       switch ( col ){
@@ -2286,6 +2290,7 @@ int TDEmulator::_encodeScenarioBase( Scenario const& sce_,
     switch ( error_type ){
     case 4: // branch 3ph fault
       switchConf |= ( 1 << 10 ); // branch tripped
+      [[fallthrough]];
     case 0: // bus 3ph fault translated to branch 3 ph fault
     case 1: // bus 3ph fault translated to branch 3 ph fault
     case 2: // branch 3ph fault
@@ -2300,6 +2305,7 @@ int TDEmulator::_encodeScenarioBase( Scenario const& sce_,
 
     case 7: // branch short-circuit
       switchConf |= ( 1 << 10 ); // branch tripped
+      [[fallthrough]];
     case 5: // branch short-circuit
     case 6: // branch short-circuit
       if ( embr_pos == EMBRPOS_U )

@@ -2449,7 +2449,7 @@ int encoder::detail::form_word(double val, size_t total_bits, size_t decimal_bit
 
   int32_t limit_u = (1 << total_bits) - 1;
   int32_t limit_s_hi = (+1 << (total_bits-1) ) - 1;
-  int32_t limit_s_lo = (-2 << (total_bits-2) );
+  int32_t limit_s_lo = -limit_s_hi - 1;
   int32_t mask = limit_u;
   int32_t tempword = static_cast<int32_t>( val * (1 << decimal_bits) );
   if (isSigned){
@@ -2485,7 +2485,7 @@ int encoder::detail::form_word( double val,
 
   int64_t limit_u = (1LL << total_bits) - 1LL;
   int64_t limit_s_hi = (+1LL << (total_bits-1) ) - 1LL;
-  int64_t limit_s_lo = (-2LL << (total_bits-2) );
+  int64_t limit_s_lo = -limit_s_hi - 1;
   int64_t mask = limit_u;
   int64_t tempword = static_cast<int64_t>( val * static_cast<double>( 1LL << decimal_bits) );
   if (isSigned){

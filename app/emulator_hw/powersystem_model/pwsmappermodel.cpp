@@ -1,5 +1,8 @@
 
 #include "pwsmappermodel.h"
+
+#include <memory>
+#include <utility>
 using namespace elabtsaot;
 
 #include "powersystem.h"
@@ -780,8 +783,7 @@ int PwsMapperModel::unmapComponent( int mapper_tab,
 int PwsMapperModel::addElement( int type, unsigned int extId,
                                 bool overwrite, int* mdlId ){
 
-  std::auto_ptr<PwsMapperModelElement>
-      cd ( new PwsMapperModelElement(type, static_cast<int>(extId)) );
+  auto cd = std::make_unique<PwsMapperModelElement>(type, static_cast<int>(extId));
 
   int tempMdlId = getElement_mdlId( cd->type, cd->extId );
 
@@ -789,19 +791,22 @@ int PwsMapperModel::addElement( int type, unsigned int extId,
     // Component already exists in the model
 
     if ( overwrite ){
-      // If 'overwrite' flag is set replace the component by its new element
+      // If 'overwrite' flag is set replace the component by its new element.
+      // Only the PwsModelElement part (type, extId) is assigned, and it
+      // already matches, so the existing element's own state is kept.
+      PwsModelElement const& base = *cd;
       switch(cd->type){
       case PWSMODELELEMENTTYPE_BUS:
-        _busElements[tempMdlId] = *cd;
+        _busElements[tempMdlId] = base;
         break;
       case PWSMODELELEMENTTYPE_BR:
-        _branchElements[tempMdlId] = *cd;
+        _branchElements[tempMdlId] = base;
         break;
       case PWSMODELELEMENTTYPE_GEN:
-        _genElements[tempMdlId] = *cd;
+        _genElements[tempMdlId] = base;
         break;
       case PWSMODELELEMENTTYPE_LOAD:
-        _loadElements[tempMdlId] = *cd;
+        _loadElements[tempMdlId] = base;
         break;
       default:
         if ( mdlId )
@@ -822,22 +827,22 @@ int PwsMapperModel::addElement( int type, unsigned int extId,
     switch(cd->type){
 
     case PWSMODELELEMENTTYPE_BUS: // Buses
-      _busElements.push_back( cd );
+      _busElements.push_back( std::move(cd) );
       tempMdlId = static_cast<int>(_busElements.size()-1);
       break;
 
     case PWSMODELELEMENTTYPE_BR: // Branches
-      _branchElements.push_back( cd );
+      _branchElements.push_back( std::move(cd) );
       tempMdlId = static_cast<int>(_branchElements.size()-1);
       break;
 
     case PWSMODELELEMENTTYPE_GEN: // Generators
-      _genElements.push_back( cd );
+      _genElements.push_back( std::move(cd) );
       tempMdlId = static_cast<int>(_genElements.size()-1);
       break;
 
     case PWSMODELELEMENTTYPE_LOAD: // Loads
-      _loadElements.push_back( cd );
+      _loadElements.push_back( std::move(cd) );
       tempMdlId = static_cast<int>(_loadElements.size()-1);
       break;
 

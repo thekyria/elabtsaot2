@@ -1,5 +1,7 @@
 
 #include "slicewidget.h"
+
+#include "qtcompat.h"
 using namespace elabtsaot;
 
 #include "slice.h"
@@ -53,7 +55,7 @@ void SliceWidget::mousePressEvent(QMouseEvent *event){
 
   QPointF temp;
   if ( _isInvertible ){
-    temp = _inverseTransform.map( event->localPos() );
+    temp = _inverseTransform.map( eventPosition(event) );
     _xclick = static_cast<float>(temp.x());
     _yclick = static_cast<float>(temp.y());
     _xmouse = static_cast<float>(temp.x());
@@ -80,7 +82,7 @@ void SliceWidget::mousePressEvent(QMouseEvent *event){
 void SliceWidget::mouseMoveEvent(QMouseEvent *event){
 
   if ( _isInvertible ){
-    QPointF temp = _inverseTransform.map( event->localPos() );
+    QPointF temp = _inverseTransform.map( eventPosition(event) );
     _xmouse = static_cast<float>(temp.x());
     _ymouse = static_cast<float>(temp.y());
   } else{
@@ -107,7 +109,7 @@ void SliceWidget::mouseMoveEvent(QMouseEvent *event){
 void SliceWidget::mouseReleaseEvent(QMouseEvent *event){
 
   if ( _isInvertible ){
-    QPointF temp = _inverseTransform.map( event->localPos() );
+    QPointF temp = _inverseTransform.map( eventPosition(event) );
     _xmouse = static_cast<float>(temp.x());
     _ymouse = static_cast<float>(temp.y());
   } else{
@@ -132,7 +134,7 @@ void SliceWidget::mouseReleaseEvent(QMouseEvent *event){
   QFrame::mouseReleaseEvent(event);
 }
 
-void SliceWidget::mouseDoubleClickEvent(QMouseEvent *event){
+void SliceWidget::mouseDoubleClickEvent(QMouseEvent* /*event*/){
   // TODO!
 }
 

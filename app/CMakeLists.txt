@@ -1,7 +1,7 @@
 # CMake build of the ELAB-TSAOT2 application and its tests.
 #
 #   cmake -S app -B build -DCMAKE_BUILD_TYPE=Release
-#     [-DELABTSAOT2_QT_VERSION=5] [-DQWT_PATH=...]
+#     [-DELABTSAOT2_QT_VERSION=5] [-DQWT_PATH=...] [-DELABTSAOT2_WERROR=ON]
 #   cmake --build build
 #   ctest --test-dir build
 #
@@ -21,6 +21,7 @@ option(ELABTSAOT2_CYUSB
   "Link CyUSB.dll for the emulator hardware (Windows only)" OFF)
 option(ELABTSAOT2_NOSPIES "Build without spy support" OFF)
 option(BUILD_TESTING "Build the tests in tests/" ON)
+option(ELABTSAOT2_WERROR "Treat compiler warnings as errors (CI turns this on)" OFF)
 set(CYUSB_PATH "${CMAKE_CURRENT_SOURCE_DIR}/../cyusb" CACHE PATH
   "Folder with include/ and lib/ of CyUSB (with ELABTSAOT2_CYUSB)")
 set(QWT_PATH "" CACHE PATH "Qwt installed from source (include/, lib/)")
@@ -219,6 +220,7 @@ set(ELABTSAOT2_HEADERS
   gui/mainwindow.h
   gui/sidepane.h
   gui/auxiliary/guiauxiliary.h
+  gui/auxiliary/qtcompat.h
   gui/auxiliary/qwtcompat.h
   gui/auxiliary/propertydialog.h
   gui/console/console.h
@@ -314,7 +316,8 @@ target_link_libraries(elabtsaot2_core PUBLIC
   LibXml2::LibXml2
 )
 if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
-  target_compile_options(elabtsaot2_core PUBLIC -Wall -Wextra)
+  target_compile_options(elabtsaot2_core PUBLIC -Wall -Wextra
+    $<$<BOOL:${ELABTSAOT2_WERROR}>:-Werror>)
 endif()
 target_compile_definitions(elabtsaot2_core PUBLIC
   $<$<NOT:$<CONFIG:Debug>>:BOOST_UBLAS_NDEBUG BOOST_UBLAS_CHECK_FALSE>
