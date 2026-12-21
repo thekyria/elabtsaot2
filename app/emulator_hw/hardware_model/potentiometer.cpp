@@ -297,7 +297,7 @@ int Potentiometer::tap_from_r( double r,
   return static_cast<int>(static_cast<unsigned int>( auxiliary::round(tap) ));
 }
 
-double const Potentiometer::_rw_trend[257] = {
+std::array<double, 257> const Potentiometer::_rw_trend = {
 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2,
 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5,
 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 9, 9, 9, 9, 9,

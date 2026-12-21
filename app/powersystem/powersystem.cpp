@@ -25,7 +25,7 @@ enum BusType{
 };
 
 Powersystem::Powersystem(string const& name, double baseS, double baseF) :
-    name(name), baseS(baseS), baseF(baseF), _status(PWSSTATUS_INIT) {}
+    name(name), baseS(baseS), baseF(baseF) {}
 
 string Powersystem::serialize() const{
 

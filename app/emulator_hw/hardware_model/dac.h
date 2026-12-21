@@ -11,9 +11,9 @@ EPFL
 #ifndef DAC_H
 #define DAC_H
 
-#define DAC_DEF_RESOLUTION 16
-#define DAC_DEF_OUTMIN 0.0
-#define DAC_DEF_OUTMAX 5.0
+constexpr auto DAC_DEF_RESOLUTION = 16;
+constexpr auto DAC_DEF_OUTMIN = 0.0;
+constexpr auto DAC_DEF_OUTMAX = 5.0;
 #define DAC_DEF_TAP (1<<(DAC_DEF_RESOLUTION-1))
 
 namespace elabtsaot{

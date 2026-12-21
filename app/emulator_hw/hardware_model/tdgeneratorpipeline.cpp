@@ -12,7 +12,7 @@ using std::make_pair;
 //#include <vector>
 using std::vector;
 
-#define SSFREQUENCY 50. //!< steady state frequency = 50 Hz
+constexpr auto SSFREQUENCY = 50.; //!< steady state frequency = 50 Hz
 
 TDGeneratorPipeline::TDGeneratorPipeline(size_t element_capacity,
                                          size_t ver_dim, size_t hor_dim) :

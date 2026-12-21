@@ -16,7 +16,7 @@ using std::pair;
 GTDAViewer::GTDAViewer( Powersystem const* pws, PwsSchematicModel const* smd,
                         QWidget* parent ) :
     SchematicViewer(pws, smd, parent),
-    _pws(pws), _smd(smd), _mode(GTDAVIEWER_MODE_IDLE){}
+    _pws(pws), _smd(smd) {}
 
 int GTDAViewer::init(){
   // Clear internal graphical

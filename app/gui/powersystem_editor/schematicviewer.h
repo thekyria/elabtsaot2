@@ -83,10 +83,10 @@ class SchematicViewer : public QFrame {
   _getPointedComponents( QPointF const& p1, QPointF const& p2 );
 
   // Variables that store editor's internal state
-  int _state;                         // The internal state of the editor
+  int _state{SCHVIEW_STATE_IDLE};     // The internal state of the editor
   QVector< std::pair<int,int> > _selected; // Selected components
-  float _scale;                       // Global view parameter: scale
-  float _xref, _yref;                 // Global view parameter: reference point
+  float _scale{1};                    // Global view parameter: scale
+  float _xref{0}, _yref{0};           // Global view parameter: reference point
   float _xclick{}, _yclick{};             // Last point clicked (in schematic editor
                                       // absolute coordinates)
   float _xmouse{}, _ymouse{};             // Track mouse position (in schematic
@@ -94,7 +94,7 @@ class SchematicViewer : public QFrame {
   QTransform _translationTransform;
   QTransform _scalingTransform;
   QTransform _finalTransform;
-  bool _isInvertible;
+  bool _isInvertible{true};
   QTransform _inverseTransform;
 
  private:

@@ -98,7 +98,7 @@ class MainWindow : public QMainWindow{
   void emuChangedSlot(bool complete);
   void mmdChangedSlot();
 
- public:
+ private:
 
   //! Pointers to backend classes
   //@{
@@ -107,7 +107,6 @@ class MainWindow : public QMainWindow{
   ScenarioSet* _scs;
   //@}
 
- private:
 
   void importPowersystem( QString const& filename );
   void importSchematic( QString const& filename );

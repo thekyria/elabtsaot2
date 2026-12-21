@@ -13,7 +13,7 @@ using std::make_pair;
 Pipeline::Pipeline(size_t element_capacity,
                    size_t vertical_dim,
                    size_t horizontal_dim) :
-    _elementCountMax(element_capacity), _elementCount(0),
+    _elementCountMax(element_capacity),
     _verIdMax(vertical_dim), _horIdMax(horizontal_dim),
     _position( element_capacity, make_pair(-1,-1) ) {}
 

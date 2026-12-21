@@ -3,7 +3,8 @@
 #define CYUSB_H
 
 #ifndef CYUSBAPI
-#define CYUSBAPI_OPTION 1
+// Tested with #if in cyusb.cpp, so it must stay a macro.
+#define CYUSBAPI_OPTION 1 // NOLINT(cppcoreguidelines-macro-usage)
 #define CYUSBAPI __stdcall
 #endif // CYUSBAPI
 // alternative(s): CYUSBAPI_OPTION 2, CYUSBAPI __cdecl

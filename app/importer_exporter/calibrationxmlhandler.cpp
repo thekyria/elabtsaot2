@@ -14,7 +14,7 @@ using std::string;
 
 
 CalibrationXMLHandler::CalibrationXMLHandler(QFile* file, CalibrationEditor* cal):
-    _cal(cal), _doc("XMLFile") { _xmlfile = file; }
+    _cal(cal), _xmlfile(file), _doc("XMLFile") {}
 
 CalibrationXMLHandler::~CalibrationXMLHandler() {}
 

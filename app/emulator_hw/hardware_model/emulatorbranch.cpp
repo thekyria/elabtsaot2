@@ -3,7 +3,7 @@
 using namespace elabtsaot;
 
 EmulatorBranch::EmulatorBranch():
-    _sw_sc(false), _sw_mid(false), _pot_near(), _pot_far() {}
+    _pot_near(), _pot_far() {}
 
 int EmulatorBranch::reset( bool complete ){
   _sw_sc = false;

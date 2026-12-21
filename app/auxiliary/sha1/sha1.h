@@ -178,11 +178,13 @@ class SHA1 {
   */
   inline unsigned CircularShift(int bits, unsigned word);
 
+  // NOLINTNEXTLINE(cppcoreguidelines-avoid-c-arrays): vendored SHA-1 code, kept as published
   unsigned H[5]{};                      //!< Message digest buffers
 
   unsigned Length_Low{};                //!< Message length in bits
   unsigned Length_High{};               //!< Message length in bits
 
+  // NOLINTNEXTLINE(cppcoreguidelines-avoid-c-arrays): vendored SHA-1 code, kept as published
   unsigned char Message_Block[64]{};    //!< 512-bit message blocks
   int Message_Block_Index{};            //!< Index into message block array
 

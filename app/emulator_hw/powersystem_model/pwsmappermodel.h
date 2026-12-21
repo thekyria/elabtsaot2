@@ -99,7 +99,8 @@ class PwsMapperModel final : public PwsModel{
 
  private:
 
-  void _destroy();
+  //! Sizes _hints and _mask for the emulator, all MAPHINT_INACTIVE
+  void _resetHintsAndMask();
   void _hintBus( int mdlId );
   void _hintBranch(int mdlId );
   void _hintGenerator( int mdlId );
@@ -114,7 +115,7 @@ class PwsMapperModel final : public PwsModel{
   // ------------ variables ------------
   EmulatorHw const* _emuhw;
 
-  size_t _tabs, _rows, _cols; //! Tab, row and column count of the _emuhw
+  size_t _tabs{0}, _rows{0}, _cols{0}; //! Tab, row and column count of the _emuhw
   //! Matrix that contains mapping information
   /*!
     Size of the matrix is [ 2x_tabs X 2x_rows X 2x_cols ]. Each cell takes
@@ -128,10 +129,10 @@ class PwsMapperModel final : public PwsModel{
     (EMBRPOS_R) branch to the horizontally next node; [2*k,2*m+1,2*n+1] is the
     (EMBRPOS_UR) branch to the diagonally next node.
   */
-  int*** _hints;
+  std::vector<std::vector<std::vector<int> > > _hints;
   //! Matrix that contains mapping information stemming from a single rule
   //! The _mask is then merged with _hints
-  int*** _mask;
+  std::vector<std::vector<std::vector<int> > > _mask;
 
 };
 

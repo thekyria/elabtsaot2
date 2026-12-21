@@ -40,12 +40,12 @@ class Load {
   unsigned int type() const;      //!< Pseudo-getter for "Load::_type"; based on Vexpa, Vexpb
 
   // ----- Static parameters -----
-  unsigned int extId; //!< External index of the load
-  int busExtId; //!< External id of the bus the load is connected to
+  unsigned int extId{0}; //!< External index of the load
+  int busExtId{-1}; //!< External id of the bus the load is connected to
 
   // ----- Static variables -----
-  double Pdemand; //!< Active power (P) demanded by the load [pu]; >0 for power DEMANDED
-  double Qdemand; //!< Reactive power (Q) demanded by the load [pu]; >0 for power DEMANDED
+  double Pdemand{0}; //!< Active power (P) demanded by the load [pu]; >0 for power DEMANDED
+  double Qdemand{0}; //!< Reactive power (Q) demanded by the load [pu]; >0 for power DEMANDED
   std::complex<double> Vss; //!< Steady state voltage (complex) at the terminals of the load [pu]
 
   // ----- Dynamic parameters -----
@@ -61,10 +61,10 @@ class Load {
       Vexpa, Vexpb = 2  => constant impedance load
     for composite loads, the values depend on the aggregate characteristics of
     load components */
-  double Vexpa; //!< Exponent for the active power voltage dependency
-  double Vexpb; //!< Exponent for the reactive power voltage dependency
-  double kpf;   //!< Factor for the active power frequency dependency
-  double kqf;   //!< Factor for the reactive power frequency dependency
+  double Vexpa{0}; //!< Exponent for the active power voltage dependency
+  double Vexpb{0}; //!< Exponent for the reactive power voltage dependency
+  double kpf{0}; //!< Factor for the active power frequency dependency
+  double kqf{0}; //!< Factor for the reactive power frequency dependency
 };
 
 } // end of namespace elabtsaot

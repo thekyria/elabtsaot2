@@ -21,7 +21,7 @@ Event::Event(string const& name,
              double double_arg_1,
              double double_arg_2,
              unsigned int uint_arg) :
-    _name(name), _description(""), _time(time), _status(true),
+    _name(name), _description(""), _time(time),
     _element_type(element_type), _element_extId(element_extId),
     _event_type(event_type),
     _bool_arg(bool_arg), _double_arg(double_arg), _double_arg_1(double_arg_1),

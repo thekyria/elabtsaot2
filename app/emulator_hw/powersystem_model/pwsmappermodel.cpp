@@ -20,19 +20,15 @@ using std::endl;
 using std::make_pair;
 using std::pair;
 
-#ifndef VERBOSE_MMD
-#define VERBOSE_MMD 0
-#endif // VERBOSE_MMD
+constexpr auto VERBOSE_MMD = 0;
 
 PwsMapperModel::PwsMapperModel( Powersystem const* pws, EmulatorHw const* emuhw ) :
     PwsModel(pws),
-    _emuhw(emuhw),
-    _tabs(0), _rows(0), _cols(0),
-    _hints(NULL), _mask(NULL) {
+    _emuhw(emuhw) {
   init();
 }
 
-PwsMapperModel::~PwsMapperModel(){ _destroy(); }
+PwsMapperModel::~PwsMapperModel() = default;
 
 int PwsMapperModel::init(){
 
@@ -40,28 +36,8 @@ int PwsMapperModel::init(){
   if ( _emuhw == NULL ) return 1;
   if ( _pws == NULL ) return 2;
 
-  // ----- Allocate memory for hint and mask arrays -----
-  if ( _tabs ) // if memory has already been allocated for _hints & _mask
-    _destroy(); // deallocates already allocated memory for hint and mask arrays
-  _tabs = _emuhw->sliceSet.size();
-  if ( _tabs > 0 ){
-    _emuhw->sliceSet[0].ana.size(_rows, _cols);
-
-    _hints = new int**[2*_tabs - 1];
-    _mask  = new int**[2*_tabs - 1];
-    for ( size_t k = 0; k != 2*_tabs - 1; ++k ){
-      _hints[k] = new int*[2*_rows - 1];
-      _mask[k] = new int*[2*_rows - 1];
-      for ( size_t m = 0; m != 2*_rows - 1; ++m ){
-        _hints[k][m] = new int[2*_cols - 1];
-        _mask[k][m] = new int[2*_cols - 1];
-        for ( size_t n = 0; n != 2*_cols - 1; ++n ){
-          _hints[k][m][n] = MAPHINT_INACTIVE;
-          _mask[k][m][n] = MAPHINT_INACTIVE;
-        }
-      }
-    }
-  }
+  // ----- Size the hint and mask arrays -----
+  _resetHintsAndMask();
 //  else {
 //    _rows = NULL;
 //    _cols = NULL;
@@ -95,11 +71,17 @@ int PwsMapperModel::init(){
   return ans;
 }
 
-void PwsMapperModel::_destroy(){
-  if ( _hints != NULL )
-    delete _hints;
-  if ( _mask != NULL )
-    delete _mask;
+void PwsMapperModel::_resetHintsAndMask(){
+  _hints.clear();
+  _mask.clear();
+  _tabs = _emuhw->sliceSet.size();
+  if ( _tabs > 0 ){
+    _emuhw->sliceSet[0].ana.size(_rows, _cols);
+    _hints.assign( 2*_tabs - 1,
+                   vector<vector<int> >( 2*_rows - 1,
+                                         vector<int>( 2*_cols - 1, MAPHINT_INACTIVE ) ) );
+    _mask = _hints;
+  }
 }
 
 int PwsMapperModel::copy(PwsMapperModel& other){
@@ -119,27 +101,8 @@ int PwsMapperModel::copy(PwsMapperModel& other){
 //  _rows = other._rows; // gets calculated hereunder
 //  _cols = other._cols; // gets calculated hereunder
 
-  // ----- Allocate memory for new hint and mask arrays -----
-  _destroy(); // deallocates already allocated memory for hint and mask arrays
-  _tabs = _emuhw->sliceSet.size();
-  if ( _tabs > 0 ){
-    _emuhw->sliceSet[0].ana.size(_rows,_cols);
-
-    _hints = new int**[2*_tabs - 1];
-    _mask  = new int**[2*_tabs - 1];
-    for ( size_t k = 0; k != 2*_tabs - 1; ++k ){
-      _hints[k] = new int*[2*_rows - 1];
-      _mask[k] = new int*[2*_rows - 1];
-      for ( size_t m = 0; m != 2*_rows - 1; ++m ){
-        _hints[k][m] = new int[2*_cols - 1];
-        _mask[k][m] = new int[2*_cols - 1];
-        for ( size_t n = 0; n != 2*_cols - 1; ++n ){
-          _hints[k][m][n] = MAPHINT_INACTIVE;
-          _mask[k][m][n] = MAPHINT_INACTIVE;
-        }
-      }
-    }
-  }
+  // ----- Size the new hint and mask arrays -----
+  _resetHintsAndMask();
 
   return 0;
 }
@@ -1344,17 +1307,7 @@ vector<vector<vector<int> > > PwsMapperModel::hints() const{
     return vector<vector<vector<int> > >();
   }
 
-  vector<vector<vector<int> > >
-  ans = vector<vector<vector<int> > >( 2*_tabs - 1,
-               vector<vector<int> >( 2*_rows - 1,
-               vector<int>( 2*_cols - 1, 0 ) ) );
-
-  for ( size_t k = 0 ; k != 2*_tabs - 1 ; ++k )
-    for ( size_t m = 0 ; m != 2*_rows - 1 ; ++m )
-      for (size_t n = 0 ; n != 2*_cols - 1 ; ++n )
-        ans[k][m][n] = _hints[k][m][n];
-
-  return ans;
+  return _hints;
 }
 
 void PwsMapperModel::display_hints() const{

@@ -10,8 +10,8 @@ using namespace elabtsaot;
 #include <QCheckBox>
 #include <QDoubleSpinBox>
 
-#define FAULTSTART   2.0 // set to 0.0, for faster scenarios
-#define FAULTSTOP    2.2 // set to 0.2, for faster scenarios
+constexpr auto FAULTSTART = 2.0; // set to 0.0, for faster scenarios
+constexpr auto FAULTSTOP = 2.2; // set to 0.2, for faster scenarios
 
 AutoGenerateScenariosDialog::
 AutoGenerateScenariosDialog( double& scenarioStopTime,

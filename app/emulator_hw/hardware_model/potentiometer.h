@@ -12,11 +12,13 @@ EPFL
 #ifndef POTENTIOMETER_H
 #define POTENTIOMETER_H
 
-#define POTENTIOMETER_SWA false //!< Default status of the terminal A pin switch
-#define POTENTIOMETER_RAB 10000 //!< Resistance from A to B terminal [Ohm]
-#define POTENTIOMETER_RW 75 //!< Resistance of the wiper [Ohm]
-#define POTENTIOMETER_RESOLUTION 8 //!< Resolution [bits]
-#define POTENTIOMETER_DEFTAPVALUE 128 //!< Default tap value
+#include <array>
+
+constexpr auto POTENTIOMETER_SWA = false; //!< Default status of the terminal A pin switch
+constexpr auto POTENTIOMETER_RAB = 10000; //!< Resistance from A to B terminal [Ohm]
+constexpr auto POTENTIOMETER_RW = 75; //!< Resistance of the wiper [Ohm]
+constexpr auto POTENTIOMETER_RESOLUTION = 8; //!< Resolution [bits]
+constexpr auto POTENTIOMETER_DEFTAPVALUE = 128; //!< Default tap value
 
 namespace elabtsaot{
 
@@ -204,7 +206,7 @@ class Potentiometer{
   //! Terminal A pin switch; closed if true
   bool _swA;
   //! Array containing the trend of rw values vs tap setting
-  static double const _rw_trend[257];
+  static std::array<double, 257> const _rw_trend;
 
 };
 

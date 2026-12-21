@@ -14,13 +14,13 @@ EPFL
 
 #include "potentiometer.h"
 
-#define NODE_ADC_RES 12
-#define NODE_ADC_OFFSET_CORR_NOMINAL 0.0
-#define NODE_ADC_GAIN_CORR_NOMINAL 1.0
-#define NODE_DAC_RES 12
-#define NODE_DAC_MAXOUT 5.0
-#define NODE_DAC_OFFSET_CORR_NOMINAL 0.0
-#define NODE_DAC_GAIN_CORR_NOMINAL 1.0
+constexpr auto NODE_ADC_RES = 12;
+constexpr auto NODE_ADC_OFFSET_CORR_NOMINAL = 0.0;
+constexpr auto NODE_ADC_GAIN_CORR_NOMINAL = 1.0;
+constexpr auto NODE_DAC_RES = 12;
+constexpr auto NODE_DAC_MAXOUT = 5.0;
+constexpr auto NODE_DAC_OFFSET_CORR_NOMINAL = 0.0;
+constexpr auto NODE_DAC_GAIN_CORR_NOMINAL = 1.0;
 
 namespace elabtsaot{
 
@@ -207,19 +207,19 @@ class Node{
   double real_adc_gain_corr;
   double real_dac_offset_corr;
   double real_dac_gain_corr;
-  bool real_sw_voltage;              //!< Switch to apply voltage to the node (normally open)
-  bool real_sw_current;              //!< Switch to inject a current to the node
-  bool real_sw_current_shunt;        //!< Calibration switch (normally open)
-  bool real_sw_resistance;           //!< Switch to connect a resistance to GND
+  bool real_sw_voltage{false};       //!< Switch to apply voltage to the node (normally open)
+  bool real_sw_current{false};       //!< Switch to inject a current to the node
+  bool real_sw_current_shunt{false}; //!< Calibration switch (normally open)
+  bool real_sw_resistance{false};    //!< Switch to connect a resistance to GND
   // -------------- Imag part --------------
   double imag_adc_offset_corr;
   double imag_adc_gain_corr;
   double imag_dac_offset_corr;
   double imag_dac_gain_corr;
-  bool imag_sw_voltage;              //!< Switch to apply voltage to the node (normally open)
-  bool imag_sw_current;              //!< Switch to inject a current to the node
-  bool imag_sw_current_shunt;        //!< Calibration switch (normally open)
-  bool imag_sw_resistance;           //!< Switch to connect a resistance to GND
+  bool imag_sw_voltage{false};       //!< Switch to apply voltage to the node (normally open)
+  bool imag_sw_current{false};       //!< Switch to inject a current to the node
+  bool imag_sw_current_shunt{false}; //!< Calibration switch (normally open)
+  bool imag_sw_resistance{false};    //!< Switch to connect a resistance to GND
 
  private:
 

@@ -1,5 +1,7 @@
 
 #include "simulator_sw.h"
+
+#include <array>
 using namespace elabtsaot;
 
 #include "auxiliary.h"
@@ -36,8 +38,13 @@ using std::endl;
 //#include <boost/numeric/ublas/lu.hpp>
 namespace ublas = boost::numeric::ublas;
 
-#define DBL_E 0.0000000001
-#define DOUBLE_EQ(x,v) ((((v) - DBL_E) < (x)) && ((x) < ((v) + DBL_E)))
+namespace {
+constexpr double EQ_TOLERANCE = 0.0000000001;
+// True if x lies strictly within EQ_TOLERANCE of v.
+bool doubleEq(double x, double v){
+  return (v - EQ_TOLERANCE) < x && x < (v + EQ_TOLERANCE);
+}
+} // namespace
 
 Simulator_sw::Simulator_sw( Powersystem const* pws, Logger* log ) :
     TDEngine(pws, "Software simulator", 0.01, log), _pwsLocal(*pws) {}
@@ -383,7 +390,7 @@ int Simulator_sw::do_simulate( Scenario const& sce, TDResults& res){
     curEvents.clear();
     for (size_t i=eventCounter;i<_sce.getEventSetSize();++i){
       // Start from eventCounter, not from 0 but the next event, scenario must be in order
-      if (DOUBLE_EQ(t,_sce.getEvent(i).time()) && _sce.getEvent(i).status()){
+      if (doubleEq(t,_sce.getEvent(i).time()) && _sce.getEvent(i).status()){
         curEvents.push_back(_sce.getEvent(i));
         eventCounter++;
       }
@@ -812,12 +819,12 @@ vector<vector<double> > Simulator_sw::_rungeKutta(ublas::matrix<complex,ublas::c
   //         1/2 0   0   0
   //         0   1/2 0   0
   //         0   0   1   0   ];
-  double RKcoef_a[4][4] = { {0  , 0  , 0, 0},
+  std::array<std::array<double, 4>, 4> const RKcoef_a = {{ {0  , 0  , 0, 0},
                             {0.5, 0  , 0, 0},
                             {0  , 0.5, 0, 0},
-                            {0  , 0  , 1, 0} };
+                            {0  , 0  , 1, 0} }};
   //   b = [ 1/6 2/6 2/6 1/6 ];
-  double RKcoef_b[4] = { 1.0/6.0, 2.0/6.0, 2.0/6.0, 1.0/6.0 };
+  std::array<double, 4> const RKcoef_b = { 1.0/6.0, 2.0/6.0, 2.0/6.0, 1.0/6.0 };
 
   // ----- Initialization of variables -----
   size_t genCount = _pwsLocal.getGenCount();
@@ -1062,7 +1069,7 @@ int Simulator_sw::_parseBrFault(Event &event){
     // Check first if it is on the bus
     if (event.bool_arg()){
       // Storing the old and putting fault -
-      if (DOUBLE_EQ(event.double_arg(),0)){
+      if (doubleEq(event.double_arg(),0)){
         // - on the from bus of line
         Bus* busofevent = nullptr; // the bus of fault
         int ans=_pwsLocal.getBus(branchofevent->fromBusExtId,busofevent);
@@ -1080,7 +1087,7 @@ int Simulator_sw::_parseBrFault(Event &event){
       }
 
       // - on the to bus of line
-      else if(DOUBLE_EQ(event.double_arg(),1)){
+      else if(doubleEq(event.double_arg(),1)){
         Bus* busofevent = nullptr;//the bus of fault
         int ans=_pwsLocal.getBus(branchofevent->toBusExtId,busofevent);
         if (ans) return 3;
@@ -1176,7 +1183,7 @@ int Simulator_sw::_parseBrFault(Event &event){
 
     else{
       //Restore the saved data -
-      if (DOUBLE_EQ(event.double_arg(),0)){
+      if (doubleEq(event.double_arg(),0)){
         // - on the from bus of line
         Bus* busofevent = nullptr; // the bus of fault
         int ans = _pwsLocal.getBus(branchofevent->fromBusExtId,busofevent);
@@ -1193,7 +1200,7 @@ int Simulator_sw::_parseBrFault(Event &event){
         }
       }
 
-      else if(DOUBLE_EQ(event.double_arg(),1)){
+      else if(doubleEq(event.double_arg(),1)){
         // - on the to bus of line
         Bus* busofevent = nullptr; // the bus of fault
         int ans=_pwsLocal.getBus(branchofevent->toBusExtId,busofevent);

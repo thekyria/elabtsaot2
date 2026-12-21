@@ -68,7 +68,7 @@ class Scenario{
   unsigned int _extId;
   std::string _name;
   std::string _description;
-  double _startTime;          //!< start time of simulation of the scenario [s]
+  double _startTime{0};       //!< start time of simulation of the scenario [s]
   double _stopTime;           //!< stop time of simulation of the scenario [s]
   bool _status;
   std::vector<Event> _eventSet;

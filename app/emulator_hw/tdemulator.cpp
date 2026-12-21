@@ -1,5 +1,7 @@
 
 #include "tdemulator.h"
+
+#include <array>
 using namespace elabtsaot;
 
 #include "powersystem.h"
@@ -32,10 +34,15 @@ using std::complex;
 #include <bitset>
 using std::bitset;
 
-#define DBL_E 0.0000001
-#define DOUBLE_EQ(x,v) ((((v) - DBL_E) < (x)) && ((x) < ((v) + DBL_E)))
+namespace {
+constexpr double EQ_TOLERANCE = 0.0000001;
+// True if x lies strictly within EQ_TOLERANCE of v.
+bool doubleEq(double x, double v){
+  return (v - EQ_TOLERANCE) < x && x < (v + EQ_TOLERANCE);
+}
+} // namespace
 
-static const double INT_TSTEP_VALUES[] = { 0.000061035,
+static const std::array<double, 8> INT_TSTEP_VALUES = { 0.000061035,
                                            0.000122070,
                                            0.000244140,
                                            0.000488281,
@@ -55,9 +62,7 @@ enum TDEmulatorProperties{
 TDEmulator::TDEmulator(Powersystem const* pws, Emulator* emu, Logger* log) :
   TDEngine(pws, "Hardware simulator", 0.0, log),
   _emu(emu),
-  _int_tstep_values( INT_TSTEP_VALUES,
-                     INT_TSTEP_VALUES
-                     + sizeof(INT_TSTEP_VALUES)/sizeof(INT_TSTEP_VALUES[0]) ){
+  _int_tstep_values( INT_TSTEP_VALUES.begin(), INT_TSTEP_VALUES.end() ){
 
   // Initialize set of supported results
 //  _supportedResults.clear();
@@ -347,13 +352,13 @@ bool TDEmulator::do_isEngineCompatible(Scenario const& sce_) const{
   if ( branch_3phFault_count == 1 && branch_trip_count == 1 ){
     if ( branch_3phFault_off_count != 1 )
       return false;
-    if ( !DOUBLE_EQ(fault_off_time,trip_on_time) )
+    if ( !doubleEq(fault_off_time,trip_on_time) )
       return false;
   }
   if ( branch_short_count == 1 && branch_trip_count == 1 ){
     if ( branch_short_off_count != 1 )
       return false;
-    if ( !DOUBLE_EQ(fault_off_time,trip_on_time) )
+    if ( !doubleEq(fault_off_time,trip_on_time) )
       return false;
   }
 
@@ -799,7 +804,7 @@ int TDEmulator::do_simulate( Scenario const& sce, TDResults& res ){
 
 #else
 
-#define NEUTRAL_STARTCODE 1110
+constexpr auto NEUTRAL_STARTCODE = 1110;
 
 int TDEmulator::do_simulate( Scenario const& sce, TDResults& res ){
 
@@ -1462,9 +1467,9 @@ int TDEmulator::do_checkStability( vector<Scenario> const& scenarios,
   return 0;
 }
 
-#define REALTIME_PER_ITERATION 1.586e-6
-#define ALL_UNSTABLE_CODE 0xf000
-#define ALL_STABLE_CODE 0x000f
+constexpr auto REALTIME_PER_ITERATION = 1.586e-6;
+constexpr auto ALL_UNSTABLE_CODE = 0xf000;
+constexpr auto ALL_STABLE_CODE = 0x000f;
 
 int TDEmulator::do_checkCCT( vector<Scenario> const& scenarios,
                              double precision,
@@ -3535,7 +3540,7 @@ int TDEmulator::_waitForSpy( size_t sliceId,
   return _waitForStopCodes( stopCodes, timeout );
 }
 
-#define ANGLERES_FOLDLIMIT 2.0
+constexpr auto ANGLERES_FOLDLIMIT = 2.0;
 
 void TDEmulator::_parseGenAngles( vector<uint32_t> const& resultsRead,
                                   vector<double>& ys, bool unfold ){

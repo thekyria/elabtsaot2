@@ -18,7 +18,7 @@ EPFL
 
 #ifndef USBFPGAMEMORYSIZE
 //! Size [words] of the the shared RAM used for communication with the FPGA
-#define USBFPGAMEMORYSIZE 32768
+constexpr auto USBFPGAMEMORYSIZE = 32768;
 #endif // USBFPGAMEMORYSIZE
 
 #include <vector>

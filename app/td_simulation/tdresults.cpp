@@ -16,9 +16,7 @@ using std::string;
 using std::string;
 
 TDResults::TDResults(){
-  unsigned int error_digest[5];
-  for ( size_t k = 0 ; k != 5 ; ++k ) error_digest[k] = 0;
-  _sha1Digest = auxiliary::SHA1toStr(error_digest);
+  _sha1Digest = auxiliary::SHA1toStr(auxiliary::SHA1Digest{});
 }
 
 TDResults::TDResults( Powersystem const* pws, Scenario const* sce ){
@@ -28,20 +26,16 @@ TDResults::TDResults( Powersystem const* pws, Scenario const* sce ){
     string strInp = pws->serialize() + sce->serialize();
     SHA1 sha;
     sha.Reset();
-    sha << auxiliary::str2chararr(strInp);
-    unsigned int message_digest[5];
-    if(!sha.Result(message_digest)) {
+    sha << strInp.c_str();
+    auxiliary::SHA1Digest message_digest{};
+    if(!sha.Result(message_digest.data())) {
 //    cerr << "ERROR-- could not compute message digest" << endl;
-      unsigned int error_digest[5];
-      for ( size_t k = 0 ; k != 5 ; ++k ) error_digest[k] = 0;
-      _sha1Digest = auxiliary::SHA1toStr(error_digest);
+      _sha1Digest = auxiliary::SHA1toStr(auxiliary::SHA1Digest{});
     } else  {
       _sha1Digest = auxiliary::SHA1toStr(message_digest);
     }
   } else { // sce == NULL
-    unsigned int error_digest[5];
-    for ( size_t k = 0 ; k != 5 ; ++k ) error_digest[k] = 0;
-    _sha1Digest = auxiliary::SHA1toStr(error_digest);
+    _sha1Digest = auxiliary::SHA1toStr(auxiliary::SHA1Digest{});
   }
 
   // ----- title & description -----

@@ -32,32 +32,20 @@ using std::endl;
 //#include <set>
 using std::set;
 
-#ifndef VERBOSE
-#define VERBOSE 1
-#endif // VERBOSE
+constexpr auto VERBOSE = 1;
 
-#ifndef GRID
-#define GRID 10
-#endif // GRID
+constexpr auto GRID = 10;
 
-#ifndef SCALEMIN
-#define SCALEMIN 0.25
-#endif // SCALEMIN
+constexpr auto SCALEMIN = 0.25;
 
-#ifndef SCALEMAX
-#define SCALEMAX 4
-#endif // SCALEMAX
+constexpr auto SCALEMAX = 4;
 
-#ifndef SCALESTEP
-#define SCALESTEP 0.1
-#endif // SCALESTEP
+constexpr auto SCALESTEP = 0.1;
 
 SchematicViewer::SchematicViewer( Powersystem const* pws,
                                   PwsSchematicModel const* smd,
                                   QWidget* parent ) :
     QFrame(parent),
-    _state(SCHVIEW_STATE_IDLE),
-    _scale(1), _xref(0), _yref(0), _isInvertible(true),
     _pws(pws), _smd(smd){
   setFocusPolicy(Qt::ClickFocus);
   setMinimumHeight(200);

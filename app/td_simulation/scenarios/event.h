@@ -89,7 +89,7 @@ class Event {
   std::string _name;                 // the name of the event
   std::string _description;          // short description of the event
   double _time;                 // the time at which the event occurs [s]
-  bool _status;                 // if true then the event is taken into account
+  bool _status{true};           // if true then the event is taken into account
   unsigned int _element_type;   // the type of the power system element the
                                 // event occurs at
   unsigned int _element_extId;  // external id of the element

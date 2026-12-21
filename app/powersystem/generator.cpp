@@ -10,11 +10,7 @@ using std::complex;
 using std::stringstream;
 
 Generator::Generator() :
-  extId(0), status(true), name("defgen"), busExtId(-1),
-  Pgen(0), Qgen(0), Vss(complex<double>(1,0)),
-  model(GENMODEL_0p0), xl(0), ra(0), xd(0), xd_1(1), xd_2(0), Td0_1(0), Td0_2(0),
-  xq(0), xq_1(0), xq_2(0), Tq0_1(0), Tq0_2(0), M(1), D(0),
-  _ess(1), _deltass(0) {}
+  name("defgen"), Vss(complex<double>(1,0)) {}
 
 string Generator::serialize() const{
 

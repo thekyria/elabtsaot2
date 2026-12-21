@@ -82,8 +82,8 @@ class EmulatorBranch{
 
  private:
 
-  bool _sw_sc; //!< Switch that short circuits the branch
-  bool _sw_mid; //!< Switch that grounds the midpoint of the branch
+  bool _sw_sc{false}; //!< Switch that short circuits the branch
+  bool _sw_mid{false}; //!< Switch that grounds the midpoint of the branch
   Potentiometer _pot_near; //!< Potentiometer at near end of the branch
   Potentiometer _pot_far; //!< Potentiometer at far end of the branch
 };

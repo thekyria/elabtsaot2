@@ -23,8 +23,8 @@ class PwsSchematicModelElement : public PwsModelElement {
 
   PwsSchematicModelElement(int type = -1, int extId = 0);
 
-  float x1, y1;     // The starting coordinates of component on schematic editor
-  float x2, y2;     // The ending coordinates of component on schematic editor
+  float x1{0}, y1{0}; // The starting coordinates of component on schematic editor
+  float x2{0}, y2{0}; // The ending coordinates of component on schematic editor
 
 };
 

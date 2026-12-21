@@ -11,16 +11,15 @@
 #   constants, register codes and pixel geometry; naming each adds noise.
 # - owning-memory: needs gsl::owner<>; Qt widgets are owned by their parent,
 #   which the check cannot see.
-# - pro-bounds-* and avoid-c-arrays: buffers passed to C APIs (CyAPI, SHA-1)
-#   and fixed lookup tables; the alternatives need GSL or C++20 std::span.
 # - pro-type-vararg: the text exporters write with fprintf; rewriting them
 #   risks changing the file formats.
-# - macro-usage and macro-to-enum: constants are macros throughout; turning
-#   them into typed constants is a refactor of its own.
-# - use-default-member-init and prefer-member-initializer: style only;
-#   constructors keep defaults next to the .cpp-local constants they use.
-# - non-private-member-variables-in-classes: the power system data classes
-#   and the viewer base classes expose members by design.
+# - prefer-member-initializer: most findings are Qt widgets created in
+#   constructor bodies. Moving them to the init list changes creation
+#   order (and so tab order), and some read members the body sets first.
+# - non-private-member-variables-in-classes: the power system and hardware
+#   data classes (Generator, Node, ...) and the viewer, pipeline and model
+#   base classes expose members by design; hiding them means accessors at
+#   about 1,600 call sites.
 Checks: >-
   -*,
   bugprone-*,
@@ -30,12 +29,7 @@ Checks: >-
   -clang-analyzer-security.insecureAPI.strcpy,
   -cppcoreguidelines-avoid-magic-numbers,
   -cppcoreguidelines-owning-memory,
-  -cppcoreguidelines-pro-bounds-*,
-  -cppcoreguidelines-avoid-c-arrays,
   -cppcoreguidelines-pro-type-vararg,
-  -cppcoreguidelines-macro-usage,
-  -cppcoreguidelines-macro-to-enum,
-  -cppcoreguidelines-use-default-member-init,
   -cppcoreguidelines-prefer-member-initializer,
   -cppcoreguidelines-non-private-member-variables-in-classes
 WarningsAsErrors: '*'

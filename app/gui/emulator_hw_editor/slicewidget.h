@@ -65,7 +65,7 @@ class SliceWidget : public QFrame{
   int _sliceIndex;
 
   // rendering related members
-  int _state;
+  int _state{SLWSTATE_IDLE};
   static float _step;               // distance between 2 consecutive nodes [px]
   static float _scale;
   static float _xref, _yref;        // Global view parameter: reference point
@@ -77,7 +77,7 @@ class SliceWidget : public QFrame{
   QTransform _translationTransform;
   QTransform _scalingTransform;
   QTransform _finalTransform;
-  bool _isInvertible;
+  bool _isInvertible{true};
   QTransform _inverseTransform;
 
 };

@@ -50,7 +50,7 @@ class ScenarioSet {
 
  private:
 
-  unsigned int _extId;
+  unsigned int _extId{0};
   std::string _name;
   std::string _description;
 

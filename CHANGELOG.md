@@ -40,6 +40,8 @@ and versions follow [Semantic Versioning](https://semver.org/).
   including unchecked return codes, a use of an unset generator pointer, a
   missing error check in DC power flow fitting, and a memory leak in the
   node dialog.
+- The mapper model freed its arrays with `delete` instead of `delete[]`,
+  and two string helpers leaked their buffers.
 - Typos in comments and messages.
 
 ### Removed

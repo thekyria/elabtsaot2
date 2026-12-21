@@ -23,10 +23,10 @@ class PwsMapperModelElement : public PwsModelElement {
 
   PwsMapperModelElement(int type = -1, int extId = 0);
 
-  bool mapped;       // Is component mapped on emulator?
-  int tab;           // If yes, this is its slice placement,
-  int row;           // its row mapping,
-  int col;           // and its column mapping
+  bool mapped{false}; // Is component mapped on emulator?
+  int tab{-1};       // If yes, this is its slice placement,
+  int row{-1};       // its row mapping,
+  int col{-1};       // and its column mapping
 
 };
 

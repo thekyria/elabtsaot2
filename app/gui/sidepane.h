@@ -46,7 +46,7 @@ class SidePane : public QSplitter{
 
  private:
 
-  bool _isHwShown;
+  bool _isHwShown{true};
 
   QPushButton* buttonSplash;
   QPushButton* buttonPowersystem;

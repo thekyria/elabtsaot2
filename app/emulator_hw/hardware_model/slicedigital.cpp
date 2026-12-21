@@ -2,12 +2,12 @@
 #include "slicedigital.h"
 using namespace elabtsaot;
 
-#define MAXPQNODES 24
-#define MAXSLACKNODES 24
-#define MAXGENERATORS 8           //!< Default max number of gens in pipeline
-#define MAXZLOADS 24              //!< Default max number of zloads in pipeline
-#define MAXILOADS 24              //!< Default max number of iloads in pipeline
-#define MAXPLOADS 24              //!< Default max number of ploads in pipeline
+constexpr auto MAXPQNODES = 24;
+constexpr auto MAXSLACKNODES = 24;
+constexpr auto MAXGENERATORS = 8; //!< Default max number of gens in pipeline
+constexpr auto MAXZLOADS = 24; //!< Default max number of zloads in pipeline
+constexpr auto MAXILOADS = 24; //!< Default max number of iloads in pipeline
+constexpr auto MAXPLOADS = 24; //!< Default max number of ploads in pipeline
 
 SliceDigital::SliceDigital():
     pipe_GPFPQ(MAXPQNODES, MAX_VERATOMCOUNT, MAX_HORATOMCOUNT),
@@ -18,9 +18,9 @@ SliceDigital::SliceDigital():
     pipe_TDpload(MAXPLOADS, MAX_VERATOMCOUNT, MAX_HORATOMCOUNT) {
   for (size_t k(0);k!=MAX_VERATOMCOUNT;++k){
     for (size_t m(0);m!=MAX_HORATOMCOUNT;++m){
-      injectionTypes[k][m]=NODE_NOINJECTION;
-      VInjections[k][m]=0.;
-      IInjections[k][m]=0.;
+      injectionTypes.at(k).at(m)=NODE_NOINJECTION;
+      VInjections.at(k).at(m)=0.;
+      IInjections.at(k).at(m)=0.;
     }
   }
 }
@@ -38,9 +38,9 @@ void SliceDigital::reset(){
   // Reset node injections
   for (size_t k(0);k!=MAX_VERATOMCOUNT;++k){
     for (size_t m(0);m!=MAX_HORATOMCOUNT;++m){
-      injectionTypes[k][m]=NODE_NOINJECTION;
-      VInjections[k][m]=0.;
-      IInjections[k][m]=0.;
+      injectionTypes.at(k).at(m)=NODE_NOINJECTION;
+      VInjections.at(k).at(m)=0.;
+      IInjections.at(k).at(m)=0.;
     }
   }
 }
@@ -56,8 +56,8 @@ int SliceDigital::remove(size_t ver, size_t hor){
   ans |= pipe_TDiload.remove_element(ver, hor);
   ans |= pipe_TDpload.remove_element(ver, hor);
   // reset node injection
-  injectionTypes[ver][hor]=NODE_NOINJECTION;
-  VInjections[ver][hor]=0.;
-  IInjections[ver][hor]=0.;
+  injectionTypes.at(ver).at(hor)=NODE_NOINJECTION;
+  VInjections.at(ver).at(hor)=0.;
+  IInjections.at(ver).at(hor)=0.;
   return ans;
 }
