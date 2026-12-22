@@ -13,12 +13,15 @@
 #include "event.h"
 #include "xmlstreamhandler.h"
 #include "auxiliary.h"
+#include "simulator_sw.h"
+#include "tdresults.h"
 
 #include <QBuffer>
 
 #include <QTemporaryDir>
 #include <QtTest>
 
+#include <algorithm>
 #include <cmath>
 #include <complex>
 #include <memory>
@@ -119,6 +122,77 @@ Powersystem threeBusSystem() {
   return pws;
 }
 
+// threeBusSystem() made dynamic: a second generator at the slack bus, heavy
+// enough to act almost like an infinite bus, and a constant-impedance load at
+// bus 3. Both generators use 'model'. The power flow is solved.
+Powersystem dynamicThreeBusSystem(int model) {
+  Powersystem pws = threeBusSystem();
+  Generator slackGen;
+  slackGen.extId = 2;
+  slackGen.busExtId = 1;
+  pws.addGen(slackGen);
+  Load load;
+  load.extId = 1;
+  load.busExtId = 3;
+  load.Vexpa = 2;  // constant impedance; a constant-power load collapses
+  load.Vexpb = 2;  // once a fault pulls its voltage to zero
+  pws.addLoad(load);
+  for (size_t k = 0; k != pws.getGenCount(); ++k) {
+    Generator* gen = pws.getGenerator(k);
+    gen->model = model;
+    gen->M = gen->extId == 2 ? 1000 : 10;
+    gen->xd = 1.8;
+    gen->xq = 1.7;
+    gen->xd_1 = 0.3;
+    gen->xq_1 = 0.3;
+    gen->Td0_1 = 8;
+    gen->Tq0_1 = 0.4;
+  }
+  pws.validate();
+  MoteurLapack().solvePowerFlow(pws);
+  return pws;
+}
+
+// Three-phase fault on branch 3 at its bus 2 end, the terminal of generator 1
+Scenario terminalFault(double on, double off, double stop) {
+  Scenario sce;
+  sce.set_stopTime(stop);
+  sce.insertEvent(Event("fault on", on, EVENT_ELEMENT_TYPE_BRANCH, 3,
+                        EVENT_EVENTTYPE_BRFAULT, true, 0, 1e-3, 1e-3));
+  sce.insertEvent(Event("fault off", off, EVENT_ELEMENT_TYPE_BRANCH, 3,
+                        EVENT_EVENTTYPE_BRFAULT, false, 0));
+  return sce;
+}
+
+// Simulates 'sce' and returns time, then angle and speed of every generator
+std::vector<std::vector<double>> simulate(Powersystem const& pws,
+                                          Scenario const& sce) {
+  std::vector<TDResultIdentifier> ids;
+  TDResultIdentifier id{};
+  id.elementType = TDRESULTS_OTHER;
+  id.variable = TDRESULTS_TIME;
+  ids.push_back(id);
+  for (size_t k = 0; k != pws.getGenCount(); ++k) {
+    id.elementType = TDRESULTS_GENERATOR;
+    id.extId = pws.getGenerator(k)->extId;
+    id.variable = TDRESULTS_ANGLE;
+    ids.push_back(id);
+    id.variable = TDRESULTS_SPEED;
+    ids.push_back(id);
+  }
+  TDResults res(ids);
+  Simulator_sw sim(&pws, nullptr);
+  if (sim.simulate(sce, res) != 0) return {};
+  return res.data();
+}
+
+// Index of the first sample at time 't' (after an event, the sample before it)
+size_t sampleAt(std::vector<double> const& time, double t) {
+  auto it = std::find_if(time.begin(), time.end(),
+                         [t](double x) { return std::abs(x - t) < 1e-9; });
+  return static_cast<size_t>(it - time.begin());
+}
+
 }  // namespace
 
 class TestCore : public QObject {
@@ -139,6 +213,13 @@ class TestCore : public QObject {
   void exportsHandleBadAndLongPaths();
   void scenarioTsaCompatibility();
   void dec2binDigits();
+  void simulatorSwSteadyState_data();
+  void simulatorSwSteadyState();
+  void simulatorSwRegression_data();
+  void simulatorSwRegression();
+  void simulatorSwCriticalClearingTime_data();
+  void simulatorSwCriticalClearingTime();
+  void simulatorSwCompatibility();
 };
 
 void TestCore::powerFlowTwoBus_data() {
@@ -482,6 +563,106 @@ void TestCore::dec2binDigits() {
   QCOMPARE(auxiliary::dec2bin(5), std::string("101"));
   QCOMPARE(auxiliary::dec2bin(0x80000000u), "1" + std::string(31, '0'));
   QCOMPARE(auxiliary::dec2bin(0xFFFFFFFFu), std::string(32, '1'));
+}
+
+void TestCore::simulatorSwSteadyState_data() {
+  QTest::addColumn<int>("model");
+  QTest::newRow("classical") << int(GENMODEL_0p0);
+  QTest::newRow("1.1") << int(GENMODEL_1p1);
+}
+
+// With no event the generators start, and stay, in equilibrium
+void TestCore::simulatorSwSteadyState() {
+  QFETCH(int, model);
+  Powersystem pws = dynamicThreeBusSystem(model);
+  QCOMPARE(pws.status(), static_cast<int>(PWSSTATUS_PF));
+  Scenario sce;
+  sce.set_stopTime(1.0);
+  auto data = simulate(pws, sce);
+  QCOMPARE(data.size(), size_t(5));
+  QCOMPARE(data[0].size(), size_t(101));
+  for (size_t g : {1, 3}) {
+    for (size_t k = 0; k != data[0].size(); ++k) {
+      QVERIFY(std::abs(data[g][k] - data[g][0]) < 1e-9);
+      QVERIFY(std::abs(data[g + 1][k]) < 1e-9);
+    }
+  }
+}
+
+void TestCore::simulatorSwRegression_data() {
+  QTest::addColumn<int>("model");
+  QTest::addColumn<double>("time");
+  QTest::addColumn<double>("angle");
+  QTest::addColumn<double>("speed");
+  // angle in rad, speed as deviation from synchronous in pu
+  QTest::newRow("classical, fault cleared")
+      << int(GENMODEL_0p0) << 0.3 << 0.331341735687 << 0.007743612728;
+  QTest::newRow("classical, 1 s")
+      << int(GENMODEL_0p0) << 1.0 << -0.162371895944 << 0.00687617331911;
+  QTest::newRow("classical, 2 s")
+      << int(GENMODEL_0p0) << 2.0 << 0.133871266021 << 0.00944105841392;
+  QTest::newRow("1.1, fault cleared")
+      << int(GENMODEL_1p1) << 0.3 << 0.563795045048 << 0.00781975696527;
+  QTest::newRow("1.1, 1 s")
+      << int(GENMODEL_1p1) << 1.0 << 1.38689854032 << -0.00260936007475;
+  QTest::newRow("1.1, 2 s")
+      << int(GENMODEL_1p1) << 2.0 << 0.739059475017 << 0.00180823279361;
+}
+
+// Generator 1 after a 0.2 s terminal fault, which it survives. The reference
+// values come from this code, not from an outside source: the test catches
+// changes in the results, it does not prove them right.
+void TestCore::simulatorSwRegression() {
+  QFETCH(int, model);
+  QFETCH(double, time);
+  QFETCH(double, angle);
+  QFETCH(double, speed);
+  Powersystem pws = dynamicThreeBusSystem(model);
+  auto data = simulate(pws, terminalFault(0.1, 0.3, 2.0));
+  QCOMPARE(data.size(), size_t(5));
+  size_t k = sampleAt(data[0], time);
+  QVERIFY(k < data[0].size());
+  QVERIFY2(std::abs(data[1][k] - angle) < kTol,
+           qPrintable(QString::number(data[1][k], 'g', 12)));
+  QVERIFY2(std::abs(data[2][k] - speed) < kTol,
+           qPrintable(QString::number(data[2][k], 'g', 12)));
+}
+
+void TestCore::simulatorSwCriticalClearingTime_data() {
+  QTest::addColumn<int>("model");
+  QTest::addColumn<double>("lastStable");
+  QTest::addColumn<double>("firstUnstable");
+  QTest::newRow("classical") << int(GENMODEL_0p0) << 0.578125 << 0.5859375;
+  QTest::newRow("1.1") << int(GENMODEL_1p1) << 0.46875 << 0.4765625;
+}
+
+// The critical clearing time of a terminal fault, found by bisection
+void TestCore::simulatorSwCriticalClearingTime() {
+  QFETCH(int, model);
+  QFETCH(double, lastStable);
+  QFETCH(double, firstUnstable);
+  Powersystem pws = dynamicThreeBusSystem(model);
+  Simulator_sw sim(&pws, nullptr);
+  std::vector<double> cctMin, cctMax;
+  QCOMPARE(sim.checkCCT({terminalFault(0, 1.0, 2.0)}, 0.01, cctMin, cctMax), 0);
+  QCOMPARE(cctMin.size(), size_t(1));
+  QCOMPARE(cctMin[0], lastStable);
+  QCOMPARE(cctMax[0], firstUnstable);
+}
+
+// Bus and branch faults are supported; generator events are not
+void TestCore::simulatorSwCompatibility() {
+  Powersystem pws = dynamicThreeBusSystem(GENMODEL_0p0);
+  Simulator_sw sim(&pws, nullptr);
+  QVERIFY(sim.isEngineCompatible(terminalFault(0.1, 0.2, 1.0)));
+  Scenario busFault;
+  busFault.insertEvent(Event("bus fault", 0.1, EVENT_ELEMENT_TYPE_BUS, 2,
+                             EVENT_EVENTTYPE_BUSFAULT, true, 0, 1e-3, 1e-3));
+  QVERIFY(sim.isEngineCompatible(busFault));
+  Scenario genTrip;
+  genTrip.insertEvent(Event("trip", 0.1, EVENT_ELEMENT_TYPE_GEN, 1,
+                            EVENT_EVENTTYPE_GENTRIP, true));
+  QVERIFY(!sim.isEngineCompatible(genTrip));
 }
 
 QTEST_GUILESS_MAIN(TestCore)
