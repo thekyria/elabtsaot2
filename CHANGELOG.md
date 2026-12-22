@@ -17,7 +17,8 @@ and versions follow [Semantic Versioning](https://semver.org/).
   (`third_party/cypress-cyapi/`) now live in this repository, with their own
   CMake build and CI.
 - Core tests (`app/tests/`) for power flow, the XML importers and exporters,
-  and scenarios, run with `ctest`.
+  scenarios and the software time-domain simulator, run with `ctest`.
+- A usage overview in the README.
 - CI on Linux and Windows, clang-tidy (bugprone, clang static analyzer and
   C++ Core Guidelines checks), codespell, gitleaks, pre-commit and
   Dependabot.

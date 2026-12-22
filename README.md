@@ -20,6 +20,30 @@ for how to run the checks locally.
 Windows package (`elab-tsaot2-vX.Y.Z-windows-x64.zip`): unzip it and run
 `elab-tsaot2.exe`. [CHANGELOG.md](CHANGELOG.md) lists what changed.
 
+## Using it
+
+The side pane on the left switches between views:
+
+- **Powersystem**: build or edit the network (buses, branches, generators,
+  loads) and its schematic.
+- **SS Analysis**: solve the power flow with one of the steady-state engines
+  (Renard, LAPACK, or Fengtian on the emulator).
+- **Scenarios**: define scenarios as timed events, such as bus and branch
+  faults, branch trips and generator events.
+- **TD Analysis**: simulate scenarios in the time domain, plot the results,
+  and check stability or critical clearing times. The software simulator
+  needs no hardware; the emulator engine needs the board (see below).
+- **Communication**, **Calibration**, **Mapper**, **Fitter** and
+  **Auxiliary** are for the FPGA emulator; "Show hardware specific views"
+  hides or shows them.
+
+**Project** imports and exports each part as XML: the power system, its
+schematic, the mapping onto the emulator, the scenario set and the calibration
+values. **File > Load** opens a project file (`.etp`) that names the power
+system, schematic, mapping and scenario set files and loads them together.
+The repository has no sample files yet, so a first session starts from an
+empty power system or from your own files.
+
 ## Building
 
 The application is built with CMake 3.19 or later and needs:
@@ -90,11 +114,14 @@ installed for the emulator board to be found.
 ## Tests
 
 `app/tests/` holds Qt Test tests for the application's core: power flow with
-both steady-state engines, saving and reopening a power system as XML, and
-rejecting XML files that break the schema.
-They build the power systems in code, so they need no data files. The build
-above builds them too (turn them off with `-DBUILD_TESTING=OFF`); run them
-with:
+both steady-state engines; saving and reopening a power system, schematic,
+mapping and scenario set as XML; rejecting XML files that break the schema;
+and the software time-domain simulator (steady state, a fault trajectory and
+critical clearing times, for the classical and 1.1 generator models).
+They build the power systems in code, so they need no data files. The
+simulator's reference values come from the current code: they catch changes
+in its results, they do not prove the results right. The build above builds
+the tests too (turn them off with `-DBUILD_TESTING=OFF`); run them with:
 
 ```
 ctest --test-dir build --output-on-failure
