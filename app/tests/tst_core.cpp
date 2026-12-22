@@ -123,9 +123,10 @@ Powersystem threeBusSystem() {
 }
 
 // threeBusSystem() made dynamic: a second generator at the slack bus, heavy
-// enough to act almost like an infinite bus, and a constant-impedance load at
-// bus 3. Both generators use 'model'. The power flow is solved.
-Powersystem dynamicThreeBusSystem(int model) {
+// enough to act almost like an infinite bus, and a load at bus 3 (constant
+// impedance by default; 0 makes it constant power). Both generators use
+// 'model'. The power flow is solved.
+Powersystem dynamicThreeBusSystem(int model, double loadExponent = 2) {
   Powersystem pws = threeBusSystem();
   Generator slackGen;
   slackGen.extId = 2;
@@ -134,8 +135,8 @@ Powersystem dynamicThreeBusSystem(int model) {
   Load load;
   load.extId = 1;
   load.busExtId = 3;
-  load.Vexpa = 2;  // constant impedance; a constant-power load collapses
-  load.Vexpb = 2;  // once a fault pulls its voltage to zero
+  load.Vexpa = loadExponent;
+  load.Vexpb = loadExponent;
   pws.addLoad(load);
   for (size_t k = 0; k != pws.getGenCount(); ++k) {
     Generator* gen = pws.getGenerator(k);
@@ -164,7 +165,8 @@ Scenario terminalFault(double on, double off, double stop) {
   return sce;
 }
 
-// Simulates 'sce' and returns time, then angle and speed of every generator
+// Simulates 'sce' and returns time, then angle and speed of every generator,
+// then the real and imaginary voltage of every bus
 std::vector<std::vector<double>> simulate(Powersystem const& pws,
                                           Scenario const& sce) {
   std::vector<TDResultIdentifier> ids;
@@ -178,6 +180,14 @@ std::vector<std::vector<double>> simulate(Powersystem const& pws,
     id.variable = TDRESULTS_ANGLE;
     ids.push_back(id);
     id.variable = TDRESULTS_SPEED;
+    ids.push_back(id);
+  }
+  for (size_t k = 0; k != pws.getBusCount(); ++k) {
+    id.elementType = TDRESULTS_BUS;
+    id.extId = pws.getBus(k)->extId;
+    id.variable = TDRESULTS_VOLTAGE_REAL;
+    ids.push_back(id);
+    id.variable = TDRESULTS_VOLTAGE_IMAG;
     ids.push_back(id);
   }
   TDResults res(ids);
@@ -219,6 +229,8 @@ class TestCore : public QObject {
   void simulatorSwRegression();
   void simulatorSwCriticalClearingTime_data();
   void simulatorSwCriticalClearingTime();
+  void simulatorSwConstantPowerLoad_data();
+  void simulatorSwConstantPowerLoad();
   void simulatorSwCompatibility();
 };
 
@@ -579,7 +591,7 @@ void TestCore::simulatorSwSteadyState() {
   Scenario sce;
   sce.set_stopTime(1.0);
   auto data = simulate(pws, sce);
-  QCOMPARE(data.size(), size_t(5));
+  QCOMPARE(data.size(), size_t(11));
   QCOMPARE(data[0].size(), size_t(101));
   for (size_t g : {1, 3}) {
     for (size_t k = 0; k != data[0].size(); ++k) {
@@ -619,7 +631,7 @@ void TestCore::simulatorSwRegression() {
   QFETCH(double, speed);
   Powersystem pws = dynamicThreeBusSystem(model);
   auto data = simulate(pws, terminalFault(0.1, 0.3, 2.0));
-  QCOMPARE(data.size(), size_t(5));
+  QCOMPARE(data.size(), size_t(11));
   size_t k = sampleAt(data[0], time);
   QVERIFY(k < data[0].size());
   QVERIFY2(std::abs(data[1][k] - angle) < kTol,
@@ -648,6 +660,30 @@ void TestCore::simulatorSwCriticalClearingTime() {
   QCOMPARE(cctMin.size(), size_t(1));
   QCOMPARE(cctMin[0], lastStable);
   QCOMPARE(cctMax[0], firstUnstable);
+}
+
+void TestCore::simulatorSwConstantPowerLoad_data() {
+  QTest::addColumn<int>("model");
+  QTest::newRow("classical") << int(GENMODEL_0p0);
+  QTest::newRow("1.1") << int(GENMODEL_1p1);
+}
+
+// A constant-power load must not keep its bus shorted once a fault clears.
+// With the 1.1 model the voltage comes back only partly within 2 s: without a
+// voltage regulator the field flux, depressed by the fault, recovers slowly.
+void TestCore::simulatorSwConstantPowerLoad() {
+  QFETCH(int, model);
+  Powersystem pws = dynamicThreeBusSystem(model, 0);
+  auto data = simulate(pws, terminalFault(0.1, 0.2, 2.0));
+  QCOMPARE(data.size(), size_t(11));
+  auto voltage3 = [&data](size_t k) {
+    return std::hypot(data[9][k], data[10][k]);
+  };
+  double during = voltage3(sampleAt(data[0], 0.15));
+  double after = voltage3(data[0].size() - 1);
+  QVERIFY2(during < 0.1, qPrintable(QString::number(during)));
+  QVERIFY2(after > 0.8, qPrintable(QString::number(after)));
+  for (double angle : data[1]) QVERIFY(std::abs(angle) < M_PI);
 }
 
 // Bus and branch faults are supported; generator events are not
