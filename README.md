@@ -78,6 +78,12 @@ cmake -S app -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DELABTSAOT2_QT_VERSIO
 cmake --build build
 ```
 
+For Qt 6, install `qt6-base-dev`, `qt6-svg-dev` and `libqt6opengl6-dev`
+instead of the Qt 5 packages. Ubuntu 24.04 has no Qwt built for Qt 6, so
+build [Qwt](https://qwt.sourceforge.io/) 6.3 from source with Qt 6's `qmake`
+and pass its install prefix as `-DQWT_PATH=...`; the Qt 6 Linux job in
+[CI](.github/workflows/app.yml) shows the steps.
+
 ### Windows (MSYS2)
 
 The original target. In an [MSYS2](https://www.msys2.org/) UCRT64 shell:
@@ -93,8 +99,8 @@ on every push that touches the application; it builds the application, checks
 that it starts, runs the tests and packages it.
 
 For Qt 5, install `qt5-base`, `qt5-svg` and `qwt-qt5` instead and add
-`-DELABTSAOT2_QT_VERSION=5`. CI also builds and tests with Qt 5, on MSYS2 and
-on Ubuntu.
+`-DELABTSAOT2_QT_VERSION=5`. CI builds and tests with both Qt 5 and Qt 6, on
+MSYS2 and on Ubuntu.
 
 ### Emulator hardware (CyUSB)
 
