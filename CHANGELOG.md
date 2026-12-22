@@ -19,7 +19,7 @@ and versions follow [Semantic Versioning](https://semver.org/).
 - Core tests (`app/tests/`) for power flow, the XML importers and exporters,
   scenarios and the software time-domain simulator, run with `ctest`.
 - A usage overview in the README.
-- CI on Linux and Windows, clang-tidy (bugprone, clang static analyzer and
+- CI on Linux and Windows, each with Qt 5 and Qt 6, clang-tidy (bugprone, clang static analyzer and
   C++ Core Guidelines checks), codespell, gitleaks, pre-commit and
   Dependabot.
 - `CONTRIBUTING.md`, `SECURITY.md` and this changelog, and a Release

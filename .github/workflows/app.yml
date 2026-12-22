@@ -72,6 +72,72 @@ jobs:
       - name: Run tests
         run: ctest --test-dir build --output-on-failure
 
+  linux-qt6:
+    name: Linux (Ubuntu, Qt 6)
+    runs-on: ubuntu-24.04
+    env:
+      # Ubuntu 24.04 packages Qwt only for Qt 5, so it is built from source
+      QWT_VERSION: 6.3.0
+      QWT_SHA256: dcb085896c28aaec5518cbc08c0ee2b4e60ada7ac929d82639f6189851a6129a
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            qt6-base-dev qt6-base-dev-tools qt6-svg-dev libqt6opengl6-dev \
+            libgl-dev libboost-dev libboost-timer-dev liblapack-dev \
+            libblas-dev libxml2-dev pkg-config ninja-build
+
+      - name: Cache Qwt
+        id: qwt-cache
+        uses: actions/cache@v6
+        with:
+          path: ~/qwt
+          key: qwt-${{ env.QWT_VERSION }}-qt6-ubuntu-24.04
+
+      - name: Build Qwt
+        if: steps.qwt-cache.outputs.cache-hit != 'true'
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -sSfL --retry 3 -o qwt.tar.bz2 \
+            "https://downloads.sourceforge.net/project/qwt/qwt/${QWT_VERSION}/qwt-${QWT_VERSION}.tar.bz2"
+          echo "${QWT_SHA256}  qwt.tar.bz2" | sha256sum -c -
+          tar xjf qwt.tar.bz2
+          cd "qwt-${QWT_VERSION}"
+          # Install into ~/qwt; skip the designer plugin, examples and tests
+          sed -i -E \
+            -e "s|^(\s*QWT_INSTALL_PREFIX\s*=).*|\1 $HOME/qwt|" \
+            -e "s|^(QWT_CONFIG\s*\+=\s*Qwt(Designer\|Examples\|Playground\|Tests))\s*$|#\1|" \
+            qwtconfig.pri
+          /usr/lib/qt6/bin/qmake qwt.pro
+          make -j"$(nproc)"
+          make install
+
+      - name: Configure
+        run: cmake -S app -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DELABTSAOT2_QT_VERSION=6 -DQWT_PATH="$HOME/qwt" -DELABTSAOT2_WERROR=ON
+
+      - name: Build
+        # -k 0: keep going after a failure, so one run shows every error
+        run: cmake --build build -- -k 0
+
+      - name: Start-up check
+        # The app should start and keep running until the timeout stops it
+        # (exit code 124).
+        run: |
+          set +e
+          QT_QPA_PLATFORM=offscreen timeout 15 build/elab-tsaot2
+          code=$?
+          set -e
+          echo "exit code $code"
+          test "$code" -eq 124
+
+      - name: Run tests
+        run: ctest --test-dir build --output-on-failure
+
   clang-tidy:
     name: clang-tidy (Ubuntu, Qt 5)
     runs-on: ubuntu-24.04
