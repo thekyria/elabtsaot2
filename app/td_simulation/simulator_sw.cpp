@@ -1,6 +1,7 @@
 
 #include "simulator_sw.h"
 
+#include <algorithm>
 #include <array>
 using namespace elabtsaot;
 
@@ -44,6 +45,10 @@ constexpr double EQ_TOLERANCE = 0.0000000001;
 bool doubleEq(double x, double v){
   return (v - EQ_TOLERANCE) < x && x < (v + EQ_TOLERANCE);
 }
+// Below this voltage [pu] a load is modelled as a constant impedance. A
+// constant-power load followed down to zero volts during a fault would need an
+// unbounded admittance, which keeps its bus shorted after the fault clears.
+constexpr double LOAD_CONSTZ_VOLTAGE = 0.7;
 } // namespace
 
 Simulator_sw::Simulator_sw( Powersystem const* pws, Logger* log ) :
@@ -499,14 +504,16 @@ void Simulator_sw::_augmentYForLoads(ublas::matrix<complex,ublas::column_major>&
     double P0 = S0.real();
     double Q0 = S0.imag();
 
-    // Current state
-    double P = P0 * std::pow(Vm/Vm0, load->Vexpa); // *(1+load->kpf*(f-f0))
-    double Q = Q0 * std::pow(Vm/Vm0, load->Vexpb); // *(1+load->kpf*(f-f0))
+    // Current state; below the threshold voltage the load is evaluated at the
+    // threshold, which makes it a constant impedance there
+    double Vth = std::min(LOAD_CONSTZ_VOLTAGE, Vm0);
+    double Vload = std::max(Vm, Vth);
+    double P = P0 * std::pow(Vload/Vm0, load->Vexpa); // *(1+load->kpf*(f-f0))
+    double Q = Q0 * std::pow(Vload/Vm0, load->Vexpb); // *(1+load->kpf*(f-f0))
     complex S(P,Q);
-    complex I = std::conj(S/V);
 
     // Compute resulting Y
-    complex Y = I/V;
+    complex Y = std::conj(S)/(Vload*Vload);
 
     complex Ytemp;
     switch ( load->type() ){

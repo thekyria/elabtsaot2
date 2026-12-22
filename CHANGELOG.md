@@ -37,6 +37,10 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- The software simulator left a bus shorted after a fault when its load was
+  not constant impedance: the load's admittance grew without bound as the
+  fault pulled the voltage to zero. Below 0.7 pu, loads are now modelled as
+  constant impedance.
 - USB errors from CyUSB were ignored; they are now reported.
 - The results request dialog buttons did nothing with Qt 6.
 - Bugs found by the tests, clang-tidy and the clang static analyzer,
