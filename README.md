@@ -51,7 +51,7 @@ The application is built with CMake 3.19 or later and needs:
 - Qt 5.15 or Qt 6, with the Widgets, Xml and Svg modules
 - Qwt built for the same Qt version: 6.1 or later for Qt 5, 6.2 or later
   for Qt 6
-- Boost 1.70 or later (headers, plus the `timer` library)
+- Boost 1.70 or later (headers only)
 - LAPACK and BLAS
 - libxml2, to check imported XML files against their schemas
 
@@ -72,7 +72,7 @@ found in the default locations or through `CMAKE_PREFIX_PATH`, and
 
 ```
 sudo apt install cmake ninja-build qtbase5-dev libqt5svg5-dev \
-  libqt5opengl5-dev libqwt-qt5-dev libboost-dev libboost-timer-dev \
+  libqt5opengl5-dev libqwt-qt5-dev libboost-dev \
   liblapack-dev libblas-dev libxml2-dev pkg-config
 cmake -S app -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DELABTSAOT2_QT_VERSION=5
 cmake --build build

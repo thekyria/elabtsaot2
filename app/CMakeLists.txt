@@ -39,9 +39,8 @@ if(QT_VERSION_MAJOR EQUAL 5 AND QT_VERSION VERSION_LESS 5.15)
 endif()
 find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Core Gui Widgets Xml Svg)
 find_package(Qwt REQUIRED)
-# Boost's own CMake package (Boost 1.70 or later); it also finds tagged
-# library names such as MSYS2's libboost_timer-mt
-find_package(Boost REQUIRED CONFIG COMPONENTS timer)
+# Boost's own CMake package (Boost 1.70 or later); only its headers are used
+find_package(Boost REQUIRED CONFIG)
 find_package(LAPACK REQUIRED)
 # Validates imported XML files against the schemas in resources/xml/schemas
 find_package(LibXml2 REQUIRED)
@@ -311,7 +310,7 @@ target_link_libraries(elabtsaot2_core PUBLIC
   Qt${QT_VERSION_MAJOR}::Xml
   Qt${QT_VERSION_MAJOR}::Svg
   Qwt::Qwt
-  Boost::timer
+  Boost::headers
   LAPACK::LAPACK
   LibXml2::LibXml2
 )

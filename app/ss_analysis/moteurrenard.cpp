@@ -4,11 +4,11 @@ using namespace elabtsaot;
 
 #include "ssutils.h"
 #include "logger.h"
+#include "precisiontimer.h"
 
 #include <boost/numeric/ublas/lu.hpp> // for matrix operations
 #include <boost/numeric/ublas/io.hpp> // for ublas::matrix '<<'
 using namespace ublas;
-#include <boost/timer/timer.hpp>
 
 #include <cmath>
 #include <complex>
@@ -58,7 +58,7 @@ MoteurRenard::MoteurRenard(Logger* log):
 
 int MoteurRenard::do_solvePowerFlow(Powersystem const& pws, vector<complex>& V) const{
 
-  boost::timer::auto_cpu_timer t; // when t goes out of scope it prints timing info
+  ScopedTimer t; // prints the elapsed time when it goes out of scope
 
   // Before entering into the power flow main routine, check that the power system
   // has been validated

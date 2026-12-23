@@ -6,6 +6,7 @@ using namespace elabtsaot;
 #include "logger.h"
 #include "auxiliary.h"
 using auxiliary::operator<<;
+#include "precisiontimer.h"
 
 #include <boost/numeric/ublas/operation.hpp> // for axpy_prod
 #include <boost/numeric/ublas/io.hpp>
@@ -44,7 +45,6 @@ int gesv( ublas::matrix<double,ublas::column_major>& A,
 }
 
 } // end of anonymous namespace
-#include <boost/timer/timer.hpp>
 
 #include <complex>
 using std::polar;
@@ -108,7 +108,7 @@ MoteurLapack::MoteurLapack(Logger* log):
 
 int MoteurLapack::do_solvePowerFlow(Powersystem const& pws, vector<complex>& V) const{
 
-  boost::timer::auto_cpu_timer t; // when t goes out of scope it prints timing info
+  ScopedTimer t; // prints the elapsed time when it goes out of scope
 
   // Before entering into the power flow main routine, check that the power system
   // has been validated

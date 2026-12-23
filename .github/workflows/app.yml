@@ -48,7 +48,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             qtbase5-dev libqt5svg5-dev libqt5opengl5-dev libqwt-qt5-dev \
-            libboost-dev libboost-timer-dev liblapack-dev libblas-dev \
+            libboost-dev liblapack-dev libblas-dev \
             libxml2-dev pkg-config ninja-build
 
       - name: Configure
@@ -89,7 +89,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             qt6-base-dev qt6-base-dev-tools qt6-svg-dev libqt6opengl6-dev \
-            libgl-dev libboost-dev libboost-timer-dev liblapack-dev \
+            libgl-dev libboost-dev liblapack-dev \
             libblas-dev libxml2-dev pkg-config ninja-build
 
       - name: Cache Qwt
@@ -151,7 +151,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             qtbase5-dev libqt5svg5-dev libqt5opengl5-dev libqwt-qt5-dev \
-            libboost-dev libboost-timer-dev liblapack-dev libblas-dev \
+            libboost-dev liblapack-dev libblas-dev \
             libxml2-dev pkg-config ninja-build clang-tidy
           clang-tidy --version
 
