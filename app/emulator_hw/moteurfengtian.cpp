@@ -9,7 +9,6 @@ using namespace elabtsaot;
 #include "precisiontimer.h"
 #include "auxiliary.h"
 
-#include <boost/timer/timer.hpp>
 
 #include <cmath>
 #include <iostream>
@@ -154,7 +153,7 @@ int MoteurFengtian::resetGPF() const{
 
 int MoteurFengtian::do_solvePowerFlow(Powersystem const& pws, ublas::vector<complex>& V) const{
 
-  boost::timer::auto_cpu_timer t; // when t goes out of scope it prints timing info
+  ScopedTimer t; // prints the elapsed time when it goes out of scope
 
   // Before entering into the power flow main routine, check that the power system
   // has been validated

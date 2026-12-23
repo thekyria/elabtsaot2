@@ -32,6 +32,9 @@ and versions follow [Semantic Versioning](https://semver.org/).
 - Ported from Qt 4 to Qt 5.15 and Qt 6; Windows-only calls replaced.
 - XML schema validation uses libxml2 instead of QtXmlPatterns, and the XML
   importers use QXmlStreamReader.
+- Boost is used header-only: timings use `std::chrono` instead of the
+  `boost::timer` library, so building no longer needs Boost's compiled
+  libraries.
 - The repository is split into `app/`, `cyusb/` and `third_party/`.
 - The Windows package leaves out the Qt network plugins.
 

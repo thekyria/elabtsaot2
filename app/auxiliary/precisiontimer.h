@@ -13,6 +13,8 @@ EPFL
 #define PRECISIONTIMER_H
 
 #include <chrono> // std::chrono::steady_clock
+#include <iostream>
+#include <sstream>
 
 namespace elabtsaot{
 
@@ -40,6 +42,35 @@ class PrecisionTimer {
   }
  private:
   std::chrono::steady_clock::time_point lStart;
+};
+
+//! Prints the time from its construction to the end of its scope
+/*!
+  Prints " <seconds>s wall" to std::cout when it goes out of scope, whichever
+  way the scope is left.
+
+  Example of use:
+    int solve() {
+      ScopedTimer t;
+      ...
+    }
+*/
+class ScopedTimer {
+ public:
+  ScopedTimer() = default;
+  ScopedTimer(ScopedTimer const&) = delete;
+  ScopedTimer& operator=(ScopedTimer const&) = delete;
+  ScopedTimer(ScopedTimer&&) = delete;
+  ScopedTimer& operator=(ScopedTimer&&) = delete;
+  ~ScopedTimer() {
+    std::ostringstream ss;
+    ss.setf(std::ios::fixed);
+    ss.precision(6);
+    ss << ' ' << _timer.Stop() << "s wall\n";
+    std::cout << ss.str();
+  }
+ private:
+  PrecisionTimer _timer;
 };
 
 } // end of namespace elabtsaot
