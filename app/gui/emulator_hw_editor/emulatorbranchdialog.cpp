@@ -18,11 +18,11 @@ EmulatorBranchDialog::EmulatorBranchDialog(EmulatorBranch* embr, QWidget* parent
 int EmulatorBranchDialog::exec(){
 
   // Initialize dialog
-  QDialog* dialog = new QDialog();
+  auto* dialog = new QDialog();
   dialog->setWindowTitle("Node dialog");
-  QVBoxLayout* mainLay = new QVBoxLayout();
+  auto* mainLay = new QVBoxLayout();
   dialog->setLayout(mainLay);
-  QFormLayout* fLay = new QFormLayout();
+  auto* fLay = new QFormLayout();
   mainLay->addLayout(fLay);
 
   // Short circuit switch
@@ -74,12 +74,12 @@ int EmulatorBranchDialog::exec(){
   fLay->addRow(QString("Far potentiometer resistor"), potFarRForm);
 
   // Buttons
-  QHBoxLayout* buttonLay = new QHBoxLayout();
+  auto* buttonLay = new QHBoxLayout();
   mainLay->addLayout(buttonLay);
-  QPushButton* okb = new QPushButton("OK");
+  auto* okb = new QPushButton("OK");
   buttonLay->addWidget(okb);
   connect(okb, SIGNAL(clicked()), dialog, SLOT(accept()));
-  QPushButton* cancelb = new QPushButton("Cancel");
+  auto* cancelb = new QPushButton("Cancel");
   buttonLay->addWidget(cancelb);
   connect(cancelb, SIGNAL(clicked()), dialog, SLOT(reject()));
 

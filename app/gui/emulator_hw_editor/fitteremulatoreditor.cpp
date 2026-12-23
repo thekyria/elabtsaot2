@@ -27,7 +27,7 @@ int FitterEmulatorEditor::init(){
   _sliceTabs.clear(); // drop slice tabs from container
   // Create slice tabs back
   for ( size_t k = 0 ; k != _emuhw->sliceSet.size() ; ++k ){
-    FitterSliceTab* tab = new FitterSliceTab( &_emuhw->sliceSet[k], this );
+    auto* tab = new FitterSliceTab( &_emuhw->sliceSet[k], this );
     connect( tab, SIGNAL(fittingPositionClicked(int,int,int,int)),
              this, SIGNAL(fittingPositionClicked(int,int,int,int)) );
     _sliceTabs.push_back( tab );

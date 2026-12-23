@@ -349,7 +349,7 @@ int io::importMapping( const string& filename_,
   }
 
   QFile xmlFile( filename );
-  PwsMapperModel* temp_mmd = new PwsMapperModel( pws, emuhw );
+  auto* temp_mmd = new PwsMapperModel( pws, emuhw );
   MappingXMLHandler handler( temp_mmd );
   if ( !handler.parse( &xmlFile ) ){
     cout << "Error parsing xml file: "
@@ -418,7 +418,7 @@ int io::importScenarioSet(const string& filename_, ScenarioSet* scs){
   }
 
   QFile xmlFile( filename );
-  ScenarioSet* temp_scs = new ScenarioSet();
+  auto* temp_scs = new ScenarioSet();
   ScenarioSetXMLHandler handler( temp_scs );
   if ( !handler.parse( &xmlFile ) ){
     cout << "Error parsing xml file: "
@@ -1220,7 +1220,7 @@ void storeFirstError(void* userData, const xmlError* error){
 #else
 void storeFirstError(void* userData, xmlErrorPtr error){
 #endif
-  xmlError* first = static_cast<xmlError*>(userData);
+  auto* first = static_cast<xmlError*>(userData);
   if (first->code == XML_ERR_OK && error != nullptr)
     xmlCopyError(const_cast<xmlErrorPtr>(error), first);
 }

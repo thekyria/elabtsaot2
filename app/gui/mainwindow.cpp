@@ -118,77 +118,77 @@ MainWindow::MainWindow(Powersystem*& pws,
   // ----- Initialize the menus  -----
   // File menu
   QMenu* fileMenu = menuBar()->addMenu("File");
-  QAction* loadAct = new QAction( "Load", this);
+  auto* loadAct = new QAction( "Load", this);
   connect( loadAct, SIGNAL(triggered()), this, SLOT(loadSlot()) );
   fileMenu->addAction( loadAct );
 
-  QAction* exitAct = new QAction( "Exit", this);
+  auto* exitAct = new QAction( "Exit", this);
   connect( exitAct, SIGNAL(triggered()), this, SLOT(close()));
   fileMenu->addAction( exitAct );
 
   // Project menu
   QMenu* projectMenu = menuBar()->addMenu("Project");
-  QAction* importPowersystemAct  = new QAction( "Import Powersystem", this );
+  auto* importPowersystemAct  = new QAction( "Import Powersystem", this );
   projectMenu->addAction( importPowersystemAct );
   connect( importPowersystemAct, SIGNAL(triggered()),
            this, SLOT(importPowersystemSlot()) );
 
-  QAction* importSchematicAct = new QAction( "Import Schematic", this );
+  auto* importSchematicAct = new QAction( "Import Schematic", this );
   projectMenu->addAction( importSchematicAct );
   connect( importSchematicAct, SIGNAL(triggered()),
            this, SLOT(importSchematicSlot()) );
 
-  QAction* importMappingAct = new QAction( "Import Mapping", this );
+  auto* importMappingAct = new QAction( "Import Mapping", this );
   projectMenu->addAction( importMappingAct );
   connect( importMappingAct, SIGNAL(triggered()),
            this, SLOT(importMappingSlot()) );
 
-  QAction* importScenarioSetAct = new QAction( "Import Scenario Set", this );
+  auto* importScenarioSetAct = new QAction( "Import Scenario Set", this );
   projectMenu->addAction( importScenarioSetAct );
   connect( importScenarioSetAct, SIGNAL(triggered()),
            this, SLOT(importScenarioSetSlot()) );
 
-  QAction* importCalibrationValuesAct = new QAction( "Import Calibration Values", this );
+  auto* importCalibrationValuesAct = new QAction( "Import Calibration Values", this );
   projectMenu->addAction( importCalibrationValuesAct );
   connect( importCalibrationValuesAct, SIGNAL(triggered()),
            this, SLOT(importCalibrationSlot()) );
 
   projectMenu->addSeparator();
 
-  QAction* exportPowersystemAct  = new QAction( "Export Powersystem", this );
+  auto* exportPowersystemAct  = new QAction( "Export Powersystem", this );
   projectMenu->addAction( exportPowersystemAct );
   connect( exportPowersystemAct, SIGNAL(triggered()),
            this, SLOT(exportPowersystemSlot()) );
 
-  QAction* exportSchematicAct = new QAction( "Export Schematic", this );
+  auto* exportSchematicAct = new QAction( "Export Schematic", this );
   projectMenu->addAction( exportSchematicAct );
   connect( exportSchematicAct, SIGNAL(triggered()),
            this, SLOT(exportSchematicSlot()) );
 
-  QAction* exportMappingAct = new QAction( "Export Mapping", this );
+  auto* exportMappingAct = new QAction( "Export Mapping", this );
   projectMenu->addAction( exportMappingAct );
   connect( exportMappingAct, SIGNAL(triggered()),
            this, SLOT(exportMappingSlot()) );
 
-  QAction* exportScenarioSetAct = new QAction( "Export Scenario Set", this );
+  auto* exportScenarioSetAct = new QAction( "Export Scenario Set", this );
   projectMenu->addAction( exportScenarioSetAct );
   connect( exportScenarioSetAct, SIGNAL(triggered()),
            this, SLOT(exportScenarioSetSlot()) );
 
-  QAction* exportCalibrationValuesAct = new QAction( "Export Calibration Values", this );
+  auto* exportCalibrationValuesAct = new QAction( "Export Calibration Values", this );
   projectMenu->addAction( exportCalibrationValuesAct );
   connect( exportCalibrationValuesAct, SIGNAL(triggered()),
            this, SLOT(exportCalibrationSlot()) );
 
   // Help menu
   QMenu* helpMenu = menuBar()->addMenu("Help");
-  QAction* aboutAct = new QAction( "About", this );
+  auto* aboutAct = new QAction( "About", this );
   helpMenu->addAction( aboutAct );
 
 
   // ----- Initialize graphical layout -----
-  QSplitter* mainVerticalSplitter = new QSplitter( Qt::Vertical, this );
-  QSplitter* topHorizontalSplitter = new QSplitter( Qt::Horizontal, this );
+  auto* mainVerticalSplitter = new QSplitter( Qt::Vertical, this );
+  auto* topHorizontalSplitter = new QSplitter( Qt::Horizontal, this );
   mainVerticalSplitter->setChildrenCollapsible(false);
 
   setCentralWidget( mainVerticalSplitter );
@@ -212,7 +212,7 @@ MainWindow::MainWindow(Powersystem*& pws,
     7 | _map   | mapper editor
     8 | _fit   | fitter editor
     9 | _aux   | auxiliary editor             */
-  QFrame* splash = new QFrame( this ); // Splash screen -> 0
+  auto* splash = new QFrame( this ); // Splash screen -> 0
   topStack->addWidget( splash );
   splash->setFrameStyle( QFrame::StyledPanel );
   splash->setStyleSheet( "background-image: url(:/images/splash.png);"
@@ -454,7 +454,7 @@ void MainWindow::importPowersystem( QString const& filename ){
 
 void MainWindow::importSchematic( QString const& filename ){
   // Import schematic model proper to a temporary object
-  PwsSchematicModel* tempSmd = new PwsSchematicModel( _pws );
+  auto* tempSmd = new PwsSchematicModel( _pws );
   int ans = io::importSchematic( filename.toStdString(), tempSmd );
   if ( ans ){
     cout << "Error importing schematic " << ans << endl;

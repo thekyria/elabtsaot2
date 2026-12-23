@@ -59,7 +59,7 @@ int DAC::set_out(double out, double* p_mismatch, bool force){
 
   // Out value asked for is within the limits of the DAC
   double tapd = (out - _out_min) / (_out_max - _out_min) * static_cast<double>(_tap_max+1) ;
-  unsigned int tap = static_cast<unsigned int>(auxiliary::round(tapd));
+  auto tap = static_cast<unsigned int>(auxiliary::round(tapd));
   int ans = set_tap(tap);
   if (ans) return 1;
   if (p_mismatch) *p_mismatch = _out - out;

@@ -44,7 +44,7 @@ FitterSliceTab::FitterSliceTab(Slice* slc, QWidget* parent) :
 //  pipeBox->setMaximumWidth( pipeBox->minimumSizeHint().width() );
 
   // Left-side toolbox
-  QToolBox* toolbox = new QToolBox( this );
+  auto* toolbox = new QToolBox( this );
   toolbox->setSizePolicy( QSizePolicy::Minimum,QSizePolicy::Preferred );
   addWidget( toolbox );
   toolbox->addItem( globalParamsBox, QString("Slice params") );
@@ -357,18 +357,18 @@ void FitterSliceTab::zoomFit(){ _sliceCore->zoomFit(); }
 void FitterSliceTab::_init_globalParamsBox(){
 
   globalParamsBox = new QGroupBox("Global slice parameters", this);
-  QFormLayout* globalParamsLay = new QFormLayout(globalParamsBox);
+  auto* globalParamsLay = new QFormLayout(globalParamsBox);
   globalParamsBox->setLayout( globalParamsLay );
 
   // GOT gain
-  QLabel* gotGainLabel = new QLabel("GOT gain");
+  auto* gotGainLabel = new QLabel("GOT gain");
   gotGainForm = new QDoubleSpinBox();
   gotGainForm->setDecimals(2);
   gotGainForm->setSingleStep(0.01);
   globalParamsLay->addRow( gotGainLabel, gotGainForm );
 
   // GOT offset
-  QLabel* gotOffsetLabel = new QLabel("GOT offset");
+  auto* gotOffsetLabel = new QLabel("GOT offset");
   gotOffsetForm = new QDoubleSpinBox();
   gotOffsetForm->setDecimals(2);
   gotOffsetForm->setRange(0.0, 5.0);
@@ -376,7 +376,7 @@ void FitterSliceTab::_init_globalParamsBox(){
   globalParamsLay->addRow( gotOffsetLabel, gotOffsetForm );
 
   // Real V ref val
-  QLabel* realVrefValLabel = new QLabel("Real Vref val");
+  auto* realVrefValLabel = new QLabel("Real Vref val");
   realVrefValForm = new QDoubleSpinBox();
   realVrefValForm->setDecimals( 4 );
   realVrefValForm->setRange(_slc->ana.real_voltage_ref.out_min(), _slc->ana.real_voltage_ref.out_max());
@@ -385,13 +385,13 @@ void FitterSliceTab::_init_globalParamsBox(){
   realVrefValForm->setEnabled( false );
 
   // Real V ref tap
-  QLabel* realVrefTapLabel = new QLabel("Real Vref tap");
+  auto* realVrefTapLabel = new QLabel("Real Vref tap");
   realVrefTapForm = new QSpinBox();
   realVrefTapForm->setRange(0, static_cast<int>(_slc->ana.real_voltage_ref.tap_max()));
   globalParamsLay->addRow(realVrefTapLabel, realVrefTapForm);
 
   // Imag V ref val
-  QLabel* imagVrefValLabel = new QLabel("Imag Vref val");
+  auto* imagVrefValLabel = new QLabel("Imag Vref val");
   imagVrefValForm = new QDoubleSpinBox();
   imagVrefValForm->setDecimals( 4 );
   imagVrefValForm->setRange(_slc->ana.imag_voltage_ref.out_min(), _slc->ana.imag_voltage_ref.out_max());
@@ -400,7 +400,7 @@ void FitterSliceTab::_init_globalParamsBox(){
   imagVrefValForm->setEnabled( false );
 
   // Imag V ref tap
-  QLabel* imagVrefTapLabel = new QLabel("Imag Vref tap");
+  auto* imagVrefTapLabel = new QLabel("Imag Vref tap");
   imagVrefTapForm = new QSpinBox();
   imagVrefTapForm->setRange(0, static_cast<int>(_slc->ana.imag_voltage_ref.tap_max()));
   globalParamsLay->addRow(imagVrefTapLabel, imagVrefTapForm);
@@ -415,9 +415,9 @@ void FitterSliceTab::_init_globalParamsBox(){
 void FitterSliceTab::_init_pipeBox(){
 
   pipeBox = new QGroupBox("Pipelines", this);
-  QVBoxLayout* pipeBoxLay = new QVBoxLayout( pipeBox );
+  auto* pipeBoxLay = new QVBoxLayout( pipeBox );
   pipeBox->setLayout( pipeBoxLay );
-  QTabWidget* pipeTabWidget = new QTabWidget();
+  auto* pipeTabWidget = new QTabWidget();
   pipeBoxLay->addWidget( pipeTabWidget );
 
   // Generator pipeline

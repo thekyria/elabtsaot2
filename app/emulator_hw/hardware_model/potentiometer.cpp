@@ -198,7 +198,7 @@ double Potentiometer::parallel_r(double r1, double r2){ return r1*r2/(r1+r2); }
 
 double Potentiometer::r_from_tap( unsigned int tap, double rab, double rw, bool swA, unsigned int resolution ) {
 
-  unsigned int tap_max = static_cast<unsigned int>(pow(2, resolution));
+  auto tap_max = static_cast<unsigned int>(pow(2, resolution));
 
   if (tap > tap_max)
     // Invalid tap value! So return a negative value;
@@ -221,7 +221,7 @@ int Potentiometer::tap_from_r( double r,
                                bool swA,
                                unsigned int resolution ){
   double n = NAN, n2 = NAN, tap = NAN, A = NAN, B = NAN, C = NAN, D = NAN;
-  unsigned int tap_max = static_cast<unsigned int>(pow(2, resolution));
+  auto tap_max = static_cast<unsigned int>(pow(2, resolution));
 
   if ( swA ){
     // Check that asked for resistance is within limits

@@ -38,38 +38,38 @@ int RawWriteToDeviceDialog::exec(){
     return 1;
 
   // Dialog itself
-  QDialog* dialog = new QDialog();
+  auto* dialog = new QDialog();
   dialog->setWindowTitle( "Raw write to device" );
-  QVBoxLayout* mainLay = new QVBoxLayout();
+  auto* mainLay = new QVBoxLayout();
   dialog->setLayout( mainLay );
 
-  QSpinBox* devIdForm = new QSpinBox( dialog );
+  auto* devIdForm = new QSpinBox( dialog );
   devIdForm->setRange( 0, static_cast<int>(_deviceCount-1) );
   startAddressForm = new QSpinBox( dialog );
   startAddressForm->setRange( 0, 32768 );
-  QSpinBox* wordCountForm = new QSpinBox( dialog );
+  auto* wordCountForm = new QSpinBox( dialog );
   wordCountForm->setRange( 0, 32768 );
   wordCountForm->findChild<QLineEdit*>()->setReadOnly(true);
   dialog->connect( wordCountForm, SIGNAL(valueChanged(int)),
                    this, SLOT(wordCountChanged(int)) );
-  QFormLayout* formLay = new QFormLayout();
+  auto* formLay = new QFormLayout();
   mainLay->addLayout( formLay );
   formLay->addRow( "Device:", devIdForm );
   formLay->addRow( "Start address:", startAddressForm );
   formLay->addRow( "Word count:", wordCountForm );
 
-  QFrame* wrdataFrame = new QFrame();
+  auto* wrdataFrame = new QFrame();
   mainLay->addWidget( wrdataFrame );
 //  QScrollBar* wrdataSB = new QScrollBar( Qt::Vertical, wrdataFrame );
   wrdataLay = new QFormLayout();
   wrdataFrame->setLayout( wrdataLay );
 
-  QHBoxLayout* buttonLay = new QHBoxLayout();
+  auto* buttonLay = new QHBoxLayout();
   mainLay->addLayout( buttonLay );
-  QPushButton* okb = new QPushButton("OK");
+  auto* okb = new QPushButton("OK");
   buttonLay->addWidget( okb );
   dialog->connect( okb, SIGNAL(clicked()), dialog, SLOT(accept()) );
-  QPushButton* cancelb = new QPushButton("Cancel");
+  auto* cancelb = new QPushButton("Cancel");
   buttonLay->addWidget( cancelb );
   dialog->connect( cancelb, SIGNAL(clicked()), dialog, SLOT(reject()) );
 
@@ -99,7 +99,7 @@ void RawWriteToDeviceDialog::wordCountChanged( int val ){
 
   // Rebuild wrdataForm and wrdataLay
   for ( int k = 0 ; k != val ; ++k ){
-    QDoubleSpinBox* temp = new QDoubleSpinBox();
+    auto* temp = new QDoubleSpinBox();
     // The following for a QSpinBox (int)
 //    temp->setRange( 0, 2147483647 ); // 0b01111111111111111111111111111111
 //    temp->setRange( 0, 4294967295 ); // 0b11111111111111111111111111111111

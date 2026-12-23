@@ -14,7 +14,7 @@ void TDResultsBank::reset(){
 
 int TDResultsBank::getResults( string const& title, TDResults* p_res ) const{
 
-  TDResultsBankConstIterator it = _resultsDB.find( title );
+  auto it = _resultsDB.find( title );
   if ( it == _resultsDB.end() )
     // Element with string key 'title' not found
     return 1;
@@ -51,7 +51,7 @@ int TDResultsBank::storeResults( TDResults const& results,
 
 int TDResultsBank::updateResults( string const& title, TDResults const& res ){
 
-  TDResultsBankIterator it = _resultsDB.find( title );
+  auto it = _resultsDB.find( title );
   if ( it == _resultsDB.end() )
     // Element with string key 'title' not found
     return 1;
@@ -63,7 +63,7 @@ int TDResultsBank::updateResults( string const& title, TDResults const& res ){
 int TDResultsBank::renameResults( string const& oldTitle,
                                   string const& newTitle ){
   // Get results
-  TDResultsBankIterator itOld = _resultsDB.find( oldTitle );
+  auto itOld = _resultsDB.find( oldTitle );
   if ( itOld == _resultsDB.end() )
     return 1;
   TDResults res = itOld->second;

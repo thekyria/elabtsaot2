@@ -42,7 +42,7 @@ SSAnalysisEditor::SSAnalysisEditor( Powersystem*& pws,
   setMinimumHeight(300);
 
   // ----- Network editor engine toolbar -----
-  QToolBar* sseToolbar = new QToolBar("Steady state engine toolbar", this);
+  auto* sseToolbar = new QToolBar("Steady state engine toolbar", this);
   addWidget( sseToolbar );
   sseToolbar->setFixedHeight(30);
 
@@ -61,13 +61,13 @@ SSAnalysisEditor::SSAnalysisEditor( Powersystem*& pws,
            this, SLOT(SSEngineSelectionSlot(int)) );
 
   // Set options
-  QAction* setOptionsAct = new QAction( QIcon(), "Set options", sseToolbar );
+  auto* setOptionsAct = new QAction( QIcon(), "Set options", sseToolbar );
   sseToolbar->addAction( setOptionsAct );
   connect( setOptionsAct, SIGNAL( triggered() ),
            this, SLOT( SSsetOptionsSlot() ) );
 
   // ----- Container tab widget -----
-  QTabWidget* TDAnalysisTabWidget(new QTabWidget(this));
+  auto* TDAnalysisTabWidget(new QTabWidget(this));
   this->addWidget( TDAnalysisTabWidget );
 
   // Power flow editor tab

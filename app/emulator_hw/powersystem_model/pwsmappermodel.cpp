@@ -1376,7 +1376,7 @@ void PwsMapperModel::_hintBus( int mdlId ){
   // the bus can only be mapped to that position
   // If the generators are mapped to different positions then there is a
   // problem! and the bus cannot be hinted!
-  size_t busIntId = static_cast<size_t>(_pws->getBus_intId(cd->extId));
+  auto busIntId = static_cast<size_t>(_pws->getBus_intId(cd->extId));
   set<size_t> busGensIntIds = _pws->getBusGenMap(busIntId);
   if ( busGensIntIds.size() > 0 ){
     PwsMapperModelElement const* cdGen = nullptr;

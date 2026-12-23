@@ -275,8 +275,8 @@ void encoder::detail::encode_vref( Slice const& sl, vector<uint32_t>& vref_conf 
   vref_conf.clear();
 
   // Retrieve ref DAC tap setting
-  int32_t tempVrefReal = static_cast<int32_t>(sl.ana.real_voltage_ref.tap());
-  int32_t tempVrefImag = static_cast<int32_t>(sl.ana.imag_voltage_ref.tap());
+  auto tempVrefReal = static_cast<int32_t>(sl.ana.real_voltage_ref.tap());
+  auto tempVrefImag = static_cast<int32_t>(sl.ana.imag_voltage_ref.tap());
 
   // Push back to conf vector
   vref_conf.push_back(static_cast<uint32_t>(tempVrefReal)); // Real Vref Q16.0 [0,5)
@@ -1578,7 +1578,7 @@ void encoder::detail::encode_DCPFI(Slice const& sl, vector<uint32_t>& i_conf){
   int32_t mask12bit = (1<<12)-1;  // 0b00000000000000000000111111111111
   for (size_t k(0); k!=MAX_VERATOMCOUNT; ++k){
     for (size_t m(0); m!=MAX_HORATOMCOUNT; ++m){
-      size_t nodeId = static_cast<size_t>(k*MAX_HORATOMCOUNT+m+1);
+      auto nodeId = static_cast<size_t>(k*MAX_HORATOMCOUNT+m+1);
       if (sl.dig.injectionTypes.at(k).at(m)==NODE_IINJECTION){
         // see Emulator::nodeSetDCPF for what is written in IInjections
         detail::form_word(sl.dig.IInjections.at(k).at(m), 12, 7, true, &temp);
@@ -2451,7 +2451,7 @@ int encoder::detail::form_word(double val, size_t total_bits, size_t decimal_bit
   int32_t limit_s_hi = (+1 << (total_bits-1) ) - 1;
   int32_t limit_s_lo = -limit_s_hi - 1;
   int32_t mask = limit_u;
-  int32_t tempword = static_cast<int32_t>( val * (1 << decimal_bits) );
+  auto tempword = static_cast<int32_t>( val * (1 << decimal_bits) );
   if (isSigned){
     if ( tempword > limit_s_hi )
       tempword = limit_s_hi;
@@ -2487,7 +2487,7 @@ int encoder::detail::form_word( double val,
   int64_t limit_s_hi = (+1LL << (total_bits-1) ) - 1LL;
   int64_t limit_s_lo = -limit_s_hi - 1;
   int64_t mask = limit_u;
-  int64_t tempword = static_cast<int64_t>( val * static_cast<double>( 1LL << decimal_bits) );
+  auto tempword = static_cast<int64_t>( val * static_cast<double>( 1LL << decimal_bits) );
   if (isSigned){
     if ( tempword > limit_s_hi )
       tempword = limit_s_hi;

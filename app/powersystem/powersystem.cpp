@@ -163,18 +163,18 @@ int Powersystem::deleteBus(unsigned int busExtId, bool recursive){
   if(recursive){
     // If flag recursive is set, then the bus is deleted alongside all elements
     // (branches, loads, gens) that are connected to it
-    for(vector<Branch>::iterator i = _brSet.begin(); i != _brSet.end(); ++i)
+    for(auto i = _brSet.begin(); i != _brSet.end(); ++i)
       if (    (i->fromBusExtId == static_cast<int>(busExtId))
            || (i->toBusExtId   == static_cast<int>(busExtId)) ){
         deleteBranch(i->extId);
         --i;
       }
-    for(vector<Generator>::iterator i = _genSet.begin(); i != _genSet.end(); ++i)
+    for(auto i = _genSet.begin(); i != _genSet.end(); ++i)
       if ( i->busExtId == static_cast<int>(busExtId) ){
         deleteGen(i->extId);
         --i;
       }
-    for(vector<Load>::iterator i = _loadSet.begin(); i != _loadSet.end(); ++i)
+    for(auto i = _loadSet.begin(); i != _loadSet.end(); ++i)
       if (i->busExtId == static_cast<int>(busExtId)){
         deleteLoad(i->extId);
         --i;

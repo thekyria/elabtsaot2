@@ -29,15 +29,15 @@ AutoGenerateScenariosDialog( double& scenarioStopTime,
 
 int AutoGenerateScenariosDialog::exec(){
 
-  QDialog* dialog = new QDialog();
+  auto* dialog = new QDialog();
   dialog->setWindowTitle("Auto generate scenarios");
-  QVBoxLayout* mainLay = new QVBoxLayout();
+  auto* mainLay = new QVBoxLayout();
   dialog->setLayout( mainLay );
 
   // Scenario stop time
-  QHBoxLayout* sceStopLay( new QHBoxLayout() );
+  auto* sceStopLay( new QHBoxLayout() );
   mainLay->addLayout( sceStopLay );
-  QLabel* sceStopLabel( new QLabel("Scenario stop [sec]") );
+  auto* sceStopLabel( new QLabel("Scenario stop [sec]") );
   sceStopLay->addWidget( sceStopLabel );
   sceStopForm = new QDoubleSpinBox(dialog);
   sceStopLay->addWidget( sceStopForm );
@@ -48,29 +48,29 @@ int AutoGenerateScenariosDialog::exec(){
            this, SLOT(sceStopChanged(double)) );
 
   // Trip
-  QHBoxLayout* tripLay( new QHBoxLayout() );
+  auto* tripLay( new QHBoxLayout() );
   mainLay->addLayout( tripLay );
-  QLabel* tripLabel( new QLabel("Trip", dialog) );
+  auto* tripLabel( new QLabel("Trip", dialog) );
   tripLay->addWidget( tripLabel );
-  QCheckBox* tripCheck( new QCheckBox(dialog) );
+  auto* tripCheck( new QCheckBox(dialog) );
   tripLay->addWidget( tripCheck );
   tripCheck->setChecked( false );
 
   // Ignore low-Z branches
-  QHBoxLayout* lowZLay( new QHBoxLayout() );
+  auto* lowZLay( new QHBoxLayout() );
   mainLay->addLayout( lowZLay );
-  QLabel* lowZLabel( new QLabel("Ignore low-Z branches", dialog) );
+  auto* lowZLabel( new QLabel("Ignore low-Z branches", dialog) );
   lowZLay->addWidget( lowZLabel );
-  QCheckBox* lowZCheck( new QCheckBox(dialog) );
+  auto* lowZCheck( new QCheckBox(dialog) );
   lowZLay->addWidget( lowZCheck );
   lowZCheck->setChecked( true );
 
   // Fault location
-  QHBoxLayout* faultLocationLay( new QHBoxLayout() );
+  auto* faultLocationLay( new QHBoxLayout() );
   mainLay->addLayout( faultLocationLay );
-  QLabel* faultLocationLabel( new QLabel("Fault location", dialog) );
+  auto* faultLocationLabel( new QLabel("Fault location", dialog) );
   faultLocationLay->addWidget( faultLocationLabel );
-  QCheckBox* faultLocationRandomCheck( new QCheckBox("Random", dialog) );
+  auto* faultLocationRandomCheck( new QCheckBox("Random", dialog) );
   faultLocationLay->addWidget( faultLocationRandomCheck );
   faultLocationRandomCheck->setChecked(false);
   connect( faultLocationRandomCheck, SIGNAL(clicked(bool)),
@@ -82,11 +82,11 @@ int AutoGenerateScenariosDialog::exec(){
   faultLocationForm->setValue( 0.5 );
 
   // Fault start
-  QHBoxLayout* faultStartLay( new QHBoxLayout() );
+  auto* faultStartLay( new QHBoxLayout() );
   mainLay->addLayout( faultStartLay );
-  QLabel* faultStartLabel( new QLabel("Fault Start [sec]", dialog) );
+  auto* faultStartLabel( new QLabel("Fault Start [sec]", dialog) );
   faultStartLay->addWidget( faultStartLabel );
-  QCheckBox* faultStartRandomCheck( new QCheckBox("Random", dialog) );
+  auto* faultStartRandomCheck( new QCheckBox("Random", dialog) );
   faultStartLay->addWidget( faultStartRandomCheck );
   faultStartRandomCheck->setChecked(false);
   connect( faultStartRandomCheck, SIGNAL(clicked(bool)),
@@ -98,11 +98,11 @@ int AutoGenerateScenariosDialog::exec(){
   faultStartForm->setValue( FAULTSTART );
 
   // Fault Stop
-  QHBoxLayout* faultStopLay( new QHBoxLayout() );
+  auto* faultStopLay( new QHBoxLayout() );
   mainLay->addLayout( faultStopLay );
-  QLabel* faultStopLabel( new QLabel("Fault Stop [sec]", dialog) );
+  auto* faultStopLabel( new QLabel("Fault Stop [sec]", dialog) );
   faultStopLay->addWidget( faultStopLabel );
-  QCheckBox* faultStopRandomCheck( new QCheckBox("Random", dialog) );
+  auto* faultStopRandomCheck( new QCheckBox("Random", dialog) );
   faultStopLay->addWidget( faultStopRandomCheck );
   faultStopRandomCheck->setChecked(false);
   connect( faultStopRandomCheck, SIGNAL(clicked(bool)),
@@ -116,12 +116,12 @@ int AutoGenerateScenariosDialog::exec(){
            this, SLOT(faultStopChanged(double)) );
 
   // Ok & Cancel buttons
-  QHBoxLayout* buttonLay = new QHBoxLayout();
+  auto* buttonLay = new QHBoxLayout();
   mainLay->addLayout( buttonLay );
-  QPushButton* okb = new QPushButton("OK");
+  auto* okb = new QPushButton("OK");
   buttonLay->addWidget( okb );
   dialog->connect( okb, SIGNAL(clicked()), dialog, SLOT(accept()) );
-  QPushButton* cancelb = new QPushButton("Cancel");
+  auto* cancelb = new QPushButton("Cancel");
   buttonLay->addWidget( cancelb );
   dialog->connect( cancelb, SIGNAL(clicked()), dialog, SLOT(reject()) );
 

@@ -49,7 +49,7 @@ TDAnalysisEditor::TDAnalysisEditor( PwsSchematicModel const* smd,
   setMinimumHeight(300);
 
   // ----- Analysis editor toolbar -----
-  QToolBar* analysisEditorToolbar(new QToolBar("TD Engine", this));
+  auto* analysisEditorToolbar(new QToolBar("TD Engine", this));
   this->addWidget( analysisEditorToolbar );
   analysisEditorToolbar->setFixedHeight(30);
 
@@ -66,14 +66,14 @@ TDAnalysisEditor::TDAnalysisEditor( PwsSchematicModel const* smd,
            this, SLOT(TDEngineSelectionSlot(int)) );
 
   // Set TDEngine time step
-  QAction* setTDEngineTimeStepAct = new QAction( QIcon(":/images/timestep.png"),
+  auto* setTDEngineTimeStepAct = new QAction( QIcon(":/images/timestep.png"),
                                        "Set time step for the TD engine", this);
   analysisEditorToolbar->addAction( setTDEngineTimeStepAct );
   connect( setTDEngineTimeStepAct, SIGNAL(triggered()),
            this, SLOT(setTDEngineTimeStepSlot()) );
 
   // Set options
-  QAction* setOptionsAct = new QAction( QIcon(),
+  auto* setOptionsAct = new QAction( QIcon(),
                                         "Set options", this);
   analysisEditorToolbar->addAction( setOptionsAct );
   connect( setOptionsAct, SIGNAL(triggered()),
@@ -81,25 +81,25 @@ TDAnalysisEditor::TDAnalysisEditor( PwsSchematicModel const* smd,
 
 
   // ----- Analysis editor tab widget -----
-  QTabWidget* TDAnalysisTabWidget(new QTabWidget(this));
+  auto* TDAnalysisTabWidget(new QTabWidget(this));
   this->addWidget( TDAnalysisTabWidget );
 
   // Setup results request and review tab
-  QSplitter* resultsRequestAndOverviewTab = new QSplitter( Qt::Vertical, this );
+  auto* resultsRequestAndOverviewTab = new QSplitter( Qt::Vertical, this );
   TDAnalysisTabWidget->addTab( resultsRequestAndOverviewTab,
                              "Results request and overview");
-  ResultsRequestEditor*
+  auto*
   resultsRequestEditor = new ResultsRequestEditor( scs, tde, trb,
                                                  resultsRequestAndOverviewTab );
   resultsRequestAndOverviewTab->addWidget( resultsRequestEditor );
-  ResultsBankEditor*
+  auto*
   resultsBankEditor = new ResultsBankEditor( trb,resultsRequestAndOverviewTab );
   resultsRequestAndOverviewTab->addWidget( resultsBankEditor );
   connect( resultsRequestEditor, SIGNAL(resultsAdded()),
            resultsBankEditor, SLOT(updt()) );
 
   // Results visualization tab
-  ResultsVisualizationEditor*
+  auto*
   resultsVisualizationEditor = new ResultsVisualizationEditor( trb, this );
   TDAnalysisTabWidget->addTab( resultsVisualizationEditor,
                              "Results visualization" );

@@ -489,10 +489,10 @@ void SchematicViewer::_drawGrid(QPainter& painter){
   newTransform.reset();
   painter.setTransform( newTransform );
 
-  float xstart = static_cast<float>(fmod(_xref,GRID)*_scale);
+  auto xstart = static_cast<float>(fmod(_xref,GRID)*_scale);
   if( xstart<0 )
     xstart += GRID*_scale;
-  float ystart = static_cast<float>(fmod(_yref,GRID)*_scale);
+  auto ystart = static_cast<float>(fmod(_yref,GRID)*_scale);
   if( ystart<0 )
     ystart += GRID*_scale;
   // Integer loop counters: a float one adds up rounding errors
@@ -761,7 +761,7 @@ void SchematicViewer::_drawSelectionMarkers(QPainter& painter){
         if( cd->type != PWSMODELELEMENTTYPE_BR )
           continue;
 
-        QLine* line = new QLine(static_cast<int>(cd->x1), static_cast<int>(cd->y1), static_cast<int>(cd->x2), static_cast<int>(cd->y2));
+        auto* line = new QLine(static_cast<int>(cd->x1), static_cast<int>(cd->y1), static_cast<int>(cd->x2), static_cast<int>(cd->y2));
         int oldWidth = pen->width();
         pen->setWidth( 5 );
         painter.setPen( *pen );
@@ -807,14 +807,14 @@ pair<int,int> SchematicViewer::_getPointedComponent(QPointF const& p_t){
 
     // Distance of a point (x,y) from the line passing through {(x1,y1),(y1,y2)}
     // d = abs( (x2-x1)(y1-y)-(x1-x)(y2-y1) ) / sqrt( (x2-x1)^2 + (y2-y1)^2 )
-    float d = static_cast<float>(abs( (cd->x2-cd->x1)*(cd->y1-p_t.y()) - (cd->x1-p_t.x())*(cd->y2-cd->y1) )
+    auto d = static_cast<float>(abs( (cd->x2-cd->x1)*(cd->y1-p_t.y()) - (cd->x1-p_t.x())*(cd->y2-cd->y1) )
               / sqrt( pow(cd->x2-cd->x1,2) + pow(cd->y2-cd->y1,2) ));
     // Find pmid1 - the 25% point of the line (from p1 to p2)
-    float xmid1 = static_cast<float>(0.75*cd->x1 + 0.25*cd->x2);
-    float ymid1 = static_cast<float>(0.75*cd->y1 + 0.25*cd->y2);
+    auto xmid1 = static_cast<float>(0.75*cd->x1 + 0.25*cd->x2);
+    auto ymid1 = static_cast<float>(0.75*cd->y1 + 0.25*cd->y2);
     // Find pmid2 - the 75% point of the line (from p1 to p2)
-    float xmid2 = static_cast<float>(0.25*cd->x1 + 0.75*cd->x2);
-    float ymid2 = static_cast<float>(0.25*cd->y1 + 0.75*cd->y2);
+    auto xmid2 = static_cast<float>(0.25*cd->x1 + 0.75*cd->x2);
+    auto ymid2 = static_cast<float>(0.25*cd->y1 + 0.75*cd->y2);
     // Find bounding box of pmid1 and pmid2 and augment it by 5 to each direction
     float xmin = min(xmid1, xmid2); xmin -= 5.0;
     float ymin = min(ymid1, ymid2); ymin -= 5.0;
@@ -833,7 +833,7 @@ pair<int,int> SchematicViewer::_getPointedComponent(QPointF const& p_t){
     cd = _smd->elementByIndex(PWSMODELELEMENTTYPE_GEN, mdlId);
 
     // Calculate distance from generator's center
-    float d = static_cast<float>(sqrt( pow(p_t.x()-(cd->x1+cd->x2)/2 ,2)
+    auto d = static_cast<float>(sqrt( pow(p_t.x()-(cd->x1+cd->x2)/2 ,2)
                     + pow(p_t.y()-(cd->y1+cd->y2)/2,2) ));
     if( d < 6 )
       return ans =  pair<int,int>(PWSMODELELEMENTTYPE_GEN, cd->extId);
@@ -844,7 +844,7 @@ pair<int,int> SchematicViewer::_getPointedComponent(QPointF const& p_t){
     cd = _smd->elementByIndex(PWSMODELELEMENTTYPE_LOAD, mdlId);
 
     // Calculate distance from loads's center
-    float d = static_cast<float>(sqrt( pow(p_t.x()-(cd->x1+cd->x2)/2 ,2)
+    auto d = static_cast<float>(sqrt( pow(p_t.x()-(cd->x1+cd->x2)/2 ,2)
                     + pow(p_t.y()-(cd->y1+cd->y2)/2,2) ));
     if( d < 6 )
       return ans =  pair<int,int>(PWSMODELELEMENTTYPE_LOAD, cd->extId);

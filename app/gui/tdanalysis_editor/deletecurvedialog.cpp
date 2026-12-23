@@ -27,13 +27,13 @@ int DeleteCurveDialog::exec(){
 
   QDialog dialog;
   dialog.setWindowTitle("Delete curve from plot");
-  QVBoxLayout* layoutMain = new QVBoxLayout();
+  auto* layoutMain = new QVBoxLayout();
   dialog.setLayout(layoutMain);
 
   // Plot box
-  QHBoxLayout *layoutPlot = new QHBoxLayout();
+  auto *layoutPlot = new QHBoxLayout();
   layoutMain->addLayout(layoutPlot);
-  QLabel *labelPlot = new QLabel("Plot:", &dialog);
+  auto *labelPlot = new QLabel("Plot:", &dialog);
   layoutPlot->addWidget(labelPlot);
   _formPlot = new QComboBox(&dialog);
   layoutPlot->addWidget(_formPlot);
@@ -43,20 +43,20 @@ int DeleteCurveDialog::exec(){
            this, SLOT(plotSelectedSlot(int)) );
 
   // Curves box
-  QHBoxLayout* layoutCurve = new QHBoxLayout();
+  auto* layoutCurve = new QHBoxLayout();
   layoutMain->addLayout(layoutCurve);
-  QLabel *labelCurve = new QLabel("Curve:", &dialog);
+  auto *labelCurve = new QLabel("Curve:", &dialog);
   layoutCurve->addWidget(labelCurve);
   _formCurve = new QComboBox(&dialog);
   layoutCurve->addWidget(_formCurve);
 
   // Buttons
-  QHBoxLayout *layoutButtons = new QHBoxLayout();
+  auto *layoutButtons = new QHBoxLayout();
   layoutMain->addLayout( layoutButtons );
-  QPushButton *ok =  new QPushButton("Ok", &dialog);
+  auto *ok =  new QPushButton("Ok", &dialog);
   layoutButtons->addWidget( ok );
   connect( ok, SIGNAL(clicked()), &dialog, SLOT(accept()) );
-  QPushButton *cancel = new QPushButton("Cancel", &dialog);
+  auto *cancel = new QPushButton("Cancel", &dialog);
   layoutButtons->addWidget( cancel );
   connect( cancel, SIGNAL(clicked()), &dialog, SLOT(reject()) );
 

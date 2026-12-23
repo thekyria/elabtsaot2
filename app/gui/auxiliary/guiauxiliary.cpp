@@ -95,26 +95,26 @@ int guiauxiliary::askDouble(QString const& title, double& value){
 
 int guiauxiliary::askString(QString const& title, std::string& v){
   // Dialog itself
-  QDialog* dialog = new QDialog();
+  auto* dialog = new QDialog();
   dialog->setWindowTitle(title);
-  QVBoxLayout* mainLay = new QVBoxLayout();
+  auto* mainLay = new QVBoxLayout();
   dialog->setLayout(mainLay);
 
   // String
-  QHBoxLayout* stringLay = new QHBoxLayout();
+  auto* stringLay = new QHBoxLayout();
   mainLay->addLayout( stringLay );
-  QLabel* stringLabel = new QLabel("Input string",dialog);
+  auto* stringLabel = new QLabel("Input string",dialog);
   stringLay->addWidget( stringLabel );
-  QLineEdit* stringForm = new QLineEdit(QString::fromStdString(v), dialog);
+  auto* stringForm = new QLineEdit(QString::fromStdString(v), dialog);
   stringLay->addWidget(stringForm);
 
   // Buttons
-  QHBoxLayout* buttonLay = new QHBoxLayout();
+  auto* buttonLay = new QHBoxLayout();
   mainLay->addLayout(buttonLay);
-  QPushButton* okb = new QPushButton("OK");
+  auto* okb = new QPushButton("OK");
   buttonLay->addWidget(okb);
   dialog->connect(okb, SIGNAL(clicked()), dialog, SLOT(accept()));
-  QPushButton* cancelb = new QPushButton("Cancel");
+  auto* cancelb = new QPushButton("Cancel");
   buttonLay->addWidget(cancelb);
   dialog->connect(cancelb, SIGNAL(clicked()), dialog, SLOT(reject()));
 

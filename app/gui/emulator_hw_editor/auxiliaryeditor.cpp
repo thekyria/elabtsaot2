@@ -41,12 +41,12 @@ AuxiliaryEditor::AuxiliaryEditor(Emulator* emu, TDEmulator* tde_hwe, MoteurFengt
 
   // ---------------------------------------------------------------------------
   // ----- Global parameters group box -----
-  QGroupBox* globalParamsBox = new QGroupBox("Global slice parameters", this);
-  QFormLayout* globalParamsLay = new QFormLayout(globalParamsBox);
+  auto* globalParamsBox = new QGroupBox("Global slice parameters", this);
+  auto* globalParamsLay = new QFormLayout(globalParamsBox);
   globalParamsBox->setLayout( globalParamsLay );
 
   // RatioZ
-  QLabel* ratioZLabel = new QLabel("RatioZ");
+  auto* ratioZLabel = new QLabel("RatioZ");
   ratioZForm = new QDoubleSpinBox();
   ratioZForm->setDecimals(0);
   ratioZForm->setSingleStep(1);
@@ -55,7 +55,7 @@ AuxiliaryEditor::AuxiliaryEditor(Emulator* emu, TDEmulator* tde_hwe, MoteurFengt
   globalParamsLay->addRow( ratioZLabel, ratioZForm );
 
   // RatioV
-  QLabel* ratioVLabel = new QLabel("RatioV");
+  auto* ratioVLabel = new QLabel("RatioV");
   ratioVForm = new QDoubleSpinBox();
   ratioVForm->setDecimals(3);
   ratioVForm->setSingleStep(0.010);
@@ -64,7 +64,7 @@ AuxiliaryEditor::AuxiliaryEditor(Emulator* emu, TDEmulator* tde_hwe, MoteurFengt
   globalParamsLay->addRow( ratioVLabel, ratioVForm );
 
   // RatioI
-  QLabel* ratioILabel = new QLabel("RatioI");
+  auto* ratioILabel = new QLabel("RatioI");
   ratioIForm = new QDoubleSpinBox();
   ratioIForm->setDecimals(6);
   ratioIForm->setSingleStep(0.000010);
@@ -74,7 +74,7 @@ AuxiliaryEditor::AuxiliaryEditor(Emulator* emu, TDEmulator* tde_hwe, MoteurFengt
   globalParamsLay->addRow( ratioILabel, ratioIForm );
 
   // Maximum I [pu]
-  QLabel* maxIpuLabel = new QLabel("Max I [pu]");
+  auto* maxIpuLabel = new QLabel("Max I [pu]");
   maxIpuForm = new QDoubleSpinBox();
   //  ratioIForm->setDecimals(0);
   //  ratioIForm->setSingleStep(1);
@@ -85,25 +85,25 @@ AuxiliaryEditor::AuxiliaryEditor(Emulator* emu, TDEmulator* tde_hwe, MoteurFengt
   _updtGlobals();
 
   // Auto ratioZ
-  QLabel* autoRatioZLabel = new QLabel("Auto-scale RatioZ");
-  QPushButton* autoRatioZBut = new QPushButton("Auto-scale RatioZ");
+  auto* autoRatioZLabel = new QLabel("Auto-scale RatioZ");
+  auto* autoRatioZBut = new QPushButton("Auto-scale RatioZ");
   globalParamsLay->addRow(autoRatioZLabel, autoRatioZBut);
 
   // Default ratios
-  QLabel* defaultRatiosTDLabel = new QLabel("Default Ratios (TD)");
-  QPushButton* defaultRatiosTDBut = new QPushButton("Default Ratios (TD)");
+  auto* defaultRatiosTDLabel = new QLabel("Default Ratios (TD)");
+  auto* defaultRatiosTDBut = new QPushButton("Default Ratios (TD)");
   globalParamsLay->addRow(defaultRatiosTDLabel, defaultRatiosTDBut);
 
-  QLabel* defaultRatiosDCPFLabel = new QLabel("Default Ratios (DCPF)");
-  QPushButton* defaultRatiosDCPFBut = new QPushButton("Default Ratios (DCPF)");
+  auto* defaultRatiosDCPFLabel = new QLabel("Default Ratios (DCPF)");
+  auto* defaultRatiosDCPFBut = new QPushButton("Default Ratios (DCPF)");
   globalParamsLay->addRow(defaultRatiosDCPFLabel, defaultRatiosDCPFBut);
 
-  QLabel* getMaxRLabel = new QLabel("Get max R");
-  QPushButton* getMaxRBut = new QPushButton("Get max R");
+  auto* getMaxRLabel = new QLabel("Get max R");
+  auto* getMaxRBut = new QPushButton("Get max R");
   globalParamsLay->addRow(getMaxRLabel, getMaxRBut);
 
-  QLabel* buildGSlicesLabel = new QLabel("Build G slices");
-  QPushButton* buildGSlicesBut= new QPushButton("Build G slices");
+  auto* buildGSlicesLabel = new QLabel("Build G slices");
+  auto* buildGSlicesBut= new QPushButton("Build G slices");
   globalParamsLay->addRow(buildGSlicesLabel,buildGSlicesBut);
 
   // ----------------- Connect signals -----------------
@@ -118,18 +118,18 @@ AuxiliaryEditor::AuxiliaryEditor(Emulator* emu, TDEmulator* tde_hwe, MoteurFengt
 
   // ---------------------------------------------------------------------------
   // ----- Raw usb operations group box -----
-  QGroupBox* rawUsbBox = new QGroupBox("Raw USB operations", this);
-  QFormLayout* rawUsbLay = new QFormLayout(rawUsbBox);
+  auto* rawUsbBox = new QGroupBox("Raw USB operations", this);
+  auto* rawUsbLay = new QFormLayout(rawUsbBox);
   rawUsbBox->setLayout(rawUsbLay);
 
   // Explicit raw read from device
-  QLabel* rawReadLabel = new QLabel("Raw read from device");
-  QPushButton* rawReadBut = new QPushButton("Raw read from device");
+  auto* rawReadLabel = new QLabel("Raw read from device");
+  auto* rawReadBut = new QPushButton("Raw read from device");
   rawUsbLay->addRow(rawReadLabel,rawReadBut);
 
   // Explicit raw write to device
-  QLabel* rawWriteLabel = new QLabel("Raw write from device");
-  QPushButton* rawWriteBut = new QPushButton("Raw write from device");
+  auto* rawWriteLabel = new QLabel("Raw write from device");
+  auto* rawWriteBut = new QPushButton("Raw write from device");
   rawUsbLay->addRow(rawWriteLabel,rawWriteBut);
 
   // ----------------- Connect signals -----------------
@@ -139,38 +139,38 @@ AuxiliaryEditor::AuxiliaryEditor(Emulator* emu, TDEmulator* tde_hwe, MoteurFengt
 
   // ---------------------------------------------------------------------------
   // ----- Encoding operations group box -----
-  QGroupBox* encodingBox = new QGroupBox("Encoding operations", this);
-  QFormLayout* encodingLay = new QFormLayout(encodingBox);
+  auto* encodingBox = new QGroupBox("Encoding operations", this);
+  auto* encodingLay = new QFormLayout(encodingBox);
   encodingBox->setLayout(encodingLay);
 
   // Encode (GPF) powersystem
-  QLabel* encodePowersystemGPFLabel = new QLabel("Encode powersystem (GPF)");
-  QPushButton* encodePowersystemGPFBut = new QPushButton("Encode powersystem (GPF)");
+  auto* encodePowersystemGPFLabel = new QLabel("Encode powersystem (GPF)");
+  auto* encodePowersystemGPFBut = new QPushButton("Encode powersystem (GPF)");
   encodingLay->addRow(encodePowersystemGPFLabel,encodePowersystemGPFBut);
 
   // Encode (DCPF) powersystem
-  QLabel* encodePowersystemDCPFLabel = new QLabel("Encode powersystem (DCPF)");
-  QPushButton* encodePowersystemDCPFBut = new QPushButton("Encode powersystem (DCPF)");
+  auto* encodePowersystemDCPFLabel = new QLabel("Encode powersystem (DCPF)");
+  auto* encodePowersystemDCPFBut = new QPushButton("Encode powersystem (DCPF)");
   encodingLay->addRow(encodePowersystemDCPFLabel,encodePowersystemDCPFBut);
 
   // Encode (TD) powersystem
-  QLabel* encodePowersystemTDLabel = new QLabel("Encode powersystem (TD)");
-  QPushButton* encodePowersystemTDBut = new QPushButton("Encode powersystem (TD)");
+  auto* encodePowersystemTDLabel = new QLabel("Encode powersystem (TD)");
+  auto* encodePowersystemTDBut = new QPushButton("Encode powersystem (TD)");
   encodingLay->addRow(encodePowersystemTDLabel,encodePowersystemTDBut);
 
   // Write encoding
-  QLabel* writeEncodingLabel = new QLabel("Write encoding");
-  QPushButton* writeEncodingBut = new QPushButton("Write encoding");
+  auto* writeEncodingLabel = new QLabel("Write encoding");
+  auto* writeEncodingBut = new QPushButton("Write encoding");
   encodingLay->addRow(writeEncodingLabel,writeEncodingBut);
 
   // Log Emulator::_encoding
-  QLabel* logEncodingLabel = new QLabel("Log powersystem encoding");
-  QPushButton* logEncodingBut = new QPushButton("Log powersystem encoding");
+  auto* logEncodingLabel = new QLabel("Log powersystem encoding");
+  auto* logEncodingBut = new QPushButton("Log powersystem encoding");
   encodingLay->addRow(logEncodingLabel,logEncodingBut);
 
   // Import encoding
-  QLabel* importEncodingLabel = new QLabel("Import encoding");
-  QPushButton* importEncodingBut = new QPushButton("Import encoding");
+  auto* importEncodingLabel = new QLabel("Import encoding");
+  auto* importEncodingBut = new QPushButton("Import encoding");
   encodingLay->addRow(importEncodingLabel,importEncodingBut);
 
   // ----------------- Connect signals -----------------
@@ -183,13 +183,13 @@ AuxiliaryEditor::AuxiliaryEditor(Emulator* emu, TDEmulator* tde_hwe, MoteurFengt
 
   // ---------------------------------------------------------------------------
   // ----- GPF group box -----
-  QGroupBox* gpfBox = new QGroupBox("MoteurFengtian operations", this);
-  QFormLayout* gpfLay = new QFormLayout(gpfBox);
+  auto* gpfBox = new QGroupBox("MoteurFengtian operations", this);
+  auto* gpfLay = new QFormLayout(gpfBox);
   gpfBox->setLayout(gpfLay);
 
   // Reset GPF
-  QLabel* resetGPFLabel = new QLabel("Reset GPF");
-  QPushButton* resetGPFBut = new QPushButton("Reset GPF");
+  auto* resetGPFLabel = new QLabel("Reset GPF");
+  auto* resetGPFBut = new QPushButton("Reset GPF");
   gpfLay->addRow(resetGPFLabel,resetGPFBut);
 
   // ----------------- Connect signals -----------------
@@ -197,13 +197,13 @@ AuxiliaryEditor::AuxiliaryEditor(Emulator* emu, TDEmulator* tde_hwe, MoteurFengt
 
   // ---------------------------------------------------------------------------
   // ----- Toolbar -----
-  QToolBar* auxiliaryEditorToolbar = new QToolBar("Emulator raw toolbar", this);
+  auto* auxiliaryEditorToolbar = new QToolBar("Emulator raw toolbar", this);
   this->addWidget( auxiliaryEditorToolbar );
   auxiliaryEditorToolbar->setFixedHeight(30);
   auxiliaryEditorToolbar->setToolTip("Please use with extreme caution!");
 
   // Hard-reset pressed button
-  QAction* hardResetPressedAct = new QAction( QIcon(":/images/reset_red.png"),
+  auto* hardResetPressedAct = new QAction( QIcon(":/images/reset_red.png"),
                                               "Hard reset pressed",
                                               auxiliaryEditorToolbar );
   auxiliaryEditorToolbar->addAction( hardResetPressedAct );
@@ -211,7 +211,7 @@ AuxiliaryEditor::AuxiliaryEditor(Emulator* emu, TDEmulator* tde_hwe, MoteurFengt
            this, SLOT(hardResetPressedSlot()) );
 
   // End calibration mode button
-  QAction* endCalibrationAct = new QAction( QIcon(":/images/event.png"),
+  auto* endCalibrationAct = new QAction( QIcon(":/images/event.png"),
                                             "End calibration mode",
                                             auxiliaryEditorToolbar );
   auxiliaryEditorToolbar->addAction( endCalibrationAct );
@@ -219,7 +219,7 @@ AuxiliaryEditor::AuxiliaryEditor(Emulator* emu, TDEmulator* tde_hwe, MoteurFengt
            this, SLOT(endCalibrationSlot()) );
 
   // Reset emulation
-  QAction* resetEmulationAct = new QAction( QIcon(":/images/event.png"),
+  auto* resetEmulationAct = new QAction( QIcon(":/images/event.png"),
                                             "Reset emulation",
                                             auxiliaryEditorToolbar );
   auxiliaryEditorToolbar->addAction( resetEmulationAct );
@@ -227,7 +227,7 @@ AuxiliaryEditor::AuxiliaryEditor(Emulator* emu, TDEmulator* tde_hwe, MoteurFengt
            this, SLOT(resetEmulationSlot()) );
 
   // Validate slice device assignment
-  QAction* validateSliceAssignementAct = new QAction( QIcon(":/images/event.png"),
+  auto* validateSliceAssignementAct = new QAction( QIcon(":/images/event.png"),
                                           "Validate slice device assignment",
                                           auxiliaryEditorToolbar );
   auxiliaryEditorToolbar->addAction( validateSliceAssignementAct );
@@ -235,7 +235,7 @@ AuxiliaryEditor::AuxiliaryEditor(Emulator* emu, TDEmulator* tde_hwe, MoteurFengt
             this, SLOT(validateSliceAssignementSlot()) );
 
   // Validate mapping
-  QAction* validateMappingAct = new QAction( QIcon(":/images/event.png"),
+  auto* validateMappingAct = new QAction( QIcon(":/images/event.png"),
                                              "Validate mapping",
                                              auxiliaryEditorToolbar );
   auxiliaryEditorToolbar->addAction( validateMappingAct );
@@ -243,14 +243,14 @@ AuxiliaryEditor::AuxiliaryEditor(Emulator* emu, TDEmulator* tde_hwe, MoteurFengt
            this, SLOT( validateMappingSlot() ));
 
   // Validate fitting (PF)
-  QAction* validateFittingPFAct = new QAction(QIcon(":/images/event.png"),
+  auto* validateFittingPFAct = new QAction(QIcon(":/images/event.png"),
                                               "Validate fitting",
                                               auxiliaryEditorToolbar);
   auxiliaryEditorToolbar->addAction(validateFittingPFAct);
   connect(validateFittingPFAct, SIGNAL(triggered()), this, SLOT(validateFittingPFSlot()));
 
   // Validate fitting (TD)
-  QAction* validateFittingTDAct = new QAction(QIcon(":/images/event.png"),
+  auto* validateFittingTDAct = new QAction(QIcon(":/images/event.png"),
                                               "Validate fitting",
                                               auxiliaryEditorToolbar);
   auxiliaryEditorToolbar->addAction(validateFittingTDAct);
@@ -259,7 +259,7 @@ AuxiliaryEditor::AuxiliaryEditor(Emulator* emu, TDEmulator* tde_hwe, MoteurFengt
   auxiliaryEditorToolbar->addSeparator(); // -----
 
   // Get Emulator state
-  QAction* getEmulatorHwStateAct = new QAction( QIcon(":/images/event.png"),
+  auto* getEmulatorHwStateAct = new QAction( QIcon(":/images/event.png"),
                                                 "Get Emulator state",
                                                 auxiliaryEditorToolbar);
   auxiliaryEditorToolbar->addAction( getEmulatorHwStateAct );
@@ -267,7 +267,7 @@ AuxiliaryEditor::AuxiliaryEditor(Emulator* emu, TDEmulator* tde_hwe, MoteurFengt
            this, SLOT(getEmulatorHwStateSlot()) );
 
   // Get Emulator calibration state
-  QAction* getEmulatorHwCalStateAct = new QAction( QIcon(":/images/event.png"),
+  auto* getEmulatorHwCalStateAct = new QAction( QIcon(":/images/event.png"),
                                           "Get Emulator calibration state",
                                           auxiliaryEditorToolbar);
   auxiliaryEditorToolbar->addAction( getEmulatorHwCalStateAct );

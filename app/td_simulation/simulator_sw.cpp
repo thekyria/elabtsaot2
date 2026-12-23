@@ -1131,7 +1131,7 @@ int Simulator_sw::_parseBrFault(Event &event){
         // Create a new branch  frombus the new faulty bus
         _pwsLocal.addBus(*busofevent);
 
-        Branch* newfromline = new Branch();
+        auto* newfromline = new Branch();
         unsigned int maxextidfrombr=_pwsLocal.getBr_extId(0);//Set the default first ext id
         for (size_t m=0;m<_pwsLocal.getBranchCount();m++){
           if(_pwsLocal.getBr_extId(m)>maxextidfrombr)
@@ -1155,7 +1155,7 @@ int Simulator_sw::_parseBrFault(Event &event){
 
         // Create a new branch  tobus the new faulty bus
 //        _pwsLocal.getBranch(event.element_extId(),branchofevent);
-        Branch* newtoline = new Branch();
+        auto* newtoline = new Branch();
         unsigned int maxextidtobr=_pwsLocal.getBr_extId(0);//Set the default first ext id
         for (size_t m=0;m<_pwsLocal.getBranchCount();m++){
           if (_pwsLocal.getBr_extId(m)>maxextidtobr)

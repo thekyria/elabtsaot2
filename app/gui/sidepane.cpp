@@ -12,7 +12,7 @@ SidePane::SidePane(QWidget *parent) :
 
   // Spacing Widget
   setFixedWidth(100);
-  QWidget* space = new QWidget();
+  auto* space = new QWidget();
   space->setFixedWidth(100);
   space->setFixedHeight(3);
   addWidget(space);
@@ -64,7 +64,7 @@ SidePane::SidePane(QWidget *parent) :
            this, SIGNAL(buttonTDAnalysis_clicked()) );
 
   // Spacer frame
-  QFrame *frm1 = new QFrame( this ); // Used as spacer
+  auto *frm1 = new QFrame( this ); // Used as spacer
   addWidget(frm1);
 
   // ----- Emulator specific buttons -----
@@ -122,7 +122,7 @@ SidePane::SidePane(QWidget *parent) :
   buttonShowHw->setFixedHeight(15);
   connect( buttonShowHw, SIGNAL(clicked()),
            this, SLOT(showHwSlot()) );
-  QLabel* showHwLabel = new QLabel( "Show hardware specific views", this );
+  auto* showHwLabel = new QLabel( "Show hardware specific views", this );
   addWidget( showHwLabel );
   showHwLabel->setWordWrap( true );
   showHwLabel->setAlignment( Qt::AlignHCenter );

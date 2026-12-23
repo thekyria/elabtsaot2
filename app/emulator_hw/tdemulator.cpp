@@ -1413,7 +1413,7 @@ int TDEmulator::do_checkStability( vector<Scenario> const& scenarios,
       // Get gen stability flags returned by the emulator; tempGenStab contains
       // boolean flags (0/1) denoting stability for the generator present in the
       // dig.pipe_gen of slice sliceId indexed according to their pipeline indexing
-      bitset<8> tempGenStab =
+      auto tempGenStab =
           bitset<8>(static_cast<unsigned long>(mask8 & readBuffer[sceRunId]));
 //      cout << "sliceId=" << sliceId
 //           << " sceId=" << sceId
@@ -1820,7 +1820,7 @@ void TDEmulator::_encodeTimeOptions(){
   }
   for ( size_t k = 0 ; k != _emu->getHwSliceCount() ; ++k ){
     uint32_t mask15 = (1 << 15) - 1;
-    uint32_t temp = static_cast<uint32_t>( (NIOSSampleRate & mask15) << 15 );
+    auto temp = static_cast<uint32_t>( (NIOSSampleRate & mask15) << 15 );
     Slice* sl = &_emu->emuhw()->sliceSet[k];
     if (    sl->dig.pipe_TDgen.element_count()   != 0   // if the slice pipelines are
          || sl->dig.pipe_TDzload.element_count() != 0   // empty then the LSB of
@@ -1968,8 +1968,8 @@ int TDEmulator::_encodeScenarioBase( Scenario const& sce_,
   double stopIterD = stopTime/intTimeStepValue;
   if ( stopIterD < startIterD )
     stopIterD = startIterD; // staturate stopIterD to startIterD
-  uint32_t startIter = static_cast<uint32_t>(auxiliary::round(startIterD));
-  uint32_t stopIter = static_cast<uint32_t>(auxiliary::round(stopIterD));
+  auto startIter = static_cast<uint32_t>(auxiliary::round(startIterD));
+  auto stopIter = static_cast<uint32_t>(auxiliary::round(stopIterD));
   stopStartIter = startIter;
   uint32_t mask16 = (1 << 16) - 1;
   stopIter &= mask16;
@@ -2420,8 +2420,8 @@ int TDEmulator::_encodeScenario( const Scenario& sce ){
   double stopIterD = sce.stopTime()/intTimeStepValue;
   if ( stopIterD < startIterD )
     stopIterD = startIterD; // staturate stopIterD to startIterD
-  uint32_t startIt = static_cast<uint32_t>(auxiliary::round(startIterD));
-  uint32_t stopIt = static_cast<uint32_t>(auxiliary::round(stopIterD));
+  auto startIt = static_cast<uint32_t>(auxiliary::round(startIterD));
+  auto stopIt = static_cast<uint32_t>(auxiliary::round(stopIterD));
 
   for ( size_t k = 0 ; k != _emu->encoding.size() ; ++k ){
 
@@ -2535,8 +2535,8 @@ int TDEmulator::_encodeScenarioCCT( const Scenario& sce,
      precisionIter: precision [in hw integrator iterations] */
   size_t intTimeStepOption = _getIntTStepOption();
   double intTimeStepValue = _int_tstep_values[intTimeStepOption];
-  uint32_t maxFaultIter(static_cast<uint32_t>(auxiliary::round(maxFaultTime/intTimeStepValue)));
-  uint32_t precisionIter(static_cast<uint32_t>(auxiliary::round(precision/intTimeStepValue)));
+  auto maxFaultIter(static_cast<uint32_t>(auxiliary::round(maxFaultTime/intTimeStepValue)));
+  auto precisionIter(static_cast<uint32_t>(auxiliary::round(precision/intTimeStepValue)));
 
   for (auto& k : _emu->encoding){
 
@@ -2770,7 +2770,7 @@ int TDEmulator::_encodeMultiCCT( vector<Scenario> const& scenarios,
   size_t intTimeStepOption = _getIntTStepOption();
   double intTimeStepValue = _int_tstep_values[intTimeStepOption];
   double precisionItD = precision/intTimeStepValue;
-  uint32_t precisionIt = static_cast<uint32_t>(auxiliary::round(precisionItD));
+  auto precisionIt = static_cast<uint32_t>(auxiliary::round(precisionItD));
 
   // ----- Determine scenario encoding info -----
   maxFault = -1.0;
@@ -2848,7 +2848,7 @@ int TDEmulator::_encodeMultiCCT( vector<Scenario> const& scenarios,
     // maxFault has not been successfully determined so quit!
     return 3;
   double maxFaultItD = maxFault/intTimeStepValue;
-  uint32_t maxFaultIt = static_cast<uint32_t>(auxiliary::round(maxFaultItD));
+  auto maxFaultIt = static_cast<uint32_t>(auxiliary::round(maxFaultItD));
 
   /* Multi-scenarios are executed one after the other, with the perturbation
   being situated on different slices, in case of multi-slice emulator set-ups.
@@ -3564,7 +3564,7 @@ void TDEmulator::_parseGenAngles( vector<uint32_t> const& resultsRead,
   double angle = NAN;
   double base_angle = 0.0;
   for (unsigned int k : resultsRead){
-    int32_t temp_int32 = static_cast<int32_t>( k );
+    auto temp_int32 = static_cast<int32_t>( k );
     if ( temp_int32 & bit22 ) // get sign
       temp_int32 |= static_cast<int32_t>(signExpansion);
     curr_res = static_cast<double>(temp_int32) / static_cast<double>(1<<20);
@@ -3597,7 +3597,7 @@ void TDEmulator::_parseGenSpeeds( vector<uint32_t> const& resultsRead,
   unsigned int bit14 = (1<<13);
   unsigned int signExpansion = ~( (1<<14) - 1 );
   for (unsigned int k : resultsRead){
-    int32_t temp_int32 = static_cast<int32_t>( k );
+    auto temp_int32 = static_cast<int32_t>( k );
     if ( temp_int32 & bit14 ) // get sign
       temp_int32 |= static_cast<int32_t>(signExpansion);
     double temp_double = static_cast<double>(temp_int32) / static_cast<double>(1<<12);
@@ -3619,7 +3619,7 @@ void TDEmulator::_parseGenPmec( vector<uint32_t> const& resultsRead,
   unsigned int bit18 = (1<<17);
   unsigned int signExpansion = ~( (1<<18) - 1 );
   for (unsigned int k : resultsRead){
-    int32_t temp_int32 = static_cast<int32_t>( k );
+    auto temp_int32 = static_cast<int32_t>( k );
     if ( temp_int32 & bit18 ) // get sign
       temp_int32 |= static_cast<int32_t>(signExpansion);
     double temp_double = static_cast<double>(temp_int32) / static_cast<double>(1<<13);
@@ -3642,8 +3642,8 @@ void TDEmulator::_parseVoltage( vector<uint32_t> const& resultsRead,
   unsigned int bit16 = (1<<15);
   unsigned int signExpansionL = ~( (1<<16) - 1 );
   for (unsigned int k : resultsRead){
-    int32_t LSB = static_cast<int32_t>( k & 0x0000FFFF );
-    int32_t MSB = static_cast<int32_t>( k & 0xFFFF0000 );
+    auto LSB = static_cast<int32_t>( k & 0x0000FFFF );
+    auto MSB = static_cast<int32_t>( k & 0xFFFF0000 );
     if ( LSB & bit16 ) // get sign
       LSB |= static_cast<int32_t>(signExpansionL);
     double temp_double = static_cast<double>(LSB) / static_cast<double>(1<<14);
@@ -3667,8 +3667,8 @@ void TDEmulator::_parseVoltage( vector<uint32_t> const& resultsRead,
   unsigned int bit16 = (1<<15);
   unsigned int signExpansionL = ~( (1<<16) - 1 );
   for (unsigned int k : resultsRead){
-    int32_t LSB = static_cast<int32_t>( k & 0x0000FFFF );
-    int32_t MSB = static_cast<int32_t>( k & 0xFFFF0000 );
+    auto LSB = static_cast<int32_t>( k & 0x0000FFFF );
+    auto MSB = static_cast<int32_t>( k & 0xFFFF0000 );
     if ( LSB & bit16 ) // get sign
       LSB |= static_cast<int32_t>(signExpansionL);
 
@@ -3696,8 +3696,8 @@ void TDEmulator::_parseCurrent( vector<uint32_t> const& resultsRead,
   unsigned int bit16 = (1<<15);
   unsigned int signExpansionL = ~( (1<<16) - 1 );
   for (unsigned int k : resultsRead){
-    int32_t LSB = static_cast<int32_t>( k & 0x0000FFFF );
-    int32_t MSB = static_cast<int32_t>( k & 0xFFFF0000 );
+    auto LSB = static_cast<int32_t>( k & 0x0000FFFF );
+    auto MSB = static_cast<int32_t>( k & 0xFFFF0000 );
     if ( LSB & bit16 ) // get sign
       LSB |= static_cast<int32_t>(signExpansionL);
 
@@ -3723,8 +3723,8 @@ void TDEmulator::_parseCurrent( vector<uint32_t> const& resultsRead,
   unsigned int bit16 = (1<<15);
   unsigned int signExpansionL = ~( (1<<16) - 1 );
   for (unsigned int k : resultsRead){
-    int32_t LSB = static_cast<int32_t>( k & 0x0000FFFF );
-    int32_t MSB = static_cast<int32_t>( k & 0xFFFF0000 );
+    auto LSB = static_cast<int32_t>( k & 0x0000FFFF );
+    auto MSB = static_cast<int32_t>( k & 0xFFFF0000 );
     if ( LSB & bit16 ) // get sign
       LSB |= static_cast<int32_t>(signExpansionL);
 

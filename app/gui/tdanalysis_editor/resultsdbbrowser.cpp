@@ -35,7 +35,7 @@ void ResultsDBBrowser::updt(){
     // Retrieve results at current position of the iterator
     TDResults res = it->second;
 
-    QTreeWidgetItem* resItem = new QTreeWidgetItem(_rootItem);
+    auto* resItem = new QTreeWidgetItem(_rootItem);
     _rootItem->addChild(resItem);
 
     resItem->setData(0,TDRESULTS_ROLE, QVariant( QString::fromStdString(res.title()) ));
@@ -47,7 +47,7 @@ void ResultsDBBrowser::updt(){
       if ( res.identifiers().at(m).elementType == TDRESULTS_OTHER
            && res.identifiers().at(m).variable == TDRESULTS_TIME )
         continue;
-      QTreeWidgetItem* resDataItem = new QTreeWidgetItem( resItem );
+      auto* resDataItem = new QTreeWidgetItem( resItem );
       resItem->addChild( resDataItem );
 
       resDataItem->setData(0,TDRESULTSDATA_ROLE, QVariant( QString::fromStdString(res.names().at(m)) ));
@@ -77,7 +77,7 @@ int ResultsDBBrowser::getSelectedResults( TDResultsBankConstIterator* it,
     return 3;
 
   string resTitle = item->parent()->data(0,TDRESULTS_ROLE).toString().toStdString();
-  TDResultsBankConstIterator tempIt = _trb->findInResultsDB( resTitle );
+  auto tempIt = _trb->findInResultsDB( resTitle );
   if ( tempIt == _trb->getResultsDBEnd() )
     // Cannot find TDResults in the TDResultsDB
     return 4;

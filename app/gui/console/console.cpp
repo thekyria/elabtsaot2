@@ -27,25 +27,25 @@ Console::Console(QWidget *parent) :
   this->setMinimumHeight(128);
 
   // Container box
-  QGroupBox* containerwidget = new QGroupBox("Console", this);
+  auto* containerwidget = new QGroupBox("Console", this);
   this->addWidget(containerwidget);
   containerwidget->setMaximumHeight(256);
 
   // Layout
-  QVBoxLayout* main= new QVBoxLayout(containerwidget);
+  auto* main= new QVBoxLayout(containerwidget);
   containerwidget->setLayout(main);
 
   // Console text box
   outBox = new QTextEdit(this);
   main->addWidget(outBox);
   outBox->setReadOnly( true );
-  QFont* font = new QFont();
+  auto* font = new QFont();
   font->setStyleHint( QFont::TypeWriter );
   outBox->setFont( *font );
 
   //Console input
-  QHBoxLayout* inputlayout = new QHBoxLayout;
-  QLabel* inlabel = new QLabel(" >> ");
+  auto* inputlayout = new QHBoxLayout;
+  auto* inlabel = new QLabel(" >> ");
   inBox = new QLineEdit;
   connect(inBox,SIGNAL(returnPressed()),this,SLOT(interpretCommand()));
   inputlayout->addWidget(inlabel);

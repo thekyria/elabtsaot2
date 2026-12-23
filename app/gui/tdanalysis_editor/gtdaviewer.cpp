@@ -104,7 +104,7 @@ void GTDAViewer::enterCCTCheckMode(
 
 void GTDAViewer::_drawBrStabCheck( QPainter& painter ){
 
-  for ( map<unsigned int,map<unsigned int,bool> >::const_iterator itBr = _brGenStab.begin() ;
+  for ( auto itBr = _brGenStab.begin() ;
         itBr != _brGenStab.end() ; ++itBr ){
 
     // Determine overall pws stability for fault on branch extId #(itBr->first)
@@ -139,7 +139,7 @@ void GTDAViewer::_drawBrStabCheckSelectionMarkers( QPainter& painter ){
   painter.save(); // save painter options
 
   map<unsigned int, bool> genStable = _brGenStab[_selected[0].second];
-  for ( map<unsigned int,bool>::const_iterator itGen = genStable.begin() ;
+  for ( auto itGen = genStable.begin() ;
         itGen != genStable.end() ; ++itGen ){
     PwsSchematicModelElement const*
         cd = _smd->element( PWSMODELELEMENTTYPE_GEN, itGen->first );
@@ -201,7 +201,7 @@ void GTDAViewer::_drawGenStabMarker( QPainter& painter,
 
 void GTDAViewer::_drawCCTCheck( QPainter& painter ){
 
-  for ( map<unsigned int, pair<double,double> >::const_iterator itBr = _cctMap.begin() ;
+  for ( auto itBr = _cctMap.begin() ;
         itBr != _cctMap.end() ; ++itBr ){
 
     // Retrieve CCT min & max for each branch

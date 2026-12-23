@@ -38,25 +38,25 @@ GTDAEditor::GTDAEditor( PwsSchematicModel const* smd, TDEngine* const& tde,
     _gav(new GTDAViewer(tde->getPws(), smd, this)){
 
   // ----- Toolbar -----
-  QToolBar* gtdaEditorToolbar = new QToolBar( this );
+  auto* gtdaEditorToolbar = new QToolBar( this );
   addWidget( gtdaEditorToolbar );
   gtdaEditorToolbar->setFixedHeight(30);
 
   gtdaEditorToolbar->addSeparator(); // -----
 
-  QAction* clearGTDAEditorAct( new QAction( QIcon(),
+  auto* clearGTDAEditorAct( new QAction( QIcon(),
                                           "Clear editor", gtdaEditorToolbar ) );
   gtdaEditorToolbar->addAction( clearGTDAEditorAct );
   connect( clearGTDAEditorAct, SIGNAL(triggered()),
            this, SLOT(clearSlot()) );
 
-  QAction* branchStabCheckAct = new QAction( QIcon(),
+  auto* branchStabCheckAct = new QAction( QIcon(),
                                    "Branch stability check", gtdaEditorToolbar);
   gtdaEditorToolbar->addAction( branchStabCheckAct );
   connect( branchStabCheckAct, SIGNAL(triggered()),
            this, SLOT(branchStabCheckSlot()) );
 
-  QAction* cctCheckAct = new QAction( QIcon(),
+  auto* cctCheckAct = new QAction( QIcon(),
                                       "CCT check", gtdaEditorToolbar );
   gtdaEditorToolbar->addAction( cctCheckAct );
   connect( cctCheckAct, SIGNAL(triggered()),
@@ -64,17 +64,17 @@ GTDAEditor::GTDAEditor( PwsSchematicModel const* smd, TDEngine* const& tde,
 
   gtdaEditorToolbar->addSeparator(); // -----
 
-  QAction* zoomInAct = new QAction( QIcon(":/images/zoom-in.png"),
+  auto* zoomInAct = new QAction( QIcon(":/images/zoom-in.png"),
                                     "Zoom in", gtdaEditorToolbar );
   gtdaEditorToolbar->addAction( zoomInAct );
   connect(zoomInAct, SIGNAL(triggered()), _gav, SLOT(zoomIn()));
 
-  QAction* zoomOutAct = new QAction( QIcon(":/images/zoom-out.png"),
+  auto* zoomOutAct = new QAction( QIcon(":/images/zoom-out.png"),
                                      "Zoom out", gtdaEditorToolbar );
   gtdaEditorToolbar->addAction( zoomOutAct );
   connect(zoomOutAct, SIGNAL(triggered()), _gav, SLOT(zoomOut()));
 
-  QAction* zoomFitAct = new QAction( QIcon(":/images/zoom-fit.png"),
+  auto* zoomFitAct = new QAction( QIcon(":/images/zoom-fit.png"),
                                      "Zoom fit", gtdaEditorToolbar );
   gtdaEditorToolbar->addAction( zoomFitAct );
   connect(zoomFitAct, SIGNAL(triggered()), _gav, SLOT(zoomFit()));
@@ -168,7 +168,7 @@ void GTDAEditor::branchStabCheckSlot(){
   // Detailed (per gen) results
   // In the same time create brStab per-branch stability map
   map<unsigned int,bool> brStab;
-  for ( map<unsigned int,map<unsigned int,bool> >::const_iterator itBr = brGenStab.begin() ;
+  for ( auto itBr = brGenStab.begin() ;
         itBr != brGenStab.end() ; ++itBr ){
     bool brIsStable = true;
     cout << "Generator stability for branch " << itBr->first << ": " << endl;
@@ -182,7 +182,7 @@ void GTDAEditor::branchStabCheckSlot(){
     brStab[itBr->first] = brIsStable;
   }
   // Comprehensive (per branch) results
-  for ( map<unsigned int,bool>::const_iterator itBr = brStab.begin() ;
+  for ( auto itBr = brStab.begin() ;
         itBr != brStab.end() ; ++itBr ){
     cout << "Power system overall stability for branch " << itBr->first << ": ";
     cout << itBr->second << endl;
@@ -262,7 +262,7 @@ void GTDAEditor::cctCheckSlot(){
     unsigned int brExtId = pws->getBranch(k)->extId;
     cctMap[brExtId] = make_pair(cctMin[k], cctMax[k]);
   }
-  for ( map<unsigned int, pair<double,double> >::const_iterator itBr = cctMap.begin() ;
+  for ( auto itBr = cctMap.begin() ;
         itBr != cctMap.end() ; ++itBr ){
     cout << "CCT for branch " << itBr->first << ": ";
     cout << itBr->second.first << " - " << itBr->second.second << endl;
@@ -280,35 +280,35 @@ void GTDAEditor::cctCheckSlot(){
 int GTDAEditor::_branchStabCheckDialog(double& faultTime, bool& trip){
 
   // Create dialog
-  QDialog* dialog = new QDialog();
+  auto* dialog = new QDialog();
   dialog->setWindowTitle("Branch stability check dialog");
-  QVBoxLayout* mainLay = new QVBoxLayout();
+  auto* mainLay = new QVBoxLayout();
   dialog->setLayout(mainLay);
 
-  QHBoxLayout* faultTimeLay(new QHBoxLayout());
+  auto* faultTimeLay(new QHBoxLayout());
   mainLay->addLayout(faultTimeLay);
   faultTimeLay->addWidget( new QLabel("3ph fault on time [ms]:") );
-  QDoubleSpinBox* faultTimeForm(new QDoubleSpinBox(dialog));
+  auto* faultTimeForm(new QDoubleSpinBox(dialog));
   faultTimeLay->addWidget(faultTimeForm);
   faultTimeForm->setRange(0.0, 1500.0);
   faultTimeForm->setDecimals(0);
   faultTimeForm->setSingleStep( 10.0 );
   faultTimeForm->setValue( 200.0 );
 
-  QHBoxLayout* tripLay(new QHBoxLayout());
+  auto* tripLay(new QHBoxLayout());
   mainLay->addLayout(tripLay);
   tripLay->addWidget( new QLabel("Post-fault trip branch:") );
-  QCheckBox* tripForm(new QCheckBox(dialog) );
+  auto* tripForm(new QCheckBox(dialog) );
   tripLay->addWidget(tripForm);
   tripForm->setChecked(true);
 
   // Buttons
-  QHBoxLayout *layoutButtons = new QHBoxLayout();
+  auto *layoutButtons = new QHBoxLayout();
   mainLay->addLayout( layoutButtons );
-  QPushButton *ok =  new QPushButton("Ok");
+  auto *ok =  new QPushButton("Ok");
   layoutButtons->addWidget( ok );
   connect( ok, SIGNAL(clicked()), dialog, SLOT(accept()));
-  QPushButton *cancel = new QPushButton("Cancel");
+  auto *cancel = new QPushButton("Cancel");
   layoutButtons->addWidget( cancel );
   connect( cancel, SIGNAL(clicked()), dialog, SLOT(reject()));
 
@@ -332,53 +332,53 @@ int GTDAEditor::_cctCheckDialog( double& precision,
                                  double& sceStopTime ){
 
   // Create dialog
-  QDialog* dialog = new QDialog();
+  auto* dialog = new QDialog();
   dialog->setWindowTitle("CCT check dialog");
-  QVBoxLayout* mainLay = new QVBoxLayout();
+  auto* mainLay = new QVBoxLayout();
   dialog->setLayout(mainLay);
 
-  QHBoxLayout* precisionLay( new QHBoxLayout() );
+  auto* precisionLay( new QHBoxLayout() );
   mainLay->addLayout( precisionLay );
-  QLabel* precisionLabel( new QLabel("Precision (cctMax - cctMin) [msec]"));
+  auto* precisionLabel( new QLabel("Precision (cctMax - cctMin) [msec]"));
   precisionLay->addWidget( precisionLabel );
-  QDoubleSpinBox* precisionForm( new QDoubleSpinBox(dialog) );
+  auto* precisionForm( new QDoubleSpinBox(dialog) );
   precisionLay->addWidget( precisionForm );
   precisionForm->setRange( 1.0, 999.0 );
   precisionForm->setDecimals( 0 );
   precisionForm->setValue( 1000*precision );
 
-  QHBoxLayout* tripLay(new QHBoxLayout());
+  auto* tripLay(new QHBoxLayout());
   mainLay->addLayout(tripLay);
   tripLay->addWidget( new QLabel("Post-fault trip branch:"));
-  QCheckBox* tripForm(new QCheckBox(dialog) );
+  auto* tripForm(new QCheckBox(dialog) );
   tripLay->addWidget(tripForm);
   tripForm->setChecked(true);
 
-  QHBoxLayout* maxFaultTimeLay(new QHBoxLayout());
+  auto* maxFaultTimeLay(new QHBoxLayout());
   mainLay->addLayout(maxFaultTimeLay);
   maxFaultTimeLay->addWidget(new QLabel("Max fault time [sec]:"));
-  QDoubleSpinBox* maxFaultTimeForm(new QDoubleSpinBox(dialog));
+  auto* maxFaultTimeForm(new QDoubleSpinBox(dialog));
   maxFaultTimeLay->addWidget(maxFaultTimeForm);
   maxFaultTimeForm->setDecimals(3);
   maxFaultTimeForm->setRange(0.001,5.000);
   maxFaultTimeForm->setValue( maxFaultTime );
 
-  QHBoxLayout* sceStopTimeLay(new QHBoxLayout());
+  auto* sceStopTimeLay(new QHBoxLayout());
   mainLay->addLayout(sceStopTimeLay);
   sceStopTimeLay->addWidget(new QLabel("Simulation time [sec]:"));
-  QDoubleSpinBox* sceStopTimeForm(new QDoubleSpinBox(dialog));
+  auto* sceStopTimeForm(new QDoubleSpinBox(dialog));
   sceStopTimeLay->addWidget(sceStopTimeForm);
   sceStopTimeForm->setDecimals(3);
   sceStopTimeForm->setRange(1.500,10.000);
   sceStopTimeForm->setValue( sceStopTime );
 
   // Buttons
-  QHBoxLayout *layoutButtons = new QHBoxLayout();
+  auto *layoutButtons = new QHBoxLayout();
   mainLay->addLayout( layoutButtons );
-  QPushButton *ok =  new QPushButton("Ok");
+  auto *ok =  new QPushButton("Ok");
   layoutButtons->addWidget( ok );
   connect( ok, SIGNAL(clicked()), dialog, SLOT(accept()));
-  QPushButton *cancel = new QPushButton("Cancel");
+  auto *cancel = new QPushButton("Cancel");
   layoutButtons->addWidget( cancel );
   connect( cancel, SIGNAL(clicked()), dialog, SLOT(reject()));
 
