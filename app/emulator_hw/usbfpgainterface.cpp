@@ -24,7 +24,7 @@ using boost::bind;
 
 //#define VERBOSE_USB
 
-USBFPGAInterface::USBFPGAInterface() : _dev(nullptr) {
+USBFPGAInterface::USBFPGAInterface() {
 
 #ifdef ELABTSAOT2_CYUSB
   _dev = ::GetCyUSB();

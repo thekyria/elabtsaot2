@@ -168,24 +168,22 @@ void GTDAEditor::branchStabCheckSlot(){
   // Detailed (per gen) results
   // In the same time create brStab per-branch stability map
   map<unsigned int,bool> brStab;
-  for ( auto itBr = brGenStab.begin() ;
-        itBr != brGenStab.end() ; ++itBr ){
+  for (auto& brEntry : brGenStab){
     bool brIsStable = true;
-    cout << "Generator stability for branch " << itBr->first << ": " << endl;
-    for (auto itGen : itBr->second){
-      cout << "gen" << itGen.first << ": " << itGen.second << "; ";
-      if ( !itGen.second )
+    cout << "Generator stability for branch " << brEntry.first << ": " << endl;
+    for (auto const& genEntry : brEntry.second){
+      cout << "gen" << genEntry.first << ": " << genEntry.second << "; ";
+      if ( !genEntry.second )
         brIsStable = false;
     }
     cout << endl;
     // Update overally branch stability flag
-    brStab[itBr->first] = brIsStable;
+    brStab[brEntry.first] = brIsStable;
   }
   // Comprehensive (per branch) results
-  for ( auto itBr = brStab.begin() ;
-        itBr != brStab.end() ; ++itBr ){
-    cout << "Power system overall stability for branch " << itBr->first << ": ";
-    cout << itBr->second << endl;
+  for (auto& brEntry : brStab){
+    cout << "Power system overall stability for branch " << brEntry.first << ": ";
+    cout << brEntry.second << endl;
   }
 
   // ----- Update GTDAViewer GUI -----
@@ -262,10 +260,9 @@ void GTDAEditor::cctCheckSlot(){
     unsigned int brExtId = pws->getBranch(k)->extId;
     cctMap[brExtId] = make_pair(cctMin[k], cctMax[k]);
   }
-  for ( auto itBr = cctMap.begin() ;
-        itBr != cctMap.end() ; ++itBr ){
-    cout << "CCT for branch " << itBr->first << ": ";
-    cout << itBr->second.first << " - " << itBr->second.second << endl;
+  for (auto& brEntry : cctMap){
+    cout << "CCT for branch " << brEntry.first << ": ";
+    cout << brEntry.second.first << " - " << brEntry.second.second << endl;
   }
 
   // ----- Update GTDAViewer GUI -----

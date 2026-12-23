@@ -492,7 +492,7 @@ int TDEngine::do_checkCCT( vector<Scenario> const& scenarios,
   PrecisionTimer timer;
   // checkCCT loop proper
   for ( unsigned int k = 0 ; k != scenarios.size() ; ++k ){
-    const Scenario& tempSce = scenarios[k];
+    Scenario const& tempSce = scenarios[k];
     if(!tempSce.status()) continue; // consider only active scenarios
 
     // checkCCT on a per-scenario basis

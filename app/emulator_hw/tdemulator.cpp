@@ -2374,7 +2374,7 @@ int TDEmulator::_encodeScenarioBase( Scenario const& sce_,
     _emu->encoding[*][336] (cyp.add 333): spy1 start iteration
     _emu->encoding[*][337] (cyp.add 334): spy1 stop iteration
     _emu->encoding[*][338] (cyp.add 335): spy1 sample rate */
-int TDEmulator::_encodeScenario( const Scenario& sce ){
+int TDEmulator::_encodeScenario( Scenario const& sce ){
 
   // If the state of the TDEmulator is not at least EMU_STATE_PWSENCODED
   // then the function is not executed (returns non-zero)
@@ -2494,7 +2494,7 @@ void TDEmulator::_resetSpiesEncoding(){
     _emu->encoding[*][553] (cyp.add 554) = switchConf
     _emu->encoding[*][554] (cyp.add 555) = NIOSconfirm + stopSample
   ( _emu->encoding[*][559] (cyp.add 560) = pertStopStart )  */
-int TDEmulator::_encodeScenarioCCT( const Scenario& sce,
+int TDEmulator::_encodeScenarioCCT( Scenario const& sce,
                                     double maxFaultTime,
                                     double precision,
                                     size_t& sceSliceId ){

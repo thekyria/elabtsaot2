@@ -71,11 +71,10 @@ int RawReadFromDeviceDialog::exec(){
   targetLay->addWidget( targetLabel );
   targetCombo = new QComboBox();
   targetLay->addWidget( targetCombo );
-  for ( auto it = _targetOptions.begin() ;
-        it != _targetOptions.end() ; ++it )
+  for (auto& targetOption : _targetOptions)
     targetCombo->addItem( QIcon(),
-                          QString::fromStdString((*it).second),
-                          QVariant((*it).first) );
+                          QString::fromStdString(targetOption.second),
+                          QVariant(targetOption.first) );
   connect( targetCombo, SIGNAL(currentIndexChanged(int)),
            this, SLOT(targetChanged(int)) );
 
@@ -85,11 +84,10 @@ int RawReadFromDeviceDialog::exec(){
   modeLay->addWidget( modeLabel );
   auto* modeCombo = new QComboBox();
   modeLay->addWidget( modeCombo );
-  for ( auto it = _modeOptions.begin() ;
-        it != _modeOptions.end() ; ++it )
+  for (auto& modeOption : _modeOptions)
     modeCombo->addItem( QIcon(),
-                        QString::fromStdString((*it).second),
-                        QVariant((*it).first) );
+                        QString::fromStdString(modeOption.second),
+                        QVariant(modeOption.first) );
   modeCombo->setCurrentIndex(3);
 
   auto* fnameLay = new QHBoxLayout();

@@ -222,11 +222,10 @@ void ResultsRequestEditor::checkStabilitySlot(){
 
     cout << "Scenario: " << _scs->scenarios[k].name() << endl;
 //    cout << "Detailed generator angle stability results" << endl;
-    for ( auto itF = genStable[k].begin();
-          itF != genStable[k].end() ; ++itF ){
-        cout << "Generator extId" << itF->first << ": ";
-        cout << "is stable " << itF->second << " ";
-//        cout << "instab time " << genInstabilityTime[k][itF->first];
+    for (auto& genEntry : genStable[k]){
+        cout << "Generator extId" << genEntry.first << ": ";
+        cout << "is stable " << genEntry.second << " ";
+//        cout << "instab time " << genInstabilityTime[k][genEntry->first];
         cout << endl;
     }
 //    cout << endl;
@@ -238,9 +237,8 @@ void ResultsRequestEditor::checkStabilitySlot(){
   // ----- Update GUI -----
   for ( size_t k = 0 ; k != _scs->scenarios.size() ; ++k ){
     bool tempPwsStable = true;
-    for ( auto itF = genStable[k].begin();
-          itF != genStable[k].end() ; ++itF ){
-      if ( !itF->second ){
+    for (auto& genEntry : genStable[k]){
+      if ( !genEntry.second ){
         tempPwsStable = false;
         break;
       }

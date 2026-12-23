@@ -41,7 +41,7 @@ class MappingXMLHandler : public XmlStreamHandler{
   //! Reset handler to its first stage
   void _resetState();
 
-  PwsMapperModelElement* _el;
+  PwsMapperModelElement* _el{nullptr};
   PwsMapperModel* _mmd;       // pointer to a virgin powersystem mapping model
                                // to be created by parsing the xml file
   QVector<QString> _tags;      // Keep track of tags that apply in a any moment

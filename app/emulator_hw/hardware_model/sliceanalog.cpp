@@ -36,8 +36,8 @@ int SliceAnalog::reset(bool complete){
       _atomSet[0][k].embr_exist[EMBRPOS_D]=true;
   // Initialize atom members
   for (auto& k : _atomSet)
-    for ( size_t m = 0 ; m != k.size() ; ++m )
-      ans |= k[m].reset(complete);
+    for (auto& m : k)
+      ans |= m.reset(complete);
 
   // ----- Initialize private members -----
   ADCGain = static_cast<double>(DEFGOTGAIN);
@@ -58,9 +58,9 @@ void SliceAnalog::size(size_t& ver, size_t& hor) const{
 double SliceAnalog::getMinMaxAchievableR() const{
   double minMaxR = numeric_limits<double>::max();
   for (auto const& k : _atomSet)
-    for ( unsigned m = 0 ; m != k.size() ; ++m )
-      if ( k[m].getMinMaxAchievableR() < minMaxR )
-        minMaxR = k[m].getMinMaxAchievableR();
+    for (auto const& m : k)
+      if ( m.getMinMaxAchievableR() < minMaxR )
+        minMaxR = m.getMinMaxAchievableR();
   return minMaxR;
 }
 using namespace ublas;
@@ -1016,7 +1016,7 @@ Atom const* SliceAnalog::getAtom(size_t ver, size_t hor) const{return dynamic_ca
 size_t SliceAnalog::getEmbrCount() const{
   size_t ans = 0;
   for (auto const& k : _atomSet)
-    for ( size_t m = 0 ; m != k.size() ; ++m )
-      ans += k[m].getEmbrCount();
+    for (auto const& m : k)
+      ans += m.getEmbrCount();
   return ans;
 }

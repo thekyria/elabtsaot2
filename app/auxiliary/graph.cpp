@@ -396,7 +396,7 @@ int graph::countIslands( Powersystem const& pws ){
 //  return num;
 }
 
-bool graph::isConnected( int vertexCount, std::vector<std::pair<int,int> > e ){
+bool graph::isConnected( int vertexCount, std::vector<std::pair<int,int> > const& e ){
 
   using namespace boost;
 
@@ -449,7 +449,7 @@ bool graph::isPlanar( Powersystem const& pws ){
   return graph::isPlanar(static_cast<int>(vertexCount), edges);
 }
 
-bool graph::isPlanar( int vertexCount, std::vector<std::pair<int,int> > e ){
+bool graph::isPlanar( int vertexCount, std::vector<std::pair<int,int> > const& e ){
 
   using namespace boost;
 

@@ -12,7 +12,7 @@ using namespace elabtsaot;
 
 using std::string;
 
-QString guiauxiliary::askFileName(const QString& ext, bool read){
+QString guiauxiliary::askFileName(QString const& ext, bool read){
   QString fileName, caption, filter;
   if( read ){
     // Get a filename for reading

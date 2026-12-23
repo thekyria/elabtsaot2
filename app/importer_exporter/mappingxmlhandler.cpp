@@ -11,7 +11,7 @@ using std::cout;
 using std::endl;
 
 MappingXMLHandler::MappingXMLHandler( PwsMapperModel* mmd ) :
-    _el(nullptr), _mmd(mmd) {
+     _mmd(mmd) {
   _mmd->clear();
 }
 

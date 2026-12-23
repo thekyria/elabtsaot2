@@ -43,8 +43,8 @@ class ScenarioSetXMLHandler : public XmlStreamHandler{
   void _resetScenario();
   void _resetEvent();
 
-  Scenario* _sce;
-  Event* _evn;
+  Scenario* _sce{nullptr};
+  Event* _evn{nullptr};
   ScenarioSet* _scs;             // pointer to a scenario set to be created
                                  // by parsing the xml file
   QVector<QString> _tags;        // Keep track of tags that apply in any moment

@@ -591,11 +591,11 @@ void CalibrationEditor::updt(){
   }
 }
 
-int CalibrationEditor::exportFile(const QString& filename){
+int CalibrationEditor::exportFile(QString const& filename){
   return io::exportCalibrationValues(filename.toStdString(), this);
 }
 
-int CalibrationEditor::importFile(const QString& filename){
+int CalibrationEditor::importFile(QString const& filename){
   return io::importCalibrationValues(filename.toStdString(), this);
 }
 

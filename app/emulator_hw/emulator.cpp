@@ -363,7 +363,7 @@ int Emulator::nodeSetGPF(size_t id_tab, size_t id_ver, size_t id_hor, Bus bus){
   return 0;
 }
 
-int Emulator::nodeSetDCPF(size_t id_tab, size_t id_ver, size_t id_hor, const Bus& bus){
+int Emulator::nodeSetDCPF(size_t id_tab, size_t id_ver, size_t id_hor, Bus const& bus){
   int ans = 0;
   Slice* slc = &_emuhw->sliceSet[id_tab];
 
@@ -730,8 +730,8 @@ int Emulator::validateSliceDeviceAssignement(){
 
 int Emulator::usbWrite( size_t devId,
                         size_t starting_cypress_address,
-                        vector<uint32_t> data ){
-  return _usb->write( devId, starting_cypress_address, std::move(data) );
+                        vector<uint32_t> const& data ){
+  return _usb->write( devId, starting_cypress_address, data );
 }
 
 int Emulator::usbRead( size_t devId,

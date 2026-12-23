@@ -79,7 +79,7 @@ class Emulator {
   size_t getHwSliceCount() const;
   // EmulatorHw-Mapping related
   int nodeSetGPF(size_t id_tab, size_t id_ver, size_t id_hor, Bus bus);
-  int nodeSetDCPF(size_t id_tab, size_t id_ver, size_t id_hor, const Bus& bus);
+  int nodeSetDCPF(size_t id_tab, size_t id_ver, size_t id_hor, Bus const& bus);
   int nodeSetTD(size_t id_tab, size_t id_ver, size_t id_hor, Generator const& gen);
   int nodeSetTD(size_t id_tab, size_t id_ver, size_t id_hor, Load const& load);
   int embrSet(size_t id_tab, size_t id_ver, size_t id_hor, size_t pos, Branch const& br,
@@ -92,7 +92,7 @@ class Emulator {
   int assignSliceToDevice( size_t sliceId, int devId );
   int autoAssignSlicesToDevices();
   int validateSliceDeviceAssignement();
-  int usbWrite(size_t devId, size_t starting_cypress_address, std::vector<uint32_t> data);
+  int usbWrite(size_t devId, size_t starting_cypress_address, std::vector<uint32_t> const& data);
   int usbRead(size_t devId, size_t starting_cypress_address, size_t words_to_read,
               std::vector<uint32_t>& read_buffer);
 
