@@ -49,9 +49,9 @@ int CYUSBAPI CyUSB_impl::init(){
   // so the devices have to be reset
 
   // Reset status of CyUSB
-  for ( unsigned int k = 0 ; k != _dev.size() ; ++k ){
-    //_dev.at(k)->Close();
-    delete _dev[k];
+  for (auto& dev : _dev){
+    //dev->Close();
+    delete dev;
   }
   _dev.clear();
   _dev.push_back( new CCyUSBDevice() );
@@ -211,7 +211,7 @@ int CYUSBAPI CyUSB_impl::manufacturer(int devId, wchar_t* ans){
   if ( !_dev.at(devId)->IsOpen() )
     return 3;
 
-  wchar_t* temp = (wchar_t*) _dev[devId]->Manufacturer;
+  auto* temp = (wchar_t*) _dev[devId]->Manufacturer;
   wcscpy(ans, temp); // copy wide-character string
 
   return 0;
@@ -254,7 +254,7 @@ int CYUSBAPI CyUSB_impl::product(int devId, wchar_t* ans){
   if ( !_dev.at(devId)->IsOpen() )
     return 3;
 
-  wchar_t* temp = (wchar_t*) _dev[devId]->Product;
+  auto* temp = (wchar_t*) _dev[devId]->Product;
   wcscpy(ans, temp); // copy wide-character string
 
   return 0;
@@ -283,7 +283,7 @@ int CYUSBAPI CyUSB_impl::serialNumber(int devId, wchar_t* ans){
   if ( !_dev.at(devId)->IsOpen() )
     return 3;
 
-  wchar_t* temp = (wchar_t*) _dev[devId]->SerialNumber;
+  auto* temp = (wchar_t*) _dev[devId]->SerialNumber;
   wcscpy(ans, temp); // copy wide-character string
 
   return 0;
@@ -541,8 +541,8 @@ int CYUSBAPI CyUSB_impl::sendData(int devId,
   long pos = 0; // counter
   long outlen = 0;
   long inlen = 0;
-  for ( unsigned int k = 0 ; k != _toSendData[devId].size(); ++k )
-    _toSendData[devId][k] = 0;
+  for (unsigned short& word : _toSendData[devId])
+    word = 0;
 
   if ( _rdComBuf[devId].size() > 0 ) {
     _toSendData[devId][pos++] = static_cast<unsigned short>( _rdComBuf[devId].size() );
@@ -610,7 +610,7 @@ int CYUSBAPI CyUSB_impl::_checkChange(){
     // Device count and instantiated CCyUSBDevice number does not match!
     return 2;
 
-  CCyUSBDevice* tempdev = new CCyUSBDevice();
+  auto* tempdev = new CCyUSBDevice();
   for ( unsigned int k = 0 ; k != _dev.size() ; ++k ){
     tempdev->Open( static_cast<UCHAR>(k) ); // k < deviceCount, a UCHAR
     if ( _dev[k]->VendorID != tempdev->VendorID ){
