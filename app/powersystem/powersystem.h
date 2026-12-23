@@ -22,7 +22,7 @@ EPFL
 #include <vector>
 
 #include <boost/bimap.hpp>
-typedef boost::bimap<unsigned int,unsigned int> UintUintBimap; //!< (uint-uint) bimap
+using UintUintBimap = boost::bimap<unsigned int, unsigned int>; //!< (uint-uint) bimap
 
 namespace elabtsaot{
 

@@ -94,9 +94,9 @@ void Console::interpretCommand(){
   stringwords=inputstring.split(' ');
 
   if (stringwords.at(0)=="add")
-    cout<<"result: "<<stringwords.at(1).toDouble(0) + stringwords.at(2).toDouble(0)<<endl;
+    cout<<"result: "<<stringwords.at(1).toDouble(nullptr) + stringwords.at(2).toDouble(nullptr)<<endl;
   if (stringwords.at(0)=="sub")
-    cout<<"result: "<<stringwords.at(1).toDouble(0) - stringwords.at(2).toDouble(0)<<endl;
+    cout<<"result: "<<stringwords.at(1).toDouble(nullptr) - stringwords.at(2).toDouble(nullptr)<<endl;
 
   return;
 }

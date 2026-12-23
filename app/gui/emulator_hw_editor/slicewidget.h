@@ -33,7 +33,7 @@ class SliceWidget : public QFrame{
 
  public:
 
-  SliceWidget( Slice const* slc, QWidget* parent = 0);
+  SliceWidget( Slice const* slc, QWidget* parent = nullptr);
   ~SliceWidget() override = default;
 
   void paintEvent(QPaintEvent* event) override;

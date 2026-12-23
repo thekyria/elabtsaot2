@@ -34,7 +34,7 @@ class MapperEmulatorEditor : public QTabWidget{
   MapperEmulatorEditor( Powersystem const* pws,
                         PwsMapperModel const* mmd,
                         EmulatorHw const* emuhw,
-                        QWidget* parent = 0);
+                        QWidget* parent = nullptr);
   int init();
   void repaintTabs();
 

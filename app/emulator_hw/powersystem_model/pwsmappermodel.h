@@ -61,19 +61,19 @@ class PwsMapperModel final : public PwsModel{
 
   //! Element addition
   //@{
-  int addElement(int type, unsigned int extId, bool overwrite, int* mdlId = 0) override;
-  int addBusElement( Bus bus, bool overwrite = false, int* mdlId = 0 ) override;
-  int addBranchElement( Branch br, bool overwrite = false, int* mdlId = 0 ) override;
-  int addGenElement( Generator gen, bool overwrite = false, int* mdlId = 0 ) override;
-  int addLoadElement( Load load, bool overwrite = false, int* mdlId = 0 ) override;
+  int addElement(int type, unsigned int extId, bool overwrite, int* mdlId = nullptr) override;
+  int addBusElement( Bus bus, bool overwrite = false, int* mdlId = nullptr ) override;
+  int addBranchElement( Branch br, bool overwrite = false, int* mdlId = nullptr ) override;
+  int addGenElement( Generator gen, bool overwrite = false, int* mdlId = nullptr ) override;
+  int addLoadElement( Load load, bool overwrite = false, int* mdlId = nullptr ) override;
   //@}
 
   //! Returns component of type 'type' and external index 'extId'; 'mdlId' is
   //! the mmd component model (internal) index of the asked for component
   PwsMapperModelElement*
-  element( int type, unsigned int extId, int* mdlId = 0);
+  element( int type, unsigned int extId, int* mdlId = nullptr);
   PwsMapperModelElement const*
-  element( int type, unsigned int extId, int* mdlId = 0) const;
+  element( int type, unsigned int extId, int* mdlId = nullptr) const;
   //! Returns element of type 'type' and internal model id 'mdlId'
   PwsMapperModelElement*
   elementByIndex( int type, size_t mdlId );
@@ -139,7 +139,7 @@ class PwsMapperModel final : public PwsModel{
 //! MappingPosition.tab, .row, .col refer to mapping (and not normal emulator)
 //! indexing
 struct MappingPosition{
-  MappingPosition(){}
+  MappingPosition() = default;
   MappingPosition(int tab_, int row_, int col_):tab(tab_),row(row_),col(col_){}
   int tab{};
   int row{};

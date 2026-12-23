@@ -28,7 +28,7 @@ class PwsModel{
 
  public:
 
-  PwsModel( Powersystem const* pws = NULL );
+  PwsModel( Powersystem const* pws = nullptr );
   virtual ~PwsModel() = default;
   virtual int init() = 0;
   virtual int validate() = 0;
@@ -42,11 +42,11 @@ class PwsModel{
   //! entry in one of the 'xxElements' vectors is updated; otherwise the
   //! element of the component is added in the respective vector.
   virtual int addElement( int type, unsigned int extId,
-                          bool overwrite, int* mdlId = 0);
-  virtual int addBusElement( Bus bus, bool overwrite, int* mdlId = 0) = 0;
-  virtual int addBranchElement( Branch br, bool overwrite, int* mdlId = 0) = 0;
-  virtual int addGenElement( Generator gen, bool overwrite, int* mdlId = 0) = 0;
-  virtual int addLoadElement( Load load, bool overwrite, int* mdlId = 0 ) = 0;
+                          bool overwrite, int* mdlId = nullptr);
+  virtual int addBusElement( Bus bus, bool overwrite, int* mdlId = nullptr) = 0;
+  virtual int addBranchElement( Branch br, bool overwrite, int* mdlId = nullptr) = 0;
+  virtual int addGenElement( Generator gen, bool overwrite, int* mdlId = nullptr) = 0;
+  virtual int addLoadElement( Load load, bool overwrite, int* mdlId = nullptr ) = 0;
   //! Removes the component of given type and external id.
   virtual int remElement( int type, unsigned int extId );
   //@}

@@ -18,20 +18,20 @@ EPFL
 
 namespace elabtsaot{
 
-typedef std::map<std::string,TDResults>::const_iterator TDResultsBankConstIterator;
-typedef std::map<std::string,TDResults>::iterator TDResultsBankIterator;
+using TDResultsBankConstIterator = std::map<std::string, TDResults>::const_iterator;
+using TDResultsBankIterator = std::map<std::string, TDResults>::iterator;
 
 class TDResultsBank{
 
  public:
 
-  TDResultsBank(){}
+  TDResultsBank() = default;
 
   void reset();
   int getResults( std::string const& title, TDResults* p_res ) const;
   int getResults( TDResultsBankConstIterator pos, TDResults* p_res ) const;
   int storeResults( TDResults const& results,
-                    TDResultsBankConstIterator* pos = 0 );
+                    TDResultsBankConstIterator* pos = nullptr );
   int updateResults( std::string const& title, TDResults const& res );
   int renameResults( std::string const& oldTitle, std::string const& newTitle );
   int deleteResults( std::string const& title );

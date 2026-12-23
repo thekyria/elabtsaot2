@@ -26,7 +26,7 @@ class AddPlotDialog : public QObject {
  public:
 
   AddPlotDialog( QString& name, TDResultsPlotProperties& plotProperties,
-                 bool editable, QWidget* parent = 0 );
+                 bool editable, QWidget* parent = nullptr );
   int exec();
 
  public slots:

@@ -13,9 +13,8 @@ EPFL
 
 #include <string>
 
-namespace elabtsaot{
 
-namespace physics{
+namespace elabtsaot::physics{
 
 enum Variable{
   TIME,
@@ -43,8 +42,6 @@ std::string variableToString( int variable );
 int defaultUnitOfVariable( int variable );
 std::string unitToString( int unit );
 
-} // end of namespace physics
-
-} // end of namespace elabtsaot
+} // end of namespace elabtsaot::physics
 
 #endif // PHYSICS_H

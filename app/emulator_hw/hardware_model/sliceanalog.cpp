@@ -965,14 +965,14 @@ int SliceAnalog::embrConnect(size_t id_ver, size_t id_hor, size_t pos,
   // Set near-end potentiometer value and close internal switch
   _atomSet[id_ver][id_hor].embr_real[pos].set_pot_near_sw(true);
   _atomSet[id_ver][id_hor].embr_imag[pos].set_pot_near_sw(true);
-  ans |= _atomSet[id_ver][id_hor].embr_real[pos].set_pot_near_r(r_near, NULL)   !=0?(1<<4):0;
-  ans |= _atomSet[id_ver][id_hor].embr_imag[pos].set_pot_near_r(r_near, NULL)   !=0?(1<<5):0;
+  ans |= _atomSet[id_ver][id_hor].embr_real[pos].set_pot_near_r(r_near, nullptr)   !=0?(1<<4):0;
+  ans |= _atomSet[id_ver][id_hor].embr_imag[pos].set_pot_near_r(r_near, nullptr)   !=0?(1<<5):0;
 
   // Set far-end potentiometer value and close internal switch
   _atomSet[id_ver][id_hor].embr_real[pos].set_pot_far_sw(true);
   _atomSet[id_ver][id_hor].embr_imag[pos].set_pot_far_sw(true);
-  ans |= _atomSet[id_ver][id_hor].embr_real[pos].set_pot_far_r(r_far, NULL)     !=0?(1<<6):0;
-  ans |= _atomSet[id_ver][id_hor].embr_imag[pos].set_pot_far_r(r_far, NULL)     !=0?(1<<7):0;
+  ans |= _atomSet[id_ver][id_hor].embr_real[pos].set_pot_far_r(r_far, nullptr)     !=0?(1<<6):0;
+  ans |= _atomSet[id_ver][id_hor].embr_imag[pos].set_pot_far_r(r_far, nullptr)     !=0?(1<<7):0;
 
   // Provision for too small values
   if ( (r_near + r_far) <= static_cast<double> (2*POTENTIOMETER_RW) ){

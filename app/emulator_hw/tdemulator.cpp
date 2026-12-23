@@ -390,7 +390,7 @@ int TDEmulator::do_setTimeStep( double seconds, double* pMismatch ){
   _timeStep = intTimeStepValue * static_cast<double>(NIOSSampleRate);
 
   // Update mismatch output argument and return
-  if ( pMismatch != NULL )
+  if ( pMismatch != nullptr )
     *pMismatch = seconds-_timeStep;
   return 0;
 }

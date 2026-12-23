@@ -121,7 +121,7 @@ class Potentiometer{
              the tap value is changed as explained here bove. STILL though a
              non-zero exit code is returned!
   */
-  int set_r(double r, double* p_rMismatch = 0, bool force = true);
+  int set_r(double r, double* p_rMismatch = nullptr, bool force = true);
   //! Sets tap value explicitly
   int set_tap(unsigned int tap);
   //! Sets status of the internal switch of the potentiometer

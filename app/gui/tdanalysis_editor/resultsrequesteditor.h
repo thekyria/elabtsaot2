@@ -31,7 +31,7 @@ class ResultsRequestEditor : public QSplitter {
   ResultsRequestEditor( ScenarioSet const* scs,
                         TDEngine* const& tde,
                         TDResultsBank* trb,
-                        QWidget* parent = 0 );
+                        QWidget* parent = nullptr );
 
  public slots:
 

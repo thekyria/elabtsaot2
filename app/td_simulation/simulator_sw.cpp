@@ -27,8 +27,8 @@ using std::cin;
 using std::endl;
 #include <cmath>
 #define _USE_MATH_DEFINES
-#include <stdio.h>
-#include <stdlib.h>
+#include <cstdio>
+#include <cstdlib>
 
 #include <boost/numeric/ublas/vector.hpp>
 #include <boost/numeric/ublas/vector_proxy.hpp>
@@ -56,7 +56,7 @@ Simulator_sw::Simulator_sw( Powersystem const* pws, Logger* log ) :
 
 int Simulator_sw::init(Powersystem const *pws){
 
-  if (pws != NULL && pws != _pws){
+  if (pws != nullptr && pws != _pws){
     // A new powersystem has been supplied as argument to the Simulator_hw
     _pws = pws;
   } else {
@@ -143,7 +143,7 @@ bool Simulator_sw::do_isEngineCompatible(Scenario const& sce) const{
 int Simulator_sw::do_simulate( Scenario const& sce, TDResults& res){
 
 //  cout.precision(10);
-  init(NULL);
+  init(nullptr);
   if (_pwsLocal.status()!=PWSSTATUS_PF) return 1;
 
 
@@ -469,7 +469,7 @@ int Simulator_sw::do_simulate( Scenario const& sce, TDResults& res){
     // ***************************************************
     // ***** UPDATE PROGRESS BAR AND TIMESTEP ************
     // ***************************************************
-    if (_tdLog!=NULL) _tdLog->notifyProgress(100*t/stopTime);
+    if (_tdLog!=nullptr) _tdLog->notifyProgress(100*t/stopTime);
     auxiliary::stayAlive();
     t += currentTimeStep;
   } // end of MAIN LOOP
@@ -478,7 +478,7 @@ int Simulator_sw::do_simulate( Scenario const& sce, TDResults& res){
   _storeTDResults(time_store, angles_store, speeds_store, eq_tr_store, eq_tr_store,
                   Pel_store, Vbus_store, Ibus_store, res);
 
-  if (_tdLog != NULL) _tdLog->notifyProgress(0);
+  if (_tdLog != nullptr) _tdLog->notifyProgress(0);
 
   return 0;
 }

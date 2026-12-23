@@ -37,7 +37,7 @@ class TDAnalysisEditor : public QSplitter{
                     TDEmulator* tde_hwe,
                     Simulator_sw* tde_swe,
                     TDResultsBank* trb,
-                    QWidget* parent = 0 );
+                    QWidget* parent = nullptr );
   int init();
 
  public slots:

@@ -30,7 +30,7 @@ class ScenarioEditor : public QSplitter{
  public:
 
   ScenarioEditor( ScenarioSet* scs, Powersystem const* pws,
-                  QWidget *parent = 0);
+                  QWidget *parent = nullptr);
   void updt();
 
  public slots:
@@ -53,7 +53,7 @@ class ScenarioEditor : public QSplitter{
  private:
 
   int _scenarioDialog( Scenario* sce );
-  int _eventDialog( Event* evn, int* sceId = NULL );
+  int _eventDialog( Event* evn, int* sceId = nullptr );
 
   void _addScenarioItem( Scenario const& sce );
   void _addEventItem( Event const& evn, int sceId );

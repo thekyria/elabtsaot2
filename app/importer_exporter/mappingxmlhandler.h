@@ -26,7 +26,7 @@ class MappingXMLHandler : public XmlStreamHandler{
 
  public:
 
-  MappingXMLHandler(PwsMapperModel* mmd=0);
+  MappingXMLHandler(PwsMapperModel* mmd=nullptr);
   // Implementation of virtual functions
   bool characters(QString const& ch) override;
   bool startElement(QString const& qName) override;

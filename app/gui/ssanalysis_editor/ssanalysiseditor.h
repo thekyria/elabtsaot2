@@ -35,7 +35,7 @@ class SSAnalysisEditor : public QSplitter {
                    MoteurRenard* sse_mrn,
                    MoteurLapack* sse_mlp,
                    MoteurFengtian* sse_fen,
-                   QWidget* parent=0);
+                   QWidget* parent=nullptr);
   ~SSAnalysisEditor() override = default;
 
  public slots:

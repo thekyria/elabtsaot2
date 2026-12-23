@@ -11,7 +11,7 @@ using std::cout;
 using std::endl;
 
 ScenarioSetXMLHandler::ScenarioSetXMLHandler( ScenarioSet* scs ) :
-    _sce(NULL), _evn(NULL), _scs(scs){
+    _sce(nullptr), _evn(nullptr), _scs(scs){
 
   _scs->reset();
 }
@@ -211,7 +211,7 @@ void ScenarioSetXMLHandler::_resetScenario(){
 
   if ( _sce ){
     delete _sce;
-    _sce = NULL;
+    _sce = nullptr;
   }
 
   return;
@@ -221,7 +221,7 @@ void ScenarioSetXMLHandler::_resetEvent(){
 
   if ( _evn ){
     delete _evn;
-    _evn = NULL;
+    _evn = nullptr;
   }
 
   return;

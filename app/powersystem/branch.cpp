@@ -7,7 +7,7 @@ using std::string;
 #include <sstream>
 using std::stringstream;
 
-Branch::Branch() {}
+Branch::Branch() = default;
 
 
 string Branch::serialize() const{

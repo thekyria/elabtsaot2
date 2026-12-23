@@ -12,7 +12,7 @@ int EmulatorHw::init(size_t sliceCount){
   // init slices
   sliceSet.clear();
   for (size_t k=0; k!=sliceCount; ++k)
-    sliceSet.push_back(Slice());
+    sliceSet.emplace_back();
 
   int exitCode(0);
   for (size_t k=0; k!=sliceSet.size(); ++k)

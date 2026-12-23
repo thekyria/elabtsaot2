@@ -123,7 +123,7 @@ int io::importProject(string filename_,
 int io::importPowersystem(string filename_, Powersystem* pws){
   QString filename(QString::fromStdString(filename_));
 
-  if ( pws == NULL )
+  if ( pws == nullptr )
     return -1;
 
   // Check xml's consistency according to schema
@@ -310,7 +310,7 @@ int io::logPowerSystem(Powersystem const& pws, string const& filename){
 int io::importSchematic( string filename_, PwsSchematicModel* smd ){
   QString filename(QString::fromStdString(filename_));
 
-  if ( smd == NULL )
+  if ( smd == nullptr )
     return -1;
 
   // Check xml's consistency according to schema
@@ -338,7 +338,7 @@ int io::importMapping( string filename_,
                        Powersystem const* pws){
   QString filename(QString::fromStdString(filename_));
 
-  if ( mmd == NULL )
+  if ( mmd == nullptr )
     return -1;
 
   // Check xml's consistency according to schema
@@ -408,7 +408,7 @@ int io::importEncoding(string filename_, size_t sliceId, Emulator& emu, bool for
 int io::importScenarioSet(string filename_, ScenarioSet* scs){
   QString filename(QString::fromStdString(filename_));
 
-  if (scs==NULL) return -1;
+  if (scs==nullptr) return -1;
 
   // Check xml's consistency according to schema
   if( validateSchema( ":/xml_schemas/scenariosset.xsd", filename_ ) ){
@@ -433,7 +433,7 @@ int io::importScenarioSet(string filename_, ScenarioSet* scs){
 int io::importTDResults( string filename_, TDResults* res ){
   QString filename(QString::fromStdString(filename_));
 
-  if ( res == NULL )
+  if ( res == nullptr )
     return -1;
 
   QFile file( filename );
@@ -447,7 +447,7 @@ int io::importTDResults( string filename_, TDResults* res ){
   QString temp;
   QString tempBuffer;
   // Fields in the format and data sections are separated by '$'
-  QRegularExpression const fieldSeparator("\\s*\\$\\s*");
+  QRegularExpression const fieldSeparator(R"(\s*\$\s*)");
   // Temp variables that correspond to a TDResults structure
   string sha1Digest;
   string title;
@@ -602,7 +602,7 @@ int io::importCalibrationValues(string filename_, CalibrationEditor* cal){
 
   // Cal is the object pointer of calibrator in the mainwindow
   // We need the calibration editor object to writeback the xml
-  if (cal==NULL) return 3;
+  if (cal==nullptr) return 3;
   cal->hardReset();
   CalibrationXMLHandler calibrationImporter(&xmlfile, cal);
   int ans = calibrationImporter.importfile();
@@ -623,7 +623,7 @@ int io::importCalibrationValues(string filename_, CalibrationEditor* cal){
 int io::exportPowersystem( string filename, Powersystem const* pws){
 
   FILE *f = fopen( filename.c_str(), "w" );
-  if ( f == NULL ) return 1;
+  if ( f == nullptr ) return 1;
 
   fprintf(f, "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n");
   fprintf(f, "<powersystem xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n");
@@ -754,7 +754,7 @@ int io::exportPowersystem( string filename, Powersystem const* pws){
 int io::exportSchematic( string filename, PwsSchematicModel const* smd ){
 
   FILE *f = fopen( filename.c_str(), "w" );
-  if ( f == NULL ) return 1;
+  if ( f == nullptr ) return 1;
 
   fprintf(f, "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n");
   fprintf(f, "<schematic xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n");
@@ -832,7 +832,7 @@ int io::exportSchematic( string filename, PwsSchematicModel const* smd ){
 int io::exportMapping( string filename, PwsMapperModel const* mmd ){
 
   FILE *f = fopen( filename.c_str(), "w" );
-  if ( f == NULL ) return 1;
+  if ( f == nullptr ) return 1;
 
   fprintf(f, "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n");
   fprintf(f, "<mapping xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n");
@@ -910,7 +910,7 @@ int io::exportMapping( string filename, PwsMapperModel const* mmd ){
 int io::exportScenarioSet( string filename, ScenarioSet const* scs ){
 
   FILE *f = fopen( filename.c_str(), "w" );
-  if ( f == NULL ) return 1;
+  if ( f == nullptr ) return 1;
 
   fprintf(f, "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n");
   fprintf(f, "<scenarioSet xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n");
@@ -975,7 +975,7 @@ int io::exportTDResults( string filename, TDResults const* res ){
 
   // Open file
   FILE *f = fopen( filename.c_str(), "w" );
-  if ( f == NULL ) return 1;
+  if ( f == nullptr ) return 1;
 
   // Retrieve references to TDResults members
   vector<bool> const& dataExists( res->dataExists() );
@@ -1050,7 +1050,7 @@ int io::exportCalibrationValues(std::string filename_, CalibrationEditor* cal){
   string fname = filename.toStdString();
   char const* cstr = fname.c_str();
   FILE *f = fopen( cstr, "w");
-  if ( f == NULL ) return 3;
+  if ( f == nullptr ) return 3;
 
   fprintf(f, "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n");
   fprintf(f, "<calibration xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n");
@@ -1221,7 +1221,7 @@ void storeFirstError(void* userData, const xmlError* error){
 void storeFirstError(void* userData, xmlErrorPtr error){
 #endif
   xmlError* first = static_cast<xmlError*>(userData);
-  if (first->code == XML_ERR_OK && error != NULL)
+  if (first->code == XML_ERR_OK && error != nullptr)
     xmlCopyError(const_cast<xmlErrorPtr>(error), first);
 }
 
@@ -1264,7 +1264,7 @@ int io::validateSchema(string xsdPath_, string xmlPath_){
   xmlSetStructuredErrorFunc(&error, storeFirstError);
 
   // Parse the schema
-  xmlSchemaPtr schema = NULL;
+  xmlSchemaPtr schema = nullptr;
   xmlSchemaParserCtxtPtr parserCtxt =
       xmlSchemaNewMemParserCtxt(schemaData.constData(), schemaData.size());
   if (parserCtxt){
@@ -1273,13 +1273,13 @@ int io::validateSchema(string xsdPath_, string xmlPath_){
   }
 
   int ans = 1;
-  if (schema == NULL){
+  if (schema == nullptr){
     cout << "XML schema is invalid." << endl;
     printError(error);
   } else {
     // Parse and validate the XML instance; no network access
     xmlDocPtr doc = xmlReadMemory(instanceData.constData(), instanceData.size(),
-                                  NULL, NULL, XML_PARSE_NONET);
+                                  nullptr, nullptr, XML_PARSE_NONET);
     int valid = -1;
     if (doc){
       xmlSchemaValidCtxtPtr validCtxt = xmlSchemaNewValidCtxt(schema);
@@ -1299,7 +1299,7 @@ int io::validateSchema(string xsdPath_, string xmlPath_){
     xmlSchemaFree(schema);
   }
 
-  xmlSetStructuredErrorFunc(NULL, NULL);
+  xmlSetStructuredErrorFunc(nullptr, nullptr);
   xmlResetError(&error);
   return ans;
 }

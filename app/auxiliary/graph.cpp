@@ -54,7 +54,7 @@ graph::planarizeGraph( int vertexCount,
   if ( vertexCount < 3 ){
     vector< pair<int,int> > ans;
     for ( k = 0 ; k != vertexCount ; ++k )
-      ans.push_back( pair<int,int>( k, 1) );
+      ans.emplace_back( k, 1);
     return ans;
   }
 
@@ -194,7 +194,7 @@ graph::planarizeGraph( int vertexCount,
     for ( tie(ei, ei_end) = edges(g); ei != ei_end; ++ei ){
       int fr = static_cast<int>(source(*ei, g));
       int to = static_cast<int>(target(*ei, g));
-      e_new.push_back( pair<int,int>(fr,to) );
+      e_new.emplace_back(fr,to);
     }
 //    std::cout << "Reduced graph as function arguments:" << std::endl;
 //    std::cout << " vertexCount_new = " << vertexCount_new << std::endl;
@@ -348,7 +348,7 @@ graph::planarizeGraph( int vertexCount,
   vector< pair<int,int> > ans;
   for( tie(vi,vi_end) = vertices(g); vi != vi_end; ++vi){
     coord_t coord(get(straight_line_drawing,*vi));
-    ans.push_back( pair<int,int>(coord.x, coord.y) );
+    ans.emplace_back(coord.x, coord.y);
   }
 
   return ans;

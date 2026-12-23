@@ -16,7 +16,7 @@ class PowerFlowEditor : public QSplitter {
 
  public:
 
-  PowerFlowEditor( Powersystem*& pws, SSEngine* const& sse, QWidget* parent = 0);
+  PowerFlowEditor( Powersystem*& pws, SSEngine* const& sse, QWidget* parent = nullptr);
   ~PowerFlowEditor() override = default;
 
  public slots:

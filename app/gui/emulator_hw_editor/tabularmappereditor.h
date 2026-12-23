@@ -30,7 +30,7 @@ class TabularMapperEditor : public QSplitter{
 
   TabularMapperEditor( PwsMapperModel const* mmd,
                        bool editable,
-                       QWidget* parent = 0);
+                       QWidget* parent = nullptr);
 
  public slots:
 

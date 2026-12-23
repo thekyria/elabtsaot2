@@ -41,8 +41,8 @@ int logPowerSystem(Powersystem const& pws, std::string const& filename);
 int importSchematic(std::string filename, PwsSchematicModel* smd);
 int importMapping(std::string filename,
                   PwsMapperModel* mmd,
-                  EmulatorHw const* emuhw = NULL,
-                  Powersystem const* pws = NULL);
+                  EmulatorHw const* emuhw = nullptr,
+                  Powersystem const* pws = nullptr);
 int importEncoding(std::string filename, size_t sliceId, Emulator& emu, bool force);
 int importScenarioSet(std::string filename, ScenarioSet* scs);
 int importTDResults(std::string filename, TDResults* res);

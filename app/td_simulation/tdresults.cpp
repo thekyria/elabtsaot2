@@ -22,7 +22,7 @@ TDResults::TDResults(){
 TDResults::TDResults( Powersystem const* pws, Scenario const* sce ){
 
   // ----- _sha1Digest -----
-  if ( sce != NULL ){
+  if ( sce != nullptr ){
     string strInp = pws->serialize() + sce->serialize();
     SHA1 sha;
     sha.Reset();
@@ -40,7 +40,7 @@ TDResults::TDResults( Powersystem const* pws, Scenario const* sce ){
 
   // ----- title & description -----
   // ----- footer -----
-  time_t unixTime = time(NULL);
+  time_t unixTime = time(nullptr);
   _footer = "TDResults struct created at "
            + auxiliary::to_string(unixTime) + " (unix time)";
 

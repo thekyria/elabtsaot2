@@ -32,7 +32,7 @@ class RawWriteToDeviceDialog : public QObject {
                           size_t& devId,
                           unsigned int& startAddress,
                           std::vector<uint32_t>& wrdata,
-                          QWidget* parent = 0 );
+                          QWidget* parent = nullptr );
   int exec();
 
  private slots:

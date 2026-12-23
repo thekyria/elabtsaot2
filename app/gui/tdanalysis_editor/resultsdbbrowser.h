@@ -23,7 +23,7 @@ class ResultsDBBrowser : public QTreeWidget {
 
  public:
 
-  ResultsDBBrowser( TDResultsBank* trb, QWidget* parent = 0 );
+  ResultsDBBrowser( TDResultsBank* trb, QWidget* parent = nullptr );
   void updt();
   int getSelectedResults( TDResultsBankConstIterator* it, int* pos ) const;
 

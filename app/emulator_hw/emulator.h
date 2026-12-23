@@ -68,7 +68,7 @@ class Emulator {
   Emulator(Emulator const&) = delete;
   Emulator& operator=(Emulator const&) = delete;
 
-  int init(EmulatorOpType opType, Powersystem const* pws = NULL);
+  int init(EmulatorOpType opType, Powersystem const* pws = nullptr);
   int set_pws(Powersystem const* pws);
   void hardResetPressed();
   int preconditionEmulator(EmulatorOpType opType);
@@ -116,7 +116,7 @@ class Emulator {
   int validateMapping();
 
   // Powersystem model - fitting TD
-  int autoFitting(EmulatorOpType opType, std::vector<std::string>* outputMsg = 0);
+  int autoFitting(EmulatorOpType opType, std::vector<std::string>* outputMsg = nullptr);
   int validateFitting(EmulatorOpType opType);
 
   // Encoding powersystems and scenarios
@@ -149,11 +149,11 @@ class Emulator {
   std::vector<bool> _isAtCalibrationMode();
   int _endCalibrationMode( size_t devId );
   // Fitting
-  int _fitBranches(EmulatorOpType opType, std::vector<std::string>* outputMsg = 0);
-  int _fitBusesGPF(std::vector<std::string>* outputMsg = 0);
-  int _fitBusesDCPF(std::vector<std::string>* outputMsg = 0);
-  int _fitGeneratorsTD(std::vector<std::string>* outputMsg = 0);
-  int _fitLoadsTD(std::vector<std::string>* outputMsg =0);
+  int _fitBranches(EmulatorOpType opType, std::vector<std::string>* outputMsg = nullptr);
+  int _fitBusesGPF(std::vector<std::string>* outputMsg = nullptr);
+  int _fitBusesDCPF(std::vector<std::string>* outputMsg = nullptr);
+  int _fitGeneratorsTD(std::vector<std::string>* outputMsg = nullptr);
+  int _fitLoadsTD(std::vector<std::string>* outputMsg =nullptr);
   // Encoding functions
   int _verifyEncoding();
 

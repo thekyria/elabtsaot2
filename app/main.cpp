@@ -41,17 +41,17 @@ int main(int argc, char *argv[]){
   qDebug() << "Creating SSEngine 'MoteurLapack' ... ";
   MoteurLapack* sse_mlp( new MoteurLapack() );
   qDebug() << "Creating SSEngine 'MoteurFengtian' ... ";
-  MoteurFengtian* sse_fen( new MoteurFengtian(emu, NULL) );
+  MoteurFengtian* sse_fen( new MoteurFengtian(emu, nullptr) );
 
   qDebug() << "Setting SSEngine ptr ... ";
   SSEngine* sse(sse_mrn);
 
   // Time domain engines
   qDebug() << "Creating TDEngine 'TDEmulator' ... ";
-  TDEmulator* tde_hwe( new TDEmulator(pws, emu, NULL) );
+  TDEmulator* tde_hwe( new TDEmulator(pws, emu, nullptr) );
 
   qDebug() << "Creating TDEngine 'Simulator_hw' ... ";
-  Simulator_sw* tde_swe( new Simulator_sw(pws, NULL) );
+  Simulator_sw* tde_swe( new Simulator_sw(pws, nullptr) );
 
   qDebug() << "Setting TDEngine ptr ... ";
   TDEngine* tde( tde_hwe );

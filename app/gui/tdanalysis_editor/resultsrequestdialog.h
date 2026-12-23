@@ -26,7 +26,7 @@ class ResultsRequestDialog : QObject {
 
  public:
 
-  ResultsRequestDialog( std::vector<TDResults*> res, QWidget* parent = 0 );
+  ResultsRequestDialog( std::vector<TDResults*> res, QWidget* parent = nullptr );
   int exec();
 
  public slots:

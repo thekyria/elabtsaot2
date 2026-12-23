@@ -24,7 +24,7 @@ class ResultsBankEditor : public QSplitter {
 
  public:
 
-  ResultsBankEditor( TDResultsBank* trb, QWidget* parent = 0);
+  ResultsBankEditor( TDResultsBank* trb, QWidget* parent = nullptr);
 
  public slots:
 

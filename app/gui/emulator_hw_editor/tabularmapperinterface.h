@@ -28,7 +28,7 @@ class TabularMapperInterface : public QAbstractTableModel{
 
   //! Constructor
   TabularMapperInterface(int type, PwsMapperModel const* mmd,
-                         QObject* parent = 0);
+                         QObject* parent = nullptr);
   //! Number of components in the set
   int rowCount(QModelIndex const& index) const override;
   //! Number of attributes in each component

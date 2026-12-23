@@ -46,7 +46,7 @@ public:
                            int& target,
                            std::string& mode,
                            std::string& fname,
-                           QWidget* parent = 0 );
+                           QWidget* parent = nullptr );
   int exec();
 
 public slots:

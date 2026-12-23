@@ -27,7 +27,7 @@ class DeleteCurveDialog : public QObject {
 
   DeleteCurveDialog( std::vector<QwtPlot*> const& plots,
                      int* plotId, int* curveId,
-                     QWidget* parent = 0 );
+                     QWidget* parent = nullptr );
   int exec();
 
  public slots:

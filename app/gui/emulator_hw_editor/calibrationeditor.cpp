@@ -47,7 +47,7 @@ using std::ostream;
 using std::string;
 #include <iomanip>
 using std::vector;
-#include <stdio.h>
+#include <cstdio>
 
 constexpr auto CONSTRES = 2200.0;
 constexpr auto START_RESET_LOCATION = 334;
@@ -1404,7 +1404,7 @@ int CalibrationEditor::_adcCalibration(int devId){
 
   //Read the configuration details for confirmation
   long int watchdog_timer=0;
-  while (1){
+  while (true){
     ++watchdog_timer;
     if ( _emu->usbRead( devId, STOP_LOCATION,1,data) ) return 1; // board not responding
     if (data.at(0)==4444)
@@ -1546,7 +1546,7 @@ int CalibrationEditor::_dacCalibration(int devId){
 
   //Read the configuration details for confirmation
   long int watchdog_timer=0;
-  while (1){
+  while (true){
     ++watchdog_timer;
     if ( _emu->usbRead( devId, STOP_LOCATION,1,data) ) return 1; // board not responding
     if (data.at(0)==4444)
@@ -1760,7 +1760,7 @@ int CalibrationEditor::_conversionResistorCalibration(int devId){
   tempvector.push_back(1111);
   if ( _emu->usbWrite( devId, START_RESET_LOCATION,tempvector) ) return 1; // board not responding
   long int watchdog_timer=0;
-  while (1){
+  while (true){
     ++watchdog_timer;
     if ( _emu->usbRead( devId, STOP_LOCATION,1,data) ) return 1; // board not responding
     if (data.at(0)==4444)
@@ -2036,14 +2036,14 @@ int CalibrationEditor::_conversionResistorCalibration(int devId){
     _lsqResults[1].push_back(lsqdata);
   }
 
-  bool error_found=0;
+  bool error_found=false;
   for(int i=0;i<24;++i){
     if(_calibrationRab[0][i]<9000 || _calibrationRab[0][i]>11000 || std::isnan(_calibrationRab[0][i])){
-      error_found=1;
+      error_found=true;
       cout<<"Conversion resistor (real): "<<i+1<<" of device: "<< devId <<" exhibits a problem"<<"Value Rab measured: "<< _calibrationRab[0][i] <<endl;
     }
     if(_calibrationRab[1][i]<9000 || _calibrationRab[1][i]>11000 || std::isnan(_calibrationRab[1][i])){
-      error_found=1;
+      error_found=true;
       cout<<"Conversion resistor (imag): "<<i+1<<" of device: "<< devId <<" exhibits a problem"<<"Value Rab measured: "<< _calibrationRab[1][i]<<endl;
     }
   }
@@ -2457,7 +2457,7 @@ int CalibrationEditor::_gridResistorCalibration(int devId, int testid ){
     tempvector.push_back(1111);
     if ( _emu->usbWrite( devId, START_RESET_LOCATION,tempvector) ) return 1; // board not responding
     long int watchdog_timer=0;
-    while (1){
+    while (true){
       ++watchdog_timer;
       if ( _emu->usbRead( devId, STOP_LOCATION,1,data) ) return 1; // board not responding
       if (data.at(0)==4444)
@@ -2471,7 +2471,7 @@ int CalibrationEditor::_gridResistorCalibration(int devId, int testid ){
     tempvector.push_back(1200+intcount);
     if ( _emu->usbWrite( devId, START_RESET_LOCATION,tempvector) ) return 1; // board not responding
     long int watchdog_timer=0;
-    while (1){
+    while (true){
       ++watchdog_timer;
       if ( _emu->usbRead( devId, STOP_LOCATION,1,data) ) return 1; // board not responding
       if (data.at(0)==4444)
@@ -2515,7 +2515,7 @@ int CalibrationEditor::_gridResistorCalibration(int devId, int testid ){
       tempvector.push_back(1200+intcount);
       if ( _emu->usbWrite( devId, START_RESET_LOCATION,tempvector) ) return 1; // board not responding
       long int watchdog_timer=0;
-      while (1){
+      while (true){
         ++watchdog_timer;
         if ( _emu->usbRead( devId, STOP_LOCATION,1,data) ) return 1; // board not responding
         if (data.at(0)==4444)
@@ -2844,15 +2844,15 @@ int CalibrationEditor::_gridResistorCalibration(int devId, int testid ){
     _lsqResults[1].push_back(lsqdata);
   }
 
-  bool error_found=0;
+  bool error_found=false;
   for(int i=0;i<24;++i){//+((testid+1)*24) in order to access the next results in the huge vector with the data of the next resistors depending on the test
     if ((testid==7||testid==8))
       continue;
     if(_calibrationRab[0][i+((testid+1)*24)]<9000 || _calibrationRab[0][i+((testid+1)*24)]>11000 || std::isnan(_calibrationRab[0][i+((testid+1)*24)])){
-      error_found=1;
+      error_found=true;
     }
     if(_calibrationRab[1][i+((testid+1)*24)]<9000 || _calibrationRab[1][i+((testid+1)*24)]>11000 || std::isnan(_calibrationRab[1][i+((testid+1)*24)])){
-      error_found=1;
+      error_found=true;
     }
   }
   if ( error_found ){

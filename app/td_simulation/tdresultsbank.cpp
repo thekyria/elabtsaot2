@@ -19,7 +19,7 @@ int TDResultsBank::getResults( string const& title, TDResults* p_res ) const{
     // Element with string key 'title' not found
     return 1;
 
-  if ( p_res == NULL )
+  if ( p_res == nullptr )
     return 2;
 
   *p_res = it->second;

@@ -10,6 +10,7 @@ using namespace elabtsaot;
 #include <QPainter>
 #include <QPaintEvent>
 
+#include <cmath>
 #include <vector>
 using std::vector;
 #include <iostream>
@@ -556,8 +557,8 @@ void MapperSliceWidget::mousePressEvent(QMouseEvent *event){
   */
 
   // Get which block was clicked
-  int xblock = static_cast<int>(floor((_xclick + 5)/_step) - 1);
-  int yblock = static_cast<int>(static_cast<double>(_rows - 1) - floor((_yclick - 5) / _step));
+  int xblock = static_cast<int>(std::floor((_xclick + 5)/_step) - 1);
+  int yblock = static_cast<int>(static_cast<double>(_rows - 1) - std::floor((_yclick - 5) / _step));
   if ( yblock >= -1 && yblock <= static_cast<int>(_rows)-1 )
     if ( xblock == -1)
       xblock = 0;

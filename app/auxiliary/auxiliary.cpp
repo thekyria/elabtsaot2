@@ -102,7 +102,7 @@ int auxiliary::log_vector( std::vector<uint32_t> const& vec,
 void auxiliary::clearQLayout(QLayout *layout){
   QLayoutItem *item = nullptr;
 
-  if ( layout != NULL ){
+  if ( layout != nullptr ){
     while((item = layout->takeAt(0))) {
       if (item->layout()) {
         clearQLayout(item->layout());

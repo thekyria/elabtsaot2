@@ -11,7 +11,7 @@
 
 namespace elabtsaot{
 
-typedef std::map<property_type,boost::any,compare_property_type> property_tuples;
+using property_tuples = std::map<property_type, boost::any, compare_property_type>;
 
 /* Nomenclature
   'property'       : struct property { int key; boost::any value; }

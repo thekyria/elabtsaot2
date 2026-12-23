@@ -16,7 +16,7 @@ using std::string;
 CalibrationXMLHandler::CalibrationXMLHandler(QFile* file, CalibrationEditor* cal):
     _cal(cal), _xmlfile(file), _doc("XMLFile") {}
 
-CalibrationXMLHandler::~CalibrationXMLHandler() {}
+CalibrationXMLHandler::~CalibrationXMLHandler() = default;
 
 int CalibrationXMLHandler::importfile(){
   bool ansBool = _xmlfile->open(QIODevice::ReadOnly);

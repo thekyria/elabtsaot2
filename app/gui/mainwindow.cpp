@@ -239,7 +239,7 @@ MainWindow::MainWindow(Powersystem*& pws,
   cout << "Welcome to power network emulator." << endl;
 }
 
-MainWindow::~MainWindow(){}
+MainWindow::~MainWindow() = default;
 
 Console* MainWindow::con(){ return _con; }
 ScenarioEditor* MainWindow::sce(){ return _sce; }

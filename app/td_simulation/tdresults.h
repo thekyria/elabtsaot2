@@ -26,7 +26,7 @@ class TDResults{
  public:
 
   TDResults();
-  TDResults( Powersystem const* pws, Scenario const* sce = NULL );
+  TDResults( Powersystem const* pws, Scenario const* sce = nullptr );
   TDResults( std::string const& sha1Digest,
              std::string const& title,
              std::string const& description,

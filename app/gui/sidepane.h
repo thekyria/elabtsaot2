@@ -24,7 +24,7 @@ class SidePane : public QSplitter{
 
  public:
 
-  explicit SidePane(QWidget* parent = 0);
+  explicit SidePane(QWidget* parent = nullptr);
 
  public slots:
 

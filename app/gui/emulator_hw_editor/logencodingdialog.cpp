@@ -122,7 +122,7 @@ void LogEncodingDialog::fnameDialog(){
   QString filter = QString(".%0 files (*.%1)").arg(ext).arg(ext);
 
   // Get a filename for reading
-  QString fileName = QFileDialog::getSaveFileName( 0, caption,
+  QString fileName = QFileDialog::getSaveFileName( nullptr, caption,
                                                    QDir::current().path(),
                                                    filter);
   if ( !fileName.isNull() ){

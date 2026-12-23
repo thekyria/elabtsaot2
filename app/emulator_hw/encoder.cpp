@@ -339,15 +339,15 @@ void encoder::detail::encode_resistors(Slice const& sl,
       // TCON1&2: TCON0 for IC controlling res1 (R0) & res2 (R1)
       // Modify R0B (pos 0) according to res1 status
       if( am->embr_real[EMBRPOS_R].pot_far_sw() ){
-        atom_tcon_values[atom_count][0][0] = 1; // R0B
-        atom_tcon_values[atom_count][0][1] = 1; // R0W
+        atom_tcon_values[atom_count][0][0] = true; // R0B
+        atom_tcon_values[atom_count][0][1] = true; // R0W
         // R0A according to res1 swA
         atom_tcon_values[atom_count][0][2] = am->embr_real[EMBRPOS_R].pot_far_swA();
       }
       // Modify R1B (pos 4) according to res2 status
       if( am->embr_real[EMBRPOS_R].pot_near_sw() ){
-        atom_tcon_values[atom_count][0][4] = 1; // R1B
-        atom_tcon_values[atom_count][0][5] = 1; // R1W
+        atom_tcon_values[atom_count][0][4] = true; // R1B
+        atom_tcon_values[atom_count][0][5] = true; // R1W
         // R1A according to res2 swA
         atom_tcon_values[atom_count][0][6] = am->embr_real[EMBRPOS_R].pot_near_swA();
       }
@@ -355,15 +355,15 @@ void encoder::detail::encode_resistors(Slice const& sl,
       // TCON3&4: TCON1 for IC controlling res3 (R2) & res4 (R3)
       // Modify R2B (pos 0) according to res3 status
       if( am->embr_real[EMBRPOS_U].pot_near_sw() ){
-        atom_tcon_values[atom_count][1][0] = 1; // R2B
-        atom_tcon_values[atom_count][1][1] = 1; // R2W
+        atom_tcon_values[atom_count][1][0] = true; // R2B
+        atom_tcon_values[atom_count][1][1] = true; // R2W
         // R2A according to res3 swA
         atom_tcon_values[atom_count][1][2] = am->embr_real[EMBRPOS_U].pot_near_swA();
       }
       // Modify R3B (pos 4) according to res4 status
       if( am->embr_real[EMBRPOS_U].pot_far_sw() ){
-        atom_tcon_values[atom_count][1][4] = 1; // R3B
-        atom_tcon_values[atom_count][1][5] = 1; // R3W
+        atom_tcon_values[atom_count][1][4] = true; // R3B
+        atom_tcon_values[atom_count][1][5] = true; // R3W
         // R3A according to res4 swA
         atom_tcon_values[atom_count][1][6] = am->embr_real[EMBRPOS_U].pot_far_swA();
       }
@@ -373,15 +373,15 @@ void encoder::detail::encode_resistors(Slice const& sl,
       // TCON5&6: TCON0 for IC controlling res5 (R0) & res6 (R1)
       // Modify R0B (pos 0) according to res5 status
       if( am->embr_imag[EMBRPOS_R].pot_far_sw() ){
-        atom_tcon_values[atom_count][2][0] = 1; // R0B
-        atom_tcon_values[atom_count][2][1] = 1; // R0W
+        atom_tcon_values[atom_count][2][0] = true; // R0B
+        atom_tcon_values[atom_count][2][1] = true; // R0W
         // R0A according to res5 swA
         atom_tcon_values[atom_count][2][2] = am->embr_imag[EMBRPOS_R].pot_far_swA();
       }
       // Modify R1B (pos 4) according to res6 status
       if( am->embr_imag[EMBRPOS_R].pot_near_sw() ){
-        atom_tcon_values[atom_count][2][4] = 1; // R1B
-        atom_tcon_values[atom_count][2][5] = 1; // R1W
+        atom_tcon_values[atom_count][2][4] = true; // R1B
+        atom_tcon_values[atom_count][2][5] = true; // R1W
         // R1A according to res6 swA
         atom_tcon_values[atom_count][2][6] = am->embr_imag[EMBRPOS_R].pot_near_swA();
       }
@@ -389,15 +389,15 @@ void encoder::detail::encode_resistors(Slice const& sl,
       // TCON7&8: TCON1 for IC controlling res7 (R2) & res8 (R3)
       // Modify R2B (pos 0) according to res7 status
       if( am->embr_imag[EMBRPOS_U].pot_near_sw() ){
-        atom_tcon_values[atom_count][3][0] = 1; // R2B
-        atom_tcon_values[atom_count][3][1] = 1; // R2W
+        atom_tcon_values[atom_count][3][0] = true; // R2B
+        atom_tcon_values[atom_count][3][1] = true; // R2W
         // R2A according to res7 swA
         atom_tcon_values[atom_count][3][2] = am->embr_imag[EMBRPOS_U].pot_near_swA();
       }
       // Modify R3B (pos 4) according to res8 status
       if ( am->embr_imag[EMBRPOS_U].pot_far_sw() ){
-        atom_tcon_values[atom_count][3][4] = 1; // R3B
-        atom_tcon_values[atom_count][3][5] = 1; // R3W
+        atom_tcon_values[atom_count][3][4] = true; // R3B
+        atom_tcon_values[atom_count][3][5] = true; // R3W
         // R3A according to res8 swA
         atom_tcon_values[atom_count][3][6] = am->embr_imag[EMBRPOS_U].pot_far_swA();
       }
@@ -411,30 +411,30 @@ void encoder::detail::encode_resistors(Slice const& sl,
 
       // Modify R0B (pos 0) according to res9 status
       if( am->embr_real[EMBRPOS_UR].pot_near_sw() ){
-        atom_tcon_values[atom_count][4][0] = 1; // R0B
-        atom_tcon_values[atom_count][4][1] = 1; // R0W
+        atom_tcon_values[atom_count][4][0] = true; // R0B
+        atom_tcon_values[atom_count][4][1] = true; // R0W
         // R0A according to res9 swA
         atom_tcon_values[atom_count][4][2] = am->embr_real[EMBRPOS_UR].pot_near_swA();
       }
       // Modify R1B (pos 4) according to res10 status
       if( am->embr_real[EMBRPOS_UR].pot_far_sw() ){
-        atom_tcon_values[atom_count][4][4] = 1; // R1B
-        atom_tcon_values[atom_count][4][5] = 1; // R1W
+        atom_tcon_values[atom_count][4][4] = true; // R1B
+        atom_tcon_values[atom_count][4][5] = true; // R1W
         // R1A according to res10 swA
         atom_tcon_values[atom_count][4][6] = am->embr_real[EMBRPOS_UR].pot_far_swA();
       }
 
       // Modify R2B (pos 0) according to res11 status
       if( am->embr_imag[EMBRPOS_UR].pot_near_sw() ){
-        atom_tcon_values[atom_count][5][0] = 1; // R2B
-        atom_tcon_values[atom_count][5][1] = 1; // R2W
+        atom_tcon_values[atom_count][5][0] = true; // R2B
+        atom_tcon_values[atom_count][5][1] = true; // R2W
         // R2A according to res11 swA
         atom_tcon_values[atom_count][5][2] = am->embr_imag[EMBRPOS_UR].pot_near_swA();
       }
       // Modify R3B (pos 4) according to res12 status
       if( am->embr_imag[EMBRPOS_UR].pot_far_sw() ){
-        atom_tcon_values[atom_count][5][4] = 1; // R3B
-        atom_tcon_values[atom_count][5][5] = 1; // R3W
+        atom_tcon_values[atom_count][5][4] = true; // R3B
+        atom_tcon_values[atom_count][5][5] = true; // R3W
         // R3A according to res12 swA
         atom_tcon_values[atom_count][5][6] = am->embr_imag[EMBRPOS_UR].pot_far_swA();
       }
@@ -450,15 +450,15 @@ void encoder::detail::encode_resistors(Slice const& sl,
       // TCON13&14: TCON0 for IC controlling res13 (R0) & res14 (R1)
       // Modify R0B (pos 0) according to res13 status
       if( am->node.imag_pot_resistance_sw() ){
-        atom_tcon_values[atom_count][6][0] = 1; // R0B
-        atom_tcon_values[atom_count][6][1] = 1; // R0W
+        atom_tcon_values[atom_count][6][0] = true; // R0B
+        atom_tcon_values[atom_count][6][1] = true; // R0W
         // R0A according to res13 swA
         atom_tcon_values[atom_count][6][2] = am->node.imag_pot_resistance_swA();
       }
       // Modify R1B (pos 4) according to res14 status
       if( am->node.imag_pot_current_sw() ){
-        atom_tcon_values[atom_count][6][4] = 1; // R1B
-        atom_tcon_values[atom_count][6][5] = 1; // R1W
+        atom_tcon_values[atom_count][6][4] = true; // R1B
+        atom_tcon_values[atom_count][6][5] = true; // R1W
         // R1A according to res14 swA
         atom_tcon_values[atom_count][6][6] = am->node.imag_pot_current_swA();
       }
@@ -466,15 +466,15 @@ void encoder::detail::encode_resistors(Slice const& sl,
       // TCON15&16: TCON1 for IC controlling res15 (R2) & res16 (R3)
       // Modify R2B (pos 0) according to res15 status
       if( am->node.real_pot_resistance_sw() ){
-        atom_tcon_values[atom_count][7][0] = 1; // R2B
-        atom_tcon_values[atom_count][7][1] = 1; // R2W
+        atom_tcon_values[atom_count][7][0] = true; // R2B
+        atom_tcon_values[atom_count][7][1] = true; // R2W
         // R2A according to res15 swA
         atom_tcon_values[atom_count][7][2] = am->node.real_pot_resistance_swA();
       }
       // Modify R3B (pos 4) according to res16 status
       if( am->node.real_pot_current_sw() ){
-        atom_tcon_values[atom_count][7][4] = 1; // R3B
-        atom_tcon_values[atom_count][7][5] = 1; // R3W
+        atom_tcon_values[atom_count][7][4] = true; // R3B
+        atom_tcon_values[atom_count][7][5] = true; // R3W
         // R3A according to res16 swA
         atom_tcon_values[atom_count][7][6] = am->node.real_pot_current_swA();
       }
@@ -531,15 +531,15 @@ void encoder::detail::encode_resistors(Slice const& sl,
   // TCON1&2: TCON0 for IC controlling res1 (R0) & res2 (R1)
   // Modify R0B (pos 0) according to res1 status
   if ( am->embr_real[EMBRPOS_L].pot_far_sw() ){
-    atom_tcon_values[atom_count][0][0] = 1; // R0B
-    atom_tcon_values[atom_count][0][1] = 1; // R0W
+    atom_tcon_values[atom_count][0][0] = true; // R0B
+    atom_tcon_values[atom_count][0][1] = true; // R0W
     // R0A according to res1 swA
     atom_tcon_values[atom_count][0][2] = am->embr_real[EMBRPOS_L].pot_far_swA();
   }
   // Modify R1B (pos 4) according to res2 status
   if ( am->embr_real[EMBRPOS_L].pot_near_sw() ){
-    atom_tcon_values[atom_count][0][4] = 1; // R1B
-    atom_tcon_values[atom_count][0][5] = 1; // R1W
+    atom_tcon_values[atom_count][0][4] = true; // R1B
+    atom_tcon_values[atom_count][0][5] = true; // R1W
     // R1A according to res2 swA
     atom_tcon_values[atom_count][0][6] = am->embr_real[EMBRPOS_L].pot_near_swA();
   }
@@ -547,15 +547,15 @@ void encoder::detail::encode_resistors(Slice const& sl,
   // TCON3&4: TCON1 for IC controlling res3 (R2) & res4 (R3)
   // Modify R2B (pos 0) according to res3 status
   if ( am->embr_imag[EMBRPOS_L].pot_far_sw() ){
-    atom_tcon_values[atom_count][1][0] = 1; // R2B
-    atom_tcon_values[atom_count][1][1] = 1; // R2W
+    atom_tcon_values[atom_count][1][0] = true; // R2B
+    atom_tcon_values[atom_count][1][1] = true; // R2W
     // R2A according to res3 swA
     atom_tcon_values[atom_count][1][2] = am->embr_imag[EMBRPOS_L].pot_far_swA();
   }
   // Modify R3B (pos 4) according to res4 status
   if ( am->embr_imag[EMBRPOS_L].pot_near_sw() ){
-    atom_tcon_values[atom_count][1][4] = 1; // R3B
-    atom_tcon_values[atom_count][1][5] = 1; // R3W
+    atom_tcon_values[atom_count][1][4] = true; // R3B
+    atom_tcon_values[atom_count][1][5] = true; // R3W
     // R3A according to res4 swA
     atom_tcon_values[atom_count][1][6] = am->embr_imag[EMBRPOS_L].pot_near_swA();
   }
@@ -571,15 +571,15 @@ void encoder::detail::encode_resistors(Slice const& sl,
   // TCON5&6: TCON0 for IC controlling res5 (R0) & res6 (R1)
   // Modify R0B (pos 0) according to res5 status
   if ( am->embr_real[EMBRPOS_L].pot_near_sw() ){
-    atom_tcon_values[atom_count][2][0] = 1; // R0B
-    atom_tcon_values[atom_count][2][1] = 1; // R0W
+    atom_tcon_values[atom_count][2][0] = true; // R0B
+    atom_tcon_values[atom_count][2][1] = true; // R0W
     // R0A according to res5 swA
     atom_tcon_values[atom_count][2][2] = am->embr_real[EMBRPOS_L].pot_near_swA();
   }
   // Modify R1B (pos 4) according to res6 status
   if ( am->embr_real[EMBRPOS_L].pot_far_sw() ){
-    atom_tcon_values[atom_count][2][4] = 1; // R1B
-    atom_tcon_values[atom_count][2][5] = 1; // R1W
+    atom_tcon_values[atom_count][2][4] = true; // R1B
+    atom_tcon_values[atom_count][2][5] = true; // R1W
     // R1A according to res6 swA
     atom_tcon_values[atom_count][2][6] = am->embr_real[EMBRPOS_L].pot_far_swA();
   }
@@ -587,15 +587,15 @@ void encoder::detail::encode_resistors(Slice const& sl,
   // TCON7&8: TCON1 for IC controlling res7 (R2) & res8 (R3)
   // Modify R2B (pos 0) according to res7 status
   if ( am->embr_imag[EMBRPOS_L].pot_near_sw() ){
-    atom_tcon_values[atom_count][3][0] = 1; // R2B
-    atom_tcon_values[atom_count][3][1] = 1; // R2W
+    atom_tcon_values[atom_count][3][0] = true; // R2B
+    atom_tcon_values[atom_count][3][1] = true; // R2W
     // R2A according to res7 swA
     atom_tcon_values[atom_count][3][2] = am->embr_imag[EMBRPOS_L].pot_near_swA();
   }
   // Modify R3B (pos 4) according to res8 status
   if ( am->embr_imag[EMBRPOS_L].pot_far_sw() ){
-    atom_tcon_values[atom_count][3][4] = 1; // R3B
-    atom_tcon_values[atom_count][3][5] = 1; // R3W
+    atom_tcon_values[atom_count][3][4] = true; // R3B
+    atom_tcon_values[atom_count][3][5] = true; // R3W
     // R3A according to res8 swA
     atom_tcon_values[atom_count][3][6] = am->embr_imag[EMBRPOS_L].pot_far_swA();
   }
@@ -611,15 +611,15 @@ void encoder::detail::encode_resistors(Slice const& sl,
   // TCON9&10: TCON0 for IC controlling res9 (R0) & res10 (R1)
   // Modify R0B (pos 0) according to res9 status
   if ( am->embr_real[EMBRPOS_L].pot_near_sw() ){
-    atom_tcon_values[atom_count][4][0] = 1; // R0B
-    atom_tcon_values[atom_count][4][1] = 1; // R0W
+    atom_tcon_values[atom_count][4][0] = true; // R0B
+    atom_tcon_values[atom_count][4][1] = true; // R0W
     // R0A according to res9 swA
     atom_tcon_values[atom_count][4][2] = am->embr_real[EMBRPOS_L].pot_near_swA();
   }
   // Modify R1B (pos 4) according to res10 status
   if ( am->embr_real[EMBRPOS_L].pot_far_sw() ){
-    atom_tcon_values[atom_count][4][4] = 1; // R1B
-    atom_tcon_values[atom_count][4][5] = 1; // R1W
+    atom_tcon_values[atom_count][4][4] = true; // R1B
+    atom_tcon_values[atom_count][4][5] = true; // R1W
     // R1A according to res10 swA
     atom_tcon_values[atom_count][4][6] = am->embr_real[EMBRPOS_L].pot_far_swA();
   }
@@ -627,15 +627,15 @@ void encoder::detail::encode_resistors(Slice const& sl,
   // TCON11&12: TCON1 for IC controlling res11 (R2) & res12 (R3)
   // Modify R2B (pos 0) according to res11 status
   if ( am->embr_imag[EMBRPOS_L].pot_near_sw() ){
-    atom_tcon_values[atom_count][5][0] = 1; // R2B
-    atom_tcon_values[atom_count][5][1] = 1; // R2W
+    atom_tcon_values[atom_count][5][0] = true; // R2B
+    atom_tcon_values[atom_count][5][1] = true; // R2W
     // R2A according to res11 swA
     atom_tcon_values[atom_count][5][2] = am->embr_imag[EMBRPOS_L].pot_near_swA();
   }
   // Modify R3B (pos 4) according to res12 status
   if ( am->embr_imag[EMBRPOS_L].pot_far_sw() ){
-    atom_tcon_values[atom_count][5][4] = 1; // R3B
-    atom_tcon_values[atom_count][5][5] = 1; // R3W
+    atom_tcon_values[atom_count][5][4] = true; // R3B
+    atom_tcon_values[atom_count][5][5] = true; // R3W
     // R3A according to res12 swA
     atom_tcon_values[atom_count][5][6] = am->embr_imag[EMBRPOS_L].pot_far_swA();
   }
@@ -697,15 +697,15 @@ void encoder::detail::encode_resistors(Slice const& sl,
   // TCON1&2: TCON0 for IC controlling res1 (R0) & res2 (R1)
   // Modify R0B (pos 0) according to res1 status
   if ( am->embr_real[EMBRPOS_D].pot_near_sw() ){
-    atom_tcon_values[atom_count][0][0] = 1; // R0B
-    atom_tcon_values[atom_count][0][1] = 1; // R0W
+    atom_tcon_values[atom_count][0][0] = true; // R0B
+    atom_tcon_values[atom_count][0][1] = true; // R0W
     // R0A according to res1 swA
     atom_tcon_values[atom_count][0][2] = am->embr_real[EMBRPOS_D].pot_near_swA();
   }
   // Modify R1B (pos 4) according to res2 status
   if ( am->embr_real[EMBRPOS_D].pot_far_sw() ){
-    atom_tcon_values[atom_count][0][4] = 1; // R1B
-    atom_tcon_values[atom_count][0][5] = 1; // R1W
+    atom_tcon_values[atom_count][0][4] = true; // R1B
+    atom_tcon_values[atom_count][0][5] = true; // R1W
     // R1A according to res2 swA
     atom_tcon_values[atom_count][0][6] = am->embr_real[EMBRPOS_D].pot_far_swA();
   }
@@ -713,15 +713,15 @@ void encoder::detail::encode_resistors(Slice const& sl,
   // TCON3&4: TCON1 for IC controlling res3 (R2) & res4 (R3)
   // Modify R2B (pos 0) according to res3 status
   if ( am->embr_imag[EMBRPOS_D].pot_near_sw() ){
-    atom_tcon_values[atom_count][1][0] = 1; // R2B
-    atom_tcon_values[atom_count][1][1] = 1; // R2W
+    atom_tcon_values[atom_count][1][0] = true; // R2B
+    atom_tcon_values[atom_count][1][1] = true; // R2W
     // R2A according to res3 swA
     atom_tcon_values[atom_count][1][2] = am->embr_imag[EMBRPOS_D].pot_near_swA();
   }
   // Modify R3B (pos 4) according to res4 status
   if ( am->embr_imag[EMBRPOS_D].pot_far_sw() ){
-    atom_tcon_values[atom_count][1][4] = 1; // R3B
-    atom_tcon_values[atom_count][1][5] = 1; // R3W
+    atom_tcon_values[atom_count][1][4] = true; // R3B
+    atom_tcon_values[atom_count][1][5] = true; // R3W
     // R3A according to res4 swA
     atom_tcon_values[atom_count][1][6] = am->embr_imag[EMBRPOS_D].pot_far_swA();
   }
@@ -737,15 +737,15 @@ void encoder::detail::encode_resistors(Slice const& sl,
   // TCON5&6: TCON0 for IC controlling res5 (R0) & res6 (R1)
   // Modify R0B (pos 0) according to res5 status
   if ( am->embr_real[EMBRPOS_D].pot_near_sw() ){
-    atom_tcon_values[atom_count][2][0] = 1; // R0B
-    atom_tcon_values[atom_count][2][1] = 1; // R0W
+    atom_tcon_values[atom_count][2][0] = true; // R0B
+    atom_tcon_values[atom_count][2][1] = true; // R0W
     // R0A according to res5 swA
     atom_tcon_values[atom_count][2][2] = am->embr_real[EMBRPOS_D].pot_near_swA();
   }
   // Modify R1B (pos 4) according to res6 status
   if ( am->embr_real[EMBRPOS_D].pot_far_sw() ){
-    atom_tcon_values[atom_count][2][4] = 1; // R1B
-    atom_tcon_values[atom_count][2][5] = 1; // R1W
+    atom_tcon_values[atom_count][2][4] = true; // R1B
+    atom_tcon_values[atom_count][2][5] = true; // R1W
     // R1A according to res6 swA
     atom_tcon_values[atom_count][2][6] = am->embr_real[EMBRPOS_D].pot_far_swA();
   }
@@ -753,15 +753,15 @@ void encoder::detail::encode_resistors(Slice const& sl,
   // TCON7&8: TCON1 for IC controlling res7 (R2) & res8 (R3)
   // Modify R2B (pos 0) according to res7 status
   if ( am->embr_imag[EMBRPOS_D].pot_near_sw() ){
-    atom_tcon_values[atom_count][3][0] = 1; // R2B
-    atom_tcon_values[atom_count][3][1] = 1; // R2W
+    atom_tcon_values[atom_count][3][0] = true; // R2B
+    atom_tcon_values[atom_count][3][1] = true; // R2W
     // R2A according to res7 swA
     atom_tcon_values[atom_count][3][2] = am->embr_imag[EMBRPOS_D].pot_near_swA();
   }
   // Modify R3B (pos 4) according to res8 status
   if ( am->embr_imag[EMBRPOS_D].pot_far_sw() ){
-    atom_tcon_values[atom_count][3][4] = 1; // R3B
-    atom_tcon_values[atom_count][3][5] = 1; // R3W
+    atom_tcon_values[atom_count][3][4] = true; // R3B
+    atom_tcon_values[atom_count][3][5] = true; // R3W
     // R3A according to res8 swA
     atom_tcon_values[atom_count][3][6] = am->embr_imag[EMBRPOS_D].pot_far_swA();
   }
@@ -777,15 +777,15 @@ void encoder::detail::encode_resistors(Slice const& sl,
   // TCON9&10: TCON0 for IC controlling res9 (R0) & res10 (R1)
   // Modify R0B (pos 0) according to res9 status
   if ( am->embr_real[EMBRPOS_D].pot_near_sw() ){
-    atom_tcon_values[atom_count][4][0] = 1; // R0B
-    atom_tcon_values[atom_count][4][1] = 1; // R0W
+    atom_tcon_values[atom_count][4][0] = true; // R0B
+    atom_tcon_values[atom_count][4][1] = true; // R0W
     // R0A according to res9 swA
     atom_tcon_values[atom_count][4][2] = am->embr_real[EMBRPOS_D].pot_near_swA();
   }
   // Modify R1B (pos 4) according to res10 status
   if ( am->embr_real[EMBRPOS_D].pot_far_sw() ){
-    atom_tcon_values[atom_count][4][4] = 1; // R1B
-    atom_tcon_values[atom_count][4][5] = 1; // R1W
+    atom_tcon_values[atom_count][4][4] = true; // R1B
+    atom_tcon_values[atom_count][4][5] = true; // R1W
     // R1A according to res10 swA
     atom_tcon_values[atom_count][4][6] = am->embr_real[EMBRPOS_D].pot_far_swA();
   }
@@ -793,15 +793,15 @@ void encoder::detail::encode_resistors(Slice const& sl,
   // TCON11&12: TCON1 for IC controlling res11 (R2) & res12 (R3)
   // Modify R2B (pos 0) according to res11 status
   if ( am->embr_imag[EMBRPOS_D].pot_near_sw() ){
-    atom_tcon_values[atom_count][5][0] = 1; // R2B
-    atom_tcon_values[atom_count][5][1] = 1; // R2W
+    atom_tcon_values[atom_count][5][0] = true; // R2B
+    atom_tcon_values[atom_count][5][1] = true; // R2W
     // R2A according to res11 swA
     atom_tcon_values[atom_count][5][2] = am->embr_imag[EMBRPOS_D].pot_near_swA();
   }
   // Modify R3B (pos 4) according to res12 status
   if ( am->embr_imag[EMBRPOS_D].pot_far_sw() ){
-    atom_tcon_values[atom_count][5][4] = 1; // R3B
-    atom_tcon_values[atom_count][5][5] = 1; // R3W
+    atom_tcon_values[atom_count][5][4] = true; // R3B
+    atom_tcon_values[atom_count][5][5] = true; // R3W
     // R3A according to res12 swA
     atom_tcon_values[atom_count][5][6] = am->embr_imag[EMBRPOS_D].pot_far_swA();
   }
@@ -817,15 +817,15 @@ void encoder::detail::encode_resistors(Slice const& sl,
   // TCON13&14: TCON0 for IC controlling res13 (R0) & res14 (R1)
   // Modify R0B (pos 0) according to res13 status
   if ( am->embr_real[EMBRPOS_D].pot_near_sw() ){
-    atom_tcon_values[atom_count][6][0] = 1; // R0B
-    atom_tcon_values[atom_count][6][1] = 1; // R0W
+    atom_tcon_values[atom_count][6][0] = true; // R0B
+    atom_tcon_values[atom_count][6][1] = true; // R0W
     // R0A according to res13 swA
     atom_tcon_values[atom_count][6][2] = am->embr_real[EMBRPOS_D].pot_near_swA();
   }
   // Modify R1B (pos 4) according to res14 status
   if ( am->embr_real[EMBRPOS_D].pot_far_sw() ){
-    atom_tcon_values[atom_count][6][4] = 1; // R1B
-    atom_tcon_values[atom_count][6][5] = 1; // R1W
+    atom_tcon_values[atom_count][6][4] = true; // R1B
+    atom_tcon_values[atom_count][6][5] = true; // R1W
     // R1A according to res14 swA
     atom_tcon_values[atom_count][6][6] = am->embr_real[EMBRPOS_D].pot_far_swA();
   }
@@ -833,15 +833,15 @@ void encoder::detail::encode_resistors(Slice const& sl,
   // TCON11&12: TCON1 for IC controlling res15 (R2) & res16 (R3)
   // Modify R2B (pos 0) according to res15 status
   if ( am->embr_imag[EMBRPOS_D].pot_near_sw() ){
-    atom_tcon_values[atom_count][7][0] = 1; // R2B
-    atom_tcon_values[atom_count][7][1] = 1; // R2W
+    atom_tcon_values[atom_count][7][0] = true; // R2B
+    atom_tcon_values[atom_count][7][1] = true; // R2W
     // R2A according to res15 swA
     atom_tcon_values[atom_count][7][2] = am->embr_imag[EMBRPOS_D].pot_near_swA();
   }
   // Modify R3B (pos 4) according to res16 status
   if ( am->embr_imag[EMBRPOS_D].pot_far_sw() ){
-    atom_tcon_values[atom_count][7][4] = 1; // R3B
-    atom_tcon_values[atom_count][7][5] = 1; // R3W
+    atom_tcon_values[atom_count][7][4] = true; // R3B
+    atom_tcon_values[atom_count][7][5] = true; // R3W
     // R3A according to res16 swA
     atom_tcon_values[atom_count][7][6] = am->embr_imag[EMBRPOS_D].pot_far_swA();
   }
@@ -924,8 +924,8 @@ void encoder::detail::encode_switches(Slice const& sl, vector<uint32_t>& switche
 
       // Two last bits of first byte are unused - set to 1. ( actually redundant
       // as atom_sw_status[atom_count] has been .set() )
-      atom_sw_status[atom_count][6] = 1;
-      atom_sw_status[atom_count][7] = 1;
+      atom_sw_status[atom_count][6] = true;
+      atom_sw_status[atom_count][7] = true;
 
       // modify atom_sw_status according to current PCB implementation
       atom_sw_status[atom_count][ 8] = !am->node.real_sw_current_shunt;

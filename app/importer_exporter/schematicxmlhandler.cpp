@@ -11,7 +11,7 @@ using std::cout;
 using std::endl;
 
 SchematicXMLHandler::SchematicXMLHandler( PwsSchematicModel* smd ) :
-    _el(NULL), _smd(smd) {
+    _el(nullptr), _smd(smd) {
   _smd->clear();
 }
 
@@ -100,6 +100,6 @@ PwsSchematicModel* SchematicXMLHandler::smd() const{ return _smd; }
 void SchematicXMLHandler::_resetState(){
   if ( _el ){
     delete _el;
-    _el = NULL;
+    _el = nullptr;
   }
 }

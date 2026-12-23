@@ -13,8 +13,8 @@ using std::stringstream;
 #include <cmath> // for M_PI constant
 #define _USE_MATH_DEFINES
 
-typedef UintUintBimap::value_type     UintPair; //!< Auxiliary definition for UintUintBimap
-typedef UintUintBimap::const_iterator UintUintBimapConstIt; //!< Auxiliary definition for UintUintBimap
+using UintPair = UintUintBimap::value_type; //!< Auxiliary definition for UintUintBimap
+using UintUintBimapConstIt = UintUintBimap::const_iterator; //!< Auxiliary definition for UintUintBimap
 
 //! Bus type enumeration
 enum BusType{

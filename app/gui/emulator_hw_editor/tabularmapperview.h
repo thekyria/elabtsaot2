@@ -34,7 +34,7 @@ class TabularMapperView : public QSplitter{
   TabularMapperView(int type,
                     PwsMapperModel const* mmd,
                     bool editable,
-                    QWidget *parent = 0);
+                    QWidget *parent = nullptr);
   void updt();
   void clearSelection();
   unsigned int getComponentExtId(QModelIndex const& index);

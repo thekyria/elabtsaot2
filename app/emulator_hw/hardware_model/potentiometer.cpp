@@ -60,7 +60,7 @@ int Potentiometer::set_rab(double rab, bool updateTap){
   // changes due to the change in _rab.
   int ans = 0;
   if (updateTap){
-    ans = set_r( _r, 0, true );
+    ans = set_r( _r, nullptr, true );
   } else {
     int temp_r = static_cast<int>(r_from_tap( _tap, _rab, _rw, _swA ));
     if ( temp_r < 0 ){
@@ -83,7 +83,7 @@ int Potentiometer::set_rw(double rw, bool updateTap){
   // changes due to the change in _rw.
   int ans = 0;
   if ( updateTap ){
-    ans = set_r( _r, 0, true );
+    ans = set_r( _r, nullptr, true );
   } else {
     int temp_r = static_cast<int>(r_from_tap( _tap, _rab, _rw, _swA ));
     if ( temp_r < 0 ){
@@ -161,7 +161,7 @@ int Potentiometer::set_swA(bool status, bool updateTap){
   // changes due to the change in _rw.
   int ans = 0;
   if ( updateTap ){
-    ans = set_r( _r, 0, true );
+    ans = set_r( _r, nullptr, true );
   } else {
     int temp_r = static_cast<int>(r_from_tap( _tap, _rab, _rw, _swA ));
     if ( temp_r < 0 ){

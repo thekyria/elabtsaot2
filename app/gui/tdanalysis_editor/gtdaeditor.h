@@ -26,7 +26,7 @@ class GTDAEditor : public QSplitter {
  public:
 
   GTDAEditor( PwsSchematicModel const* smd, TDEngine* const& tde,
-              QWidget* parent = 0 );
+              QWidget* parent = nullptr );
   int init();
 
  public slots:

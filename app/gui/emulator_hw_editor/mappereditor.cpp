@@ -180,7 +180,7 @@ void MapperEditor::unmapComponentSlot(){
 void MapperEditor::componentSelectedSlot(int type, unsigned int extId){
 
   _selected.clear();
-  _selected.push_back( make_pair(type,extId) );
+  _selected.emplace_back(type,extId);
 
   _emu->hintComponent( type, extId );
 

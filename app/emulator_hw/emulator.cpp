@@ -97,7 +97,7 @@ int Emulator::init(EmulatorOpType opType, Powersystem const* pws ){
   _state = EMU_STATE_START;
 
   int ans = 0;
-  if ( pws != NULL && _pws != pws ){
+  if ( pws != nullptr && _pws != pws ){
     // A new powersystem has been supplied as argument to the Emulator
     _pws = pws;
     delete _mmd;
@@ -140,7 +140,7 @@ int Emulator::set_pws( Powersystem const* pws ){
     _state = EMU_STATE_SLCDEVASSIGNED;
 
   int ans = 0;
-  if ( pws != NULL && _pws != pws ){
+  if ( pws != nullptr && _pws != pws ){
     // A new powersystem has been supplied as argument to the Emulator
     _pws = pws;
     delete _mmd;

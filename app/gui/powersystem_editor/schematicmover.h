@@ -32,7 +32,7 @@ class SchematicMover : public SchematicViewer {
  public:
 
   SchematicMover( Powersystem const* pws, PwsSchematicModel* smd,
-                  QWidget* parent = 0 );
+                  QWidget* parent = nullptr );
 
   void mousePressEvent(QMouseEvent* event) override;
   void mouseMoveEvent(QMouseEvent* event) override;

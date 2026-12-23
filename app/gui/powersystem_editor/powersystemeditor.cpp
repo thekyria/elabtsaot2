@@ -284,7 +284,7 @@ void PowersystemEditor::editElement(){
     int ans = 0;
     switch ( type ){
     case PWSMODELELEMENTTYPE_BUS:{
-      Bus* pBus = 0;
+      Bus* pBus = nullptr;
       ans = _pws->getBus( extId , pBus );
       if ( ans ){
         cout << "Powersystem::getBus() failed" << endl;
@@ -297,7 +297,7 @@ void PowersystemEditor::editElement(){
       break; }
 
     case PWSMODELELEMENTTYPE_BR:{
-      Branch* pBr= 0;
+      Branch* pBr= nullptr;
       ans = _pws->getBranch( extId , pBr );
       if ( ans ){
         cout << "Powersystem::getBranch() failed" << endl;
@@ -310,7 +310,7 @@ void PowersystemEditor::editElement(){
       break; }
 
     case PWSMODELELEMENTTYPE_GEN:{
-      Generator* pGen = 0;
+      Generator* pGen = nullptr;
       ans = _pws->getGenerator( extId , pGen );
       if ( ans ){
         cout << "Powersystem::getGenerator() failed" << endl;
@@ -323,7 +323,7 @@ void PowersystemEditor::editElement(){
       break; }
 
     case PWSMODELELEMENTTYPE_LOAD:{
-      Load* pLoad = 0;
+      Load* pLoad = nullptr;
       ans = _pws->getLoad( extId , pLoad );
       if ( ans ){
         cout << "Powersystem::getLoad() failed" << endl;

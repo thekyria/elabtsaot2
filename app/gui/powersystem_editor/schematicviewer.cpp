@@ -24,8 +24,8 @@ using namespace elabtsaot;
 using std::vector;
 //#include <utility>
 using std::pair;
-#include <math.h>
 #include <algorithm>
+#include <cmath>
 using std::min;
 using std::max;
 #include <iostream>

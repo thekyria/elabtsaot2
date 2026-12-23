@@ -31,9 +31,9 @@ TDGeneratorPipeline::TDGeneratorPipeline(size_t element_capacity,
     delta0(_elementCountMax, 0) {
 
   // Initialize stages
-  _stages.push_back("pa");
-  _stages.push_back("omega");
-  _stages.push_back("delta");
+  _stages.emplace_back("pa");
+  _stages.emplace_back("omega");
+  _stages.emplace_back("delta");
 }
 
 void TDGeneratorPipeline::reset(){

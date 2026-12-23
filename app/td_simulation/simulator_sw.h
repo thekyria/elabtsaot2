@@ -17,7 +17,7 @@ the Ecole Polytechnique Federal de Lausanne.
 
 #include <vector>
 #include <complex>
-typedef std::complex<double> complex;
+using complex = std::complex<double>;
 
 #include <boost/numeric/ublas/lu.hpp>
 #include <boost/numeric/ublas/matrix.hpp>

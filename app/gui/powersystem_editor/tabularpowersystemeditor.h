@@ -29,7 +29,7 @@ class TabularPowersystemEditor : public QSplitter{
  public:
 
   TabularPowersystemEditor( Powersystem* pws, bool editable,
-                            QWidget* parent = 0);
+                            QWidget* parent = nullptr);
 
  public slots:
 

@@ -120,7 +120,7 @@ void SchematicMover::mouseMoveEvent(QMouseEvent* event){
 
       // Retrieve component element
       cdBus = _smd->element( PWSMODELELEMENTTYPE_BUS, _selected.at(k).second );
-      if ( cdBus == NULL )
+      if ( cdBus == nullptr )
         cout << "Bus update failed! extId = " << _selected.at(k).second << endl;
       // Displace bus
       cdBus->x1 += dx; cdBus->y1 += dy;
@@ -138,7 +138,7 @@ void SchematicMover::mouseMoveEvent(QMouseEvent* event){
           cout << "Powersystem::getBranch() failed" << endl;
 
         cdEl = _smd->element( PWSMODELELEMENTTYPE_BR, elExtId );
-        if ( cdEl == NULL )
+        if ( cdEl == nullptr )
           cout << "Branch update failed! extId=" << elExtId << endl;
         // Displace branch
         if ( pBr->fromBusExtId == static_cast<int>(cdBus->extId) ){
@@ -158,7 +158,7 @@ void SchematicMover::mouseMoveEvent(QMouseEvent* event){
       for ( i = busElMap.begin() ; i != busElMap.end() ; ++i ){
         elExtId = static_cast<int>(_pws->getGen_extId( *i ));
         cdEl = _smd->element( PWSMODELELEMENTTYPE_GEN, elExtId );
-        if ( cdEl == NULL )
+        if ( cdEl == nullptr )
           cout << "Gen update failed! extId="<< elExtId << endl;
         // Displace generator
         cdEl->x1 += dx;
@@ -172,7 +172,7 @@ void SchematicMover::mouseMoveEvent(QMouseEvent* event){
       for ( i = busElMap.begin() ; i != busElMap.end() ; ++i ){
         elExtId = static_cast<int>(_pws->getLoad_extId( *i ));
         cdEl = _smd->element( PWSMODELELEMENTTYPE_LOAD, elExtId );
-        if ( cdEl == NULL )
+        if ( cdEl == nullptr )
           cout << "Load update failed! extId="<< elExtId << endl;
         // Displace Load
         cdEl->x1 += dx;

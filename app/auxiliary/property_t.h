@@ -15,7 +15,7 @@ enum property_tDataTypes{
 };
 
 struct property_type {
-    property_type(){}
+    property_type() = default;
     property_type(int key_,
                   std::string const& name_,
                   std::string const& description_,

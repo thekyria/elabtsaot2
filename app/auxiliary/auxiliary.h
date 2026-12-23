@@ -29,9 +29,8 @@ EPFL
 
 class QLayout;
 
-namespace elabtsaot{
 
-namespace auxiliary{
+namespace elabtsaot::auxiliary{
 
 // ----- Functions implemented in auxiliary.cpp -----
 /*! Logger for a vector (to output stream)
@@ -84,7 +83,7 @@ T_ getRandom(T_ min, T_ max) {
     boost::uniform_int<>          // else use this one
   >::type distro_type;
 
-  boost::mt19937 seed( static_cast<unsigned int>(std::time(0)) );
+  boost::mt19937 seed( static_cast<unsigned int>(std::time(nullptr)) );
   distro_type dist(min,max);
   boost::variate_generator<boost::mt19937&, distro_type > random(seed,dist);
   return random();
@@ -265,7 +264,6 @@ inline void print1DVector(std::vector<std::complex<double> > vec){
   std::cout << std::endl;
 }
 
-} // end of namespace auxiliary
-} // end of namespace elabtsaot
+} // end of namespace elabtsaot::auxiliary
 
 #endif // AUXILIARY_H

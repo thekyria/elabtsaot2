@@ -36,8 +36,8 @@ PwsMapperModel::~PwsMapperModel() = default;
 int PwsMapperModel::init(){
 
   // ----- Validate internal pointers -----
-  if ( _emuhw == NULL ) return 1;
-  if ( _pws == NULL ) return 2;
+  if ( _emuhw == nullptr ) return 1;
+  if ( _pws == nullptr ) return 2;
 
   // ----- Size the hint and mask arrays -----
   _resetHintsAndMask();
@@ -975,7 +975,7 @@ PwsMapperModel::element( int type, unsigned int extId, int* mdlId ){
       // If output argument mdlId has been initialized (asked for) then
       // return -1, signifying component not found
       *mdlId = -1;
-    return NULL;
+    return nullptr;
     break;
 
   } // end of switch(type)
@@ -984,7 +984,7 @@ PwsMapperModel::element( int type, unsigned int extId, int* mdlId ){
     // If output argument mdlId has been initialized (asked for) then
     // return -1, signifying component not found
     *mdlId = -1;
-  return NULL;
+  return nullptr;
 }
 
 PwsMapperModelElement const*
@@ -1045,7 +1045,7 @@ PwsMapperModel::element( int type, unsigned int extId, int* mdlId ) const{
       // If output argument mdlId has been initialized (asked for) then
       // return -1, signifying component not found
       *mdlId = -1;
-    return NULL;
+    return nullptr;
     break;
 
   } // end of switch(type)
@@ -1054,7 +1054,7 @@ PwsMapperModel::element( int type, unsigned int extId, int* mdlId ) const{
     // If output argument mdlId has been initialized (asked for) then
     // return -1, signifying component not found
     *mdlId = -1;
-  return NULL;
+  return nullptr;
 }
 
 PwsMapperModelElement*
@@ -1066,32 +1066,32 @@ PwsMapperModel::elementByIndex( int type, size_t mdlId){
     if( mdlId < _busElements.size() )
       return dynamic_cast<PwsMapperModelElement*>(&_busElements[mdlId]);
     else
-      return NULL;
+      return nullptr;
     break;
 
   case PWSMODELELEMENTTYPE_BR: // Branches
     if( mdlId < _branchElements.size() )
       return dynamic_cast<PwsMapperModelElement*>(&_branchElements[mdlId]);
     else
-      return NULL;
+      return nullptr;
     break;
 
   case PWSMODELELEMENTTYPE_GEN: // Generators
     if( mdlId < _genElements.size() )
       return dynamic_cast<PwsMapperModelElement*>(&_genElements[mdlId]);
     else
-      return NULL;
+      return nullptr;
     break;
 
   case PWSMODELELEMENTTYPE_LOAD: // Loads
     if( mdlId < _loadElements.size() )
       return dynamic_cast<PwsMapperModelElement*>(&_loadElements[mdlId]);
     else
-      return NULL;
+      return nullptr;
     break;
 
   default: // Any other
-    return NULL;
+    return nullptr;
     break;
 
   } // end of switch(type)
@@ -1106,32 +1106,32 @@ PwsMapperModel::elementByIndex( int type, size_t mdlId) const{
     if( mdlId < _busElements.size() )
       return dynamic_cast<PwsMapperModelElement const*>(&_busElements[mdlId]);
     else
-      return NULL;
+      return nullptr;
     break;
 
   case PWSMODELELEMENTTYPE_BR: // Branches
     if( mdlId < _branchElements.size() )
       return dynamic_cast<PwsMapperModelElement const*>(&_branchElements[mdlId]);
     else
-      return NULL;
+      return nullptr;
     break;
 
   case PWSMODELELEMENTTYPE_GEN: // Generators
     if( mdlId < _genElements.size() )
       return dynamic_cast<PwsMapperModelElement const*>(&_genElements[mdlId]);
     else
-      return NULL;
+      return nullptr;
     break;
 
   case PWSMODELELEMENTTYPE_LOAD: // Loads
     if( mdlId < _loadElements.size() )
       return dynamic_cast<PwsMapperModelElement const*>(&_loadElements[mdlId]);
     else
-      return NULL;
+      return nullptr;
     break;
 
   default: // Any other
-    return NULL;
+    return nullptr;
     break;
 
   } // end of switch(type)
@@ -1155,7 +1155,7 @@ PwsMapperModel::elementsMapped( int mapper_tab,
         && el->tab == mapper_tab
         && el->row == mapper_row
         && el->col == mapper_col ){
-      ans.push_back( make_pair(PWSMODELELEMENTTYPE_BUS,el->extId) );
+      ans.emplace_back(PWSMODELELEMENTTYPE_BUS,el->extId);
     }
   }
 
@@ -1165,7 +1165,7 @@ PwsMapperModel::elementsMapped( int mapper_tab,
         && el->tab == mapper_tab
         && el->row == mapper_row
         && el->col == mapper_col ){
-      ans.push_back( make_pair(PWSMODELELEMENTTYPE_BR,el->extId) );
+      ans.emplace_back(PWSMODELELEMENTTYPE_BR,el->extId);
     }
   }
 
@@ -1175,7 +1175,7 @@ PwsMapperModel::elementsMapped( int mapper_tab,
         && el->tab == mapper_tab
         && el->row == mapper_row
         && el->col == mapper_col ){
-      ans.push_back( make_pair(PWSMODELELEMENTTYPE_GEN,el->extId) );
+      ans.emplace_back(PWSMODELELEMENTTYPE_GEN,el->extId);
     }
   }
 
@@ -1185,7 +1185,7 @@ PwsMapperModel::elementsMapped( int mapper_tab,
         && el->tab == mapper_tab
         && el->row == mapper_row
         && el->col == mapper_col ){
-      ans.push_back( make_pair(PWSMODELELEMENTTYPE_LOAD,el->extId) );
+      ans.emplace_back(PWSMODELELEMENTTYPE_LOAD,el->extId);
     }
   }
 
@@ -1214,7 +1214,7 @@ int PwsMapperModel::getElementMapping( int type,
                                        size_t* embr_pos ) const {
 
   PwsMapperModelElement const* el = element( type, extId );
-  if ( el == NULL )
+  if ( el == nullptr )
     return 1;
 
   int map_tab = el->tab;
@@ -1252,7 +1252,7 @@ int PwsMapperModel::getElementMapping( int type,
       } else if ( static_cast<size_t>(*col) == (_cols-1) ){
         // Last-column vertical intertab branches correspond to R embr pos
         *embr_pos = EMBRPOS_R;
-      } else if ( col == 0 ){ // && fit_row != _rows
+      } else if ( col == nullptr ){ // && fit_row != _rows
         // First-column vertical intertab branches correspond to L embr pos
         *embr_pos = EMBRPOS_L;
   //      isOnLeftExtension = true;
@@ -1309,7 +1309,7 @@ vector<vector<vector<int> > > PwsMapperModel::hints() const{
 //    cout << "PwsMapperModel::hints(): The emulator has invalid structure!";
     cout << endl;
 
-    return vector<vector<vector<int> > >();
+    return {};
   }
 
   return _hints;
