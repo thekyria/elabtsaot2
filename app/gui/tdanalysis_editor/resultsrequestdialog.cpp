@@ -7,22 +7,23 @@ using namespace elabtsaot;
 #include "tdanalysiseditordialogs.h"
 #include "resultsrequestdetailsdialog.h"
 
-#include <QLabel>
 #include <QDialog>
-#include <QPushButton>
-#include <QVBoxLayout>
 #include <QHBoxLayout>
+#include <QHeaderView>
+#include <QLabel>
 #include <QLineEdit>
+#include <QPushButton>
 #include <QSignalMapper>
 #include <QTableWidget>
-#include <QHeaderView>
+#include <QVBoxLayout>
+#include <utility>
 
 //#include <vector>
 using std::vector;
 
 ResultsRequestDialog::ResultsRequestDialog( vector<TDResults*> res,
                                             QWidget* parent ) :
-    QObject(parent), _res(res){}
+    QObject(parent), _res(std::move(res)){}
 
 int ResultsRequestDialog::exec(){
 

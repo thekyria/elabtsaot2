@@ -234,7 +234,7 @@ int PwsSchematicModel::addBusElement( Bus bus, int x, int y, bool horizontal,
 
   // Add bus to the model
   int tempMdlId = 0;
-  int ans = addBusElement(bus, overwrite, &tempMdlId );
+  int ans = addBusElement(std::move(bus), overwrite, &tempMdlId );
   if ( ans ){
     return 1;
   }

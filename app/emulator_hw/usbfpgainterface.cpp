@@ -217,7 +217,7 @@ int USBFPGAInterface::set_endpoint_timeout( [[maybe_unused]] size_t deviceId,
 
 int USBFPGAInterface::write( [[maybe_unused]] size_t devId,
                              [[maybe_unused]] unsigned int starting_cypress_address,
-                             [[maybe_unused]] vector<uint32_t> data ){
+                             [[maybe_unused]] const vector<uint32_t>& data ){
 #ifndef ELABTSAOT2_CYUSB
   return 1; // built without CyUSB support (-DELABTSAOT2_CYUSB=ON)
 #else

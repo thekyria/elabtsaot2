@@ -150,8 +150,8 @@ void FitterEditor::autoFittingGPFSlot(){
     fee->updt();
   }
   cout << "Auto-fitting (GPF) warning messages: " << endl;
-  for (size_t k=0; k!=outputMsg.size(); ++k)
-    cout << outputMsg[k] << endl;
+  for (auto const& k : outputMsg)
+    cout << k << endl;
 }
 
 void FitterEditor::autoFittingDCPFSlot(){
@@ -164,8 +164,8 @@ void FitterEditor::autoFittingDCPFSlot(){
     fee->updt();
   }
   cout << "Auto-fitting (DCPF) warning messages: " << endl;
-  for (size_t k=0; k!=outputMsg.size(); ++k)
-    cout << outputMsg[k] << endl;
+  for (auto const& k : outputMsg)
+    cout << k << endl;
 }
 
 
@@ -179,8 +179,8 @@ void FitterEditor::autoFittingTDSlot(){
     fee->updt();
   }
   cout << "Auto-fitting (TD) warning messages: " << endl;
-  for (size_t k=0; k!=outputMsg.size(); ++k)
-    cout << outputMsg[k] << endl;
+  for (auto const& k : outputMsg)
+    cout << k << endl;
 }
 
 void FitterEditor::validateFittingGPFSlot(){

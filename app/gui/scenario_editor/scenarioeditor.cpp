@@ -361,8 +361,8 @@ void ScenarioEditor::checkTSACompatibilitySlot(){
 }
 
 void ScenarioEditor::sortScenarioEventsSlot(){
-  for (size_t k=0;k<_scs->scenarios.size();++k)
-    _scs->scenarios[k].sort_t();
+  for (auto& scenario : _scs->scenarios)
+    scenario.sort_t();
   for (size_t k=0;k<_scs->scenarios.size();++k){
     scenariosTree->blockSignals(true);
     _rootItem->child(static_cast<int>(k))->sortChildren(10,Qt::AscendingOrder);
@@ -629,8 +629,8 @@ int ScenarioEditor::_eventDialog( Event* evn, int* sceId ){
   QComboBox* sceForm = nullptr;
   if ( sceId ){
     sceForm = new QComboBox();
-    for ( unsigned int k = 0 ; k != _scs->scenarios.size() ; ++k )
-      sceForm->addItem( QString::fromStdString(_scs->scenarios[k].name()) );
+    for (auto const& scenario : _scs->scenarios)
+      sceForm->addItem( QString::fromStdString(scenario.name()) );
     if ( *sceId >= 0 && *sceId < sceForm->count() )
       sceForm->setCurrentIndex( *sceId );
   }

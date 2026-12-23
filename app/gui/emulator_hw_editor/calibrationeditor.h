@@ -43,8 +43,8 @@ class CalibrationEditor : public QSplitter{
 
   int init();
   void updt();
-  int exportFile(QString filename);
-  int importFile(QString filename);
+  int exportFile(const QString& filename);
+  int importFile(const QString& filename);
 
   Emulator const* emu() const;
 

@@ -19,7 +19,6 @@ using std::set;
 #include <iostream>
 using std::cout;
 using std::endl;
-#include <utility>
 using std::make_pair;
 using std::pair;
 
@@ -769,8 +768,8 @@ int PwsMapperModel::unmapComponent( int mapper_tab,
   vector< pair<int,unsigned int> > comps;
   PwsMapperModelElement* cd = nullptr;
   comps = elementsMapped(mapper_tab,mapper_row,mapper_col);
-  for ( size_t k = 0 ; k != comps.size() ; ++k ){
-    cd = element(comps.at(k).first, comps.at(k).second);
+  for (auto& comp : comps){
+    cd = element(comp.first, comp.second);
     cd->tab = -1;
     cd->row = -1;
     cd->col = -1;
@@ -1149,8 +1148,8 @@ PwsMapperModel::elementsMapped( int mapper_tab,
   vector< pair<int,unsigned int> > ans;
 
   PwsMapperModelElement const* el = nullptr;
-  for( size_t k = 0 ; k != _busElements.size() ; ++k ){
-    el = dynamic_cast<PwsMapperModelElement const*>(&_busElements[k]);
+  for (auto const& busElement : _busElements){
+    el = dynamic_cast<PwsMapperModelElement const*>(&busElement);
     if(    el->mapped
         && el->tab == mapper_tab
         && el->row == mapper_row
@@ -1159,8 +1158,8 @@ PwsMapperModel::elementsMapped( int mapper_tab,
     }
   }
 
-  for( size_t k = 0 ; k != _branchElements.size() ; ++k ){
-    el = dynamic_cast<PwsMapperModelElement const*>(&_branchElements[k]);
+  for (auto const& branchElement : _branchElements){
+    el = dynamic_cast<PwsMapperModelElement const*>(&branchElement);
     if(    el->mapped
         && el->tab == mapper_tab
         && el->row == mapper_row
@@ -1169,8 +1168,8 @@ PwsMapperModel::elementsMapped( int mapper_tab,
     }
   }
 
-  for( size_t k = 0 ; k != _genElements.size() ; ++k ){
-    el = dynamic_cast<PwsMapperModelElement const*>(&_genElements[k]);
+  for (auto const& genElement : _genElements){
+    el = dynamic_cast<PwsMapperModelElement const*>(&genElement);
     if(    el->mapped
         && el->tab == mapper_tab
         && el->row == mapper_row
@@ -1179,8 +1178,8 @@ PwsMapperModel::elementsMapped( int mapper_tab,
     }
   }
 
-  for( size_t k = 0 ; k != _loadElements.size() ; ++k ){
-    el = dynamic_cast<PwsMapperModelElement const*>(&_loadElements[k]);
+  for (auto const& loadElement : _loadElements){
+    el = dynamic_cast<PwsMapperModelElement const*>(&loadElement);
     if(    el->mapped
         && el->tab == mapper_tab
         && el->row == mapper_row
@@ -1384,11 +1383,10 @@ void PwsMapperModel::_hintBus( int mdlId ){
     unsigned int genExtId = 0;
     vector<int> busPos = vector<int>(3, -1);
     bool busPosIsSet = false;
-    for ( set<size_t>::iterator i = busGensIntIds.begin() ;
-          i != busGensIntIds.end() ; ++i ){
+    for (size_t busGensIntId : busGensIntIds){
       // In the following normally gen should be present so getGen_extId returns
       // 'unsigned' int
-      genExtId = static_cast<unsigned int>(_pws->getGen_extId(*i));
+      genExtId = static_cast<unsigned int>(_pws->getGen_extId(busGensIntId));
       cdGen = element(PWSMODELELEMENTTYPE_GEN, genExtId);
       if ( !busPosIsSet && cdGen->mapped ){
         busPos[0] = cdGen->tab;
@@ -1423,11 +1421,10 @@ void PwsMapperModel::_hintBus( int mdlId ){
     unsigned int loadExtId = 0;
     vector<int> busPos = vector<int>(3, -1);
     bool busPosIsSet = false;
-    for ( set<size_t>::iterator i = busLoadsIntIds.begin() ;
-          i != busLoadsIntIds.end() ; ++i ){
+    for (size_t busLoadsIntId : busLoadsIntIds){
       // In the following normally load should be present so getLoad_extId returns
       // 'unsigned' int
-      loadExtId = static_cast<unsigned int>(_pws->getLoad_extId(*i));
+      loadExtId = static_cast<unsigned int>(_pws->getLoad_extId(busLoadsIntId));
       cdLoad = element(PWSMODELELEMENTTYPE_LOAD, loadExtId);
       if ( !busPosIsSet && cdLoad->mapped ){
         busPos[0] = cdLoad->tab;
@@ -1480,11 +1477,10 @@ void PwsMapperModel::_hintBus( int mdlId ){
   set<size_t> busBrIntIds = _pws->getBusBrMap(busIntId);
   PwsMapperModelElement const* cdBr = nullptr;
   unsigned int brExtId = 0;
-  for ( set<size_t>::iterator i = busBrIntIds.begin() ;
-        i != busBrIntIds.end() ; ++i ){
+  for (size_t busBrIntId : busBrIntIds){
     // In the following normally branch should be present so getBr_extId returns
     // 'unsigned' int
-    brExtId = static_cast<unsigned int>(_pws->getBr_extId(*i));
+    brExtId = static_cast<unsigned int>(_pws->getBr_extId(busBrIntId));
     cdBr = element( PWSMODELELEMENTTYPE_BR, brExtId );
     if ( cdBr->mapped ){
       // All positions are not permitted ...
@@ -1624,8 +1620,8 @@ void PwsMapperModel::_hintBus( int mdlId ){
         for ( size_t n = 0 ; n != _cols ; ++n ) {
           vector<pair<int,unsigned int> > comps;
           comps = elementsMapped( static_cast<int>(k), static_cast<int>(m), static_cast<int>(n) );
-          for ( size_t p = 0 ; p != comps.size() ; ++p ) {
-            if  ( comps.at(p).first == PWSMODELELEMENTTYPE_GEN )
+          for (auto& comp : comps) {
+            if  ( comp.first == PWSMODELELEMENTTYPE_GEN )
               ++slice_gens;
           }
         }

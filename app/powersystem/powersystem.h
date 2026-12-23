@@ -37,7 +37,7 @@ class Powersystem {
 
  public:
 
-  Powersystem(std::string const& name, double baseS, double baseF);
+  Powersystem(std::string  name, double baseS, double baseF);
 
   std::string serialize() const;
   double getMaxX() const;

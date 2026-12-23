@@ -79,7 +79,7 @@ class Emulator {
   size_t getHwSliceCount() const;
   // EmulatorHw-Mapping related
   int nodeSetGPF(size_t id_tab, size_t id_ver, size_t id_hor, Bus bus);
-  int nodeSetDCPF(size_t id_tab, size_t id_ver, size_t id_hor, Bus bus);
+  int nodeSetDCPF(size_t id_tab, size_t id_ver, size_t id_hor, const Bus& bus);
   int nodeSetTD(size_t id_tab, size_t id_ver, size_t id_hor, Generator const& gen);
   int nodeSetTD(size_t id_tab, size_t id_ver, size_t id_hor, Load const& load);
   int embrSet(size_t id_tab, size_t id_ver, size_t id_hor, size_t pos, Branch const& br,

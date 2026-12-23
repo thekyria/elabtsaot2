@@ -41,11 +41,11 @@ int FitterEmulatorEditor::init(){
 void FitterEmulatorEditor::updt(){
 
   // Slice tab
-  for ( size_t k = 0; k != _sliceTabs.size() ; ++k ){
+  for (auto& sliceTab : _sliceTabs){
     // Update the non-FitterSliceWidget part of the FitterSliceTab
-    _sliceTabs.at(k)->updt();
+    sliceTab->updt();
     // Repaint the FitterSliceWidget part of the FitterSliceTab
-    _sliceTabs.at(k)->repaint();
+    sliceTab->repaint();
   }
 }
 

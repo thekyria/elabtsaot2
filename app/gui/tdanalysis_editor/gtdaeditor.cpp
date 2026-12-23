@@ -172,10 +172,9 @@ void GTDAEditor::branchStabCheckSlot(){
         itBr != brGenStab.end() ; ++itBr ){
     bool brIsStable = true;
     cout << "Generator stability for branch " << itBr->first << ": " << endl;
-    for ( map<unsigned int,bool>::const_iterator itGen = (itBr->second).begin() ;
-          itGen != (itBr->second).end() ; ++itGen ){
-      cout << "gen" << itGen->first << ": " << itGen->second << "; ";
-      if ( !itGen->second )
+    for (auto itGen : itBr->second){
+      cout << "gen" << itGen.first << ": " << itGen.second << "; ";
+      if ( !itGen.second )
         brIsStable = false;
     }
     cout << endl;

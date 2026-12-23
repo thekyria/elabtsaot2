@@ -731,15 +731,15 @@ void SchematicViewer::_drawSelectionMarkers(QPainter& painter){
 
   } else{
     PwsSchematicModelElement const* cd = nullptr;
-    for( int k = 0; k != _selected.size(); ++k ){
+    for (auto const& k : _selected){
 
       // Draw selection around a generator/load/bus
-      if( _selected.at(k).first    == PWSMODELELEMENTTYPE_BUS
-          || _selected.at(k).first == PWSMODELELEMENTTYPE_GEN
-          || _selected.at(k).first == PWSMODELELEMENTTYPE_LOAD ){
+      if( k.first    == PWSMODELELEMENTTYPE_BUS
+          || k.first == PWSMODELELEMENTTYPE_GEN
+          || k.first == PWSMODELELEMENTTYPE_LOAD ){
         // Retrieve component element
-        cd = _smd->element( _selected.at(k).first,
-                                       _selected.at(k).second );
+        cd = _smd->element( k.first,
+                                       k.second );
         if( cd->type < 0 )
           continue;
 
@@ -755,9 +755,9 @@ void SchematicViewer::_drawSelectionMarkers(QPainter& painter){
       }
 
       // Draw selection around a branch
-      if( _selected.at(k).first == PWSMODELELEMENTTYPE_BR ){
+      if( k.first == PWSMODELELEMENTTYPE_BR ){
         cd = _smd->element( PWSMODELELEMENTTYPE_BR,
-                                       _selected.at(k).second );
+                                       k.second );
         if( cd->type != PWSMODELELEMENTTYPE_BR )
           continue;
 

@@ -78,8 +78,8 @@ int RawWriteToDeviceDialog::exec(){
     _devId = devIdForm->value();
     _startAddress = startAddressForm->value();
     _wrdata.clear();
-    for ( size_t k = 0 ; k != wrdataForm.size() ; ++k )
-      _wrdata.push_back( static_cast<uint32_t>(wrdataForm[k]->value()) );
+    for (auto& k : wrdataForm)
+      _wrdata.push_back( static_cast<uint32_t>(k->value()) );
 
     return 0;
 

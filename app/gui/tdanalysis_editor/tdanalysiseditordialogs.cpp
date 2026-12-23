@@ -83,8 +83,8 @@ int TDAnalysisEditorDialogs::selectPlotDialog( vector<QwtPlot*> const& plots,
   layoutName.addWidget(&labelName);
   QComboBox formName;
   layoutName.addWidget(&formName);
-  for ( size_t k = 0 ; k != plots.size() ; ++k )
-    formName.addItem( plots[k]->title().text() );
+  for (auto plot : plots)
+    formName.addItem( plot->title().text() );
 
   // Buttons
   QHBoxLayout layoutButtons;

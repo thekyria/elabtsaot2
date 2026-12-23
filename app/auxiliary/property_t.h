@@ -5,6 +5,7 @@
 #include <boost/any.hpp>
 
 #include <string>
+#include <utility>
 
 namespace elabtsaot{
 
@@ -17,19 +18,19 @@ enum property_tDataTypes{
 struct property_type {
     property_type() = default;
     property_type(int key_,
-                  std::string const& name_,
-                  std::string const& description_,
+                  std::string  name_,
+                  std::string  description_,
                   int dataType_,
-                  boost::any const& defaultValue_,
-                  boost::any const& minValue_,
-                  boost::any const& maxValue_ ) :
+                  boost::any  defaultValue_,
+                  boost::any  minValue_,
+                  boost::any  maxValue_ ) :
         key(key_),
-        name(name_),
-        description(description_),
+        name(std::move(name_)),
+        description(std::move(description_)),
         dataType(dataType_),
-        defaultValue(defaultValue_),
-        minValue(minValue_),
-        maxValue(maxValue_) {}
+        defaultValue(std::move(defaultValue_)),
+        minValue(std::move(minValue_)),
+        maxValue(std::move(maxValue_)) {}
 
     int key{};
     std::string name;
@@ -42,7 +43,7 @@ struct property_type {
 
 class compare_property_type { // simple comparison function
    public:
-      bool operator()(property_type const x, property_type const y) const {
+      bool operator()(property_type const& x, property_type const& y) const {
         return (x.key-y.key)>0;
 //        return (x-y)>0; // for int it would return x>y
       }

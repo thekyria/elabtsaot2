@@ -32,11 +32,9 @@ int PropertyDialog::exec(){
   QVBoxLayout* mainLay = new QVBoxLayout();
   dialog->setLayout( mainLay );
 
-  for ( size_t k = 0 ; k != _propertyTypes.size() ; ++k ){
+  for (auto prop_type : _propertyTypes){
 
     // Get property type (from available property types)
-    property_type prop_type = _propertyTypes[k];
-
     // Get respective property value (if any) from the input list
     boost::any propVal;
     list<elabtsaot::property>::const_iterator it;

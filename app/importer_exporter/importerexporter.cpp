@@ -44,7 +44,7 @@ using std::ofstream;
 
 using std::vector;
 
-int io::importProject(string filename_,
+int io::importProject(const string& filename_,
                       string& pwsfilename,
                       string& schfilename,
                       string& mapfilename,
@@ -120,7 +120,7 @@ int io::importProject(string filename_,
   return 0;
 }
 
-int io::importPowersystem(string filename_, Powersystem* pws){
+int io::importPowersystem(const string& filename_, Powersystem* pws){
   QString filename(QString::fromStdString(filename_));
 
   if ( pws == nullptr )
@@ -307,7 +307,7 @@ int io::logPowerSystem(Powersystem const& pws, string const& filename){
   return ans;
 }
 
-int io::importSchematic( string filename_, PwsSchematicModel* smd ){
+int io::importSchematic( const string& filename_, PwsSchematicModel* smd ){
   QString filename(QString::fromStdString(filename_));
 
   if ( smd == nullptr )
@@ -332,7 +332,7 @@ int io::importSchematic( string filename_, PwsSchematicModel* smd ){
   return smd->copy( temp_smd );
 }
 
-int io::importMapping( string filename_,
+int io::importMapping( const string& filename_,
                        PwsMapperModel* mmd,
                        EmulatorHw const* emuhw,
                        Powersystem const* pws){
@@ -369,7 +369,7 @@ int io::importMapping( string filename_,
   return mmd->copy( *temp_mmd );
 }
 
-int io::importEncoding(string filename_, size_t sliceId, Emulator& emu, bool force){
+int io::importEncoding(const string& filename_, size_t sliceId, Emulator& emu, bool force){
   QString filename(QString::fromStdString(filename_));
   QFile file( filename );
   if (!file.open(QFile::ReadOnly | QFile::Text)) // open() returns true if ok
@@ -405,7 +405,7 @@ int io::importEncoding(string filename_, size_t sliceId, Emulator& emu, bool for
   return 0;
 }
 
-int io::importScenarioSet(string filename_, ScenarioSet* scs){
+int io::importScenarioSet(const string& filename_, ScenarioSet* scs){
   QString filename(QString::fromStdString(filename_));
 
   if (scs==nullptr) return -1;
@@ -430,7 +430,7 @@ int io::importScenarioSet(string filename_, ScenarioSet* scs){
   return 0;
 }
 
-int io::importTDResults( string filename_, TDResults* res ){
+int io::importTDResults( const string& filename_, TDResults* res ){
   QString filename(QString::fromStdString(filename_));
 
   if ( res == nullptr )
@@ -583,7 +583,7 @@ int io::importTDResults( string filename_, TDResults* res ){
   return 0;
 }
 
-int io::importCalibrationValues(string filename_, CalibrationEditor* cal){
+int io::importCalibrationValues(const string& filename_, CalibrationEditor* cal){
 
   QString filename(QString::fromStdString(filename_));
   cout << "Importing from filename: " << filename.toStdString() << endl;
@@ -620,7 +620,7 @@ int io::importCalibrationValues(string filename_, CalibrationEditor* cal){
   return 0;
 }
 
-int io::exportPowersystem( string filename, Powersystem const* pws){
+int io::exportPowersystem( const string& filename, Powersystem const* pws){
 
   FILE *f = fopen( filename.c_str(), "w" );
   if ( f == nullptr ) return 1;
@@ -751,7 +751,7 @@ int io::exportPowersystem( string filename, Powersystem const* pws){
   return 0;
 }
 
-int io::exportSchematic( string filename, PwsSchematicModel const* smd ){
+int io::exportSchematic( const string& filename, PwsSchematicModel const* smd ){
 
   FILE *f = fopen( filename.c_str(), "w" );
   if ( f == nullptr ) return 1;
@@ -829,7 +829,7 @@ int io::exportSchematic( string filename, PwsSchematicModel const* smd ){
   return 0;
 }
 
-int io::exportMapping( string filename, PwsMapperModel const* mmd ){
+int io::exportMapping( const string& filename, PwsMapperModel const* mmd ){
 
   FILE *f = fopen( filename.c_str(), "w" );
   if ( f == nullptr ) return 1;
@@ -907,7 +907,7 @@ int io::exportMapping( string filename, PwsMapperModel const* mmd ){
   return 0;
 }
 
-int io::exportScenarioSet( string filename, ScenarioSet const* scs ){
+int io::exportScenarioSet( const string& filename, ScenarioSet const* scs ){
 
   FILE *f = fopen( filename.c_str(), "w" );
   if ( f == nullptr ) return 1;
@@ -924,20 +924,20 @@ int io::exportScenarioSet( string filename, ScenarioSet const* scs ){
   fflush(f);
 
   // --------------- Output scenarios ---------------
-  for ( size_t k = 0 ; k != scs->scenarios.size() ; ++k ){
+  for (auto const& scenario : scs->scenarios){
     fprintf(f, "<scenario>\n");
 
-    fprintf(f, "\t<extId> %d </extId>\n", scs->scenarios[k].extId() );
-    fprintf(f, "\t<name> %s </name>\n", scs->scenarios[k].name().c_str() );
-    fprintf(f, "\t<description> %s </description>\n", scs->scenarios[k].description().c_str() );
-    fprintf(f, "\t<startTime> %.12f </startTime>\n", scs->scenarios[k].startTime() );
-    fprintf(f, "\t<stopTime> %.12f </stopTime>\n", scs->scenarios[k].stopTime() );
-    fprintf(f, "\t<status> %d </status>\n", scs->scenarios[k].status() );
+    fprintf(f, "\t<extId> %d </extId>\n", scenario.extId() );
+    fprintf(f, "\t<name> %s </name>\n", scenario.name().c_str() );
+    fprintf(f, "\t<description> %s </description>\n", scenario.description().c_str() );
+    fprintf(f, "\t<startTime> %.12f </startTime>\n", scenario.startTime() );
+    fprintf(f, "\t<stopTime> %.12f </stopTime>\n", scenario.stopTime() );
+    fprintf(f, "\t<status> %d </status>\n", scenario.status() );
     fflush(f);
 
-    for ( size_t m = 0 ; m != scs->scenarios[k].getEventSetSize() ; ++m ){
+    for ( size_t m = 0 ; m != scenario.getEventSetSize() ; ++m ){
       fprintf(f, "\t<event>\n");
-      Event evn = scs->scenarios[k].getEvent(m);
+      Event evn = scenario.getEvent(m);
 
       fprintf(f, "\t\t<name> %s </name>\n", evn.name().c_str() );
       fprintf(f, "\t\t<time> %.12f </time>\n", evn.time() );
@@ -971,7 +971,7 @@ int io::exportScenarioSet( string filename, ScenarioSet const* scs ){
 }
 
 /*! \todo for large results chunks it crashes */
-int io::exportTDResults( string filename, TDResults const* res ){
+int io::exportTDResults( const string& filename, TDResults const* res ){
 
   // Open file
   FILE *f = fopen( filename.c_str(), "w" );
@@ -1042,7 +1042,7 @@ int io::exportTDResults( string filename, TDResults const* res ){
   return 0;
 }
 
-int io::exportCalibrationValues(std::string filename_, CalibrationEditor* cal){
+int io::exportCalibrationValues(const std::string& filename_, CalibrationEditor* cal){
 
 
   QString filename(QString::fromStdString(filename_));
@@ -1243,7 +1243,7 @@ bool readFile(QString const& path, QByteArray& data){
 
 } // end of unnamed namespace
 
-int io::validateSchema(string xsdPath_, string xmlPath_){
+int io::validateSchema(const string& xsdPath_, const string& xmlPath_){
   QString xsdPath(QString::fromStdString(xsdPath_));
   QString xmlPath(QString::fromStdString(xmlPath_));
 

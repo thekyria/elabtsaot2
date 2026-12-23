@@ -127,8 +127,8 @@ void ResultsRequestEditor::updateScenariosSlot(){
 
   // For each one of the scenarios in the scenario set add an entry to the tree
   // view
-  for ( size_t k = 0 ; k != _scs->scenarios.size() ; ++k )
-    _addScenarioItem( _scs->scenarios[k] );
+  for (auto const& scenario : _scs->scenarios)
+    _addScenarioItem( scenario );
   scenariosTree->expandAll();
 
   return;
@@ -273,10 +273,10 @@ void ResultsRequestEditor::CCTTestSlot(){
 
   // Prepare input scenarios according to maxFault time
   vector<Scenario> scenarios(_scs->scenarios);
-  for ( size_t k = 0 ; k != scenarios.size() ; ++k ){
+  for (auto& scenario : scenarios){
 
     // Skip for inactive scenarios
-    Scenario* tempSce = &scenarios[k];
+    Scenario* tempSce = &scenario;
     if(!tempSce->status()) continue;
 
     // All events after the fault on (assumed to be first), ie at time off

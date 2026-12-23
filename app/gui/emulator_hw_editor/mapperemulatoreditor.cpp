@@ -48,8 +48,8 @@ int MapperEmulatorEditor::init(){
 }
 
 void MapperEmulatorEditor::repaintTabs(){
-  for ( size_t k = 0; k != _slices.size() ; ++k )
-    _slices.at(k)->repaint();
+  for (auto& sliceWidget : _slices)
+    sliceWidget->repaint();
 }
 
 void MapperEmulatorEditor::zoomIn(){

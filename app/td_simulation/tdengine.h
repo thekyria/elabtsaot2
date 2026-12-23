@@ -34,7 +34,7 @@ class TDEngine : public PropertyHolder {
 
  public:
 
-  TDEngine( Powersystem const* pws, std::string const& description,
+  TDEngine( Powersystem const* pws, std::string  description,
             double timeStep, Logger* log );
   ~TDEngine() override = default;
   void setLogger(Logger* log);

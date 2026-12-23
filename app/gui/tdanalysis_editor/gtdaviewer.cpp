@@ -6,8 +6,9 @@ using namespace elabtsaot;
 #include "powersystem.h"
 #include "pwsschematicmodel.h"
 
-#include <QPainter>
 #include <QPaintEvent>
+#include <QPainter>
+#include <utility>
 
 //#include <map>
 using std::map;
@@ -74,7 +75,7 @@ void GTDAViewer::enterBrStabCheckMode(
   map<unsigned int,map<unsigned int,bool> > brGenStab){
 
   _mode = GTDAVIEWER_MODE_BRSTABCHECK;
-  _brGenStab = brGenStab;
+  _brGenStab = std::move(brGenStab);
 
 //  // DEBUG ------------
 //  cout << "GTDAViewer::enterBrStabCheckMode()" << endl;
@@ -95,7 +96,7 @@ void GTDAViewer::enterBrStabCheckMode(
 void GTDAViewer::enterCCTCheckMode(
   std::map<unsigned int, std::pair<double,double> > cctMap ){
   _mode = GTDAVIEWER_MODE_CCTCHECK;
-  _cctMap = cctMap;
+  _cctMap = std::move(cctMap);
 
   repaint(); // update widget
   return;
@@ -108,9 +109,8 @@ void GTDAViewer::_drawBrStabCheck( QPainter& painter ){
 
     // Determine overall pws stability for fault on branch extId #(itBr->first)
     bool pwsStable = true;
-    for ( map<unsigned int,bool>::const_iterator itGen = (itBr->second).begin() ;
-          itGen != (itBr->second).end() ; ++itGen ){
-      if (!itGen->second){
+    for (auto itGen : itBr->second){
+      if (!itGen.second){
         pwsStable = false;
         break;
       }

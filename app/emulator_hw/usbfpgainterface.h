@@ -49,7 +49,7 @@ class USBFPGAInterface{
                             unsigned long timeoutVal );
   int write( size_t devId,
              unsigned int starting_cypress_address,
-             std::vector<uint32_t> data );
+             const std::vector<uint32_t>& data );
   int read( size_t devId,
             unsigned int starting_cypress_address,
             size_t words_to_read,

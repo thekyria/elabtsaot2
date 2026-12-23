@@ -68,10 +68,10 @@ class TDEmulator : public TDEngine {
                            unsigned int& switchConf,
                            unsigned int& stopSample,
                            bool& refittingPerformed );
-  int _encodeScenario(Scenario sce);
+  int _encodeScenario(const Scenario& sce);
   void _resetDampingEncoding();
   void _resetSpiesEncoding();
-  int _encodeScenarioCCT( Scenario sce,
+  int _encodeScenarioCCT( const Scenario& sce,
                           double maxFaultTime,
                           double precision,
                           size_t& sceSliceId );

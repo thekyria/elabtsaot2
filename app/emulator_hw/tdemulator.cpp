@@ -1070,9 +1070,9 @@ int TDEmulator::do_simulate( Scenario const& sce, TDResults& res ){
                                               // start code to have the sl start
     }
   }
-  for ( size_t k = 0 ; k != _niosStartCodes.size() ; ++k )
-    for ( size_t m = _niosStartCodes[k].size() ; m < numberOfRuns ; ++m )
-      _niosStartCodes[k].push_back( NEUTRAL_STARTCODE );
+  for (auto& niosStartCode : _niosStartCodes)
+    for ( size_t m = niosStartCode.size() ; m < numberOfRuns ; ++m )
+      niosStartCode.push_back( NEUTRAL_STARTCODE );
 
   // ---- DEBUG COUT
 //  for ( size_t k = 0 ; k != _niosStartCodes.size() ; ++k ){
@@ -1476,8 +1476,8 @@ int TDEmulator::do_checkCCT( vector<Scenario> const& scenarios,
                              vector<double>& cctMin, vector<double>& cctMax ){
 
   // Input argument validation
-  for ( size_t k = 0 ; k != scenarios.size() ; ++k ){
-    if ( !scenarios[k].checkCCTCompatibility() )
+  for (auto const& scenario : scenarios){
+    if ( !scenario.checkCCTCompatibility() )
       return 1;
   }
   /* If so the following event structure is assumed for each scenario k:
@@ -2374,7 +2374,7 @@ int TDEmulator::_encodeScenarioBase( Scenario const& sce_,
     _emu->encoding[*][336] (cyp.add 333): spy1 start iteration
     _emu->encoding[*][337] (cyp.add 334): spy1 stop iteration
     _emu->encoding[*][338] (cyp.add 335): spy1 sample rate */
-int TDEmulator::_encodeScenario( Scenario sce ){
+int TDEmulator::_encodeScenario( const Scenario& sce ){
 
   // If the state of the TDEmulator is not at least EMU_STATE_PWSENCODED
   // then the function is not executed (returns non-zero)
@@ -2469,22 +2469,22 @@ int TDEmulator::_encodeScenario( Scenario sce ){
 }
 
 void TDEmulator::_resetDampingEncoding(){
-  for (size_t k(0); k!=_emu->encoding.size(); ++k)
-    _emu->encoding[k][168]=1;
+  for (auto& k : _emu->encoding)
+    k[168]=1;
 }
 
 void TDEmulator::_resetSpiesEncoding(){
-  for (size_t k(0); k!=_emu->encoding.size(); ++k){
+  for (auto& k : _emu->encoding){
     // For spy0 attached to gen angles
-    _emu->encoding[k][331] = 0; // spyDirective
-    _emu->encoding[k][332] = 0; // startIt
-    _emu->encoding[k][333] = 0; // stopIt
-    _emu->encoding[k][334] = 0; // NIOSSampleRate
+    k[331] = 0; // spyDirective
+    k[332] = 0; // startIt
+    k[333] = 0; // stopIt
+    k[334] = 0; // NIOSSampleRate
     // For spy1 attached to gen speeds
-    _emu->encoding[k][335] = 0; // spyDirective
-    _emu->encoding[k][336] = 0; // startIt
-    _emu->encoding[k][337] = 0; // stopIt
-    _emu->encoding[k][338] = 0; // NIOSSampleRate
+    k[335] = 0; // spyDirective
+    k[336] = 0; // startIt
+    k[337] = 0; // stopIt
+    k[338] = 0; // NIOSSampleRate
   }
 }
 
@@ -2494,7 +2494,7 @@ void TDEmulator::_resetSpiesEncoding(){
     _emu->encoding[*][553] (cyp.add 554) = switchConf
     _emu->encoding[*][554] (cyp.add 555) = NIOSconfirm + stopSample
   ( _emu->encoding[*][559] (cyp.add 560) = pertStopStart )  */
-int TDEmulator::_encodeScenarioCCT( Scenario sce,
+int TDEmulator::_encodeScenarioCCT( const Scenario& sce,
                                     double maxFaultTime,
                                     double precision,
                                     size_t& sceSliceId ){
@@ -2538,15 +2538,15 @@ int TDEmulator::_encodeScenarioCCT( Scenario sce,
   uint32_t maxFaultIter(static_cast<uint32_t>(auxiliary::round(maxFaultTime/intTimeStepValue)));
   uint32_t precisionIter(static_cast<uint32_t>(auxiliary::round(precision/intTimeStepValue)));
 
-  for ( size_t k = 0 ; k != _emu->encoding.size() ; ++k ){
+  for (auto& k : _emu->encoding){
 
     /* NEW IMPLEMENTATION:
       _emu->encoding[k][551, 552, 553, 554, (559)] written to all boards */
-    _emu->encoding[k][551] = static_cast<uint32_t>(maxFaultIter);
-    _emu->encoding[k][552] = static_cast<uint32_t>(precisionIter);
-    _emu->encoding[k][553] = static_cast<uint32_t>(switchConf);
-    _emu->encoding[k][554] = static_cast<uint32_t>(stopSample);
-    encoder::stamp_NIOS_confirm( _emu->encoding[k][554] );
+    k[551] = static_cast<uint32_t>(maxFaultIter);
+    k[552] = static_cast<uint32_t>(precisionIter);
+    k[553] = static_cast<uint32_t>(switchConf);
+    k[554] = static_cast<uint32_t>(stopSample);
+    encoder::stamp_NIOS_confirm( k[554] );
 //    // Fill in encoding position [560] for every board
 //    _emu->encoding[k][559] = static_cast<uint32_t>(stopStartIter);
   }
@@ -2677,10 +2677,10 @@ int TDEmulator::_encodeMultiScenarios( vector<Scenario> scenarios,
   newSceIndex.clear();
   size_t tempSceRunCount = 0;
   for ( size_t k = 0 ; k != sliceScenariosIds.size() ; ++k ){
-    for ( size_t m = 0 ; m != sliceScenariosIds[k].size() ; ++m ){
-      newSceIndex[ tempSceRunCount++ ] = sliceScenariosIds[k][m];
-      _scenariosEncoding.push_back( stopStartIter.at(sliceScenariosIds[k][m]) );
-      _scenariosEncoding.push_back( switchConf.at(sliceScenariosIds[k][m]) );
+    for (size_t m : sliceScenariosIds[k]){
+      newSceIndex[ tempSceRunCount++ ] = m;
+      _scenariosEncoding.push_back( stopStartIter.at(m) );
+      _scenariosEncoding.push_back( switchConf.at(m) );
     }
     sceChange[k] = tempSceRunCount+1;
   }
@@ -2879,9 +2879,9 @@ int TDEmulator::_encodeMultiCCT( vector<Scenario> const& scenarios,
   newSceIndex.clear();
   size_t tempSceRunCount = 0;
   for ( size_t k = 0 ; k != sliceScenariosIds.size() ; ++k ){
-    for ( size_t m = 0 ; m != sliceScenariosIds[k].size() ; ++m ){
-      newSceIndex[ tempSceRunCount++ ] = sliceScenariosIds[k][m];
-      _scenariosEncoding.push_back( switchConf.at(sliceScenariosIds[k][m]) );
+    for (size_t m : sliceScenariosIds[k]){
+      newSceIndex[ tempSceRunCount++ ] = m;
+      _scenariosEncoding.push_back( switchConf.at(m) );
     }
     sceChange[k] = tempSceRunCount+1;
   }
@@ -3563,8 +3563,8 @@ void TDEmulator::_parseGenAngles( vector<uint32_t> const& resultsRead,
   double curr_res = NAN;
   double angle = NAN;
   double base_angle = 0.0;
-  for ( size_t k = 0 ; k != resultsRead.size() ; ++k ){
-    int32_t temp_int32 = static_cast<int32_t>( resultsRead[k] );
+  for (unsigned int k : resultsRead){
+    int32_t temp_int32 = static_cast<int32_t>( k );
     if ( temp_int32 & bit22 ) // get sign
       temp_int32 |= static_cast<int32_t>(signExpansion);
     curr_res = static_cast<double>(temp_int32) / static_cast<double>(1<<20);
@@ -3596,8 +3596,8 @@ void TDEmulator::_parseGenSpeeds( vector<uint32_t> const& resultsRead,
   //   - Multiply by 2-n
   unsigned int bit14 = (1<<13);
   unsigned int signExpansion = ~( (1<<14) - 1 );
-  for ( size_t k = 0 ; k != resultsRead.size() ; ++k ){
-    int32_t temp_int32 = static_cast<int32_t>( resultsRead[k] );
+  for (unsigned int k : resultsRead){
+    int32_t temp_int32 = static_cast<int32_t>( k );
     if ( temp_int32 & bit14 ) // get sign
       temp_int32 |= static_cast<int32_t>(signExpansion);
     double temp_double = static_cast<double>(temp_int32) / static_cast<double>(1<<12);
@@ -3618,8 +3618,8 @@ void TDEmulator::_parseGenPmec( vector<uint32_t> const& resultsRead,
   //   - Multiply by 2-n
   unsigned int bit18 = (1<<17);
   unsigned int signExpansion = ~( (1<<18) - 1 );
-  for ( size_t k = 0 ; k != resultsRead.size() ; ++k ){
-    int32_t temp_int32 = static_cast<int32_t>( resultsRead[k] );
+  for (unsigned int k : resultsRead){
+    int32_t temp_int32 = static_cast<int32_t>( k );
     if ( temp_int32 & bit18 ) // get sign
       temp_int32 |= static_cast<int32_t>(signExpansion);
     double temp_double = static_cast<double>(temp_int32) / static_cast<double>(1<<13);
@@ -3641,9 +3641,9 @@ void TDEmulator::_parseVoltage( vector<uint32_t> const& resultsRead,
   //   - Multiply by 2-n
   unsigned int bit16 = (1<<15);
   unsigned int signExpansionL = ~( (1<<16) - 1 );
-  for ( size_t k = 0 ; k != resultsRead.size() ; ++k ){
-    int32_t LSB = static_cast<int32_t>( resultsRead[k] & 0x0000FFFF );
-    int32_t MSB = static_cast<int32_t>( resultsRead[k] & 0xFFFF0000 );
+  for (unsigned int k : resultsRead){
+    int32_t LSB = static_cast<int32_t>( k & 0x0000FFFF );
+    int32_t MSB = static_cast<int32_t>( k & 0xFFFF0000 );
     if ( LSB & bit16 ) // get sign
       LSB |= static_cast<int32_t>(signExpansionL);
     double temp_double = static_cast<double>(LSB) / static_cast<double>(1<<14);
@@ -3666,9 +3666,9 @@ void TDEmulator::_parseVoltage( vector<uint32_t> const& resultsRead,
   //   - Multiply by 2-n
   unsigned int bit16 = (1<<15);
   unsigned int signExpansionL = ~( (1<<16) - 1 );
-  for ( size_t k = 0 ; k != resultsRead.size() ; ++k ){
-    int32_t LSB = static_cast<int32_t>( resultsRead[k] & 0x0000FFFF );
-    int32_t MSB = static_cast<int32_t>( resultsRead[k] & 0xFFFF0000 );
+  for (unsigned int k : resultsRead){
+    int32_t LSB = static_cast<int32_t>( k & 0x0000FFFF );
+    int32_t MSB = static_cast<int32_t>( k & 0xFFFF0000 );
     if ( LSB & bit16 ) // get sign
       LSB |= static_cast<int32_t>(signExpansionL);
 
@@ -3695,9 +3695,9 @@ void TDEmulator::_parseCurrent( vector<uint32_t> const& resultsRead,
   //   - Multiply by 2-n
   unsigned int bit16 = (1<<15);
   unsigned int signExpansionL = ~( (1<<16) - 1 );
-  for ( size_t k = 0 ; k != resultsRead.size() ; ++k ){
-    int32_t LSB = static_cast<int32_t>( resultsRead[k] & 0x0000FFFF );
-    int32_t MSB = static_cast<int32_t>( resultsRead[k] & 0xFFFF0000 );
+  for (unsigned int k : resultsRead){
+    int32_t LSB = static_cast<int32_t>( k & 0x0000FFFF );
+    int32_t MSB = static_cast<int32_t>( k & 0xFFFF0000 );
     if ( LSB & bit16 ) // get sign
       LSB |= static_cast<int32_t>(signExpansionL);
 
@@ -3722,9 +3722,9 @@ void TDEmulator::_parseCurrent( vector<uint32_t> const& resultsRead,
   //   - Multiply by 2-n
   unsigned int bit16 = (1<<15);
   unsigned int signExpansionL = ~( (1<<16) - 1 );
-  for ( size_t k = 0 ; k != resultsRead.size() ; ++k ){
-    int32_t LSB = static_cast<int32_t>( resultsRead[k] & 0x0000FFFF );
-    int32_t MSB = static_cast<int32_t>( resultsRead[k] & 0xFFFF0000 );
+  for (unsigned int k : resultsRead){
+    int32_t LSB = static_cast<int32_t>( k & 0x0000FFFF );
+    int32_t MSB = static_cast<int32_t>( k & 0xFFFF0000 );
     if ( LSB & bit16 ) // get sign
       LSB |= static_cast<int32_t>(signExpansionL);
 

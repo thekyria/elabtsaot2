@@ -9,8 +9,9 @@ using std::string;
 using std::vector;
 #include <sstream>
 using std::stringstream;
-#include <ctime> // for time(), ctime()
 #include <cmath> // for M_PI constant
+#include <ctime> // for time(), ctime()
+#include <utility>
 #define _USE_MATH_DEFINES
 
 using UintPair = UintUintBimap::value_type; //!< Auxiliary definition for UintUintBimap
@@ -24,8 +25,8 @@ enum BusType{
   BUSTYPE_SLACK  //!< Slack bus: Voltage magnitude and angle defined defined at the bus
 };
 
-Powersystem::Powersystem(string const& name, double baseS, double baseF) :
-    name(name), baseS(baseS), baseF(baseF) {}
+Powersystem::Powersystem(string  name, double baseS, double baseF) :
+    name(std::move(name)), baseS(baseS), baseF(baseF) {}
 
 string Powersystem::serialize() const{
 
@@ -58,21 +59,21 @@ string Powersystem::serialize() const{
 double Powersystem::getMaxX() const{
   double maxX = -1;
   // Check branch set
-  for ( size_t k = 0 ; k != _brSet.size() ; ++k )
-    if ( _brSet[k].X > maxX )
-      maxX = _brSet[k].X;
+  for (auto const& k : _brSet)
+    if ( k.X > maxX )
+      maxX = k.X;
   // Check generator set
-  for ( size_t k = 0 ; k != _genSet.size(); ++k )
-    if ( _genSet[k].xd_1 > maxX )
-      maxX = _genSet[k].xd_1;
+  for (auto const& k : _genSet)
+    if ( k.xd_1 > maxX )
+      maxX = k.xd_1;
   return maxX;
 }
 
 double Powersystem::getMaxXTimesTap() const{
   double maxXtimesTap = -1;
   // Check branch set
-  for ( size_t k = 0 ; k != _brSet.size() ; ++k ){
-    Branch const* branch = &_brSet[k];
+  for (auto const& k : _brSet){
+    Branch const* branch = &k;
     double tap = branch->Xratio;
     if (tap==0.) tap=1.; // assuming that (tap==0) => denotes line
     double tempMaxXtimesTap = branch->X*tap;
@@ -181,15 +182,15 @@ int Powersystem::deleteBus(unsigned int busExtId, bool recursive){
   } else{
     // If the flag is not set, and network elements (branches, loads, gens) are
     // connected to the bus to be deleted, then deleteBus fails
-    for(vector<Branch>::iterator i = _brSet.begin(); i != _brSet.end(); ++i)
-      if (    (i->fromBusExtId == static_cast<int>(busExtId))
-           || (i->toBusExtId   == static_cast<int>(busExtId)) )
+    for (auto& i : _brSet)
+      if (    (i.fromBusExtId == static_cast<int>(busExtId))
+           || (i.toBusExtId   == static_cast<int>(busExtId)) )
         return 2;
-    for(vector<Generator>::iterator i = _genSet.begin(); i != _genSet.end(); ++i)
-      if ( i->busExtId == static_cast<int>(busExtId) )
+    for (auto& i : _genSet)
+      if ( i.busExtId == static_cast<int>(busExtId) )
         return 3;
-    for(vector<Load>::iterator i = _loadSet.begin(); i != _loadSet.end(); ++i)
-      if ( i->busExtId == static_cast<int>(busExtId) )
+    for (auto& i : _loadSet)
+      if ( i.busExtId == static_cast<int>(busExtId) )
         return 4;
   }
 
@@ -500,29 +501,29 @@ int Powersystem::status() const{ return _status; }
 void Powersystem::_rebuildBusIdBimap(){
   // Rebuild _busIdBimap bimap; first: extId - second: intId
   _busIdBimap.clear();
-  for(vector<Bus>::iterator i = _busSet.begin(); i != _busSet.end(); ++i){
-    _busIdBimap.insert(UintPair(i->extId,_busIdBimap.size()));
+  for (auto& i : _busSet){
+    _busIdBimap.insert(UintPair(i.extId,_busIdBimap.size()));
   }
 }
 void Powersystem::_rebuildBrIdBimap(){
   // Rebuild _brIdBimap bimap; first: extId - second: intId
   _brIdBimap.clear();
-  for(vector<Branch>::iterator i = _brSet.begin(); i != _brSet.end(); ++i){
-    _brIdBimap.insert(UintPair(i->extId,_brIdBimap.size()));
+  for (auto& i : _brSet){
+    _brIdBimap.insert(UintPair(i.extId,_brIdBimap.size()));
   }
 }
 void Powersystem::_rebuildGenIdBimap(){
   // Rebuild _genIdBimap bimap; first: extId - second: intId
   _genIdBimap.clear();
-  for(vector<Generator>::iterator i = _genSet.begin(); i != _genSet.end(); ++i){
-    _genIdBimap.insert(UintPair(i->extId,_genIdBimap.size()));
+  for (auto& i : _genSet){
+    _genIdBimap.insert(UintPair(i.extId,_genIdBimap.size()));
   }
 }
 void Powersystem::_rebuildLoadIdBimap(){
   // Rebuild _loadIdBimap bimap; first: extId - second: intId
   _loadIdBimap.clear();
-  for(vector<Load>::iterator i = _loadSet.begin(); i != _loadSet.end(); ++i){
-    _loadIdBimap.insert(UintPair(i->extId,_loadIdBimap.size()));
+  for (auto& i : _loadSet){
+    _loadIdBimap.insert(UintPair(i.extId,_loadIdBimap.size()));
   }
 }
 

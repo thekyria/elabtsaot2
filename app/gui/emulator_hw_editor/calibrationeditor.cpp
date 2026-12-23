@@ -591,11 +591,11 @@ void CalibrationEditor::updt(){
   }
 }
 
-int CalibrationEditor::exportFile(QString filename){
+int CalibrationEditor::exportFile(const QString& filename){
   return io::exportCalibrationValues(filename.toStdString(), this);
 }
 
-int CalibrationEditor::importFile(QString filename){
+int CalibrationEditor::importFile(const QString& filename){
   return io::importCalibrationValues(filename.toStdString(), this);
 }
 
@@ -1096,12 +1096,12 @@ void CalibrationEditor::checkCellSlot(){
 
     }
     cout<<"Fully functioning real cells: "<<endl;
-    for (int i=0;i<realfunctionalcells.size();++i)
-      cout<<"  "<<realfunctionalcells[i]+1;
+    for (int realfunctionalcell : realfunctionalcells)
+      cout<<"  "<<realfunctionalcell+1;
     cout<<endl<<endl;
     cout<<"Fully functioning imag cells: "<<endl;
-    for (int i=0;i<imagfunctionalcells.size();++i)
-      cout<<"  "<<imagfunctionalcells[i]+1;
+    for (int imagfunctionalcell : imagfunctionalcells)
+      cout<<"  "<<imagfunctionalcell+1;
     cout<<endl<<endl;
     //Failed tests
     //Real
@@ -1127,85 +1127,85 @@ void CalibrationEditor::checkCellSlot(){
     }
 
     cout<<"Cells failing Conversion resistor real test: "<<endl;
-    for (int i=0;i<realfailedcells[0].size();++i)
-      cout<<"  "<<realfailedcells[0][i]+1;
+    for (int i : realfailedcells[0])
+      cout<<"  "<<i+1;
     cout<<endl;
 
     cout<<"Cells failing Conversion resistor imag test: "<<endl;
-    for (int i=0;i<imagfailedcells[0].size();++i)
-      cout<<"  "<<imagfailedcells[0][i]+1;
+    for (int i : imagfailedcells[0])
+      cout<<"  "<<i+1;
     cout<<endl<<endl;
 
     cout<<"Cells failing Internal resistor real test: "<<endl;
-    for (int i=0;i<realfailedcells[1].size();++i)
-      cout<<"  "<<realfailedcells[1][i]+1;
+    for (int i : realfailedcells[1])
+      cout<<"  "<<i+1;
     cout<<endl;
 
     cout<<"Cells failing Internal resistor imag test: "<<endl;
-    for (int i=0;i<imagfailedcells[1].size();++i)
-      cout<<"  "<<imagfailedcells[1][i]+1;
+    for (int i : imagfailedcells[1])
+      cout<<"  "<<i+1;
     cout<<endl<<endl;
 
     cout<<"Cells failing P0Chip1-2 resistor real test: "<<endl;
-    for (int i=0;i<realfailedcells[2].size();++i)
-      cout<<"  "<<realfailedcells[2][i]+1;
+    for (int i : realfailedcells[2])
+      cout<<"  "<<i+1;
     cout<<endl;
 
     cout<<"Cells failing P0Chip1-2 resistor imag test: "<<endl;
-    for (int i=0;i<imagfailedcells[2].size();++i)
-      cout<<"  "<<imagfailedcells[2][i]+1;
+    for (int i : imagfailedcells[2])
+      cout<<"  "<<i+1;
     cout<<endl<<endl;
 
 
 
     cout<<"Cells failing P1Chip1-2 resistor real test: "<<endl;
-    for (int i=0;i<realfailedcells[3].size();++i)
-      cout<<"  "<<realfailedcells[3][i]+1;
+    for (int i : realfailedcells[3])
+      cout<<"  "<<i+1;
     cout<<endl;
 
     cout<<"Cells failing P1Chip1-2 resistor imag test: "<<endl;
-    for (int i=0;i<imagfailedcells[3].size();++i)
-      cout<<"  "<<imagfailedcells[3][i]+1;
+    for (int i : imagfailedcells[3])
+      cout<<"  "<<i+1;
     cout<<endl<<endl;
 
     cout<<"Cells failing P2Chip1-2 resistor real test: "<<endl;
-    for (int i=0;i<realfailedcells[4].size();++i)
-      cout<<"  "<<realfailedcells[4][i]+1;
+    for (int i : realfailedcells[4])
+      cout<<"  "<<i+1;
     cout<<endl;
 
     cout<<"Cells failing P2Chip1-2 resistor imag test: "<<endl;
-    for (int i=0;i<imagfailedcells[4].size();++i)
-      cout<<"  "<<imagfailedcells[4][i]+1;
+    for (int i : imagfailedcells[4])
+      cout<<"  "<<i+1;
     cout<<endl<<endl;
 
     cout<<"Cells failing P3Chip1-2 resistor real test: "<<endl;
-    for (int i=0;i<realfailedcells[5].size();++i)
-      cout<<"  "<<realfailedcells[5][i]+1;
+    for (int i : realfailedcells[5])
+      cout<<"  "<<i+1;
     cout<<endl;
 
     cout<<"Cells failing P3Chip1-2 resistor imag test: "<<endl;
-    for (int i=0;i<imagfailedcells[5].size();++i)
-      cout<<"  "<<imagfailedcells[5][i]+1;
+    for (int i : imagfailedcells[5])
+      cout<<"  "<<i+1;
     cout<<endl<<endl;
 
     cout<<"Cells failing P0P2Chip3 resistor real test: "<<endl;
-    for (int i=0;i<realfailedcells[6].size();++i)
-      cout<<"  "<<realfailedcells[6][i]+1;
+    for (int i : realfailedcells[6])
+      cout<<"  "<<i+1;
     cout<<endl;
 
     cout<<"Cells failing P0P2Chip3 resistor imag test: "<<endl;
-    for (int i=0;i<imagfailedcells[6].size();++i)
-      cout<<"  "<<imagfailedcells[6][i]+1;
+    for (int i : imagfailedcells[6])
+      cout<<"  "<<i+1;
     cout<<endl<<endl;
 
     cout<<"Cells failing P1P3Chip3 resistor real test: "<<endl;
-    for (int i=0;i<realfailedcells[7].size();++i)
-      cout<<"  "<<realfailedcells[7][i]+1;
+    for (int i : realfailedcells[7])
+      cout<<"  "<<i+1;
     cout<<endl;
 
     cout<<"Cells failing P1P3Chip3 resistor imag test: "<<endl;
-    for (int i=0;i<imagfailedcells[7].size();++i)
-      cout<<"  "<<imagfailedcells[7][i]+1;
+    for (int i : imagfailedcells[7])
+      cout<<"  "<<i+1;
     cout<<endl<<endl;
   }
 

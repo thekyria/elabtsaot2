@@ -49,8 +49,8 @@ int CurvePropertiesDialog::exec(){
   layoutPlot->addWidget(labelPlot);
   _formPlot = new QComboBox();
   layoutPlot->addWidget(_formPlot);
-  for ( size_t k = 0 ; k != _plots.size() ; ++k )
-    _formPlot->addItem( _plots[k]->title().text() );
+  for (auto& p : _plots)
+    _formPlot->addItem( p->title().text() );
   connect( _formPlot, SIGNAL(currentIndexChanged(int)),
            this, SLOT(plotSelectedSlot(int)) );
 

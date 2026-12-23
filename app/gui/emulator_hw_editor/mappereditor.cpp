@@ -169,8 +169,8 @@ void MapperEditor::validateMappingSlot(){
 
 void MapperEditor::unmapComponentSlot(){
 
-  for ( size_t k = 0 ; k != _selected.size() ; ++k )
-    _emu->unmapComponent( _selected.at(k).first, _selected.at(k).second );
+  for (auto& k : _selected)
+    _emu->unmapComponent( k.first, k.second );
 
   updt();
 

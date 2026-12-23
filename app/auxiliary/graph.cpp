@@ -407,8 +407,8 @@ bool graph::isConnected( int vertexCount, std::vector<std::pair<int,int> > e ){
                         > graph;
   graph g(vertexCount);
   // Populate graph with edges
-  for( size_t k = 0 ; k != e.size() ; ++k )
-    add_edge( e[k].first, e[k].second, g );
+  for (auto& k : e)
+    add_edge( k.first, k.second, g );
 
   // ---------- Ensure that the graph is connected ----------
   vector< graph_traits<graph>::vertices_size_type > component(num_vertices(g));
@@ -460,8 +460,8 @@ bool graph::isPlanar( int vertexCount, std::vector<std::pair<int,int> > e ){
                         > graph;
   graph g(vertexCount);
   // Populate graph with edges
-  for( size_t k = 0 ; k != e.size() ; ++k )
-    add_edge( e[k].first, e[k].second, g );
+  for (auto& k : e)
+    add_edge( k.first, k.second, g );
 
   // ---------- Ensure that the graph is connected ----------
   vector< graph_traits<graph>::vertices_size_type > component(num_vertices(g));
