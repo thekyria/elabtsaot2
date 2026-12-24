@@ -21,37 +21,37 @@ ResultsRequestDetailsDialog::ResultsRequestDetailsDialog( TDResults* res,
 
 int ResultsRequestDetailsDialog::exec(){
 
-  QDialog* dialog = new QDialog();
+  auto* dialog = new QDialog();
   dialog->setWindowTitle( "TD results details" );
-  QVBoxLayout* layoutMain = new QVBoxLayout();
+  auto* layoutMain = new QVBoxLayout();
   dialog->setLayout( layoutMain );
 
   // sha1Digest
-  QHBoxLayout* sha1Lay = new QHBoxLayout();
+  auto* sha1Lay = new QHBoxLayout();
   layoutMain->addLayout( sha1Lay );
-  QLabel* sha1Label = new QLabel( "SHA1 Digest", dialog );
+  auto* sha1Label = new QLabel( "SHA1 Digest", dialog );
   sha1Lay->addWidget( sha1Label );
-  QLineEdit* sha1Form = new QLineEdit(QString::fromStdString(_res->sha1Digest()),
+  auto* sha1Form = new QLineEdit(QString::fromStdString(_res->sha1Digest()),
                                       dialog);
   sha1Lay->addWidget( sha1Form );
   sha1Form->setEnabled( false );
 
   // Title
-  QHBoxLayout* titleLay = new QHBoxLayout();
+  auto* titleLay = new QHBoxLayout();
   layoutMain->addLayout( titleLay );
-  QLabel* titleLabel = new QLabel( "Title", dialog );
+  auto* titleLabel = new QLabel( "Title", dialog );
   titleLay->addWidget( titleLabel );
-  QLineEdit* titleForm = new QLineEdit( QString::fromStdString(_res->title()),
+  auto* titleForm = new QLineEdit( QString::fromStdString(_res->title()),
                                         dialog);
   titleLay->addWidget( titleForm );
   titleForm->setEnabled( false );
 
   // Description
-  QGroupBox* descBox = new QGroupBox( "Description", dialog );
+  auto* descBox = new QGroupBox( "Description", dialog );
   layoutMain->addWidget( descBox );
-  QVBoxLayout* descLay = new QVBoxLayout();
+  auto* descLay = new QVBoxLayout();
   descBox->setLayout( descLay );
-  QTextEdit* descForm = new QTextEdit( QString::fromStdString(_res->description()),
+  auto* descForm = new QTextEdit( QString::fromStdString(_res->description()),
                                        dialog );
   descLay->addWidget( descForm );
   descForm->setFixedHeight(80);
@@ -77,7 +77,7 @@ int ResultsRequestDetailsDialog::exec(){
   if ( !_request )
     // Column 4
     labelList.push_back( QString("Data count") );
-  QStringList* labels = new QStringList( labelList );
+  auto* labels = new QStringList( labelList );
   dataTable->setHorizontalHeaderLabels( *labels );
   dataTable->verticalHeader()->hide();
   dataTable->setSelectionMode( QAbstractItemView::SingleSelection );
@@ -119,34 +119,34 @@ int ResultsRequestDetailsDialog::exec(){
   dataTable->resizeColumnsToContents();
 
   // (De-)select all
-  QHBoxLayout* selectLay = new QHBoxLayout();
+  auto* selectLay = new QHBoxLayout();
   // De-select button layout showing only when in _request mode
   if ( _request )
     layoutMain->addLayout( selectLay );
-  QPushButton* selectBut = new QPushButton("Select all");
+  auto* selectBut = new QPushButton("Select all");
   selectLay->addWidget( selectBut );
   connect( selectBut, SIGNAL(clicked()), this, SLOT(selectAll()) );
-  QPushButton* deselectBut = new QPushButton("Deselect all");
+  auto* deselectBut = new QPushButton("Deselect all");
   selectLay->addWidget( deselectBut );
   connect( deselectBut, SIGNAL(clicked()), this, SLOT(deselectAll()) );
 
   // Description
-  QGroupBox* footerBox = new QGroupBox( "Footer", dialog );
+  auto* footerBox = new QGroupBox( "Footer", dialog );
   layoutMain->addWidget( footerBox );
-  QVBoxLayout* footerLay = new QVBoxLayout();
+  auto* footerLay = new QVBoxLayout();
   footerBox->setLayout( footerLay );
-  QTextEdit* footerForm = new QTextEdit( QString::fromStdString(_res->footer()),
+  auto* footerForm = new QTextEdit( QString::fromStdString(_res->footer()),
                                        dialog );
   footerLay->addWidget( footerForm );
   footerForm->setFixedHeight(80);
 
   // Buttons
-  QHBoxLayout* layoutButtons = new QHBoxLayout();
+  auto* layoutButtons = new QHBoxLayout();
   layoutMain->addLayout( layoutButtons );
-  QPushButton* ok = new QPushButton("Ok");
+  auto* ok = new QPushButton("Ok");
   layoutButtons->addWidget( ok );
   dialog->connect( ok, SIGNAL(clicked()), dialog, SLOT(accept()));
-  QPushButton* cancel = new QPushButton("Cancel");
+  auto* cancel = new QPushButton("Cancel");
   layoutButtons->addWidget( cancel );
   dialog->connect( cancel, SIGNAL(clicked()), dialog, SLOT(reject()));
 

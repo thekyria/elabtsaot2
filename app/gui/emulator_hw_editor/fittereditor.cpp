@@ -34,12 +34,12 @@ FitterEditor::FitterEditor( Emulator* emu, QWidget* parent ) :
            this, SLOT(fittingPositionClickedSlot(int,int,int,int)) );
 
   // -- Fitter emulator toolbar --
-  QToolBar* fitToolbar = new QToolBar("Fitter editor toolbar", this);
+  auto* fitToolbar = new QToolBar("Fitter editor toolbar", this);
   this->addWidget( fitToolbar );
   fitToolbar->setFixedHeight(30);
 
   // Update view act
-  QAction* updtAct = new QAction( QIcon(":/images/update.png"),
+  auto* updtAct = new QAction( QIcon(":/images/update.png"),
                                   "Update fitter editor view", fitToolbar );
   fitToolbar->addAction( updtAct );
   connect( updtAct, SIGNAL(triggered()),
@@ -48,49 +48,49 @@ FitterEditor::FitterEditor( Emulator* emu, QWidget* parent ) :
   fitToolbar->addSeparator(); // -- Separator
 
   // Reset fitting (GPF/TD) act
-  QAction* resetFittingTDAct = new QAction( QIcon(":/images/reset.png"),
+  auto* resetFittingTDAct = new QAction( QIcon(":/images/reset.png"),
                                             "Reset fitting (GPF/TD)", fitToolbar );
   fitToolbar->addAction(resetFittingTDAct);
   connect( resetFittingTDAct, SIGNAL(triggered()), this, SLOT(resetFittingTDSlot()) );
 
   // Reset fitting (DCPF) act
-  QAction* resetFittingDCPFAct = new QAction( QIcon(":/images/reset.png"),
+  auto* resetFittingDCPFAct = new QAction( QIcon(":/images/reset.png"),
                                               "Reset fitting (DCPF)", fitToolbar );
   fitToolbar->addAction(resetFittingDCPFAct);
   connect( resetFittingDCPFAct, SIGNAL(triggered()), this, SLOT(resetFittingDCPFSlot()) );
 
   // Auto fitting (GPF) act
-  QAction* autoFittingGPFAct = new QAction( QIcon(":/images/execute.png"),
+  auto* autoFittingGPFAct = new QAction( QIcon(":/images/execute.png"),
                                             "Auto fitting (GPF)", fitToolbar );
   fitToolbar->addAction(autoFittingGPFAct);
   connect(autoFittingGPFAct, SIGNAL(triggered()), this, SLOT(autoFittingGPFSlot()));
 
   // Auto fitting (DCPF) act
-  QAction* autoFittingDCPFAct = new QAction( QIcon(":/images/execute.png"),
+  auto* autoFittingDCPFAct = new QAction( QIcon(":/images/execute.png"),
                                              "Auto fitting (DCPF)", fitToolbar );
   fitToolbar->addAction(autoFittingDCPFAct);
   connect(autoFittingDCPFAct, SIGNAL(triggered()), this, SLOT(autoFittingDCPFSlot()));
 
   // Auto fitting (TD) act
-  QAction* autoFittingTDAct = new QAction( QIcon(":/images/execute.png"),
+  auto* autoFittingTDAct = new QAction( QIcon(":/images/execute.png"),
                                            "Auto fitting (TD)", fitToolbar );
   fitToolbar->addAction(autoFittingTDAct);
   connect(autoFittingTDAct, SIGNAL(triggered()), this, SLOT(autoFittingTDSlot()));
 
   // Validate fitting (GPF) act
-  QAction* validateFittingGPFAct = new QAction( QIcon(":/images/validate.png"),
+  auto* validateFittingGPFAct = new QAction( QIcon(":/images/validate.png"),
                                                "Validate fitting (GPF)", fitToolbar );
   fitToolbar->addAction(validateFittingGPFAct);
   connect(validateFittingGPFAct, SIGNAL(triggered()), this, SLOT(validateFittingGPFSlot()));
 
   // Validate fitting (DCPF) act
-  QAction* validateFittingDCPFAct = new QAction( QIcon(":/images/validate.png"),
+  auto* validateFittingDCPFAct = new QAction( QIcon(":/images/validate.png"),
                                                  "Validate fitting (DCPF)", fitToolbar );
   fitToolbar->addAction(validateFittingDCPFAct);
   connect(validateFittingDCPFAct, SIGNAL(triggered()), this, SLOT(validateFittingDCPFSlot()));
 
   // Validate fitting (TD) act
-  QAction* validateFittingTDAct = new QAction( QIcon(":/images/validate.png"),
+  auto* validateFittingTDAct = new QAction( QIcon(":/images/validate.png"),
                                                "Validate fitting (TD)", fitToolbar );
   fitToolbar->addAction(validateFittingTDAct);
   connect( validateFittingTDAct, SIGNAL(triggered()), this, SLOT(validateFittingTDSlot()) );
@@ -98,25 +98,25 @@ FitterEditor::FitterEditor( Emulator* emu, QWidget* parent ) :
   fitToolbar->addSeparator(); // -- Separator
 
   // Toggle Re/Im act
-  QAction* toggleRealAct = new QAction( QIcon(":/images/reim.png"),
+  auto* toggleRealAct = new QAction( QIcon(":/images/reim.png"),
                                         "Toggle Re/Im", fitToolbar );
   fitToolbar->addAction(toggleRealAct);
   connect( toggleRealAct, SIGNAL(triggered()), fee, SLOT(toggleReal()) );
 
   // Zoom in act (button)
-  QAction* zoomInAct = new QAction( QIcon(":/images/zoom-in.png"),
+  auto* zoomInAct = new QAction( QIcon(":/images/zoom-in.png"),
                                     "Zoom in", fitToolbar );
   fitToolbar->addAction(zoomInAct);
   connect( zoomInAct, SIGNAL(triggered()), fee, SLOT(zoomIn()) );
 
   // Zoom out act (button)
-  QAction* zoomOutAct = new QAction( QIcon(":/images/zoom-out.png"),
+  auto* zoomOutAct = new QAction( QIcon(":/images/zoom-out.png"),
                                      "Zoom out", fitToolbar );
   fitToolbar->addAction(zoomOutAct);
   connect( zoomOutAct, SIGNAL(triggered()), fee, SLOT(zoomOut()) );
 
   // Zoom fit act (button)
-  QAction* zoomFitAct = new QAction( QIcon(":/images/zoom-fit.png"),
+  auto* zoomFitAct = new QAction( QIcon(":/images/zoom-fit.png"),
                                      "Zoom fit", fitToolbar );
   fitToolbar->addAction(zoomFitAct);
   connect( zoomFitAct, SIGNAL(triggered()), fee, SLOT(zoomFit()) );
@@ -150,8 +150,8 @@ void FitterEditor::autoFittingGPFSlot(){
     fee->updt();
   }
   cout << "Auto-fitting (GPF) warning messages: " << endl;
-  for (size_t k=0; k!=outputMsg.size(); ++k)
-    cout << outputMsg[k] << endl;
+  for (auto const& k : outputMsg)
+    cout << k << endl;
 }
 
 void FitterEditor::autoFittingDCPFSlot(){
@@ -164,8 +164,8 @@ void FitterEditor::autoFittingDCPFSlot(){
     fee->updt();
   }
   cout << "Auto-fitting (DCPF) warning messages: " << endl;
-  for (size_t k=0; k!=outputMsg.size(); ++k)
-    cout << outputMsg[k] << endl;
+  for (auto const& k : outputMsg)
+    cout << k << endl;
 }
 
 
@@ -179,8 +179,8 @@ void FitterEditor::autoFittingTDSlot(){
     fee->updt();
   }
   cout << "Auto-fitting (TD) warning messages: " << endl;
-  for (size_t k=0; k!=outputMsg.size(); ++k)
-    cout << outputMsg[k] << endl;
+  for (auto const& k : outputMsg)
+    cout << k << endl;
 }
 
 void FitterEditor::validateFittingGPFSlot(){

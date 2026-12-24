@@ -38,11 +38,11 @@ class TDEmulator : public TDEngine {
 
   // Implementation of virtual parent functions
   bool do_isEngineCompatible(Scenario const& sce) const override;
-  int do_setTimeStep(double seconds, double* pMismatch = NULL ) override;
+  int do_setTimeStep(double seconds, double* pMismatch = nullptr ) override;
   int do_simulate( Scenario const& sce, TDResults& res ) override;
   int do_checkStability( std::vector<Scenario> const& scenarios,
        std::vector<std::map<unsigned int,bool> >& genStable,
-       std::vector<std::map<unsigned int,double> >* genInstabilityTime = 0) override;
+       std::vector<std::map<unsigned int,double> >* genInstabilityTime = nullptr) override;
   int do_checkCCT( std::vector<Scenario> const& scenarios, double precision,
                    std::vector<double>& cctMin, std::vector<double>& cctMax ) override;
 
@@ -68,10 +68,10 @@ class TDEmulator : public TDEngine {
                            unsigned int& switchConf,
                            unsigned int& stopSample,
                            bool& refittingPerformed );
-  int _encodeScenario(Scenario sce);
+  int _encodeScenario(Scenario const& sce);
   void _resetDampingEncoding();
   void _resetSpiesEncoding();
-  int _encodeScenarioCCT( Scenario sce,
+  int _encodeScenarioCCT( Scenario const& sce,
                           double maxFaultTime,
                           double precision,
                           size_t& sceSliceId );
@@ -123,7 +123,7 @@ class TDEmulator : public TDEngine {
 };
 
 struct TDResultsRetrievalInfo{
-  TDResultsRetrievalInfo(){}
+  TDResultsRetrievalInfo() = default;
   TDResultsRetrievalInfo( size_t sliceId_, size_t runId_ ) :
     sliceId(sliceId_), runId(runId_) {}
   size_t sliceId{};

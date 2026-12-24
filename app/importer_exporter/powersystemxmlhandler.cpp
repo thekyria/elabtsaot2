@@ -218,19 +218,19 @@ Powersystem* PowersystemXMLHandler::p_ps() const{  return _p_ps; }
 void PowersystemXMLHandler::_resetState(){ // Reset handler to its first stage
   if( _p_bus ){
     delete _p_bus;
-    _p_bus = NULL;
+    _p_bus = nullptr;
   }
   if( _p_gen ){
     delete _p_gen;
-    _p_gen = NULL;
+    _p_gen = nullptr;
   }
   if( _p_load ){
     delete _p_load;
-    _p_load = NULL;
+    _p_load = nullptr;
   }
   if( _p_br ){
     delete _p_br;
-    _p_br = NULL;
+    _p_br = nullptr;
   }
   return;
 }

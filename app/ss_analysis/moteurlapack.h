@@ -9,7 +9,7 @@ class MoteurLapack : public SSEngine {
 
  public:
 
-  MoteurLapack(Logger* log = NULL);
+  MoteurLapack(Logger* log = nullptr);
   ~MoteurLapack() override = default;
 
 private:

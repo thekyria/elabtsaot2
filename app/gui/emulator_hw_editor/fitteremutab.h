@@ -26,7 +26,7 @@ class FitterEmuTab : public QSplitter {
 
  public:
 
-  FitterEmuTab( Emulator* emu, QWidget* parent = 0 );
+  FitterEmuTab( Emulator* emu, QWidget* parent = nullptr );
   void updt();
 
  public slots:

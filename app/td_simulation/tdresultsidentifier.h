@@ -45,7 +45,7 @@ struct TDResultIdentifier{
   unsigned int extId;
 
   static bool isValid( int elementType, int variable,
-                       std::string* name = 0, int* unit = 0);
+                       std::string* name = nullptr, int* unit = nullptr);
   static std::string elementTypeToString( int elementType );
   static int variableType( int variable ); // returns physics::variable
   static std::string variableToString( int variable );

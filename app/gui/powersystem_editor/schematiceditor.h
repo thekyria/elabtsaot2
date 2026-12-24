@@ -39,7 +39,7 @@ class SchematicEditor : public SchematicViewer {
  public:
 
   SchematicEditor( Powersystem* pws, PwsSchematicModel* smd,
-                   QWidget* parent = 0);
+                   QWidget* parent = nullptr);
 
   void mousePressEvent(QMouseEvent* event) override;
   void mouseMoveEvent(QMouseEvent* event) override;

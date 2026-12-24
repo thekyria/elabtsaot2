@@ -12,7 +12,7 @@ using std::cin;
 using std::string;
 #include <vector>
 using std::vector;
-#include <stdint.h>
+#include <cstdint>
 
 constexpr auto VERBOSE = 1;
 
@@ -236,7 +236,7 @@ int write_test(CyUSB* pusb, int devId,
   std::array<unsigned short, 4096> rddata{}; // Internal read buffer
   std::array<unsigned short, 4096> wrdata{}; // Internal write buffer
 
-  unsigned short words_to_write = static_cast<unsigned short>( 2 * data.size() );
+  auto words_to_write = static_cast<unsigned short>( 2 * data.size() );
 
   if (VERBOSE){
     cout << "Data to write: " << endl;
@@ -251,7 +251,7 @@ int write_test(CyUSB* pusb, int devId,
   // --------------
   // [ MSB:0 ][ LSB:1 ] 0
   // [ MSB:2 ][ LSB:3 ] 1
-  uint32_t mask16 = static_cast<uint32_t> (0xFFFF);
+  auto mask16 = static_cast<uint32_t> (0xFFFF);
   unsigned short LSB = 0;
   unsigned short MSB = 0;
   for (unsigned int k = 0 ; k != data.size() ; ++k ){
@@ -267,7 +267,7 @@ int write_test(CyUSB* pusb, int devId,
 
   // Build write packet
   int addToWrBufResult = 0;
-  unsigned short start_address = static_cast<unsigned short>(2*starting_cypress_address);
+  auto start_address = static_cast<unsigned short>(2*starting_cypress_address);
   addToWrBufResult = pusb->addWriteCommand( devId, words_to_write, start_address, wrdata.data() );
   if (VERBOSE)
     cout << "Building write packet ... " << addToWrBufResult << endl;

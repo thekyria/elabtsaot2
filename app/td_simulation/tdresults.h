@@ -26,16 +26,16 @@ class TDResults{
  public:
 
   TDResults();
-  TDResults( Powersystem const* pws, Scenario const* sce = NULL );
-  TDResults( std::string const& sha1Digest,
-             std::string const& title,
-             std::string const& description,
+  TDResults( Powersystem const* pws, Scenario const* sce = nullptr );
+  TDResults( std::string  sha1Digest,
+             std::string  title,
+             std::string  description,
              std::vector<bool> const& dataExists,
              std::vector<TDResultIdentifier> const& identifiers,
              std::vector<std::string> const& names,
              std::vector<std::string> const& units,
              std::vector<std::vector<double> > const& data,
-             std::string const& footer );
+             std::string  footer );
   TDResults( std::vector<TDResultIdentifier> const& tdris );
 
   int storeResultsData( TDResultIdentifier const& tdri,

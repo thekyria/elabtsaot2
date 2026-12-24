@@ -3,12 +3,13 @@
 #define PROPERTY_H
 
 #include <boost/any.hpp>
+#include <utility>
 
 namespace elabtsaot{
 
 struct property {
     property() : key(0) {}
-    property(int key_, boost::any const& value_) : key(key_), value(value_) {}
+    property(int key_, boost::any value_) : key(key_), value(std::move(value_)) {}
 
     int key;
     boost::any value;

@@ -11,18 +11,17 @@ using std::map;
 
 vector<property_type> PropertyHolder::getPropertyTypes() const{
   vector<property_type> options;
-  for (property_tuples::const_iterator it=_properties.begin(); it!= _properties.end();++it)
-    options.push_back( it->first );
+  for (auto const& entry : _properties)
+    options.push_back( entry.first );
   return options;
 }
 
 list<property> PropertyHolder::getPropertyList() const{
   list<property> propertyList;
-  for ( property_tuples::const_iterator it = _properties.begin() ;
-        it != _properties.end() ; ++it ){
+  for (auto const& entry : _properties){
     property tempProp;
-    tempProp.key = (it->first).key;
-    tempProp.value = it->second;
+    tempProp.key = (entry.first).key;
+    tempProp.value = entry.second;
     propertyList.push_back( tempProp );
   }
   return propertyList;
@@ -30,11 +29,10 @@ list<property> PropertyHolder::getPropertyList() const{
 
 void PropertyHolder::updateProperties( list<property> const& properties ){
   property_tuples::iterator itOpt;
-  for ( list<property>::const_iterator it = properties.begin() ;
-        it != properties.end() ; ++it ){
-    itOpt = _getPropertyTupleFromKey(it->key);
+  for (auto const& entry : properties){
+    itOpt = _getPropertyTupleFromKey(entry.key);
     if ( itOpt != _properties.end() ){
-      itOpt->second = it->value;
+      itOpt->second = entry.value;
     }
   }
 }

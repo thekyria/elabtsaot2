@@ -81,11 +81,11 @@ ResultsRequestEditor::ResultsRequestEditor( ScenarioSet const* scs,
   scenariosTree->addTopLevelItem(_rootItem);
 
   // --- Scenario results tab toolbar ---
-  QToolBar* resultsRequestEditorToolbar = new QToolBar(this);
+  auto* resultsRequestEditorToolbar = new QToolBar(this);
   this->addWidget( resultsRequestEditorToolbar );
   resultsRequestEditorToolbar->setFixedHeight(30);
 
-  QAction* updatescenariosAct = new QAction( QIcon(":/images/update.png"),
+  auto* updatescenariosAct = new QAction( QIcon(":/images/update.png"),
                                              "Load Scenarios to be run",this);
   resultsRequestEditorToolbar->addAction(updatescenariosAct);
   connect( updatescenariosAct, SIGNAL(triggered()),
@@ -93,7 +93,7 @@ ResultsRequestEditor::ResultsRequestEditor( ScenarioSet const* scs,
 
   resultsRequestEditorToolbar->addSeparator(); // -----
 
-  QAction* TDRunAct = new QAction( QIcon(":/images/fulltd.png"),
+  auto* TDRunAct = new QAction( QIcon(":/images/fulltd.png"),
                                    "Full TD run", this);
   resultsRequestEditorToolbar->addAction( TDRunAct );
   connect( TDRunAct, SIGNAL(triggered()),
@@ -101,19 +101,19 @@ ResultsRequestEditor::ResultsRequestEditor( ScenarioSet const* scs,
 
   resultsRequestEditorToolbar->addSeparator(); // -----
 
-  QAction* checkStabilityAct = new QAction( QIcon(":/images/stability.png"),
+  auto* checkStabilityAct = new QAction( QIcon(":/images/stability.png"),
                                            "Stability test",this);
   resultsRequestEditorToolbar->addAction(checkStabilityAct);
   connect( checkStabilityAct, SIGNAL(triggered()),
            this, SLOT(checkStabilitySlot()) );
 
-  QAction* ccttestAct = new QAction( QIcon(":/images/ccttest.png"),
+  auto* ccttestAct = new QAction( QIcon(":/images/ccttest.png"),
                                      "CCT test",this);
   resultsRequestEditorToolbar->addAction(ccttestAct);
   connect( ccttestAct, SIGNAL(triggered()),
            this, SLOT(CCTTestSlot()) );
 
-  QAction* tsatestAct = new QAction( QIcon(":/images/tsatest.png"),
+  auto* tsatestAct = new QAction( QIcon(":/images/tsatest.png"),
                                      "TSA test",this);
   resultsRequestEditorToolbar->addAction(tsatestAct);
   connect( tsatestAct, SIGNAL(triggered()),
@@ -127,8 +127,8 @@ void ResultsRequestEditor::updateScenariosSlot(){
 
   // For each one of the scenarios in the scenario set add an entry to the tree
   // view
-  for ( size_t k = 0 ; k != _scs->scenarios.size() ; ++k )
-    _addScenarioItem( _scs->scenarios[k] );
+  for (auto const& scenario : _scs->scenarios)
+    _addScenarioItem( scenario );
   scenariosTree->expandAll();
 
   return;
@@ -150,7 +150,7 @@ void ResultsRequestEditor::TDRunSlot(){
     if ( !_tde->isEngineCompatible( _scs->scenarios[k] ) )
       continue;
     string title( "TD results for " + _scs->scenarios[k].name() );
-    TDResults* tempRes = new TDResults( _tde->getPws(), &_scs->scenarios[k] );
+    auto* tempRes = new TDResults( _tde->getPws(), &_scs->scenarios[k] );
     tempRes->set_title( title );
     res.push_back( tempRes );
     resSceIdMap[res.size()-1] = k;
@@ -222,11 +222,10 @@ void ResultsRequestEditor::checkStabilitySlot(){
 
     cout << "Scenario: " << _scs->scenarios[k].name() << endl;
 //    cout << "Detailed generator angle stability results" << endl;
-    for ( map<unsigned int,bool>::const_iterator itF = genStable[k].begin();
-          itF != genStable[k].end() ; ++itF ){
-        cout << "Generator extId" << itF->first << ": ";
-        cout << "is stable " << itF->second << " ";
-//        cout << "instab time " << genInstabilityTime[k][itF->first];
+    for (auto& genEntry : genStable[k]){
+        cout << "Generator extId" << genEntry.first << ": ";
+        cout << "is stable " << genEntry.second << " ";
+//        cout << "instab time " << genInstabilityTime[k][genEntry->first];
         cout << endl;
     }
 //    cout << endl;
@@ -238,9 +237,8 @@ void ResultsRequestEditor::checkStabilitySlot(){
   // ----- Update GUI -----
   for ( size_t k = 0 ; k != _scs->scenarios.size() ; ++k ){
     bool tempPwsStable = true;
-    for ( map<unsigned int,bool>::const_iterator itF = genStable[k].begin();
-          itF != genStable[k].end() ; ++itF ){
-      if ( !itF->second ){
+    for (auto& genEntry : genStable[k]){
+      if ( !genEntry.second ){
         tempPwsStable = false;
         break;
       }
@@ -273,10 +271,10 @@ void ResultsRequestEditor::CCTTestSlot(){
 
   // Prepare input scenarios according to maxFault time
   vector<Scenario> scenarios(_scs->scenarios);
-  for ( size_t k = 0 ; k != scenarios.size() ; ++k ){
+  for (auto& scenario : scenarios){
 
     // Skip for inactive scenarios
-    Scenario* tempSce = &scenarios[k];
+    Scenario* tempSce = &scenario;
     if(!tempSce->status()) continue;
 
     // All events after the fault on (assumed to be first), ie at time off
@@ -341,7 +339,7 @@ void ResultsRequestEditor::_addScenarioItem( Scenario const& sce ){
   // Block signals from scenariosTree to prevent slots from being auto-executed
   scenariosTree->blockSignals(true);
 
-  QTreeWidgetItem* sceItem = new QTreeWidgetItem(_rootItem);
+  auto* sceItem = new QTreeWidgetItem(_rootItem);
   _rootItem->addChild(sceItem);
 
 //  headerlist << "Stable";                   // header for column 7
@@ -404,9 +402,9 @@ void ResultsRequestEditor::_addScenarioItem( Scenario const& sce ){
 int ResultsRequestEditor::_cctDialog( double& precision, double& maxFaultTime ){
 
   // Create dialog
-  QDialog* dialog = new QDialog();
+  auto* dialog = new QDialog();
   dialog->setWindowTitle("Critical clearence precision");
-  QVBoxLayout* layoutMain = new QVBoxLayout();
+  auto* layoutMain = new QVBoxLayout();
   dialog->setLayout(layoutMain);
 
   // Precision
@@ -428,12 +426,12 @@ int ResultsRequestEditor::_cctDialog( double& precision, double& maxFaultTime ){
   maxFaultTimeForm.setValue(1.500);
 
   // Buttons
-  QHBoxLayout *layoutButtons = new QHBoxLayout();
+  auto *layoutButtons = new QHBoxLayout();
   layoutMain->addLayout( layoutButtons );
-  QPushButton *ok =  new QPushButton("Ok");
+  auto *ok =  new QPushButton("Ok");
   layoutButtons->addWidget( ok );
   connect( ok, SIGNAL(clicked()), dialog, SLOT(accept()));
-  QPushButton *cancel = new QPushButton("Cancel");
+  auto *cancel = new QPushButton("Cancel");
   layoutButtons->addWidget( cancel );
   connect( cancel, SIGNAL(clicked()), dialog, SLOT(reject()));
 

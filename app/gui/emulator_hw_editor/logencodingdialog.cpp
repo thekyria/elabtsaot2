@@ -39,48 +39,46 @@ LogEncodingDialog::LogEncodingDialog( size_t sliceCount,
 
 int LogEncodingDialog::exec(){
 
-  QDialog* dialog = new QDialog();
+  auto* dialog = new QDialog();
   dialog->setWindowTitle( "Log encoding" );
-  QVBoxLayout* mainLay = new QVBoxLayout();
+  auto* mainLay = new QVBoxLayout();
   dialog->setLayout( mainLay );
 
-  QHBoxLayout* sliceLay = new QHBoxLayout();
+  auto* sliceLay = new QHBoxLayout();
   mainLay->addLayout( sliceLay );
-  QLabel* sliceLabel = new QLabel("Slice id");
+  auto* sliceLabel = new QLabel("Slice id");
   sliceLay->addWidget( sliceLabel );
-  QSpinBox* sliceForm = new QSpinBox();
+  auto* sliceForm = new QSpinBox();
   sliceLay->addWidget( sliceForm );
   sliceForm->setRange( 0, static_cast<int>(_sliceCount-1) );
 
-  QHBoxLayout* targetLay = new QHBoxLayout();
+  auto* targetLay = new QHBoxLayout();
   mainLay->addLayout( targetLay );
-  QLabel* targetLabel = new QLabel("Log target");
+  auto* targetLabel = new QLabel("Log target");
   targetLay->addWidget( targetLabel );
   targetCombo = new QComboBox();
   targetLay->addWidget( targetCombo );
-  for ( map<int,string>::const_iterator it = _targetOptions.begin() ;
-        it != _targetOptions.end() ; ++it )
+  for (auto& targetOption : _targetOptions)
     targetCombo->addItem( QIcon(),
-                          QString::fromStdString((*it).second),
-                          QVariant((*it).first) );
+                          QString::fromStdString(targetOption.second),
+                          QVariant(targetOption.first) );
   connect( targetCombo, SIGNAL(currentIndexChanged(int)),
            this, SLOT(targetChanged(int)) );
 
-  QHBoxLayout* modeLay = new QHBoxLayout();
+  auto* modeLay = new QHBoxLayout();
   mainLay->addLayout( modeLay );
-  QLabel* modeLabel = new QLabel("Mode");
+  auto* modeLabel = new QLabel("Mode");
   modeLay->addWidget( modeLabel );
-  QComboBox* modeCombo = new QComboBox();
+  auto* modeCombo = new QComboBox();
   modeLay->addWidget( modeCombo );
-  for ( map<int,string>::const_iterator it = _modeOptions.begin() ;
-        it != _modeOptions.end() ; ++it )
+  for (auto& modeOption : _modeOptions)
     modeCombo->addItem( QIcon(),
-                        QString::fromStdString((*it).second),
-                        QVariant((*it).first) );
+                        QString::fromStdString(modeOption.second),
+                        QVariant(modeOption.first) );
 
-  QHBoxLayout* fnameLay = new QHBoxLayout();
+  auto* fnameLay = new QHBoxLayout();
   mainLay->addLayout( fnameLay );
-  QLabel* fnameLabel = new QLabel("Filename");
+  auto* fnameLabel = new QLabel("Filename");
   fnameLay->addWidget( fnameLabel );
   fnameLine = new QLineEdit();
   fnameLay->addWidget( fnameLine );
@@ -89,12 +87,12 @@ int LogEncodingDialog::exec(){
   fnameLay->addWidget( fnameBut );
   connect( fnameBut, SIGNAL(clicked()), this, SLOT(fnameDialog()) );
 
-  QHBoxLayout* buttonLay = new QHBoxLayout();
+  auto* buttonLay = new QHBoxLayout();
   mainLay->addLayout( buttonLay );
-  QPushButton* okb = new QPushButton("OK");
+  auto* okb = new QPushButton("OK");
   buttonLay->addWidget( okb );
   dialog->connect( okb, SIGNAL(clicked()), dialog, SLOT(accept()) );
-  QPushButton* cancelb = new QPushButton("Cancel");
+  auto* cancelb = new QPushButton("Cancel");
   buttonLay->addWidget( cancelb );
   dialog->connect( cancelb, SIGNAL(clicked()), dialog, SLOT(reject()) );
 
@@ -122,7 +120,7 @@ void LogEncodingDialog::fnameDialog(){
   QString filter = QString(".%0 files (*.%1)").arg(ext).arg(ext);
 
   // Get a filename for reading
-  QString fileName = QFileDialog::getSaveFileName( 0, caption,
+  QString fileName = QFileDialog::getSaveFileName( nullptr, caption,
                                                    QDir::current().path(),
                                                    filter);
   if ( !fileName.isNull() ){

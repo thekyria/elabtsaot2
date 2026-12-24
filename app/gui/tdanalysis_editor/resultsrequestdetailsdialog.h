@@ -26,7 +26,7 @@ class ResultsRequestDetailsDialog : public QObject {
 
   ResultsRequestDetailsDialog( TDResults* res,
                                bool request = false,
-                               QWidget* parent = 0 );
+                               QWidget* parent = nullptr );
   int exec();
 
  private slots:

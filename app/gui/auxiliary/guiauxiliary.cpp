@@ -12,19 +12,19 @@ using namespace elabtsaot;
 
 using std::string;
 
-QString guiauxiliary::askFileName(QString ext, bool read){
+QString guiauxiliary::askFileName(QString const& ext, bool read){
   QString fileName, caption, filter;
   if( read ){
     // Get a filename for reading
     caption = QString("Open %0 file").arg(ext);
     filter = QString(".%0 files (*.%1)").arg(ext).arg(ext);
-    fileName = QFileDialog::getOpenFileName(0, caption, QDir::current().path(), filter);
+    fileName = QFileDialog::getOpenFileName(nullptr, caption, QDir::current().path(), filter);
 
   } else{
     // Get a filename for writing
     caption = QString("Save %0 file").arg(ext);
     filter = QString(".%0 files (*.%1)").arg(ext).arg(ext);
-    fileName = QFileDialog::getSaveFileName(0, caption, QDir::current().path(), filter);
+    fileName = QFileDialog::getSaveFileName(nullptr, caption, QDir::current().path(), filter);
   }
   return fileName;
 }
@@ -95,26 +95,26 @@ int guiauxiliary::askDouble(QString const& title, double& value){
 
 int guiauxiliary::askString(QString const& title, std::string& v){
   // Dialog itself
-  QDialog* dialog = new QDialog();
+  auto* dialog = new QDialog();
   dialog->setWindowTitle(title);
-  QVBoxLayout* mainLay = new QVBoxLayout();
+  auto* mainLay = new QVBoxLayout();
   dialog->setLayout(mainLay);
 
   // String
-  QHBoxLayout* stringLay = new QHBoxLayout();
+  auto* stringLay = new QHBoxLayout();
   mainLay->addLayout( stringLay );
-  QLabel* stringLabel = new QLabel("Input string",dialog);
+  auto* stringLabel = new QLabel("Input string",dialog);
   stringLay->addWidget( stringLabel );
-  QLineEdit* stringForm = new QLineEdit(QString::fromStdString(v), dialog);
+  auto* stringForm = new QLineEdit(QString::fromStdString(v), dialog);
   stringLay->addWidget(stringForm);
 
   // Buttons
-  QHBoxLayout* buttonLay = new QHBoxLayout();
+  auto* buttonLay = new QHBoxLayout();
   mainLay->addLayout(buttonLay);
-  QPushButton* okb = new QPushButton("OK");
+  auto* okb = new QPushButton("OK");
   buttonLay->addWidget(okb);
   dialog->connect(okb, SIGNAL(clicked()), dialog, SLOT(accept()));
-  QPushButton* cancelb = new QPushButton("Cancel");
+  auto* cancelb = new QPushButton("Cancel");
   buttonLay->addWidget(cancelb);
   dialog->connect(cancelb, SIGNAL(clicked()), dialog, SLOT(reject()));
 

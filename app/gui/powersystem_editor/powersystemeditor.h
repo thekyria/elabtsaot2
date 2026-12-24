@@ -33,7 +33,7 @@ class PowersystemEditor : public QSplitter {
 
  public:
 
-  PowersystemEditor( Powersystem* pws, PwsModel* const pwsModel0, QWidget* parent = 0 );
+  PowersystemEditor( Powersystem* pws, PwsModel* const pwsModel0, QWidget* parent = nullptr );
   ~PowersystemEditor() override;
   PowersystemEditor(PowersystemEditor const&) = delete;
   PowersystemEditor& operator=(PowersystemEditor const&) = delete;

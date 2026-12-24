@@ -6,8 +6,9 @@ using namespace elabtsaot;
 #include "powersystem.h"
 #include "pwsschematicmodel.h"
 
-#include <QPainter>
 #include <QPaintEvent>
+#include <QPainter>
+#include <utility>
 
 //#include <map>
 using std::map;
@@ -74,16 +75,16 @@ void GTDAViewer::enterBrStabCheckMode(
   map<unsigned int,map<unsigned int,bool> > brGenStab){
 
   _mode = GTDAVIEWER_MODE_BRSTABCHECK;
-  _brGenStab = brGenStab;
+  _brGenStab = std::move(brGenStab);
 
 //  // DEBUG ------------
 //  cout << "GTDAViewer::enterBrStabCheckMode()" << endl;
-//  for ( map<unsigned int,map<unsigned int,bool> >::const_iterator itBr = _brGenStab.begin() ;
-//        itBr != _brGenStab.end() ; ++itBr ){
-//    cout << "Generator stability for branch " << itBr->first << ": " << endl;
-//    for ( map<unsigned int,bool>::const_iterator itGen = (itBr->second).begin() ;
-//          itGen != (itBr->second).end() ; ++itGen )
-//      cout << "gen" << itGen->first << ": " << itGen->second << "; ";
+//  for ( map<unsigned int,map<unsigned int,bool> >::const_iterator brEntry = _brGenStab.begin() ;
+//        brEntry != _brGenStab.end() ; ++brEntry ){
+//    cout << "Generator stability for branch " << brEntry->first << ": " << endl;
+//    for ( map<unsigned int,bool>::const_iterator genEntry = (brEntry->second).begin() ;
+//          genEntry != (brEntry->second).end() ; ++genEntry )
+//      cout << "gen" << genEntry->first << ": " << genEntry->second << "; ";
 //    cout << endl;
 //  }
 //  // END OF DEBUG -----
@@ -95,7 +96,7 @@ void GTDAViewer::enterBrStabCheckMode(
 void GTDAViewer::enterCCTCheckMode(
   std::map<unsigned int, std::pair<double,double> > cctMap ){
   _mode = GTDAVIEWER_MODE_CCTCHECK;
-  _cctMap = cctMap;
+  _cctMap = std::move(cctMap);
 
   repaint(); // update widget
   return;
@@ -103,14 +104,12 @@ void GTDAViewer::enterCCTCheckMode(
 
 void GTDAViewer::_drawBrStabCheck( QPainter& painter ){
 
-  for ( map<unsigned int,map<unsigned int,bool> >::const_iterator itBr = _brGenStab.begin() ;
-        itBr != _brGenStab.end() ; ++itBr ){
+  for (auto& brEntry : _brGenStab){
 
-    // Determine overall pws stability for fault on branch extId #(itBr->first)
+    // Determine overall pws stability for fault on branch extId #(brEntry->first)
     bool pwsStable = true;
-    for ( map<unsigned int,bool>::const_iterator itGen = (itBr->second).begin() ;
-          itGen != (itBr->second).end() ; ++itGen ){
-      if (!itGen->second){
+    for (auto const& genEntry : brEntry.second){
+      if (!genEntry.second){
         pwsStable = false;
         break;
       }
@@ -118,7 +117,7 @@ void GTDAViewer::_drawBrStabCheck( QPainter& painter ){
 
     // Draw branch stability marker
     PwsSchematicModelElement const*
-        cd = _smd->element(PWSMODELELEMENTTYPE_BR, itBr->first);
+        cd = _smd->element(PWSMODELELEMENTTYPE_BR, brEntry.first);
     _drawBrStabMarker(painter, *cd, pwsStable );
   }
 
@@ -139,11 +138,10 @@ void GTDAViewer::_drawBrStabCheckSelectionMarkers( QPainter& painter ){
   painter.save(); // save painter options
 
   map<unsigned int, bool> genStable = _brGenStab[_selected[0].second];
-  for ( map<unsigned int,bool>::const_iterator itGen = genStable.begin() ;
-        itGen != genStable.end() ; ++itGen ){
+  for (auto& genEntry : genStable){
     PwsSchematicModelElement const*
-        cd = _smd->element( PWSMODELELEMENTTYPE_GEN, itGen->first );
-    _drawGenStabMarker(painter, *cd, itGen->second);
+        cd = _smd->element( PWSMODELELEMENTTYPE_GEN, genEntry.first );
+    _drawGenStabMarker(painter, *cd, genEntry.second);
   }
 
   painter.restore(); // restore old painter options
@@ -201,16 +199,15 @@ void GTDAViewer::_drawGenStabMarker( QPainter& painter,
 
 void GTDAViewer::_drawCCTCheck( QPainter& painter ){
 
-  for ( map<unsigned int, pair<double,double> >::const_iterator itBr = _cctMap.begin() ;
-        itBr != _cctMap.end() ; ++itBr ){
+  for (auto& brEntry : _cctMap){
 
     // Retrieve CCT min & max for each branch
-    double cctMin = itBr->second.first;
-    double cctMax = itBr->second.second;
+    double cctMin = brEntry.second.first;
+    double cctMax = brEntry.second.second;
 
     // Draw CCT branch marker
     PwsSchematicModelElement const*
-        cd = _smd->element(PWSMODELELEMENTTYPE_BR, itBr->first);
+        cd = _smd->element(PWSMODELELEMENTTYPE_BR, brEntry.first);
     _drawCCTBrMarker( painter, *cd, cctMin, cctMax);
   }
 

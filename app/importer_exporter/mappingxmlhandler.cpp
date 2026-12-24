@@ -11,7 +11,7 @@ using std::cout;
 using std::endl;
 
 MappingXMLHandler::MappingXMLHandler( PwsMapperModel* mmd ) :
-    _el(NULL), _mmd(mmd) {
+     _mmd(mmd) {
   _mmd->clear();
 }
 
@@ -100,6 +100,6 @@ PwsMapperModel* MappingXMLHandler::mmd() const{ return _mmd; }
 void MappingXMLHandler::_resetState(){
   if ( _el ){
     delete _el;
-    _el = NULL;
+    _el = nullptr;
   }
 }

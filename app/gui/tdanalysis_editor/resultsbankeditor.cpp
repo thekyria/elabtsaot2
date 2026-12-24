@@ -44,7 +44,7 @@ ResultsBankEditor::ResultsBankEditor( TDResultsBank* trb, QWidget* parent ) :
   labelList.push_back( QString("Description") );
   labelList.push_back( QString("SHA1 digest") );
   labelList.push_back( QString("Footer") );
-  QStringList* labels = new QStringList( labelList );
+  auto* labels = new QStringList( labelList );
   _resultsDBTable->setHorizontalHeaderLabels( *labels );
   _resultsDBTable->verticalHeader()->hide();
   _resultsDBTable->setSelectionMode( QAbstractItemView::SingleSelection );
@@ -54,29 +54,29 @@ ResultsBankEditor::ResultsBankEditor( TDResultsBank* trb, QWidget* parent ) :
   updt();
 
   // ------------ Toolbar ------------
-  QToolBar* resultsBankEditorToolbar = new QToolBar( this );
+  auto* resultsBankEditorToolbar = new QToolBar( this );
   addWidget( resultsBankEditorToolbar );
   resultsBankEditorToolbar->setFixedHeight(30);
 
-  QAction* resetResultsDBAct = new QAction( QIcon(":/images/DBreset.png"), "Reset resultsDB",
+  auto* resetResultsDBAct = new QAction( QIcon(":/images/DBreset.png"), "Reset resultsDB",
                                      resultsBankEditorToolbar );
   resultsBankEditorToolbar->addAction( resetResultsDBAct );
   connect( resetResultsDBAct, SIGNAL(triggered()),
            this, SLOT(resetResultsDBSlot()) );
 
-  QAction* renameResultsAct = new QAction ( QIcon(), "Rename results",
+  auto* renameResultsAct = new QAction ( QIcon(), "Rename results",
                                             resultsBankEditorToolbar );
   resultsBankEditorToolbar->addAction( renameResultsAct );
   connect( renameResultsAct, SIGNAL(triggered()),
            this, SLOT(renameResultsSlot()) );
 
-  QAction* deleteSelectedResultsAct = new QAction( QIcon(":/images/DBdelete.png"),"Delete selected results",
+  auto* deleteSelectedResultsAct = new QAction( QIcon(":/images/DBdelete.png"),"Delete selected results",
                                            resultsBankEditorToolbar );
   resultsBankEditorToolbar->addAction( deleteSelectedResultsAct );
   connect( deleteSelectedResultsAct, SIGNAL(triggered()),
            this, SLOT(deleteSelectedResultsSlot()) );
 
-  QAction* showResultsDetailsAct = new QAction( QIcon(":/images/DBshow.png"), "Show TDResults details",
+  auto* showResultsDetailsAct = new QAction( QIcon(":/images/DBshow.png"), "Show TDResults details",
                                                 resultsBankEditorToolbar );
   resultsBankEditorToolbar->addAction( showResultsDetailsAct );
   connect( showResultsDetailsAct, SIGNAL(triggered()),
@@ -84,13 +84,13 @@ ResultsBankEditor::ResultsBankEditor( TDResultsBank* trb, QWidget* parent ) :
 
   resultsBankEditorToolbar->addSeparator(); // ----- separator
 
-  QAction* importResultsAct = new QAction( QIcon(":/images/DBimport.png"), "Import results",
+  auto* importResultsAct = new QAction( QIcon(":/images/DBimport.png"), "Import results",
                                            resultsBankEditorToolbar );
   resultsBankEditorToolbar->addAction( importResultsAct );
   connect( importResultsAct, SIGNAL(triggered()),
            this, SLOT(importResultsSlot()) );
 
-  QAction* exportResultsAct = new QAction( QIcon(":/images/DBexport.png"), "Export results",
+  auto* exportResultsAct = new QAction( QIcon(":/images/DBexport.png"), "Export results",
                                            resultsBankEditorToolbar );
   resultsBankEditorToolbar->addAction( exportResultsAct );
   connect( exportResultsAct, SIGNAL(triggered()),

@@ -38,7 +38,7 @@ class FitterSliceTab : public QSplitter {
 
  public:
 
-  FitterSliceTab( Slice* slc, QWidget* parent = 0 );
+  FitterSliceTab( Slice* slc, QWidget* parent = nullptr );
   void updt();
   bool isShowingReal() const;
 

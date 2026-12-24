@@ -54,7 +54,7 @@ graph::planarizeGraph( int vertexCount,
   if ( vertexCount < 3 ){
     vector< pair<int,int> > ans;
     for ( k = 0 ; k != vertexCount ; ++k )
-      ans.push_back( pair<int,int>( k, 1) );
+      ans.emplace_back( k, 1);
     return ans;
   }
 
@@ -194,7 +194,7 @@ graph::planarizeGraph( int vertexCount,
     for ( tie(ei, ei_end) = edges(g); ei != ei_end; ++ei ){
       int fr = static_cast<int>(source(*ei, g));
       int to = static_cast<int>(target(*ei, g));
-      e_new.push_back( pair<int,int>(fr,to) );
+      e_new.emplace_back(fr,to);
     }
 //    std::cout << "Reduced graph as function arguments:" << std::endl;
 //    std::cout << " vertexCount_new = " << vertexCount_new << std::endl;
@@ -348,7 +348,7 @@ graph::planarizeGraph( int vertexCount,
   vector< pair<int,int> > ans;
   for( tie(vi,vi_end) = vertices(g); vi != vi_end; ++vi){
     coord_t coord(get(straight_line_drawing,*vi));
-    ans.push_back( pair<int,int>(coord.x, coord.y) );
+    ans.emplace_back(coord.x, coord.y);
   }
 
   return ans;
@@ -396,7 +396,7 @@ int graph::countIslands( Powersystem const& pws ){
 //  return num;
 }
 
-bool graph::isConnected( int vertexCount, std::vector<std::pair<int,int> > e ){
+bool graph::isConnected( int vertexCount, std::vector<std::pair<int,int> > const& e ){
 
   using namespace boost;
 
@@ -407,8 +407,8 @@ bool graph::isConnected( int vertexCount, std::vector<std::pair<int,int> > e ){
                         > graph;
   graph g(vertexCount);
   // Populate graph with edges
-  for( size_t k = 0 ; k != e.size() ; ++k )
-    add_edge( e[k].first, e[k].second, g );
+  for (auto& k : e)
+    add_edge( k.first, k.second, g );
 
   // ---------- Ensure that the graph is connected ----------
   vector< graph_traits<graph>::vertices_size_type > component(num_vertices(g));
@@ -449,7 +449,7 @@ bool graph::isPlanar( Powersystem const& pws ){
   return graph::isPlanar(static_cast<int>(vertexCount), edges);
 }
 
-bool graph::isPlanar( int vertexCount, std::vector<std::pair<int,int> > e ){
+bool graph::isPlanar( int vertexCount, std::vector<std::pair<int,int> > const& e ){
 
   using namespace boost;
 
@@ -460,8 +460,8 @@ bool graph::isPlanar( int vertexCount, std::vector<std::pair<int,int> > e ){
                         > graph;
   graph g(vertexCount);
   // Populate graph with edges
-  for( size_t k = 0 ; k != e.size() ; ++k )
-    add_edge( e[k].first, e[k].second, g );
+  for (auto& k : e)
+    add_edge( k.first, k.second, g );
 
   // ---------- Ensure that the graph is connected ----------
   vector< graph_traits<graph>::vertices_size_type > component(num_vertices(g));

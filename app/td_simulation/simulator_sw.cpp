@@ -27,8 +27,8 @@ using std::cin;
 using std::endl;
 #include <cmath>
 #define _USE_MATH_DEFINES
-#include <stdio.h>
-#include <stdlib.h>
+#include <cstdio>
+#include <cstdlib>
 
 #include <boost/numeric/ublas/vector.hpp>
 #include <boost/numeric/ublas/vector_proxy.hpp>
@@ -56,7 +56,7 @@ Simulator_sw::Simulator_sw( Powersystem const* pws, Logger* log ) :
 
 int Simulator_sw::init(Powersystem const *pws){
 
-  if (pws != NULL && pws != _pws){
+  if (pws != nullptr && pws != _pws){
     // A new powersystem has been supplied as argument to the Simulator_hw
     _pws = pws;
   } else {
@@ -143,7 +143,7 @@ bool Simulator_sw::do_isEngineCompatible(Scenario const& sce) const{
 int Simulator_sw::do_simulate( Scenario const& sce, TDResults& res){
 
 //  cout.precision(10);
-  init(NULL);
+  init(nullptr);
   if (_pwsLocal.status()!=PWSSTATUS_PF) return 1;
 
 
@@ -398,11 +398,11 @@ int Simulator_sw::do_simulate( Scenario const& sce, TDResults& res){
         eventCounter++;
       }
     }
-    for (size_t i=0;i<curEvents.size();++i){
-      if (curEvents[i].element_type() == EVENT_ELEMENT_TYPE_BUS)
-        _parseBusFault(curEvents[i]); // Bus fault
-      if (curEvents[i].element_type() == EVENT_ELEMENT_TYPE_BRANCH)
-        _parseBrFault(curEvents[i]); // Branch fault
+    for (auto& curEvent : curEvents){
+      if (curEvent.element_type() == EVENT_ELEMENT_TYPE_BUS)
+        _parseBusFault(curEvent); // Bus fault
+      if (curEvent.element_type() == EVENT_ELEMENT_TYPE_BRANCH)
+        _parseBrFault(curEvent); // Branch fault
     }
     // The new parameters of the pws was set, running power flow now
     if (curEvents.size() != 0) {
@@ -469,7 +469,7 @@ int Simulator_sw::do_simulate( Scenario const& sce, TDResults& res){
     // ***************************************************
     // ***** UPDATE PROGRESS BAR AND TIMESTEP ************
     // ***************************************************
-    if (_tdLog!=NULL) _tdLog->notifyProgress(100*t/stopTime);
+    if (_tdLog!=nullptr) _tdLog->notifyProgress(100*t/stopTime);
     auxiliary::stayAlive();
     t += currentTimeStep;
   } // end of MAIN LOOP
@@ -478,7 +478,7 @@ int Simulator_sw::do_simulate( Scenario const& sce, TDResults& res){
   _storeTDResults(time_store, angles_store, speeds_store, eq_tr_store, eq_tr_store,
                   Pel_store, Vbus_store, Ibus_store, res);
 
-  if (_tdLog != NULL) _tdLog->notifyProgress(0);
+  if (_tdLog != nullptr) _tdLog->notifyProgress(0);
 
   return 0;
 }
@@ -964,20 +964,20 @@ void Simulator_sw::_storeTDResults(vector<double> const& time_store,
 
       switch (tdri.variable){
       case TDRESULTS_VOLTAGE_REAL:
-        for (size_t k=0; k!=Vbus_store[busIntId].size(); ++k)
-          temp.push_back(Vbus_store[busIntId][k].real());
+        for (auto k : Vbus_store[busIntId])
+          temp.push_back(k.real());
         break;
       case TDRESULTS_VOLTAGE_IMAG:
-        for (size_t k=0; k!=Vbus_store[busIntId].size(); ++k)
-          temp.push_back(Vbus_store[busIntId][k].imag());
+        for (auto k : Vbus_store[busIntId])
+          temp.push_back(k.imag());
         break;
       case TDRESULTS_CURRENT_REAL:
-        for (size_t k(0); k!=Ibus_store[busIntId].size(); ++k)
-          temp.push_back(Ibus_store[busIntId][k].real());
+        for (auto k : Ibus_store[busIntId])
+          temp.push_back(k.real());
         break;
       case TDRESULTS_CURRENT_IMAG:
-        for (size_t k(0); k!=Ibus_store[busIntId].size(); ++k)
-          temp.push_back(Ibus_store[busIntId][k].imag());
+        for (auto k : Ibus_store[busIntId])
+          temp.push_back(k.imag());
         break;
       default:
         break;
@@ -992,15 +992,15 @@ void Simulator_sw::_storeTDResults(vector<double> const& time_store,
         temp = angles_store[genIntId];
         break;
       case TDRESULTS_SPEED:
-        for (size_t k(0); k!=speeds_store[genIntId].size(); ++k)
-          temp.push_back(speeds_store[genIntId][k] - 1);
+        for (double k : speeds_store[genIntId])
+          temp.push_back(k - 1);
           // -1 for uniformity with the hardware engine
         break;
       case TDRESULTS_ACCELERATING_POWER:{
         Generator const* gen = _pwsLocal.getGenerator(genIntId);
         double Pmech = gen->Pgen;
-        for (size_t k=0 ; k!=Pel_store[genIntId].size() ; ++k)
-          temp.push_back(Pmech - Pel_store[genIntId][k]);
+        for (double k : Pel_store[genIntId])
+          temp.push_back(Pmech - k);
         break;}
       case TDRESULTS_VOLTAGE_Q_TR:
         temp = eq_tr_store[genIntId];
@@ -1131,7 +1131,7 @@ int Simulator_sw::_parseBrFault(Event &event){
         // Create a new branch  frombus the new faulty bus
         _pwsLocal.addBus(*busofevent);
 
-        Branch* newfromline = new Branch();
+        auto* newfromline = new Branch();
         unsigned int maxextidfrombr=_pwsLocal.getBr_extId(0);//Set the default first ext id
         for (size_t m=0;m<_pwsLocal.getBranchCount();m++){
           if(_pwsLocal.getBr_extId(m)>maxextidfrombr)
@@ -1155,7 +1155,7 @@ int Simulator_sw::_parseBrFault(Event &event){
 
         // Create a new branch  tobus the new faulty bus
 //        _pwsLocal.getBranch(event.element_extId(),branchofevent);
-        Branch* newtoline = new Branch();
+        auto* newtoline = new Branch();
         unsigned int maxextidtobr=_pwsLocal.getBr_extId(0);//Set the default first ext id
         for (size_t m=0;m<_pwsLocal.getBranchCount();m++){
           if (_pwsLocal.getBr_extId(m)>maxextidtobr)

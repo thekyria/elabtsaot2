@@ -87,41 +87,41 @@ ScenarioEditor::ScenarioEditor( ScenarioSet* scs, Powersystem const* pws,
            this, SLOT(itemChanged(QTreeWidgetItem*,int)) );
 
   // ----- Scenario Editor Toolbar -----
-  QToolBar* sceToolbar = new QToolBar("Scenario editor toolbar",this);
+  auto* sceToolbar = new QToolBar("Scenario editor toolbar",this);
   addWidget(sceToolbar);
   sceToolbar->setFixedHeight(30);
   sceToolbar->addSeparator();
 
   // Add scenario
-  QAction* addScenarioAct = new QAction( QIcon(":/images/scenario.png"),
+  auto* addScenarioAct = new QAction( QIcon(":/images/scenario.png"),
                                          "Add Scenario", this );
   sceToolbar->addAction(addScenarioAct);
   connect( addScenarioAct, SIGNAL(triggered()),
            this, SLOT(addScenarioSlot()) );
 
   // Add event
-  QAction* addEventAct = new QAction( QIcon(":/images/event.png"),
+  auto* addEventAct = new QAction( QIcon(":/images/event.png"),
                                       "Add Event", this );
   sceToolbar->addAction(addEventAct);
   connect( addEventAct, SIGNAL(triggered()),
            this, SLOT(addEventSlot()) );
 
   // Edit selected
-  QAction* editSelectedAct = new QAction( QIcon(":/images/event_edit.png"),
+  auto* editSelectedAct = new QAction( QIcon(":/images/event_edit.png"),
                                           "Edit selected", this);
   sceToolbar->addAction(editSelectedAct);
   connect( editSelectedAct, SIGNAL(triggered()),
            this, SLOT(editSelectedSlot()) );
 
   // Delete selected
-  QAction* deleteSelectedAct = new QAction( QIcon(":/images/delete.png"),
+  auto* deleteSelectedAct = new QAction( QIcon(":/images/delete.png"),
                                             "Delete selected", this );
   sceToolbar->addAction(deleteSelectedAct);
   connect( deleteSelectedAct, SIGNAL(triggered()),
            this, SLOT(deleteSelectedSlot()) );
 
   // Delete all
-  QAction* deleteAllAct = new QAction( QIcon(":/images/delete.png"),
+  auto* deleteAllAct = new QAction( QIcon(":/images/delete.png"),
                                        "Delete all", this );
   sceToolbar->addAction(deleteAllAct);
   connect( deleteAllAct, SIGNAL(triggered()),
@@ -130,7 +130,7 @@ ScenarioEditor::ScenarioEditor( ScenarioSet* scs, Powersystem const* pws,
   sceToolbar->addSeparator(); // ----------
 
   // Auto generate scenarios
-  QAction* autoGenerateScenariosAct = new QAction( QIcon(":/images/.png"),
+  auto* autoGenerateScenariosAct = new QAction( QIcon(":/images/.png"),
                                               "Auto generate scenarios", this );
   sceToolbar->addAction( autoGenerateScenariosAct );
   connect( autoGenerateScenariosAct, SIGNAL(triggered()),
@@ -139,28 +139,28 @@ ScenarioEditor::ScenarioEditor( ScenarioSet* scs, Powersystem const* pws,
   sceToolbar->addSeparator(); // ----------
 
   // Check powersystem compatibility
-  QAction* checkPwsCompatibilitySlotAct = new QAction ( QIcon(":/images/pwscomp.png"),
+  auto* checkPwsCompatibilitySlotAct = new QAction ( QIcon(":/images/pwscomp.png"),
                                                     "Check power system compatibility",this);
   sceToolbar->addAction(checkPwsCompatibilitySlotAct);
   connect( checkPwsCompatibilitySlotAct, SIGNAL(triggered()),
            this, SLOT(checkPwsCompatibilitySlot()) );
 
   // Check CCT compatibility
-  QAction* checkCCTCompatibilitySlotAct = new QAction ( QIcon(":/images/cct_checks.png"),
+  auto* checkCCTCompatibilitySlotAct = new QAction ( QIcon(":/images/cct_checks.png"),
                                                     "Check CCT compatibility",this);
   sceToolbar->addAction(checkCCTCompatibilitySlotAct);
   connect( checkCCTCompatibilitySlotAct, SIGNAL(triggered()),
            this, SLOT(checkCCTCompatibilitySlot()) );
 
   // Check TSA compatibility
-  QAction* checkTSACompatibilitySlotAct = new QAction ( QIcon(":/images/tsa_checks.png"),
+  auto* checkTSACompatibilitySlotAct = new QAction ( QIcon(":/images/tsa_checks.png"),
                                                     "Check TSA compatibility",this);
   sceToolbar->addAction(checkTSACompatibilitySlotAct);
   connect( checkTSACompatibilitySlotAct, SIGNAL(triggered()),
            this, SLOT(checkTSACompatibilitySlot()) );
 
   // Sort events of scenarios
-  QAction* sortScenarioEventsSlotAct = new QAction ( QIcon(":/images/sort.png"),
+  auto* sortScenarioEventsSlotAct = new QAction ( QIcon(":/images/sort.png"),
                                                  "Sort Events of scenarios",this);
   sceToolbar->addAction(sortScenarioEventsSlotAct);
   connect( sortScenarioEventsSlotAct, SIGNAL(triggered()),
@@ -189,7 +189,7 @@ void ScenarioEditor::updt(){
 
 void ScenarioEditor::addScenarioSlot(){
 
-  Scenario* tempScenario = new Scenario( rand()%1000 );
+  auto* tempScenario = new Scenario( rand()%1000 );
   int ans = _scenarioDialog( tempScenario );
   if ( ans )
     return;
@@ -211,7 +211,7 @@ void ScenarioEditor::addEventSlot(){
     return;
 
   int sceId = -1;
-  Event* tempEvent = new Event();
+  auto* tempEvent = new Event();
   int ans = _eventDialog( tempEvent, &sceId );
   if ( ans )
     return;
@@ -293,7 +293,7 @@ void ScenarioEditor::autoGenerateScenariosSlot(){
   // Spawn auto generate scenarios dialog
   bool trip = false, ignoreLowZBranches = false;
   double scenarioStopTime = NAN, faultLocation = NAN, faultStart = NAN, faultStop = NAN;
-  AutoGenerateScenariosDialog* dialog( new AutoGenerateScenariosDialog(
+  auto* dialog( new AutoGenerateScenariosDialog(
     scenarioStopTime, trip, ignoreLowZBranches,
     faultLocation, faultStart, faultStop, this) );
   int ans = dialog->exec();
@@ -361,8 +361,8 @@ void ScenarioEditor::checkTSACompatibilitySlot(){
 }
 
 void ScenarioEditor::sortScenarioEventsSlot(){
-  for (size_t k=0;k<_scs->scenarios.size();++k)
-    _scs->scenarios[k].sort_t();
+  for (auto& scenario : _scs->scenarios)
+    scenario.sort_t();
   for (size_t k=0;k<_scs->scenarios.size();++k){
     scenariosTree->blockSignals(true);
     _rootItem->child(static_cast<int>(k))->sortChildren(10,Qt::AscendingOrder);
@@ -559,28 +559,28 @@ void ScenarioEditor::itemChanged( QTreeWidgetItem* item, int column ){
 
 int ScenarioEditor::_scenarioDialog( Scenario* sce ){
 
-  QDialog* dialog = new QDialog();
+  auto* dialog = new QDialog();
   dialog->setWindowTitle("Add scenario");
-  QVBoxLayout* mainLay = new QVBoxLayout();
+  auto* mainLay = new QVBoxLayout();
   dialog->setLayout( mainLay );
 
-  QSpinBox* extIdForm = new QSpinBox();
+  auto* extIdForm = new QSpinBox();
   extIdForm->setRange(0, 9999);
   extIdForm->setValue( static_cast<int>(sce->extId()) );
-  QLineEdit* nameForm = new QLineEdit( QString::fromStdString(sce->name()) );
-  QLineEdit* descForm = new QLineEdit( QString::fromStdString(sce->description()) );
-  QDoubleSpinBox* startForm = new QDoubleSpinBox();
+  auto* nameForm = new QLineEdit( QString::fromStdString(sce->name()) );
+  auto* descForm = new QLineEdit( QString::fromStdString(sce->description()) );
+  auto* startForm = new QDoubleSpinBox();
   startForm->setRange( 0.0, 100 );
   startForm->setDecimals( 3 );
   startForm->setValue( sce->startTime() );
-  QDoubleSpinBox* stopForm = new QDoubleSpinBox();
+  auto* stopForm = new QDoubleSpinBox();
   stopForm->setRange( 0.0, 1000 );
   stopForm->setDecimals( 3 );
   stopForm->setValue( sce->stopTime() );
-  QCheckBox* statusForm = new QCheckBox();
+  auto* statusForm = new QCheckBox();
   statusForm->setChecked( sce->status() );
 
-  QFormLayout* formLay = new QFormLayout();
+  auto* formLay = new QFormLayout();
   mainLay->addLayout( formLay );
   formLay->addRow( "Name:", nameForm );
   formLay->addRow( "Description:", descForm );
@@ -588,7 +588,7 @@ int ScenarioEditor::_scenarioDialog( Scenario* sce ){
   formLay->addRow( "Stop time [s]:", stopForm );
   formLay->addRow( "Status:", statusForm );
 
-  QHBoxLayout* buttonLay = new QHBoxLayout();
+  auto* buttonLay = new QHBoxLayout();
   mainLay->addLayout( buttonLay );
   QPushButton ok("Ok");
   buttonLay->addWidget(&ok);
@@ -619,9 +619,9 @@ int ScenarioEditor::_scenarioDialog( Scenario* sce ){
 
 int ScenarioEditor::_eventDialog( Event* evn, int* sceId ){
 
-  QDialog* dialog = new QDialog();
+  auto* dialog = new QDialog();
   dialog->setWindowTitle("Add event");
-  QVBoxLayout* mainLay = new QVBoxLayout();
+  auto* mainLay = new QVBoxLayout();
   dialog->setLayout( mainLay );
 
   // Scenario form - available only when a sceId output pointer arg has been
@@ -629,67 +629,67 @@ int ScenarioEditor::_eventDialog( Event* evn, int* sceId ){
   QComboBox* sceForm = nullptr;
   if ( sceId ){
     sceForm = new QComboBox();
-    for ( unsigned int k = 0 ; k != _scs->scenarios.size() ; ++k )
-      sceForm->addItem( QString::fromStdString(_scs->scenarios[k].name()) );
+    for (auto const& scenario : _scs->scenarios)
+      sceForm->addItem( QString::fromStdString(scenario.name()) );
     if ( *sceId >= 0 && *sceId < sceForm->count() )
       sceForm->setCurrentIndex( *sceId );
   }
 
   // Name
-  QLineEdit* nameForm = new QLineEdit( QString::fromStdString(evn->name()) );
+  auto* nameForm = new QLineEdit( QString::fromStdString(evn->name()) );
 
   // Description
-  QLineEdit* descForm = new QLineEdit( QString::fromStdString(evn->description()) );
+  auto* descForm = new QLineEdit( QString::fromStdString(evn->description()) );
 
   // Time
-  QDoubleSpinBox* timeForm = new QDoubleSpinBox();
+  auto* timeForm = new QDoubleSpinBox();
   timeForm->setRange( 0.0, 100.0 );
   timeForm->setDecimals( 3 );
   timeForm->setValue( evn->time() );
 
   // Element type
-  QSpinBox* elTypeForm = new QSpinBox();
+  auto* elTypeForm = new QSpinBox();
 //  elTypeForm->setMinimum( 0 );
   elTypeForm->setValue( static_cast<int>(evn->element_type()) );
 
   // Element ext Id
-  QSpinBox* elExtIdForm = new QSpinBox();
+  auto* elExtIdForm = new QSpinBox();
   elExtIdForm->setMinimum( 0 );
   elExtIdForm->setValue( static_cast<int>(evn->element_extId()) );
 
-  QSpinBox* evnTypeForm = new QSpinBox();
+  auto* evnTypeForm = new QSpinBox();
 //  evnTypeForm->setMinimum( 0 );
   evnTypeForm->setValue( static_cast<int>(evn->event_type()) );
 
   // Bool arg
-  QCheckBox* boolForm = new QCheckBox();
+  auto* boolForm = new QCheckBox();
   boolForm->setChecked( evn->bool_arg() );
 
   // Double arg
-  QDoubleSpinBox* doubleForm = new QDoubleSpinBox();
+  auto* doubleForm = new QDoubleSpinBox();
   doubleForm->setDecimals( 5 );
   doubleForm->setSingleStep( 0.00001 );
   doubleForm->setValue( evn->double_arg() );
 
   // Double arg 1
-  QDoubleSpinBox* double1Form = new QDoubleSpinBox();
+  auto* double1Form = new QDoubleSpinBox();
   double1Form->setDecimals( 5 );
   double1Form->setSingleStep( 0.00001 );
   double1Form->setValue( evn->double_arg_1() );
 
   // Double arg 2
-  QDoubleSpinBox* double2Form = new QDoubleSpinBox();
+  auto* double2Form = new QDoubleSpinBox();
   double2Form->setDecimals( 5 );
   double2Form->setSingleStep( 0.00001 );
   double2Form->setValue( evn->double_arg_2() );
 
   // Uint arg
-  QSpinBox* uintForm = new QSpinBox();
+  auto* uintForm = new QSpinBox();
   uintForm->setValue( static_cast<int>(evn->uint_arg()) );
-  QCheckBox* statusForm = new QCheckBox();
+  auto* statusForm = new QCheckBox();
   statusForm->setChecked( evn->status() );
 
-  QFormLayout* formLay = new QFormLayout();
+  auto* formLay = new QFormLayout();
   mainLay->addLayout( formLay );
   if ( sceId )
     formLay->addRow( "Scenario:", sceForm );
@@ -706,7 +706,7 @@ int ScenarioEditor::_eventDialog( Event* evn, int* sceId ){
   formLay->addRow( "Uint arg:", uintForm );
   formLay->addRow( "Status:", statusForm );
 
-  QHBoxLayout* buttonLay = new QHBoxLayout();
+  auto* buttonLay = new QHBoxLayout();
   mainLay->addLayout( buttonLay );
   QPushButton ok("Ok");
   buttonLay->addWidget(&ok);
@@ -749,7 +749,7 @@ void ScenarioEditor::_addScenarioItem( Scenario const& sce ){
 
   scenariosTree->blockSignals(true);
 
-  QTreeWidgetItem* sceItem = new QTreeWidgetItem(_rootItem);
+  auto* sceItem = new QTreeWidgetItem(_rootItem);
   _rootItem->addChild(sceItem);
 
   // Name
@@ -757,7 +757,7 @@ void ScenarioEditor::_addScenarioItem( Scenario const& sce ){
   sceItem->setIcon( 0, QIcon(":/images/scenario.png") );
 
   // Status
-  QCheckBox* chk= new QCheckBox();
+  auto* chk= new QCheckBox();
   chk->setChecked( sce.status() );
   scenariosTree->setItemWidget( sceItem, 1, chk);
 
@@ -805,7 +805,7 @@ void ScenarioEditor::_addEventItem( Event const& evn, int sceId ){
 
   scenariosTree->blockSignals(true);
 
-  QTreeWidgetItem* evnItem = new QTreeWidgetItem;
+  auto* evnItem = new QTreeWidgetItem;
   _rootItem->child( sceId )->addChild(evnItem); // TODO check whether sceId behaves well
   _rootItem->child( sceId )->setExpanded(true);
   evnItem->setFlags( evnItem->flags()|Qt::ItemIsEditable );
@@ -815,7 +815,7 @@ void ScenarioEditor::_addEventItem( Event const& evn, int sceId ){
   evnItem->setIcon( 0, QIcon(":/images/event.png"));
 
   // Status
-  QCheckBox* chk= new QCheckBox();
+  auto* chk= new QCheckBox();
   chk->setChecked( evn.status() );
   scenariosTree->setItemWidget( evnItem, 1, chk);
 

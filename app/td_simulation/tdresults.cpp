@@ -13,6 +13,7 @@ using std::vector;
 using std::string;
 #include <ctime>
 #include <string>
+#include <utility>
 using std::string;
 
 TDResults::TDResults(){
@@ -22,7 +23,7 @@ TDResults::TDResults(){
 TDResults::TDResults( Powersystem const* pws, Scenario const* sce ){
 
   // ----- _sha1Digest -----
-  if ( sce != NULL ){
+  if ( sce != nullptr ){
     string strInp = pws->serialize() + sce->serialize();
     SHA1 sha;
     sha.Reset();
@@ -40,7 +41,7 @@ TDResults::TDResults( Powersystem const* pws, Scenario const* sce ){
 
   // ----- title & description -----
   // ----- footer -----
-  time_t unixTime = time(NULL);
+  time_t unixTime = time(nullptr);
   _footer = "TDResults struct created at "
            + auxiliary::to_string(unixTime) + " (unix time)";
 
@@ -227,32 +228,32 @@ TDResults::TDResults( Powersystem const* pws, Scenario const* sce ){
   // discretion of the td-engine
 }
 
-TDResults::TDResults( string const& sha1Digest,
-                      string const& title,
-                      string const& description,
+TDResults::TDResults( string  sha1Digest,
+                      string  title,
+                      string  description,
                       vector<bool> const& dataExists,
                       vector<TDResultIdentifier> const& identifiers,
                       vector<string> const& names,
                       vector<string> const& units,
                       vector<vector<double> > const& data,
-                      string const& footer ) :
-    _sha1Digest(sha1Digest),
-    _title(title),
-    _description(description),
+                      string  footer ) :
+    _sha1Digest(std::move(sha1Digest)),
+    _title(std::move(title)),
+    _description(std::move(description)),
     _dataExists(dataExists),
     _identifiers(identifiers),
     _names(names),
     _units(units),
     _data(data),
-    _footer(footer) {}
+    _footer(std::move(footer)) {}
 
 TDResults::TDResults( vector<TDResultIdentifier> const& tdris ){
   string name, units;
-  for ( size_t k = 0 ; k != tdris.size() ; ++k ){
-    name = TDResultIdentifier::defaultName( tdris[k] );
-    units = TDResultIdentifier::defaultUnits( tdris[k] );
+  for (auto tdri : tdris){
+    name = TDResultIdentifier::defaultName( tdri );
+    units = TDResultIdentifier::defaultUnits( tdri );
     _dataExists.push_back( true );
-    _identifiers.push_back( tdris[k] );
+    _identifiers.push_back( tdri );
     _names.push_back( name );
     _units.push_back( units );
   }

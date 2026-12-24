@@ -21,7 +21,7 @@ FitterEmuTab::FitterEmuTab( Emulator* emu, QWidget* parent) :
 //  globalParamsBox->setMaximumWidth( globalParamsBox->minimumSizeHint().width() );
 
   // Left-side toolbox
-  QToolBox* toolbox = new QToolBox( this );
+  auto* toolbox = new QToolBox( this );
   toolbox->setSizePolicy( QSizePolicy::Minimum,QSizePolicy::Preferred );
   addWidget( toolbox );
   toolbox->addItem( globalParamsBox, QString("Emu global params") );
@@ -33,7 +33,7 @@ FitterEmuTab::FitterEmuTab( Emulator* emu, QWidget* parent) :
   toolbox->setMaximumWidth( width );
 
   // Right-side placeholder frame
-  QFrame* frm = new QFrame( this );
+  auto* frm = new QFrame( this );
   addWidget( frm );
 
   // Update view
@@ -59,11 +59,11 @@ void FitterEmuTab::ratioVSlot(double val){
 void FitterEmuTab::_initGlobalParamsBox(){
 
   globalParamsBox = new QGroupBox("Global emulator parameters", this);
-  QFormLayout* globalParamsLay = new QFormLayout(globalParamsBox);
+  auto* globalParamsLay = new QFormLayout(globalParamsBox);
   globalParamsBox->setLayout( globalParamsLay );
 
   // Ratio Z
-  QLabel* ratioZLabel = new QLabel("Ratio Z");
+  auto* ratioZLabel = new QLabel("Ratio Z");
   ratioZForm = new QDoubleSpinBox();
   ratioZForm->setDecimals( 0 );
   ratioZForm->setRange( 0,1000000 );
@@ -71,7 +71,7 @@ void FitterEmuTab::_initGlobalParamsBox(){
   globalParamsLay->addRow( ratioZLabel, ratioZForm);
 
   // Ratio V
-  QLabel* ratioVLabel = new QLabel("Ratio V");
+  auto* ratioVLabel = new QLabel("Ratio V");
   ratioVForm = new QDoubleSpinBox();
   ratioVForm->setDecimals( 2) ;
   ratioVForm->setMinimum( 0.0 );
@@ -79,7 +79,7 @@ void FitterEmuTab::_initGlobalParamsBox(){
   globalParamsLay->addRow( ratioVLabel, ratioVForm );
 
   // Ratio I
-  QLabel* ratioILabel = new QLabel("Ratio I");
+  auto* ratioILabel = new QLabel("Ratio I");
   ratioIForm = new QDoubleSpinBox();
   ratioIForm->setReadOnly( true );
   ratioIForm->setDecimals( 7 );

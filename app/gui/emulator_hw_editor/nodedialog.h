@@ -26,7 +26,7 @@ class NodeDialog : public QObject {
 
  public:
 
-  NodeDialog( Atom* a, bool real, QWidget* parent = 0);
+  NodeDialog( Atom* a, bool real, QWidget* parent = nullptr);
   int exec();
 
  public slots:

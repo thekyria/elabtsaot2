@@ -12,7 +12,7 @@ class MoteurFengtian : public SSEngine {
 
  public:
 
-  MoteurFengtian(Emulator* emu, Logger* log = NULL);
+  MoteurFengtian(Emulator* emu, Logger* log = nullptr);
   ~MoteurFengtian() override = default;
 
   int resetGPF() const;

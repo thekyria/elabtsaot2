@@ -20,12 +20,12 @@ PwsSchematicModel::PwsSchematicModel( Powersystem const* pws ) :
   init();
 }
 
-PwsSchematicModel::PwsSchematicModel() : PwsModel(NULL) {}
+PwsSchematicModel::PwsSchematicModel() : PwsModel(nullptr) {}
 
 int PwsSchematicModel::init(){
 
   // ----- Validate internal pointers -----
-  if ( _pws == NULL )
+  if ( _pws == nullptr )
     return -1;
 
   // ----- Initialize model according to pws -----
@@ -59,7 +59,7 @@ int PwsSchematicModel::init(){
 int PwsSchematicModel::validate(){
 
   // ----- Validate internal pointers -----
-  if ( _pws == NULL )
+  if ( _pws == nullptr )
     return -1;
 
   size_t k = 0, m = 0; // counter
@@ -234,7 +234,7 @@ int PwsSchematicModel::addBusElement( Bus bus, int x, int y, bool horizontal,
 
   // Add bus to the model
   int tempMdlId = 0;
-  int ans = addBusElement(bus, overwrite, &tempMdlId );
+  int ans = addBusElement(std::move(bus), overwrite, &tempMdlId );
   if ( ans ){
     return 1;
   }
@@ -367,11 +367,11 @@ int PwsSchematicModel::addBranchElement( Branch br, bool overwrite, int* mdlId )
   // Retrieve buses' elements
   PwsSchematicModelElement const* cd1 = nullptr;
   cd1 = element(PWSMODELELEMENTTYPE_BUS, br.fromBusExtId );
-  if( cd1 == NULL )
+  if( cd1 == nullptr )
     return 2;
   PwsSchematicModelElement const* cd2 = nullptr;
   cd2 = element(PWSMODELELEMENTTYPE_BUS, br.toBusExtId );
-  if( cd2 == NULL )
+  if( cd2 == nullptr )
     return 3;
 
   // Resolve exact place for the branch
@@ -400,7 +400,7 @@ int PwsSchematicModel::addGenElement( Generator gen, bool overwrite, int* mdlId 
   // Retrieve the model element of the bus of the generator
   PwsSchematicModelElement const* cdBus = nullptr;
   cdBus = element(PWSMODELELEMENTTYPE_BUS, gen.busExtId );
-  if( cdBus == NULL )
+  if( cdBus == nullptr )
     return 2;
 
   // Resolve exact place for the generator
@@ -438,7 +438,7 @@ int PwsSchematicModel::addLoadElement( Load load,
   // Retrieve the model element of the bus of the load
   PwsSchematicModelElement const* cdBus = nullptr;
   cdBus = element(PWSMODELELEMENTTYPE_BUS, load.busExtId );
-  if( cdBus == NULL )
+  if( cdBus == nullptr )
     return 1;
 
   // Resolve exact place for the load
@@ -515,7 +515,7 @@ PwsSchematicModel::element( int type, unsigned int extId, int* mdlId){
       // If output argument mdlId has been initialized (asked for) then
       // return -1, signifying component not found
       *mdlId = -1;
-    return NULL;
+    return nullptr;
     break;
 
   } // end of switch(type)
@@ -524,7 +524,7 @@ PwsSchematicModel::element( int type, unsigned int extId, int* mdlId){
     // If output argument mdlId has been initialized (asked for) then
     // return -1, signifying component not found
     *mdlId = -1;
-  return NULL;
+  return nullptr;
 }
 
 PwsSchematicModelElement const*
@@ -585,7 +585,7 @@ PwsSchematicModel::element( int type, unsigned int extId, int* mdlId) const{
       // If output argument mdlId has been initialized (asked for) then
       // return -1, signifying component not found
       *mdlId = -1;
-    return NULL;
+    return nullptr;
     break;
 
   } // end of switch(type)
@@ -594,7 +594,7 @@ PwsSchematicModel::element( int type, unsigned int extId, int* mdlId) const{
     // If output argument mdlId has been initialized (asked for) then
     // return -1, signifying component not found
     *mdlId = -1;
-  return NULL;
+  return nullptr;
 }
 
 PwsSchematicModelElement*
@@ -606,32 +606,32 @@ PwsSchematicModel::elementByIndex( int type, size_t mdlId ){
     if( mdlId < _busElements.size() )
       return dynamic_cast<PwsSchematicModelElement*>(&_busElements[mdlId]);
     else
-      return NULL;
+      return nullptr;
     break;
 
   case PWSMODELELEMENTTYPE_BR: // Branches
     if( mdlId < _branchElements.size() )
       return dynamic_cast<PwsSchematicModelElement*>(&_branchElements[mdlId]);
     else
-      return NULL;
+      return nullptr;
     break;
 
   case PWSMODELELEMENTTYPE_GEN: // Generators
     if( mdlId < _genElements.size() )
       return dynamic_cast<PwsSchematicModelElement*>(&_genElements[mdlId]);
     else
-      return NULL;
+      return nullptr;
     break;
 
   case PWSMODELELEMENTTYPE_LOAD: // Loads
     if( mdlId < _loadElements.size() )
       return dynamic_cast<PwsSchematicModelElement*>(&_loadElements[mdlId]);
     else
-      return NULL;
+      return nullptr;
     break;
 
   default: // Any other
-    return NULL;
+    return nullptr;
     break;
 
   } // end of switch(type)
@@ -647,7 +647,7 @@ PwsSchematicModel::elementByIndex( int type, size_t mdlId ) const{
       return dynamic_cast<PwsSchematicModelElement const*>
           (&_busElements[mdlId]);
     else
-      return NULL;
+      return nullptr;
     break;
 
   case PWSMODELELEMENTTYPE_BR: // Branches
@@ -655,7 +655,7 @@ PwsSchematicModel::elementByIndex( int type, size_t mdlId ) const{
       return dynamic_cast<PwsSchematicModelElement const*>
           (&_branchElements[mdlId]);
     else
-      return NULL;
+      return nullptr;
     break;
 
   case PWSMODELELEMENTTYPE_GEN: // Generators
@@ -663,7 +663,7 @@ PwsSchematicModel::elementByIndex( int type, size_t mdlId ) const{
       return dynamic_cast<PwsSchematicModelElement const*>
           (&_genElements[mdlId]);
     else
-      return NULL;
+      return nullptr;
     break;
 
   case PWSMODELELEMENTTYPE_LOAD: // Loads
@@ -671,12 +671,12 @@ PwsSchematicModel::elementByIndex( int type, size_t mdlId ) const{
       return dynamic_cast<PwsSchematicModelElement const*>
           (&_loadElements[mdlId]);
     else
-      return NULL;
+      return nullptr;
 
     break;
 
   default: // Any other
-    return NULL;
+    return nullptr;
     break;
 
   } // end of switch(type)

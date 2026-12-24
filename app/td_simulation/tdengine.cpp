@@ -18,13 +18,14 @@ using std::endl;
 //#include <vector>
 using std::vector;
 #include <limits>
+#include <utility>
 using std::numeric_limits;
 
 
 TDEngine::TDEngine( Powersystem const* pws,
-                    std::string const& description,
+                    std::string  description,
                     double timeStep, Logger* log ) :
-  _pws(pws), _tdDescription(description), _timeStep(timeStep), _tdLog(log){}
+  _pws(pws), _tdDescription(std::move(description)), _timeStep(timeStep), _tdLog(log){}
 
 void TDEngine::setLogger(Logger* log){ _tdLog = log; }
 
@@ -243,9 +244,9 @@ int TDEngine::_findAnglesStability( vector<vector<double> > const& genAngles,
     for ( size_t t = 0 ; t != genAngles[0].size(); ++t ){
       double deltaMin = numeric_limits<double>::max(); // angle of the LA gen for
                                                        // this time step
-      for ( size_t g = 0 ; g != genAngles.size(); ++g )
-        if ( genAngles[g][t] < deltaMin )
-          deltaMin = genAngles[g][t];
+      for (auto const& genAngle : genAngles)
+        if ( genAngle[t] < deltaMin )
+          deltaMin = genAngle[t];
       deltaLA.push_back( deltaMin );
     }
 
@@ -350,20 +351,20 @@ bool TDEngine::_findAnglesOverallStability( vector<vector<double> > const& genAn
     for ( size_t t = 0 ; t != genAngles[0].size(); ++t ){
       double deltaMin = numeric_limits<double>::max(); // angle of the LA gen for
                                                        // this time step
-      for ( size_t g = 0 ; g != genAngles.size(); ++g ){
-        if  ( std::isnan(genAngles[g][t]) )
+      for (auto const& genAngle : genAngles){
+        if  ( std::isnan(genAngle[t]) )
           return false;
-        if ( genAngles[g][t] < deltaMin )
-          deltaMin = genAngles[g][t];
+        if ( genAngle[t] < deltaMin )
+          deltaMin = genAngle[t];
       }
       deltaLA.push_back( deltaMin );
     }
     // Check the angle gap between each gen and the LA one
     bool isStable = true;
     for ( size_t t = 0 ; t != genAngles[0].size(); ++t ){
-      for ( size_t g = 0 ; g != genAngles.size(); ++g ){
-        if (    std::abs(genAngles[g][t]-deltaLA[t]) > threshold
-             || std::isnan(genAngles[g][t]) ){
+      for (auto const& genAngle : genAngles){
+        if (    std::abs(genAngle[t]-deltaLA[t]) > threshold
+             || std::isnan(genAngle[t]) ){
           isStable = false;
           break;
         }
@@ -393,9 +394,9 @@ bool TDEngine::_findAnglesOverallStability( vector<vector<double> > const& genAn
     // Check the angle gap between each gen and the ref (== 0 rad)
     bool isStable = true;
     for ( size_t t = 0 ; t != genAngles[0].size(); ++t ){
-      for ( size_t g = 0 ; g != genAngles.size(); ++g ){
-        if (    std::abs(genAngles[g][t]) > threshold
-             || std::isnan(genAngles[g][t]) ){
+      for (auto const& genAngle : genAngles){
+        if (    std::abs(genAngle[t]) > threshold
+             || std::isnan(genAngle[t]) ){
           isStable = false;
           break;
         }
@@ -491,7 +492,7 @@ int TDEngine::do_checkCCT( vector<Scenario> const& scenarios,
   PrecisionTimer timer;
   // checkCCT loop proper
   for ( unsigned int k = 0 ; k != scenarios.size() ; ++k ){
-    Scenario tempSce = scenarios[k];
+    Scenario const& tempSce = scenarios[k];
     if(!tempSce.status()) continue; // consider only active scenarios
 
     // checkCCT on a per-scenario basis

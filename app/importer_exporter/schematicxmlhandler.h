@@ -41,7 +41,7 @@ class SchematicXMLHandler : public XmlStreamHandler{
   //! Reset handler to its first stage
   void _resetState();
 
-  PwsSchematicModelElement* _el;
+  PwsSchematicModelElement* _el{nullptr};
   PwsSchematicModel* _smd;       // pointer to a schematic model to be created
                                  // by parsing the xml file
   QVector<QString> _tags;        // Keep track of tags that apply in any moment

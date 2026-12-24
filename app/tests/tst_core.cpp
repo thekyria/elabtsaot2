@@ -27,7 +27,7 @@
 #include <memory>
 
 using namespace elabtsaot;
-typedef std::complex<double> cplx;
+using cplx = std::complex<double>;
 
 namespace {
 
@@ -101,7 +101,7 @@ class RecordingHandler : public XmlStreamHandler {
 
 QByteArray readAll(QString const& path) {
   QFile file(path);
-  if (!file.open(QIODevice::ReadOnly)) return QByteArray();
+  if (!file.open(QIODevice::ReadOnly)) return {};
   return file.readAll();
 }
 

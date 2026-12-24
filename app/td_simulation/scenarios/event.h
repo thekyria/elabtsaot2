@@ -41,7 +41,7 @@ class Event {
 
  public:
 
-  Event(std::string const& name="",
+  Event(std::string  name="",
         double time = 0,
         unsigned int element_type = 0,
         unsigned int element_extId = 0,

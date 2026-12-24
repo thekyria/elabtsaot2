@@ -35,7 +35,7 @@ class TabularPowersystemView : public QSplitter{
   TabularPowersystemView( int type,
                           Powersystem* pws,
                           bool editable,
-                          QWidget *parent = 0);
+                          QWidget *parent = nullptr);
   void mouseDoubleClickEvent(QMouseEvent *) override;
   void updt();
   void clearSelection();

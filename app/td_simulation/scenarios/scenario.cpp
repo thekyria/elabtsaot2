@@ -16,6 +16,7 @@ using std::cout;
 using std::cin;
 using std::endl;
 #include <sstream>
+#include <utility>
 using std::stringstream;
 
 constexpr auto SCE_DEFSTOPTIME = 5.0;
@@ -24,7 +25,7 @@ Scenario::Scenario(unsigned int extId,
                    string name,
                    string description,
                    bool status) :
-    _extId(extId), _name(name), _description(description),
+    _extId(extId), _name(std::move(name)), _description(std::move(description)),
     _stopTime(SCE_DEFSTOPTIME),
     _status(status) {}
 
@@ -91,26 +92,26 @@ bool Scenario::checkPwsCompatibility( Powersystem const& pws ) const{
 
   // for every event in the scenario set make sure that the element referred to
   // exists in the powersystem
-  for ( size_t k = 0 ; k != _eventSet.size() ; ++k ){
-    switch ( _eventSet[k].element_type() ){
+  for (auto const& k : _eventSet){
+    switch ( k.element_type() ){
 
     case EVENT_ELEMENT_TYPE_BUS:
-      if ( pws.getBus_intId( _eventSet[k].element_extId() ) < 0 )
+      if ( pws.getBus_intId( k.element_extId() ) < 0 )
         return false;
       break;
 
     case EVENT_ELEMENT_TYPE_BRANCH:
-      if ( pws.getBr_intId( _eventSet[k].element_extId() ) < 0 )
+      if ( pws.getBr_intId( k.element_extId() ) < 0 )
         return false;
       break;
 
     case EVENT_ELEMENT_TYPE_GEN:
-      if ( pws.getGen_intId( _eventSet[k].element_extId() ) < 0 )
+      if ( pws.getGen_intId( k.element_extId() ) < 0 )
         return false;
       break;
 
     case EVENT_ELEMENT_TYPE_LOAD:
-      if ( pws.getLoad_intId( _eventSet[k].element_extId() ) < 0 )
+      if ( pws.getLoad_intId( k.element_extId() ) < 0 )
         return false;
       break;
 

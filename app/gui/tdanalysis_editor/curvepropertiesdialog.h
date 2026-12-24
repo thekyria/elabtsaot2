@@ -34,7 +34,7 @@ class CurvePropertiesDialog : public QObject {
                          int* plotId, int* curveId,
                          QString* curveName,
                          QPen* curvePen,
-                         QWidget* parent = 0 );
+                         QWidget* parent = nullptr );
   int exec();
 
  public slots:

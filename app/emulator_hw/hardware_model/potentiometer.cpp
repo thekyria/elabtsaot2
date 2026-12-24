@@ -60,7 +60,7 @@ int Potentiometer::set_rab(double rab, bool updateTap){
   // changes due to the change in _rab.
   int ans = 0;
   if (updateTap){
-    ans = set_r( _r, 0, true );
+    ans = set_r( _r, nullptr, true );
   } else {
     int temp_r = static_cast<int>(r_from_tap( _tap, _rab, _rw, _swA ));
     if ( temp_r < 0 ){
@@ -83,7 +83,7 @@ int Potentiometer::set_rw(double rw, bool updateTap){
   // changes due to the change in _rw.
   int ans = 0;
   if ( updateTap ){
-    ans = set_r( _r, 0, true );
+    ans = set_r( _r, nullptr, true );
   } else {
     int temp_r = static_cast<int>(r_from_tap( _tap, _rab, _rw, _swA ));
     if ( temp_r < 0 ){
@@ -161,7 +161,7 @@ int Potentiometer::set_swA(bool status, bool updateTap){
   // changes due to the change in _rw.
   int ans = 0;
   if ( updateTap ){
-    ans = set_r( _r, 0, true );
+    ans = set_r( _r, nullptr, true );
   } else {
     int temp_r = static_cast<int>(r_from_tap( _tap, _rab, _rw, _swA ));
     if ( temp_r < 0 ){
@@ -198,7 +198,7 @@ double Potentiometer::parallel_r(double r1, double r2){ return r1*r2/(r1+r2); }
 
 double Potentiometer::r_from_tap( unsigned int tap, double rab, double rw, bool swA, unsigned int resolution ) {
 
-  unsigned int tap_max = static_cast<unsigned int>(pow(2, resolution));
+  auto tap_max = static_cast<unsigned int>(pow(2, resolution));
 
   if (tap > tap_max)
     // Invalid tap value! So return a negative value;
@@ -221,7 +221,7 @@ int Potentiometer::tap_from_r( double r,
                                bool swA,
                                unsigned int resolution ){
   double n = NAN, n2 = NAN, tap = NAN, A = NAN, B = NAN, C = NAN, D = NAN;
-  unsigned int tap_max = static_cast<unsigned int>(pow(2, resolution));
+  auto tap_max = static_cast<unsigned int>(pow(2, resolution));
 
   if ( swA ){
     // Check that asked for resistance is within limits

@@ -97,7 +97,7 @@ int Emulator::init(EmulatorOpType opType, Powersystem const* pws ){
   _state = EMU_STATE_START;
 
   int ans = 0;
-  if ( pws != NULL && _pws != pws ){
+  if ( pws != nullptr && _pws != pws ){
     // A new powersystem has been supplied as argument to the Emulator
     _pws = pws;
     delete _mmd;
@@ -140,7 +140,7 @@ int Emulator::set_pws( Powersystem const* pws ){
     _state = EMU_STATE_SLCDEVASSIGNED;
 
   int ans = 0;
-  if ( pws != NULL && _pws != pws ){
+  if ( pws != nullptr && _pws != pws ){
     // A new powersystem has been supplied as argument to the Emulator
     _pws = pws;
     delete _mmd;
@@ -363,7 +363,7 @@ int Emulator::nodeSetGPF(size_t id_tab, size_t id_ver, size_t id_hor, Bus bus){
   return 0;
 }
 
-int Emulator::nodeSetDCPF(size_t id_tab, size_t id_ver, size_t id_hor, Bus bus){
+int Emulator::nodeSetDCPF(size_t id_tab, size_t id_ver, size_t id_hor, Bus const& bus){
   int ans = 0;
   Slice* slc = &_emuhw->sliceSet[id_tab];
 
@@ -574,15 +574,14 @@ int Emulator::assignSliceToDevice( size_t sliceId, int devId ){
   // De-assign the selected device from the slice it was assigned to
   size_t oldSliceId = 0;
   bool deviceAssigned = false; // whether the device was assigned to another slice
-  for ( map<size_t,int>::iterator it = _sliceDeviceMap.begin() ;
-        it != _sliceDeviceMap.end() ; ++it ){
-    if ( (*it).first == sliceId )
+  for (auto& it : _sliceDeviceMap){
+    if ( it.first == sliceId )
       // Skip if the device was assigned to the slice currently in question
       continue;
 
-    if ( (*it).second == devId ){
+    if ( it.second == devId ){
       deviceAssigned = true;
-      oldSliceId = (*it).first;
+      oldSliceId = it.first;
       break;
     }
   }
@@ -731,7 +730,7 @@ int Emulator::validateSliceDeviceAssignement(){
 
 int Emulator::usbWrite( size_t devId,
                         size_t starting_cypress_address,
-                        vector<uint32_t> data ){
+                        vector<uint32_t> const& data ){
   return _usb->write( devId, starting_cypress_address, data );
 }
 

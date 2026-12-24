@@ -19,7 +19,7 @@ TabularMapperView::TabularMapperView(int type,
     _view(new QTableView(parent)),
     _model(new TabularMapperInterface(type, mmd, this)) {
 
-  QLabel* text = new QLabel( this );
+  auto* text = new QLabel( this );
   // Set parameters
   switch( type ){
 

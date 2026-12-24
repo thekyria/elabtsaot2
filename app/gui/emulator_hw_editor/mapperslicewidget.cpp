@@ -10,6 +10,7 @@ using namespace elabtsaot;
 #include <QPainter>
 #include <QPaintEvent>
 
+#include <cmath>
 #include <vector>
 using std::vector;
 #include <iostream>
@@ -68,12 +69,12 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
 
       label.clear();
       elementsMapped = _mmd->elementsMapped( ndm_tab, ndm_row, ndm_col);
-      for ( size_t n = 0 ; n != elementsMapped.size() ; ++n ){
-        switch ( elementsMapped.at(n).first ){
+      for (auto& n : elementsMapped){
+        switch ( n.first ){
 
         case PWSMODELELEMENTTYPE_BUS:{
           Bus const* pBus = nullptr;
-          if (!_pws->getBus(elementsMapped.at(n).second, pBus)){
+          if (!_pws->getBus(n.second, pBus)){
             label.append( "BUS " );
             label.append( QString::number( pBus->extId ) );
             label.append( " " );
@@ -93,7 +94,7 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
 
         case PWSMODELELEMENTTYPE_GEN:{
           Generator const* pGen = nullptr;
-          if (!_pws->getGenerator( elementsMapped.at(n).second, pGen)){
+          if (!_pws->getGenerator( n.second, pGen)){
             label.append( "GEN " );
             label.append( QString::number( pGen->extId ) );
             label.append( " " );
@@ -102,7 +103,7 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
 
         case PWSMODELELEMENTTYPE_LOAD:{
           Load const* pLoad = nullptr;
-          if (!_pws->getLoad( elementsMapped.at(n).second, pLoad)){
+          if (!_pws->getLoad( n.second, pLoad)){
             label.append( "LOAD " );
             label.append( QString::number(pLoad->extId) );
             label.append( " " );
@@ -138,9 +139,9 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
               return;
             }
             label.clear();
-            for ( size_t k = 0 ; k != elementsMapped.size() ; ++k ){
+            for (auto& k : elementsMapped){
               Branch const* pBr = nullptr;
-              if (!_pws->getBranch( elementsMapped.at(k).second, pBr)){
+              if (!_pws->getBranch( k.second, pBr)){
                 label.append( "BR " );
                 label.append( QString::number( pBr->extId ) );
                 label.append( " " );
@@ -170,9 +171,9 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
             return;
           }
           label.clear();
-          for ( size_t k = 0 ; k != elementsMapped.size() ; ++k ){
+          for (auto& k : elementsMapped){
             Branch const* pBr = nullptr;
-            if (!_pws->getBranch( elementsMapped.at(k).second, pBr)){
+            if (!_pws->getBranch( k.second, pBr)){
               label.append( "BR " );
               label.append( QString::number(pBr->extId) );
               label.append( " " );
@@ -208,9 +209,9 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
               return;
             }
             label.clear();
-            for ( size_t k = 0 ; k != elementsMapped.size() ; ++k ){
+            for (auto& k : elementsMapped){
               Branch const* pBr = nullptr;
-              if (!_pws->getBranch( elementsMapped.at(k).second, pBr)){
+              if (!_pws->getBranch( k.second, pBr)){
                 label.append( "BR " );
                 label.append( QString::number(pBr->extId) );
                 label.append( " " );
@@ -241,9 +242,9 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
               return;
             }
             label.clear();
-            for ( size_t k = 0 ; k != elementsMapped.size() ; ++k ){
+            for (auto& k : elementsMapped){
               Branch const* pBr = nullptr;
-              if (!_pws->getBranch(elementsMapped.at(k).second, pBr)){
+              if (!_pws->getBranch(k.second, pBr)){
                 label.append( "BR " );
                 label.append( QString::number(pBr->extId) );
                 label.append( " " );
@@ -272,9 +273,9 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
             return;
           }
           label.clear();
-          for ( size_t k = 0 ; k != elementsMapped.size() ; ++k ){
+          for (auto& k : elementsMapped){
             Branch const* pBr = nullptr;
-            if (!_pws->getBranch( elementsMapped.at(k).second, pBr)){
+            if (!_pws->getBranch( k.second, pBr)){
               label.append( "BR " );
               label.append( QString::number(pBr->extId) );
               label.append( " " );
@@ -311,9 +312,9 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
               return;
             }
             label.clear();
-            for ( size_t k = 0 ; k != elementsMapped.size() ; ++k ){
+            for (auto& k : elementsMapped){
               Branch const *pBr = nullptr;
-              if (!_pws->getBranch( elementsMapped.at(k).second, pBr)){
+              if (!_pws->getBranch( k.second, pBr)){
                 label.append( "BR " );
                 label.append( QString::number(pBr->extId) );
                 label.append( " " );
@@ -342,9 +343,9 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
             return;
           }
           label.clear();
-          for ( size_t k = 0 ; k != elementsMapped.size() ; ++k ){
+          for (auto& k : elementsMapped){
             Branch const* pBr = nullptr;
-            if (!_pws->getBranch( elementsMapped.at(k).second, pBr)){
+            if (!_pws->getBranch( k.second, pBr)){
               label.append( "BR " );
               label.append( QString::number(pBr->extId) );
               label.append( " " );
@@ -389,9 +390,9 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
               return;
             }
             label.clear();
-            for ( size_t k = 0 ; k != elementsMapped.size() ; ++k ){
+            for (auto& k : elementsMapped){
               Branch const* pBr = nullptr;
-              if (!_pws->getBranch( elementsMapped.at(k).second, pBr)){
+              if (!_pws->getBranch( k.second, pBr)){
                 label.append( "BR " );
                 label.append( QString::number(pBr->extId) );
                 label.append( " " );
@@ -420,9 +421,9 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
             return;
           }
           label.clear();
-          for ( size_t k = 0 ; k != elementsMapped.size() ; ++k ){
+          for (auto& k : elementsMapped){
             Branch const* pBr = nullptr;
-            if (!_pws->getBranch( elementsMapped.at(k).second, pBr)){
+            if (!_pws->getBranch( k.second, pBr)){
               label.append( "BR " );
               label.append( QString::number(pBr->extId) );
               label.append( " " );
@@ -467,9 +468,9 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
               return;
             }
             label.clear();
-            for ( size_t k = 0 ; k != elementsMapped.size() ; ++k ){
+            for (auto& k : elementsMapped){
               Branch const* pBr = nullptr;
-              if (!_pws->getBranch( elementsMapped.at(k).second, pBr)){
+              if (!_pws->getBranch( k.second, pBr)){
                 label.append( "BR " );
                 label.append( QString::number(pBr->extId) );
                 label.append( " " );
@@ -498,9 +499,9 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
             return;
           }
           label.clear();
-          for ( size_t k = 0 ; k != elementsMapped.size() ; ++k ){
+          for (auto& k : elementsMapped){
             Branch const* pBr = nullptr;
-            if (!_pws->getBranch( elementsMapped.at(k).second, pBr)){
+            if (!_pws->getBranch( k.second, pBr)){
               label.append( "BR " );
               label.append( QString::number(pBr->extId) );
               label.append( " " );
@@ -556,8 +557,8 @@ void MapperSliceWidget::mousePressEvent(QMouseEvent *event){
   */
 
   // Get which block was clicked
-  int xblock = static_cast<int>(floor((_xclick + 5)/_step) - 1);
-  int yblock = static_cast<int>(static_cast<double>(_rows - 1) - floor((_yclick - 5) / _step));
+  int xblock = static_cast<int>(std::floor((_xclick + 5)/_step) - 1);
+  int yblock = static_cast<int>(static_cast<double>(_rows - 1) - std::floor((_yclick - 5) / _step));
   if ( yblock >= -1 && yblock <= static_cast<int>(_rows)-1 )
     if ( xblock == -1)
       xblock = 0;

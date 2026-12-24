@@ -54,11 +54,11 @@ QVariant TabularPowersystemInterface::data(QModelIndex const& index, int role) c
 
   // Check that a valid index has been provided as an argument
   if( !index.isValid() || index.row()>=rowCount(QModelIndex()) )
-    return QVariant();
+    return {};
 
   // Assert that the interface has a display role
   if( role!=Qt::DisplayRole ){
-    return QVariant();
+    return {};
   }
 
   switch( _type ){
@@ -174,9 +174,9 @@ bool TabularPowersystemInterface::setData(QModelIndex const& index,
   switch( _type ){
 
   case PWSMODELELEMENTTYPE_BUS:{ // Buses
-    Bus* bus = NULL;
+    Bus* bus = nullptr;
     _pws->getBus( _pws->getBus(index.row())->extId, bus );
-    if ( bus == NULL )
+    if ( bus == nullptr )
       return false;
 
     switch(index.column()){
@@ -197,9 +197,9 @@ bool TabularPowersystemInterface::setData(QModelIndex const& index,
   }
 
   case PWSMODELELEMENTTYPE_BR:{ // Branches
-    Branch* branch = NULL;
+    Branch* branch = nullptr;
     _pws->getBranch( _pws->getBranch(index.row())->extId, branch );
-    if ( branch == NULL )
+    if ( branch == nullptr )
       return false;
 
     switch(index.column()){
@@ -222,9 +222,9 @@ bool TabularPowersystemInterface::setData(QModelIndex const& index,
   }
 
   case PWSMODELELEMENTTYPE_GEN:{ // Generators
-    Generator* gen = NULL;
+    Generator* gen = nullptr;
     _pws->getGenerator(_pws->getGenerator(index.row())->extId, gen);
-    if ( gen == NULL )
+    if ( gen == nullptr )
       return false;
 
     switch(index.column()){
@@ -262,9 +262,9 @@ bool TabularPowersystemInterface::setData(QModelIndex const& index,
   }
 
   case PWSMODELELEMENTTYPE_LOAD:{ // Loads
-    Load* load = NULL;
+    Load* load = nullptr;
     _pws->getLoad( _pws->getLoad(index.row())->extId, load );
-    if ( load == NULL )
+    if ( load == nullptr )
       return false;
 
     switch(index.column()){
@@ -304,7 +304,7 @@ QVariant TabularPowersystemInterface::headerData(int section,
   // Assert that the role of the interface is display and that the orientation
   // is horizontal
   if( role!=Qt::DisplayRole || orientation!=Qt::Horizontal )
-    return QVariant();
+    return {};
 
 
   switch( _type ){

@@ -29,7 +29,7 @@ class TabularPowersystemInterface : public QAbstractTableModel{
   //! Constructor
   TabularPowersystemInterface(int type,
                               Powersystem* pws,
-                              QObject* parent = 0);
+                              QObject* parent = nullptr);
   //! Number of components in the set
   int rowCount(QModelIndex const& index) const override;
   //! Number of attributes in each component

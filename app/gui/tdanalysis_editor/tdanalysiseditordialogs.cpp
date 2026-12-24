@@ -35,14 +35,14 @@ int TDAnalysisEditorDialogs::setTDEngineTimeStepDialog( double* timeStep ){
 
   QDialog dialog;
   dialog.setWindowTitle("Simulation options");
-  QVBoxLayout* layout = new QVBoxLayout;
+  auto* layout = new QVBoxLayout;
   dialog.setLayout(layout);
 
-  QHBoxLayout* stepll = new QHBoxLayout;
+  auto* stepll = new QHBoxLayout;
   layout->addLayout(stepll);
-  QLabel* stepl= new QLabel("Stepsize");
+  auto* stepl= new QLabel("Stepsize");
   stepll->addWidget(stepl);
-  QDoubleSpinBox* step = new QDoubleSpinBox;
+  auto* step = new QDoubleSpinBox;
   stepll->addWidget(step);
   step->setDecimals(8);
   step->setRange(0.000001,1.0);
@@ -51,10 +51,10 @@ int TDAnalysisEditorDialogs::setTDEngineTimeStepDialog( double* timeStep ){
 
   QHBoxLayout okcancel;
   layout->addLayout(&okcancel);
-  QPushButton* okb = new QPushButton("OK");
+  auto* okb = new QPushButton("OK");
   okcancel.addWidget(okb);
   dialog.connect(okb, SIGNAL(clicked()), &dialog, SLOT(accept()));
-  QPushButton* cancelb = new QPushButton("Cancel");
+  auto* cancelb = new QPushButton("Cancel");
   okcancel.addWidget(cancelb);
   dialog.connect(cancelb, SIGNAL(clicked()), &dialog, SLOT(reject()));
 
@@ -83,8 +83,8 @@ int TDAnalysisEditorDialogs::selectPlotDialog( vector<QwtPlot*> const& plots,
   layoutName.addWidget(&labelName);
   QComboBox formName;
   layoutName.addWidget(&formName);
-  for ( size_t k = 0 ; k != plots.size() ; ++k )
-    formName.addItem( plots[k]->title().text() );
+  for (auto plot : plots)
+    formName.addItem( plot->title().text() );
 
   // Buttons
   QHBoxLayout layoutButtons;

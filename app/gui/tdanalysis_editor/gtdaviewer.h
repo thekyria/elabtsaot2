@@ -28,7 +28,7 @@ class GTDAViewer : public SchematicViewer {
  public:
 
   GTDAViewer( Powersystem const* pws, PwsSchematicModel const* smd,
-              QWidget* parent = 0 );
+              QWidget* parent = nullptr );
   int init();
 
   void paintEvent(QPaintEvent* event) override;

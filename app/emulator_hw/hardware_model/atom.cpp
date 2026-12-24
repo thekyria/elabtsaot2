@@ -26,17 +26,17 @@ int Atom::reset( bool complete ){
   node.reset( complete );
   // Reset branches
   int ans = 0;
-  for ( size_t k = 0 ; k != embr_real.size() ; ++k )
-    ans |= embr_real[k].reset( complete );
-  for ( size_t k = 0 ; k != embr_imag.size() ; ++k )
-    ans |= embr_imag[k].reset( complete );
+  for (auto& k : embr_real)
+    ans |= k.reset( complete );
+  for (auto& k : embr_imag)
+    ans |= k.reset( complete );
   return ans;
 }
 
 size_t Atom::getEmbrCount() const{
   size_t ans=0;
-  for (size_t k=0; k!=embr_exist.size(); ++k)
-    if (embr_exist[k])
+  for (bool k : embr_exist)
+    if (k)
       ++ans;
   return ans;
 }

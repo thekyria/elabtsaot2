@@ -47,7 +47,7 @@ using std::ostream;
 using std::string;
 #include <iomanip>
 using std::vector;
-#include <stdio.h>
+#include <cstdio>
 
 constexpr auto CONSTRES = 2200.0;
 constexpr auto START_RESET_LOCATION = 334;
@@ -65,33 +65,33 @@ CalibrationEditor::CalibrationEditor(Emulator* emu, Logger* log, QWidget* parent
   defaultpointsize=labfont.pointSize();
 
   //Defining Layout, three main columns
-  QWidget *calibresults = new QWidget(this);
+  auto *calibresults = new QWidget(this);
   addWidget(calibresults);
 
   // ----- CalibrationEditor toolbar -----
-  QToolBar *calibrationEditorToolbar = new QToolBar("Calibration editor toolbar",this);
+  auto *calibrationEditorToolbar = new QToolBar("Calibration editor toolbar",this);
   addWidget(calibrationEditorToolbar);
   calibrationEditorToolbar->setFixedHeight(30);
 
-  QAction *startCalibrationAct = new QAction( QIcon(":/images/startcal.png"),
+  auto *startCalibrationAct = new QAction( QIcon(":/images/startcal.png"),
                                               "Start calibration", this );
   calibrationEditorToolbar->addAction(startCalibrationAct);
   connect( startCalibrationAct, SIGNAL(triggered()),
            this, SLOT(startCalibrationSlot()));
 
-  QAction *calibrationSetterAct = new QAction( QIcon(":/images/setter.png"),
+  auto *calibrationSetterAct = new QAction( QIcon(":/images/setter.png"),
                                                "Set calibration values to emulator", this );
   calibrationEditorToolbar->addAction(calibrationSetterAct);
   connect( calibrationSetterAct, SIGNAL(triggered()),
            this, SLOT(calibrationSetterSlot()) );
 
-  QAction* endCalibrationModeAct = new QAction( QIcon(":/images/end.png"),
+  auto* endCalibrationModeAct = new QAction( QIcon(":/images/end.png"),
                                                 "End calibration mode", this );
   calibrationEditorToolbar->addAction( endCalibrationModeAct );
   connect( endCalibrationModeAct, SIGNAL(triggered()),
            this, SLOT(endCalibrationModeSlot()) );
 
-  QAction *resetCalibrationAct = new QAction( QIcon(":/images/reset.png"),
+  auto *resetCalibrationAct = new QAction( QIcon(":/images/reset.png"),
                                               "Reset calibration", this );
   calibrationEditorToolbar->addAction(resetCalibrationAct);
   connect( resetCalibrationAct, SIGNAL(triggered()), this, SLOT(hardReset()) );
@@ -142,27 +142,27 @@ CalibrationEditor::CalibrationEditor(Emulator* emu, Logger* log, QWidget* parent
 
   calibrationEditorToolbar->addSeparator(); // -----
 
-  QAction *calibrationExportAct = new QAction (QIcon(":/images/export.png"),
+  auto *calibrationExportAct = new QAction (QIcon(":/images/export.png"),
                                                "Export calibration values",this);
   calibrationEditorToolbar->addAction(calibrationExportAct);
   connect( calibrationExportAct, SIGNAL(triggered()),
            this, SLOT(calibrationExportSlot()) );
 
-  QAction *calibrationImportAct = new QAction (QIcon(":/images/import.png"),
+  auto *calibrationImportAct = new QAction (QIcon(":/images/import.png"),
                                                "Import calibration values",this);
   calibrationEditorToolbar->addAction(calibrationImportAct);
   connect( calibrationImportAct, SIGNAL(triggered()),
            this, SLOT(calibrationImportSlot()) );
 
 
-  QHBoxLayout *mainlayout = new QHBoxLayout;
+  auto *mainlayout = new QHBoxLayout;
   calibresults->setLayout(mainlayout);
 
-  QHBoxLayout *row = new QHBoxLayout;
-  QVBoxLayout *col1 = new QVBoxLayout;
-  QVBoxLayout *col2 = new QVBoxLayout;
+  auto *row = new QHBoxLayout;
+  auto *col1 = new QVBoxLayout;
+  auto *col2 = new QVBoxLayout;
 
-  QLabel *chklabel=new QLabel;
+  auto *chklabel=new QLabel;
   chklabel->setText("Calibration Tests");
   labfont.setPointSize(11);
   chklabel->setFont(labfont);
@@ -181,7 +181,7 @@ CalibrationEditor::CalibrationEditor(Emulator* emu, Logger* log, QWidget* parent
   chk9 = new QCheckBox(this);
   chk10 = new QCheckBox(this);
   chk11 = new QCheckBox(this);
-  QCheckBox *chkall = new QCheckBox(this);
+  auto *chkall = new QCheckBox(this);
   chk0->setText("ADC offset");
   chk1->setText("DAC gain/offset");
   chk2->setText("Conversion Resistor");
@@ -215,9 +215,9 @@ CalibrationEditor::CalibrationEditor(Emulator* emu, Logger* log, QWidget* parent
 
   chkall->setChecked(true);
 
-  QVBoxLayout *chkcol1 = new QVBoxLayout;
-  QVBoxLayout *chkcol2 = new QVBoxLayout;
-  QHBoxLayout *chkrow = new QHBoxLayout;
+  auto *chkcol1 = new QVBoxLayout;
+  auto *chkcol2 = new QVBoxLayout;
+  auto *chkrow = new QHBoxLayout;
 
   col1->addSpacing(1);
   col1->addWidget(chklabel);
@@ -242,7 +242,7 @@ CalibrationEditor::CalibrationEditor(Emulator* emu, Logger* log, QWidget* parent
   col1->addSpacing(3);
 
 
-  QLabel *devIdLab= new QLabel("Devices to calibrate");
+  auto *devIdLab= new QLabel("Devices to calibrate");
   labfont.setPointSize(11);
   devIdLab->setFont(labfont);
   labfont.setPointSize(defaultpointsize);
@@ -266,7 +266,7 @@ CalibrationEditor::CalibrationEditor(Emulator* emu, Logger* log, QWidget* parent
   devices_set->append(devid3);
 
 
-  QGridLayout *devidl = new QGridLayout;
+  auto *devidl = new QGridLayout;
   devidl->addWidget(devid0,0,0);
   devidl->addWidget(devid1,1,0);
   devidl->addWidget(devid2,0,1);
@@ -277,7 +277,7 @@ CalibrationEditor::CalibrationEditor(Emulator* emu, Logger* log, QWidget* parent
   col1->addSpacing(2);
 
 
-  QLabel *ramptitle=new QLabel;
+  auto *ramptitle=new QLabel;
   ramptitle->setText("Parameters");
   labfont.setPointSize(11);
   ramptitle->setFont(labfont);
@@ -311,23 +311,23 @@ CalibrationEditor::CalibrationEditor(Emulator* emu, Logger* log, QWidget* parent
   num_of_values_combobox->setEnabled(false);
   first_value_combobox->setEnabled(false);
   second_value_combobox->setEnabled(false);
-  QLabel *intervallabel = new QLabel("Interval time of update: ");
+  auto *intervallabel = new QLabel("Interval time of update: ");
   interval = new QSpinBox(this);
   interval->setMaximum(99999);
   interval->setMinimum(200);
   interval->setValue(30000);
 
-  QSpinBox *referencereal0 = new QSpinBox(this);
-  QSpinBox *referenceimag0 = new QSpinBox(this);
+  auto *referencereal0 = new QSpinBox(this);
+  auto *referenceimag0 = new QSpinBox(this);
 
-  QSpinBox *referencereal1 = new QSpinBox(this);
-  QSpinBox *referenceimag1 = new QSpinBox(this);
+  auto *referencereal1 = new QSpinBox(this);
+  auto *referenceimag1 = new QSpinBox(this);
 
-  QSpinBox *referencereal2 = new QSpinBox(this);
-  QSpinBox *referenceimag2 = new QSpinBox(this);
+  auto *referencereal2 = new QSpinBox(this);
+  auto *referenceimag2 = new QSpinBox(this);
 
-  QSpinBox *referencereal3 = new QSpinBox(this);
-  QSpinBox *referenceimag3 = new QSpinBox(this);
+  auto *referencereal3 = new QSpinBox(this);
+  auto *referenceimag3 = new QSpinBox(this);
 
   referencereal0->setMaximum(99999);
   referencereal0->setValue(DAC_DEF_TAP);
@@ -375,14 +375,14 @@ CalibrationEditor::CalibrationEditor(Emulator* emu, Logger* log, QWidget* parent
   References_Imag->append(referenceimag3);
 
 
-  QLabel *refreallabel = new QLabel("Reference V real: ");
-  QLabel *refimaglabel = new QLabel("Reference V imag: ");
+  auto *refreallabel = new QLabel("Reference V real: ");
+  auto *refimaglabel = new QLabel("Reference V imag: ");
   labfont.setPointSize(10);
   refreallabel->setFont(labfont);
   refimaglabel->setFont(labfont);
   labfont.setPointSize(defaultpointsize);
 
-  QGridLayout *paraml = new QGridLayout;
+  auto *paraml = new QGridLayout;
   paraml->addWidget(first_value_label,0,0);
   paraml->addWidget(first_value_combobox,0,1);
   paraml->addWidget(second_value_label,1,0);
@@ -392,10 +392,10 @@ CalibrationEditor::CalibrationEditor(Emulator* emu, Logger* log, QWidget* parent
   paraml->addWidget(intervallabel,3,0);
   paraml->addWidget(interval,3,1);
 
-  QLabel *dev0_label = new QLabel("Device 0");
-  QLabel *dev1_label = new QLabel("Device 1");
-  QLabel *dev2_label = new QLabel("Device 2");
-  QLabel *dev3_label = new QLabel("Device 3");
+  auto *dev0_label = new QLabel("Device 0");
+  auto *dev1_label = new QLabel("Device 1");
+  auto *dev2_label = new QLabel("Device 2");
+  auto *dev3_label = new QLabel("Device 3");
   devices_set_labels = new QVector<QLabel*>;
   devices_set_labels->append(dev0_label);
   devices_set_labels->append(dev1_label);
@@ -408,7 +408,7 @@ CalibrationEditor::CalibrationEditor(Emulator* emu, Logger* log, QWidget* parent
   dev3_label->setFont(labfont);
   labfont.setPointSize(defaultpointsize);
 
-  QGridLayout *paraml_2 = new QGridLayout;
+  auto *paraml_2 = new QGridLayout;
   paraml_2->setAlignment(Qt::AlignCenter);
   paraml_2->addWidget(refreallabel,0,1,1,1);
   paraml_2->addWidget(dev0_label,1,0);
@@ -452,15 +452,15 @@ CalibrationEditor::CalibrationEditor(Emulator* emu, Logger* log, QWidget* parent
   plot->setAxisAutoScale(QwtPlot::yLeft,true);
   col2->addWidget(plot);
 
-  QwtPlotPicker* picker = new QwtPlotPicker(plot->canvas());
+  auto* picker = new QwtPlotPicker(plot->canvas());
   picker->setTrackerMode(QwtPicker::AlwaysOn);
-  QwtPlotMagnifier* magnifier = new  QwtPlotMagnifier(plot->canvas());
+  auto* magnifier = new  QwtPlotMagnifier(plot->canvas());
   magnifier->setMouseButton(Qt::RightButton,Qt::ControlModifier);
   magnifier->setMouseButton(Qt::RightButton,Qt::ControlModifier);
-  QwtPlotPanner* panner = new QwtPlotPanner(plot->canvas());
+  auto* panner = new QwtPlotPanner(plot->canvas());
   panner->setMouseButton(Qt::LeftButton,Qt::ControlModifier);
   panner->setCursor(Qt::ClosedHandCursor);
-  QwtPlotZoomer* zoomer = new QwtPlotZoomer(plot->canvas(),true);
+  auto* zoomer = new QwtPlotZoomer(plot->canvas(),true);
   zoomer->setEnabled(true);
 
 
@@ -477,7 +477,7 @@ CalibrationEditor::CalibrationEditor(Emulator* emu, Logger* log, QWidget* parent
   //  resistorlabel->setFont(labfont);
 
 
-  QHBoxLayout *gainoffsetlayout = new QHBoxLayout;
+  auto *gainoffsetlayout = new QHBoxLayout;
   gainoffsetlayout->addSpacing(30);
   gainoffsetlayout->addWidget(offsetlabel);
   gainoffsetlayout->addWidget(gainlabel);
@@ -568,7 +568,7 @@ int CalibrationEditor::init(){
     References_Real->at(static_cast<int>(i))->setEnabled(true);
     References_Imag->at(static_cast<int>(i))->setEnabled(true);
     //Initialize the storing of all active devices
-    deviceCalibrationData* dd = new deviceCalibrationData;
+    auto* dd = new deviceCalibrationData;
     dd->devId = static_cast<int>(i);
     dd->deviceName = QString::fromStdWString(_emu->getUSBDevices().at(i).product);
     _master_store.append(dd);
@@ -591,11 +591,11 @@ void CalibrationEditor::updt(){
   }
 }
 
-int CalibrationEditor::exportFile(QString filename){
+int CalibrationEditor::exportFile(QString const& filename){
   return io::exportCalibrationValues(filename.toStdString(), this);
 }
 
-int CalibrationEditor::importFile(QString filename){
+int CalibrationEditor::importFile(QString const& filename){
   return io::importCalibrationValues(filename.toStdString(), this);
 }
 
@@ -872,28 +872,28 @@ void CalibrationEditor::displayCalibrationDataSlot(){
   QVBoxLayout predialogl;
   predialog.setLayout(&predialogl);
 
-  QRadioButton *rop1 = new QRadioButton("Real values");
+  auto *rop1 = new QRadioButton("Real values");
   rop1->setChecked(true);
-  QRadioButton *rop2 = new QRadioButton("Imaginary values");
-  QVBoxLayout *ropl=new QVBoxLayout;
+  auto *rop2 = new QRadioButton("Imaginary values");
+  auto *ropl=new QVBoxLayout;
   ropl->addWidget(rop1);
   ropl->addWidget(rop2);
 
-  QCheckBox *op0=new QCheckBox("ADC offset");
-  QCheckBox *op1=new QCheckBox("DAC gain and offset");
-  QCheckBox *op2=new QCheckBox("Measured resistor values");
-  QCheckBox *op4=new QCheckBox("Rwiper of resistors");
-  QCheckBox *op5=new QCheckBox("Rab of resistors");
+  auto *op0=new QCheckBox("ADC offset");
+  auto *op1=new QCheckBox("DAC gain and offset");
+  auto *op2=new QCheckBox("Measured resistor values");
+  auto *op4=new QCheckBox("Rwiper of resistors");
+  auto *op5=new QCheckBox("Rab of resistors");
 
-  QSpinBox *dev = new QSpinBox;
+  auto *dev = new QSpinBox;
   dev->setMinimum(0);
   dev->setMaximum(static_cast<int>(_emu->getUSBDevicesCount()-1));
-  QLabel *devlabel = new QLabel;
+  auto *devlabel = new QLabel;
   devlabel->setText("Device data to display");
-  QHBoxLayout *devlayout = new QHBoxLayout;
+  auto *devlayout = new QHBoxLayout;
   devlayout->addWidget(devlabel);
   devlayout->addWidget(dev);
-  QVBoxLayout *opl = new QVBoxLayout;
+  auto *opl = new QVBoxLayout;
   opl->addWidget(op0);
   opl->addWidget(op1);
   opl->addWidget(op2);
@@ -1096,12 +1096,12 @@ void CalibrationEditor::checkCellSlot(){
 
     }
     cout<<"Fully functioning real cells: "<<endl;
-    for (int i=0;i<realfunctionalcells.size();++i)
-      cout<<"  "<<realfunctionalcells[i]+1;
+    for (int realfunctionalcell : realfunctionalcells)
+      cout<<"  "<<realfunctionalcell+1;
     cout<<endl<<endl;
     cout<<"Fully functioning imag cells: "<<endl;
-    for (int i=0;i<imagfunctionalcells.size();++i)
-      cout<<"  "<<imagfunctionalcells[i]+1;
+    for (int imagfunctionalcell : imagfunctionalcells)
+      cout<<"  "<<imagfunctionalcell+1;
     cout<<endl<<endl;
     //Failed tests
     //Real
@@ -1127,85 +1127,85 @@ void CalibrationEditor::checkCellSlot(){
     }
 
     cout<<"Cells failing Conversion resistor real test: "<<endl;
-    for (int i=0;i<realfailedcells[0].size();++i)
-      cout<<"  "<<realfailedcells[0][i]+1;
+    for (int i : realfailedcells[0])
+      cout<<"  "<<i+1;
     cout<<endl;
 
     cout<<"Cells failing Conversion resistor imag test: "<<endl;
-    for (int i=0;i<imagfailedcells[0].size();++i)
-      cout<<"  "<<imagfailedcells[0][i]+1;
+    for (int i : imagfailedcells[0])
+      cout<<"  "<<i+1;
     cout<<endl<<endl;
 
     cout<<"Cells failing Internal resistor real test: "<<endl;
-    for (int i=0;i<realfailedcells[1].size();++i)
-      cout<<"  "<<realfailedcells[1][i]+1;
+    for (int i : realfailedcells[1])
+      cout<<"  "<<i+1;
     cout<<endl;
 
     cout<<"Cells failing Internal resistor imag test: "<<endl;
-    for (int i=0;i<imagfailedcells[1].size();++i)
-      cout<<"  "<<imagfailedcells[1][i]+1;
+    for (int i : imagfailedcells[1])
+      cout<<"  "<<i+1;
     cout<<endl<<endl;
 
     cout<<"Cells failing P0Chip1-2 resistor real test: "<<endl;
-    for (int i=0;i<realfailedcells[2].size();++i)
-      cout<<"  "<<realfailedcells[2][i]+1;
+    for (int i : realfailedcells[2])
+      cout<<"  "<<i+1;
     cout<<endl;
 
     cout<<"Cells failing P0Chip1-2 resistor imag test: "<<endl;
-    for (int i=0;i<imagfailedcells[2].size();++i)
-      cout<<"  "<<imagfailedcells[2][i]+1;
+    for (int i : imagfailedcells[2])
+      cout<<"  "<<i+1;
     cout<<endl<<endl;
 
 
 
     cout<<"Cells failing P1Chip1-2 resistor real test: "<<endl;
-    for (int i=0;i<realfailedcells[3].size();++i)
-      cout<<"  "<<realfailedcells[3][i]+1;
+    for (int i : realfailedcells[3])
+      cout<<"  "<<i+1;
     cout<<endl;
 
     cout<<"Cells failing P1Chip1-2 resistor imag test: "<<endl;
-    for (int i=0;i<imagfailedcells[3].size();++i)
-      cout<<"  "<<imagfailedcells[3][i]+1;
+    for (int i : imagfailedcells[3])
+      cout<<"  "<<i+1;
     cout<<endl<<endl;
 
     cout<<"Cells failing P2Chip1-2 resistor real test: "<<endl;
-    for (int i=0;i<realfailedcells[4].size();++i)
-      cout<<"  "<<realfailedcells[4][i]+1;
+    for (int i : realfailedcells[4])
+      cout<<"  "<<i+1;
     cout<<endl;
 
     cout<<"Cells failing P2Chip1-2 resistor imag test: "<<endl;
-    for (int i=0;i<imagfailedcells[4].size();++i)
-      cout<<"  "<<imagfailedcells[4][i]+1;
+    for (int i : imagfailedcells[4])
+      cout<<"  "<<i+1;
     cout<<endl<<endl;
 
     cout<<"Cells failing P3Chip1-2 resistor real test: "<<endl;
-    for (int i=0;i<realfailedcells[5].size();++i)
-      cout<<"  "<<realfailedcells[5][i]+1;
+    for (int i : realfailedcells[5])
+      cout<<"  "<<i+1;
     cout<<endl;
 
     cout<<"Cells failing P3Chip1-2 resistor imag test: "<<endl;
-    for (int i=0;i<imagfailedcells[5].size();++i)
-      cout<<"  "<<imagfailedcells[5][i]+1;
+    for (int i : imagfailedcells[5])
+      cout<<"  "<<i+1;
     cout<<endl<<endl;
 
     cout<<"Cells failing P0P2Chip3 resistor real test: "<<endl;
-    for (int i=0;i<realfailedcells[6].size();++i)
-      cout<<"  "<<realfailedcells[6][i]+1;
+    for (int i : realfailedcells[6])
+      cout<<"  "<<i+1;
     cout<<endl;
 
     cout<<"Cells failing P0P2Chip3 resistor imag test: "<<endl;
-    for (int i=0;i<imagfailedcells[6].size();++i)
-      cout<<"  "<<imagfailedcells[6][i]+1;
+    for (int i : imagfailedcells[6])
+      cout<<"  "<<i+1;
     cout<<endl<<endl;
 
     cout<<"Cells failing P1P3Chip3 resistor real test: "<<endl;
-    for (int i=0;i<realfailedcells[7].size();++i)
-      cout<<"  "<<realfailedcells[7][i]+1;
+    for (int i : realfailedcells[7])
+      cout<<"  "<<i+1;
     cout<<endl;
 
     cout<<"Cells failing P1P3Chip3 resistor imag test: "<<endl;
-    for (int i=0;i<imagfailedcells[7].size();++i)
-      cout<<"  "<<imagfailedcells[7][i]+1;
+    for (int i : imagfailedcells[7])
+      cout<<"  "<<i+1;
     cout<<endl<<endl;
   }
 
@@ -1404,7 +1404,7 @@ int CalibrationEditor::_adcCalibration(int devId){
 
   //Read the configuration details for confirmation
   long int watchdog_timer=0;
-  while (1){
+  while (true){
     ++watchdog_timer;
     if ( _emu->usbRead( devId, STOP_LOCATION,1,data) ) return 1; // board not responding
     if (data.at(0)==4444)
@@ -1546,7 +1546,7 @@ int CalibrationEditor::_dacCalibration(int devId){
 
   //Read the configuration details for confirmation
   long int watchdog_timer=0;
-  while (1){
+  while (true){
     ++watchdog_timer;
     if ( _emu->usbRead( devId, STOP_LOCATION,1,data) ) return 1; // board not responding
     if (data.at(0)==4444)
@@ -1760,7 +1760,7 @@ int CalibrationEditor::_conversionResistorCalibration(int devId){
   tempvector.push_back(1111);
   if ( _emu->usbWrite( devId, START_RESET_LOCATION,tempvector) ) return 1; // board not responding
   long int watchdog_timer=0;
-  while (1){
+  while (true){
     ++watchdog_timer;
     if ( _emu->usbRead( devId, STOP_LOCATION,1,data) ) return 1; // board not responding
     if (data.at(0)==4444)
@@ -2036,14 +2036,14 @@ int CalibrationEditor::_conversionResistorCalibration(int devId){
     _lsqResults[1].push_back(lsqdata);
   }
 
-  bool error_found=0;
+  bool error_found=false;
   for(int i=0;i<24;++i){
     if(_calibrationRab[0][i]<9000 || _calibrationRab[0][i]>11000 || std::isnan(_calibrationRab[0][i])){
-      error_found=1;
+      error_found=true;
       cout<<"Conversion resistor (real): "<<i+1<<" of device: "<< devId <<" exhibits a problem"<<"Value Rab measured: "<< _calibrationRab[0][i] <<endl;
     }
     if(_calibrationRab[1][i]<9000 || _calibrationRab[1][i]>11000 || std::isnan(_calibrationRab[1][i])){
-      error_found=1;
+      error_found=true;
       cout<<"Conversion resistor (imag): "<<i+1<<" of device: "<< devId <<" exhibits a problem"<<"Value Rab measured: "<< _calibrationRab[1][i]<<endl;
     }
   }
@@ -2457,7 +2457,7 @@ int CalibrationEditor::_gridResistorCalibration(int devId, int testid ){
     tempvector.push_back(1111);
     if ( _emu->usbWrite( devId, START_RESET_LOCATION,tempvector) ) return 1; // board not responding
     long int watchdog_timer=0;
-    while (1){
+    while (true){
       ++watchdog_timer;
       if ( _emu->usbRead( devId, STOP_LOCATION,1,data) ) return 1; // board not responding
       if (data.at(0)==4444)
@@ -2471,7 +2471,7 @@ int CalibrationEditor::_gridResistorCalibration(int devId, int testid ){
     tempvector.push_back(1200+intcount);
     if ( _emu->usbWrite( devId, START_RESET_LOCATION,tempvector) ) return 1; // board not responding
     long int watchdog_timer=0;
-    while (1){
+    while (true){
       ++watchdog_timer;
       if ( _emu->usbRead( devId, STOP_LOCATION,1,data) ) return 1; // board not responding
       if (data.at(0)==4444)
@@ -2515,7 +2515,7 @@ int CalibrationEditor::_gridResistorCalibration(int devId, int testid ){
       tempvector.push_back(1200+intcount);
       if ( _emu->usbWrite( devId, START_RESET_LOCATION,tempvector) ) return 1; // board not responding
       long int watchdog_timer=0;
-      while (1){
+      while (true){
         ++watchdog_timer;
         if ( _emu->usbRead( devId, STOP_LOCATION,1,data) ) return 1; // board not responding
         if (data.at(0)==4444)
@@ -2844,15 +2844,15 @@ int CalibrationEditor::_gridResistorCalibration(int devId, int testid ){
     _lsqResults[1].push_back(lsqdata);
   }
 
-  bool error_found=0;
+  bool error_found=false;
   for(int i=0;i<24;++i){//+((testid+1)*24) in order to access the next results in the huge vector with the data of the next resistors depending on the test
     if ((testid==7||testid==8))
       continue;
     if(_calibrationRab[0][i+((testid+1)*24)]<9000 || _calibrationRab[0][i+((testid+1)*24)]>11000 || std::isnan(_calibrationRab[0][i+((testid+1)*24)])){
-      error_found=1;
+      error_found=true;
     }
     if(_calibrationRab[1][i+((testid+1)*24)]<9000 || _calibrationRab[1][i+((testid+1)*24)]>11000 || std::isnan(_calibrationRab[1][i+((testid+1)*24)])){
-      error_found=1;
+      error_found=true;
     }
   }
   if ( error_found ){
@@ -2876,12 +2876,12 @@ void CalibrationEditor::_displayCurve(){
   predoptions.addWidget(&optitle);
   predoptions.addWidget(&op1);
   predoptions.addWidget(&op2);
-  QSpinBox *dev = new QSpinBox;
+  auto *dev = new QSpinBox;
   dev->setMinimum(0);
   dev->setMaximum(static_cast<int>(_emu->getUSBDevicesCount()-1));
-  QLabel *devlabel = new QLabel;
+  auto *devlabel = new QLabel;
   devlabel->setText("Device data to display");
-  QHBoxLayout *devlayout = new QHBoxLayout;
+  auto *devlayout = new QHBoxLayout;
   devlayout->addWidget(devlabel);
   devlayout->addWidget(dev);
   predoptions.addLayout(devlayout);
@@ -3027,8 +3027,8 @@ void CalibrationEditor::_displayCurve(){
 
           for(int i=rawresults[realorimag].size()-24;i<rawresults[realorimag].size()  ;i++){
             temprawresults=rawresults[realorimag][i];
-            QwtPlotCurve *curve = new QwtPlotCurve;
-            CurveArrayData *res1 = new CurveArrayData(temprawxresults,temprawresults);
+            auto *curve = new QwtPlotCurve;
+            auto *res1 = new CurveArrayData(temprawxresults,temprawresults);
             curve->setData(res1);
             curve->setTitle(calibrationnamedata[realorimag][i]);
             curve->setPen(QPen(Qt::darkMagenta,1.5));
@@ -3038,8 +3038,8 @@ void CalibrationEditor::_displayCurve(){
         }
         if (_options[2]=='6'){
           temprawresults=rawresults[realorimag][selection];
-          QwtPlotCurve *curve = new QwtPlotCurve;
-          CurveArrayData *res1 = new CurveArrayData(temprawxresults,temprawresults);
+          auto *curve = new QwtPlotCurve;
+          auto *res1 = new CurveArrayData(temprawxresults,temprawresults);
           curve->setData(res1);
           curve->setTitle(calibrationnamedata[realorimag][selection]);
           curve->setPen(QPen(Qt::darkMagenta,1.5));
@@ -3057,7 +3057,7 @@ void CalibrationEditor::_displayCurve(){
 
       //The expected curve
       CurveArrayData *res1 = nullptr;
-      QwtPlotCurve *curve = new QwtPlotCurve;
+      auto *curve = new QwtPlotCurve;
       if(id!=11){
         res1 = new CurveArrayData(normxdata,normdata);
         curve->setData(res1);
@@ -3068,7 +3068,7 @@ void CalibrationEditor::_displayCurve(){
       //The least squares plot curve
       if(id!=11){
         res1 = new CurveArrayData( lsqxdata,lsqdata);
-        QwtPlotCurve *curve2 = new QwtPlotCurve;
+        auto *curve2 = new QwtPlotCurve;
         curve2->setData(res1);
         curve2->setTitle("Least Squares");
         curve2->setPen(QPen(Qt::blue,1.5));
@@ -3076,7 +3076,7 @@ void CalibrationEditor::_displayCurve(){
 
       //The raw results curve
       res1 = new CurveArrayData( temprawxresults,temprawresults);
-      QwtPlotCurve *curve3 = new QwtPlotCurve;
+      auto *curve3 = new QwtPlotCurve;
       curve3->setData(res1);
       curve3->setTitle("Raw Data");
       curve3->setPen(QPen(Qt::darkMagenta,1.5));

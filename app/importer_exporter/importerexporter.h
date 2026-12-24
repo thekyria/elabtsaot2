@@ -30,31 +30,31 @@ class CalibrationEditor;
 namespace io{
 
 // Note: In the following, 'filename' param should be passed with its extension
-int importProject(std::string filename,
+int importProject(std::string const& filename,
                   std::string& pwsfilename,
                   std::string& schfilename,
                   std::string& mapfilename,
                   std::string& scsfilename);
-int importPowersystem(std::string filename, Powersystem* pws);
+int importPowersystem(std::string const& filename, Powersystem* pws);
 int logPowerSystem(Powersystem const& pws, std::ostream& ostr);
 int logPowerSystem(Powersystem const& pws, std::string const& filename);
-int importSchematic(std::string filename, PwsSchematicModel* smd);
-int importMapping(std::string filename,
+int importSchematic(std::string const& filename, PwsSchematicModel* smd);
+int importMapping(std::string const& filename,
                   PwsMapperModel* mmd,
-                  EmulatorHw const* emuhw = NULL,
-                  Powersystem const* pws = NULL);
-int importEncoding(std::string filename, size_t sliceId, Emulator& emu, bool force);
-int importScenarioSet(std::string filename, ScenarioSet* scs);
-int importTDResults(std::string filename, TDResults* res);
-int importCalibrationValues(std::string filename_, CalibrationEditor* cal);
-int exportPowersystem(std::string filename, Powersystem const* pws);
-int exportSchematic(std::string filename, PwsSchematicModel const* smd);
-int exportMapping(std::string filename, PwsMapperModel const* mmd);
-int exportScenarioSet(std::string filename, ScenarioSet const* scs);
-int exportTDResults(std::string filename, TDResults const* res); //!< Exports a set of TDResults
-int exportCalibrationValues(std::string filename_, CalibrationEditor* cal);
+                  EmulatorHw const* emuhw = nullptr,
+                  Powersystem const* pws = nullptr);
+int importEncoding(std::string const& filename, size_t sliceId, Emulator& emu, bool force);
+int importScenarioSet(std::string const& filename, ScenarioSet* scs);
+int importTDResults(std::string const& filename, TDResults* res);
+int importCalibrationValues(std::string const& filename_, CalibrationEditor* cal);
+int exportPowersystem(std::string const& filename, Powersystem const* pws);
+int exportSchematic(std::string const& filename, PwsSchematicModel const* smd);
+int exportMapping(std::string const& filename, PwsMapperModel const* mmd);
+int exportScenarioSet(std::string const& filename, ScenarioSet const* scs);
+int exportTDResults(std::string const& filename, TDResults const* res); //!< Exports a set of TDResults
+int exportCalibrationValues(std::string const& filename_, CalibrationEditor* cal);
 
-int validateSchema(std::string xsdPath, std::string xmlPath);
+int validateSchema(std::string const& xsdPath, std::string const& xmlPath);
 
 
 } // end of namespace io

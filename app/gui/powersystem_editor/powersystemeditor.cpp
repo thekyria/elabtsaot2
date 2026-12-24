@@ -36,13 +36,13 @@ PowersystemEditor::PowersystemEditor( Powersystem* pws,
   addWidget(_tbl);
 
   // ----- Network editor (tabular & schematic) toolbar -----
-  QToolBar* ntwToolbar = new QToolBar("Network editor toolbar", this);
+  auto* ntwToolbar = new QToolBar("Network editor toolbar", this);
   addWidget( ntwToolbar );
   ntwToolbar->setFixedHeight(30);
 
   // -- Separator
   // Reset schematic act (button)
-  QAction* resetSchematicAct = new QAction( QIcon(":/images/reset.png"),
+  auto* resetSchematicAct = new QAction( QIcon(":/images/reset.png"),
                                             "Reset schematic", ntwToolbar );
   ntwToolbar->addAction( resetSchematicAct );
   connect( resetSchematicAct, SIGNAL( triggered() ),
@@ -52,56 +52,56 @@ PowersystemEditor::PowersystemEditor( Powersystem* pws,
   ntwToolbar->addSeparator();
 
   // Clear power system act (button)
-  QAction* clearPowersystemAct = new QAction( QIcon(":/images/clearall.png"),
+  auto* clearPowersystemAct = new QAction( QIcon(":/images/clearall.png"),
                                               "Clear power system", ntwToolbar);
   ntwToolbar->addAction( clearPowersystemAct );
   connect( clearPowersystemAct, SIGNAL( triggered() ),
            this, SLOT( clearPowersystem() ) );
 
   // Remove selected elements act (button)
-  QAction* removeElementAct = new QAction( QIcon(":/images/delete.png"),
+  auto* removeElementAct = new QAction( QIcon(":/images/delete.png"),
                                         "Remove selected elements", ntwToolbar );
   ntwToolbar->addAction( removeElementAct );
   connect( removeElementAct, SIGNAL( triggered() ),
            this, SLOT( removeSelectedElements() ) );
 
   // Edit selected element act (button)
-  QAction* editElementAct = new QAction( QIcon(":/images/edit.png"),
+  auto* editElementAct = new QAction( QIcon(":/images/edit.png"),
                                          "Edit element", ntwToolbar );
   ntwToolbar->addAction( editElementAct );
   connect( editElementAct, SIGNAL( triggered() ),
            this, SLOT( editElement() ) );
 
   // Add bus act (button)
-  QAction* addBusAct = new QAction ( QIcon(":/images/bus.png"),
+  auto* addBusAct = new QAction ( QIcon(":/images/bus.png"),
                                      "Add bus", ntwToolbar);
   ntwToolbar->addAction( addBusAct );
   connect( addBusAct, SIGNAL( triggered()),
            this, SLOT( addBusSlot() ) );
 
   // Add branch act (button)
-  QAction* addBranchAct = new QAction ( QIcon(":/images/branch.png"),
+  auto* addBranchAct = new QAction ( QIcon(":/images/branch.png"),
                                         "Add branch", ntwToolbar);
   ntwToolbar->addAction( addBranchAct );
   connect( addBranchAct, SIGNAL( triggered()),
            this, SLOT( addBranchSlot() ) );
 
   // Add generator act (button)
-  QAction* addGeneratorAct = new QAction ( QIcon(":/images/generator.png"),
+  auto* addGeneratorAct = new QAction ( QIcon(":/images/generator.png"),
                                            "Add generator", ntwToolbar);
   ntwToolbar->addAction( addGeneratorAct );
   connect( addGeneratorAct, SIGNAL( triggered()),
            this, SLOT( addGeneratorSlot() ) );
 
   // Add load act (button)
-  QAction* addLoadAct = new QAction ( QIcon(":/images/load.png"),
+  auto* addLoadAct = new QAction ( QIcon(":/images/load.png"),
                                       "Add load", ntwToolbar);
   ntwToolbar->addAction( addLoadAct );
   connect( addLoadAct, SIGNAL( triggered()),
            this, SLOT( addLoadSlot() ) );
 
   // Validate powersystem button (action)
-  QAction* validateAct = new QAction( QIcon(":/images/validate.png"),
+  auto* validateAct = new QAction( QIcon(":/images/validate.png"),
                                       "Validate powersystem", ntwToolbar );
   ntwToolbar->addAction( validateAct );
   connect( validateAct, SIGNAL( triggered() ),
@@ -111,28 +111,28 @@ PowersystemEditor::PowersystemEditor( Powersystem* pws,
   ntwToolbar->addSeparator();
 
   // Zoom in button (action)
-  QAction* zoomInAct = new QAction( QIcon(":/images/zoom-in.png"),
+  auto* zoomInAct = new QAction( QIcon(":/images/zoom-in.png"),
                                     "Zoom in", ntwToolbar );
   ntwToolbar->addAction( zoomInAct );
   connect( zoomInAct, SIGNAL( triggered() ),
            _sch, SLOT(zoomIn()) );
 
   // Zoom out button (action)
-  QAction* zoomOutAct = new QAction( QIcon(":/images/zoom-out.png"),
+  auto* zoomOutAct = new QAction( QIcon(":/images/zoom-out.png"),
                                      "Zoom out", ntwToolbar );
   ntwToolbar->addAction( zoomOutAct );
   connect( zoomOutAct, SIGNAL( triggered() ),
            _sch, SLOT(zoomOut()) );
 
   // Zoom fit button (action)
-  QAction* zoomFitAct = new QAction( QIcon(":/images/zoom-fit.png"),
+  auto* zoomFitAct = new QAction( QIcon(":/images/zoom-fit.png"),
                                      "Zoom fit", ntwToolbar );
   ntwToolbar->addAction( zoomFitAct );
   connect( zoomFitAct, SIGNAL( triggered() ),
            _sch, SLOT(zoomFit()) );
 
   // Take snapshot view (action)
-  QAction* takeSnapshotAct = new QAction( QIcon(":/images/snapshot.png"),
+  auto* takeSnapshotAct = new QAction( QIcon(":/images/snapshot.png"),
                                           "Take snapshot", ntwToolbar );
   ntwToolbar->addAction( takeSnapshotAct );
   connect( takeSnapshotAct, SIGNAL( triggered() ),
@@ -284,7 +284,7 @@ void PowersystemEditor::editElement(){
     int ans = 0;
     switch ( type ){
     case PWSMODELELEMENTTYPE_BUS:{
-      Bus* pBus = 0;
+      Bus* pBus = nullptr;
       ans = _pws->getBus( extId , pBus );
       if ( ans ){
         cout << "Powersystem::getBus() failed" << endl;
@@ -297,7 +297,7 @@ void PowersystemEditor::editElement(){
       break; }
 
     case PWSMODELELEMENTTYPE_BR:{
-      Branch* pBr= 0;
+      Branch* pBr= nullptr;
       ans = _pws->getBranch( extId , pBr );
       if ( ans ){
         cout << "Powersystem::getBranch() failed" << endl;
@@ -310,7 +310,7 @@ void PowersystemEditor::editElement(){
       break; }
 
     case PWSMODELELEMENTTYPE_GEN:{
-      Generator* pGen = 0;
+      Generator* pGen = nullptr;
       ans = _pws->getGenerator( extId , pGen );
       if ( ans ){
         cout << "Powersystem::getGenerator() failed" << endl;
@@ -323,7 +323,7 @@ void PowersystemEditor::editElement(){
       break; }
 
     case PWSMODELELEMENTTYPE_LOAD:{
-      Load* pLoad = 0;
+      Load* pLoad = nullptr;
       ans = _pws->getLoad( extId , pLoad );
       if ( ans ){
         cout << "Powersystem::getLoad() failed" << endl;

@@ -7,22 +7,23 @@ using namespace elabtsaot;
 #include "tdanalysiseditordialogs.h"
 #include "resultsrequestdetailsdialog.h"
 
-#include <QLabel>
 #include <QDialog>
-#include <QPushButton>
-#include <QVBoxLayout>
 #include <QHBoxLayout>
+#include <QHeaderView>
+#include <QLabel>
 #include <QLineEdit>
+#include <QPushButton>
 #include <QSignalMapper>
 #include <QTableWidget>
-#include <QHeaderView>
+#include <QVBoxLayout>
+#include <utility>
 
 //#include <vector>
 using std::vector;
 
 ResultsRequestDialog::ResultsRequestDialog( vector<TDResults*> res,
                                             QWidget* parent ) :
-    QObject(parent), _res(res){}
+    QObject(parent), _res(std::move(res)){}
 
 int ResultsRequestDialog::exec(){
 
@@ -32,15 +33,15 @@ int ResultsRequestDialog::exec(){
   dialog.setLayout(&layoutMain);
 
   // Main layout widgets
-  QHBoxLayout* headerLay = new QHBoxLayout();
+  auto* headerLay = new QHBoxLayout();
   layoutMain.addLayout( headerLay );
-  QLabel* titleLabel = new QLabel("Title");
+  auto* titleLabel = new QLabel("Title");
   headerLay->addWidget( titleLabel );
   titleLabel->setFixedWidth( 150 );
-  QLabel* descLabel = new QLabel("Description");
+  auto* descLabel = new QLabel("Description");
   headerLay->addWidget( descLabel );
   descLabel->setFixedWidth( 150 );
-  QLabel* place1Label = new QLabel(" ");
+  auto* place1Label = new QLabel(" ");
   headerLay->addWidget( place1Label );
   place1Label->setMinimumWidth( 150 );
 
@@ -71,7 +72,7 @@ int ResultsRequestDialog::exec(){
   vector<QPushButton*> resultDetails;
   for ( size_t k = 0 ; k != _res.size() ; ++k ){
 
-    QHBoxLayout* resultLay = new QHBoxLayout();
+    auto* resultLay = new QHBoxLayout();
     layoutMain.addLayout( resultLay );
 
     resultTitle.push_back( new QLineEdit(QString::fromStdString(_res[k]->title())) );

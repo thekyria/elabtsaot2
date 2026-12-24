@@ -34,7 +34,7 @@ class ResultsVisualizationEditor : public QSplitter{
  public:
 
   ResultsVisualizationEditor( TDResultsBank* trb,
-                              QWidget* parent = 0 );
+                              QWidget* parent = nullptr );
 
  public slots:
 

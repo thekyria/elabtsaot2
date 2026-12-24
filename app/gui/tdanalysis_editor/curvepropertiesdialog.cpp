@@ -37,27 +37,27 @@ CurvePropertiesDialog::CurvePropertiesDialog( vector<QwtPlot*> const& plots,
 
 int CurvePropertiesDialog::exec(){
 
-  QDialog* dialog = new QDialog();
+  auto* dialog = new QDialog();
   dialog->setWindowTitle("Curve properties");
-  QVBoxLayout* layoutMain = new QVBoxLayout();
+  auto* layoutMain = new QVBoxLayout();
   dialog->setLayout(layoutMain);
 
   // Plot box
-  QHBoxLayout *layoutPlot = new QHBoxLayout();
+  auto *layoutPlot = new QHBoxLayout();
   layoutMain->addLayout(layoutPlot);
-  QLabel *labelPlot = new QLabel("Plot:");
+  auto *labelPlot = new QLabel("Plot:");
   layoutPlot->addWidget(labelPlot);
   _formPlot = new QComboBox();
   layoutPlot->addWidget(_formPlot);
-  for ( size_t k = 0 ; k != _plots.size() ; ++k )
-    _formPlot->addItem( _plots[k]->title().text() );
+  for (auto& p : _plots)
+    _formPlot->addItem( p->title().text() );
   connect( _formPlot, SIGNAL(currentIndexChanged(int)),
            this, SLOT(plotSelectedSlot(int)) );
 
   // Curves box
-  QHBoxLayout* layoutCurve = new QHBoxLayout();
+  auto* layoutCurve = new QHBoxLayout();
   layoutMain->addLayout(layoutCurve);
-  QLabel *labelCurve = new QLabel("Curve:");
+  auto *labelCurve = new QLabel("Curve:");
   layoutCurve->addWidget(labelCurve);
   _formCurve = new QComboBox();
   layoutCurve->addWidget(_formCurve);
@@ -65,17 +65,17 @@ int CurvePropertiesDialog::exec(){
            this, SLOT(curveSelectedSlot(int)) );
 
   // Curve name box
-  QHBoxLayout *layoutName = new QHBoxLayout();
+  auto *layoutName = new QHBoxLayout();
   layoutMain->addLayout(layoutName);
-  QLabel *labelName = new QLabel("Title:");
+  auto *labelName = new QLabel("Title:");
   layoutName->addWidget(labelName);
   _formName = new QLineEdit();
   layoutName->addWidget(_formName);
 
   // color
-  QHBoxLayout *layoutColor = new QHBoxLayout();
+  auto *layoutColor = new QHBoxLayout();
   layoutMain->addLayout(layoutColor);
-  QLabel *labelColor = new QLabel("Color:");
+  auto *labelColor = new QLabel("Color:");
   layoutColor->addWidget(labelColor);
   _colorButton = new QPushButton(QIcon(), "Choose color");
   layoutColor->addWidget( _colorButton );
@@ -95,9 +95,9 @@ int CurvePropertiesDialog::exec(){
 
 
   //Style
-  QHBoxLayout *layoutStyle = new QHBoxLayout();
+  auto *layoutStyle = new QHBoxLayout();
   layoutMain->addLayout(layoutStyle);
-  QLabel *labelStyle = new QLabel("Style:");
+  auto *labelStyle = new QLabel("Style:");
   layoutStyle->addWidget(labelStyle);
   _formStyle = new QComboBox();
   layoutStyle->addWidget(_formStyle);
@@ -107,9 +107,9 @@ int CurvePropertiesDialog::exec(){
   _formStyle->addItem("DotLine");
 
   //Width
-  QHBoxLayout *layoutWidth = new QHBoxLayout();
+  auto *layoutWidth = new QHBoxLayout();
   layoutMain->addLayout(layoutWidth);
-  QLabel *labelWidth = new QLabel("Width:");
+  auto *labelWidth = new QLabel("Width:");
   layoutWidth->addWidget(labelWidth);
   _formWidth = new QSpinBox();
   layoutWidth->addWidget(_formWidth);
@@ -117,12 +117,12 @@ int CurvePropertiesDialog::exec(){
   _formWidth->setValue(1);
 
   // Buttons
-  QHBoxLayout* layoutButtons = new QHBoxLayout();
+  auto* layoutButtons = new QHBoxLayout();
   layoutMain->addLayout( layoutButtons );
-  QPushButton *ok =  new QPushButton("Ok");
+  auto *ok =  new QPushButton("Ok");
   layoutButtons->addWidget( ok );
   connect(ok, SIGNAL(clicked()), dialog, SLOT(accept()));
-  QPushButton *cancel = new QPushButton("Cancel");
+  auto *cancel = new QPushButton("Cancel");
   layoutButtons->addWidget( cancel );
   connect(cancel, SIGNAL(clicked()), dialog, SLOT(reject()));
 
@@ -288,7 +288,7 @@ void CurvePropertiesDialog::_setColor( QColor const& color ){
   int BackgroundDelta =   static_cast<int>((_color.red() * 0.299)
                         + (_color.green() * 0.587)
                         + (_color.blue() * 0.114));
-  QColor textColor = QColor((255- BackgroundDelta < THRESHOLD) ? Qt::black : Qt::white);
+  auto textColor = QColor((255- BackgroundDelta < THRESHOLD) ? Qt::black : Qt::white);
 
   QString const COLOR_STYLE("QPushButton { background-color : %1; color : %2; }");
   _colorButton->setStyleSheet( COLOR_STYLE.arg(color.name()).arg(textColor.name()) );

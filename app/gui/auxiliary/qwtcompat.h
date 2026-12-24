@@ -18,7 +18,7 @@ namespace elabtsaot {
 #if QWT_VERSION >= 0x060200
 typedef QwtPointArrayData<double> CurveArrayData;
 #else
-typedef QwtPointArrayData CurveArrayData;
+using CurveArrayData = QwtPointArrayData;
 #endif
 
 } // end of namespace elabtsaot

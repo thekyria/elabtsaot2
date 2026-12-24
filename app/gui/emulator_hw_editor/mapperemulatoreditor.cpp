@@ -31,7 +31,7 @@ int MapperEmulatorEditor::init(){
   // Create tabs
   for ( size_t k = 0 ; k != _emuhw->sliceSet.size() ; ++k ){
 
-    QSplitter* tab = new QSplitter(Qt::Horizontal);
+    auto* tab = new QSplitter(Qt::Horizontal);
     addTab( tab, QString("Slice %0").arg(k) );
 
     // In the tab add the slice widget for emulator slice k
@@ -48,8 +48,8 @@ int MapperEmulatorEditor::init(){
 }
 
 void MapperEmulatorEditor::repaintTabs(){
-  for ( size_t k = 0; k != _slices.size() ; ++k )
-    _slices.at(k)->repaint();
+  for (auto& sliceWidget : _slices)
+    sliceWidget->repaint();
 }
 
 void MapperEmulatorEditor::zoomIn(){

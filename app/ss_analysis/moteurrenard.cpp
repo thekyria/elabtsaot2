@@ -184,7 +184,7 @@ int MoteurRenard::do_solvePowerFlow(Powersystem const& pws, vector<complex>& V) 
 //    cout << "J: " << J << endl;
 
     // Compute update step
-    permutation_matrix<size_t>* pm = new permutation_matrix<size_t>(J.size1());
+    auto* pm = new permutation_matrix<size_t>(J.size1());
     vector<double> dx = F;
     BOOST_TRY{
       int ans = static_cast<int>(lu_factorize(J,*pm));

@@ -23,20 +23,20 @@ int NodeDialog::exec(){
   // On the stack, so that it and its widgets are freed on return
   QDialog dialog;
   dialog.setWindowTitle("Node dialog");
-  QVBoxLayout* mainLay = new QVBoxLayout();
+  auto* mainLay = new QVBoxLayout();
   dialog.setLayout(mainLay);
 
   // ----- Image -----
   QImage img(":/images/node_model.png");
-  QLabel* labelImg = new QLabel();
+  auto* labelImg = new QLabel();
   labelImg->setPixmap( QPixmap::fromImage(img) );
   mainLay->addWidget( labelImg );
 
-  QHBoxLayout* bottomLay = new QHBoxLayout();
+  auto* bottomLay = new QHBoxLayout();
   mainLay->addLayout( bottomLay );
 
   // ----- Switches status -----
-  QVBoxLayout* switchesLay = new QVBoxLayout();
+  auto* switchesLay = new QVBoxLayout();
   bottomLay->addLayout( switchesLay );
 
   sw_voltage = new QCheckBox("Voltage switch");
@@ -56,12 +56,12 @@ int NodeDialog::exec(){
   switchesLay->addWidget( sw_resistance );
 
   // ----- Current source -----
-  QVBoxLayout* currentLay = new QVBoxLayout();
+  auto* currentLay = new QVBoxLayout();
   bottomLay->addLayout( currentLay );
 
-  QHBoxLayout* currentTapLay = new QHBoxLayout();
+  auto* currentTapLay = new QHBoxLayout();
   currentLay->addLayout( currentTapLay );
-  QLabel* currentTapLabel = new QLabel("Current source pot tap");
+  auto* currentTapLabel = new QLabel("Current source pot tap");
   currentTapLay->addWidget( currentTapLabel );
   pot_current_tap = new QSpinBox();
   pot_current_tap->setRange( 0, 256 );
@@ -70,9 +70,9 @@ int NodeDialog::exec(){
   connect( pot_current_tap, SIGNAL(valueChanged(int)),
            this, SLOT(currentPotSlot(int)) );
 
-  QHBoxLayout* currentResLay = new QHBoxLayout();
+  auto* currentResLay = new QHBoxLayout();
   currentLay->addLayout( currentResLay );
-  QLabel* currentResLabel = new QLabel("Current source pot resistance");
+  auto* currentResLabel = new QLabel("Current source pot resistance");
   currentResLay->addWidget( currentResLabel );
   pot_current_r = new QDoubleSpinBox();
   pot_current_r->setMaximum(1000000.);
@@ -81,9 +81,9 @@ int NodeDialog::exec(){
   pot_current_r->setValue( _a->node.pot_current_r(_real) );
   currentResLay->addWidget( pot_current_r );
 
-  QHBoxLayout* currentRabLay = new QHBoxLayout();
+  auto* currentRabLay = new QHBoxLayout();
   currentLay->addLayout( currentRabLay );
-  QLabel* currentRabLabel = new QLabel("Current source pot rab");
+  auto* currentRabLabel = new QLabel("Current source pot rab");
   currentRabLay->addWidget( currentRabLabel );
   pot_current_rab = new QDoubleSpinBox();
   pot_current_rab->setRange( 0.0, 1000000.0 );
@@ -97,12 +97,12 @@ int NodeDialog::exec(){
   currentLay->addWidget( pot_current_sw );
 
   // ----- Resistance to ground -----
-  QVBoxLayout* groundLay = new QVBoxLayout();
+  auto* groundLay = new QVBoxLayout();
   bottomLay->addLayout( groundLay );
 
-  QHBoxLayout* groundTapLay = new QHBoxLayout();
+  auto* groundTapLay = new QHBoxLayout();
   groundLay->addLayout( groundTapLay );
-  QLabel* groundTapLabel = new QLabel("Ground pot tap");
+  auto* groundTapLabel = new QLabel("Ground pot tap");
   groundTapLay->addWidget( groundTapLabel );
   pot_resistance_tap = new QSpinBox();
   pot_resistance_tap->setRange( 0, 256 );
@@ -111,9 +111,9 @@ int NodeDialog::exec(){
   connect( pot_resistance_tap, SIGNAL(valueChanged(int)),
            this, SLOT(groundPotSlot(int)) );
 
-  QHBoxLayout* groundResLay = new QHBoxLayout();
+  auto* groundResLay = new QHBoxLayout();
   groundLay->addLayout( groundResLay );
-  QLabel* groundResLabel = new QLabel("Ground pot resistance");
+  auto* groundResLabel = new QLabel("Ground pot resistance");
   groundResLay->addWidget( groundResLabel );
   pot_resistance_r = new QDoubleSpinBox();
   pot_resistance_r->setMaximum(1000000.0);
@@ -122,9 +122,9 @@ int NodeDialog::exec(){
   pot_resistance_r->setValue( _a->node.pot_resistance_r(_real) );
   groundResLay->addWidget( pot_resistance_r );
 
-  QHBoxLayout* groundRabLay = new QHBoxLayout();
+  auto* groundRabLay = new QHBoxLayout();
   groundLay->addLayout( groundRabLay );
-  QLabel* groundRabLabel = new QLabel("Ground pot label");
+  auto* groundRabLabel = new QLabel("Ground pot label");
   groundRabLay->addWidget( groundRabLabel );
   pot_resistance_rab = new QDoubleSpinBox();
   pot_resistance_rab->setRange( 0.0 , 1000000.0 );
@@ -138,14 +138,14 @@ int NodeDialog::exec(){
   groundLay->addWidget( pot_resistance_sw );
 
   // ----- Buttons -----
-  QVBoxLayout* buttonsLay = new QVBoxLayout();
+  auto* buttonsLay = new QVBoxLayout();
   bottomLay->addLayout( buttonsLay );
 
-  QPushButton* ok = new QPushButton("Ok");
+  auto* ok = new QPushButton("Ok");
   buttonsLay->addWidget( ok );
   connect( ok, SIGNAL(clicked()), &dialog, SLOT(accept()) );
 
-  QPushButton* cancel = new QPushButton("Cancel");
+  auto* cancel = new QPushButton("Cancel");
   buttonsLay->addWidget( cancel );
   connect( cancel, SIGNAL(clicked()), &dialog, SLOT(reject()));
 

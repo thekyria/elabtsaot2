@@ -27,40 +27,40 @@ int main(int argc, char *argv[]){
   int ans = 0;
   // ----- Initialize backend components -----
   qDebug() << "Creating powersystem ... ";
-  Powersystem* pws( new Powersystem("unnamed power system", 100, 50) );
+  auto* pws( new Powersystem("unnamed power system", 100, 50) );
 
   qDebug() << "Creating hardware platform representation ... ";
-  Emulator* emu(new Emulator(pws));
+  auto* emu(new Emulator(pws));
   qDebug() << "Initializing hardware platform representation ... ";
   ans = emu->init(EMU_OPTYPE_TD);
   if (ans) qDebug() << "Hardware platform representation init failed: " << ans;
 
   // Steady state engines
   qDebug() << "Creating SSEngine 'MoteurRenard' ... ";
-  MoteurRenard* sse_mrn( new MoteurRenard() );
+  auto* sse_mrn( new MoteurRenard() );
   qDebug() << "Creating SSEngine 'MoteurLapack' ... ";
-  MoteurLapack* sse_mlp( new MoteurLapack() );
+  auto* sse_mlp( new MoteurLapack() );
   qDebug() << "Creating SSEngine 'MoteurFengtian' ... ";
-  MoteurFengtian* sse_fen( new MoteurFengtian(emu, NULL) );
+  auto* sse_fen( new MoteurFengtian(emu, nullptr) );
 
   qDebug() << "Setting SSEngine ptr ... ";
   SSEngine* sse(sse_mrn);
 
   // Time domain engines
   qDebug() << "Creating TDEngine 'TDEmulator' ... ";
-  TDEmulator* tde_hwe( new TDEmulator(pws, emu, NULL) );
+  auto* tde_hwe( new TDEmulator(pws, emu, nullptr) );
 
   qDebug() << "Creating TDEngine 'Simulator_hw' ... ";
-  Simulator_sw* tde_swe( new Simulator_sw(pws, NULL) );
+  auto* tde_swe( new Simulator_sw(pws, nullptr) );
 
   qDebug() << "Setting TDEngine ptr ... ";
   TDEngine* tde( tde_hwe );
 
   qDebug() << "Creating scenario set ... ";
-  ScenarioSet* scs( new ScenarioSet() );
+  auto* scs( new ScenarioSet() );
 
   qDebug() << "Creating TD results bank ... ";
-  TDResultsBank* trb( new TDResultsBank() );
+  auto* trb( new TDResultsBank() );
 
   //! ----- Fire up a Qt application -----
   // Initialize resources
@@ -71,7 +71,7 @@ int main(int argc, char *argv[]){
   app.setOrganizationName("ELAB EPFL");
   app.setApplicationName("elab-tsaot");
   // Create an application object and show it
-  MainWindow* mainWindow(new MainWindow(pws, emu,
+  auto* mainWindow(new MainWindow(pws, emu,
                                         sse, sse_mrn, sse_mlp, sse_fen,
                                         tde, tde_hwe, tde_swe, scs, trb));
   mainWindow->show();

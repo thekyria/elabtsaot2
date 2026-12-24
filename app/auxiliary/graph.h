@@ -17,18 +17,16 @@ EPFL
 #include <vector>   // std::vector, std::pair
 #include <iostream> // std::cout, std::endl
 
-namespace elabtsaot{
-namespace graph{
+namespace elabtsaot::graph{
 
 //! Calculates a planarization of a given graph
 std::vector< std::pair<int,int> >
 planarizeGraph( int vertexCount, std::vector<std::pair<int,int> > e );
 int countIslands( Powersystem const& pws );
-bool isConnected( int vertexCount, std::vector<std::pair<int,int> > e );
+bool isConnected( int vertexCount, std::vector<std::pair<int,int> > const& e );
 bool isPlanar( Powersystem const& pws );
-bool isPlanar( int vertexCount, std::vector<std::pair<int,int> > e );
+bool isPlanar( int vertexCount, std::vector<std::pair<int,int> > const& e );
 
-} // end of namespace graph
-} // end of namespace elabtsaot
+} // end of namespace elabtsaot::graph
 
 #endif // ELABTSAOT_GRAPH_H

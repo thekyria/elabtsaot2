@@ -281,7 +281,7 @@ int MoteurFengtian::_gpf(Powersystem const& pws, ublas::vector<complex>& V, bool
   int32_t tempTol = (tempMSB<<16) | (tempLSB);
   // --- max iteration
   int32_t mask7 = (1<<7)-1;
-  int32_t tempMaxIter = static_cast<int32_t>(maxIterCount);
+  auto tempMaxIter = static_cast<int32_t>(maxIterCount);
   tempMaxIter &= mask7;
   for (size_t k(0); k!=sliceCount; ++k){
     _emu->encoding[k][GPF_ADDR_BETA-1]    = tempBeta;
@@ -342,7 +342,7 @@ int MoteurFengtian::_gpf(Powersystem const& pws, ublas::vector<complex>& V, bool
   address = GPF_ADDR_ITERCOUNT;
   ans = _emu->usbRead(devId[0], address, 1, readBuffer);
   if (ans) return 45;
-  size_t iterCount = static_cast<size_t>(readBuffer[0]);
+  auto iterCount = static_cast<size_t>(readBuffer[0]);
   cout << "Iteration count (address " << GPF_ADDR_ITERCOUNT << "): " << iterCount << endl;
 
   // Retrieve the mapping of the buses
@@ -433,8 +433,8 @@ void MoteurFengtian::_parseVoltage(vector<uint32_t> const& val, vector<complex>&
   unsigned int bit16 = (1<<15);
   unsigned int signExpansionL = ~( (1<<16) - 1 );
   for ( size_t k = 0 ; k != val.size() ; ++k ){
-    int32_t LSB = static_cast<int32_t>( val[k]&0x0000FFFF );
-    int32_t MSB = static_cast<int32_t>( (val[k]&0xFFFF0000)>>16 );
+    auto LSB = static_cast<int32_t>( val[k]&0x0000FFFF );
+    auto MSB = static_cast<int32_t>( (val[k]&0xFFFF0000)>>16 );
     if (LSB&bit16) // get sign
       LSB |= static_cast<int32_t>(signExpansionL);
     if (MSB&bit16) // get sign

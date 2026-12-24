@@ -68,7 +68,7 @@ class Emulator {
   Emulator(Emulator const&) = delete;
   Emulator& operator=(Emulator const&) = delete;
 
-  int init(EmulatorOpType opType, Powersystem const* pws = NULL);
+  int init(EmulatorOpType opType, Powersystem const* pws = nullptr);
   int set_pws(Powersystem const* pws);
   void hardResetPressed();
   int preconditionEmulator(EmulatorOpType opType);
@@ -79,7 +79,7 @@ class Emulator {
   size_t getHwSliceCount() const;
   // EmulatorHw-Mapping related
   int nodeSetGPF(size_t id_tab, size_t id_ver, size_t id_hor, Bus bus);
-  int nodeSetDCPF(size_t id_tab, size_t id_ver, size_t id_hor, Bus bus);
+  int nodeSetDCPF(size_t id_tab, size_t id_ver, size_t id_hor, Bus const& bus);
   int nodeSetTD(size_t id_tab, size_t id_ver, size_t id_hor, Generator const& gen);
   int nodeSetTD(size_t id_tab, size_t id_ver, size_t id_hor, Load const& load);
   int embrSet(size_t id_tab, size_t id_ver, size_t id_hor, size_t pos, Branch const& br,
@@ -92,7 +92,7 @@ class Emulator {
   int assignSliceToDevice( size_t sliceId, int devId );
   int autoAssignSlicesToDevices();
   int validateSliceDeviceAssignement();
-  int usbWrite(size_t devId, size_t starting_cypress_address, std::vector<uint32_t> data);
+  int usbWrite(size_t devId, size_t starting_cypress_address, std::vector<uint32_t> const& data);
   int usbRead(size_t devId, size_t starting_cypress_address, size_t words_to_read,
               std::vector<uint32_t>& read_buffer);
 
@@ -116,7 +116,7 @@ class Emulator {
   int validateMapping();
 
   // Powersystem model - fitting TD
-  int autoFitting(EmulatorOpType opType, std::vector<std::string>* outputMsg = 0);
+  int autoFitting(EmulatorOpType opType, std::vector<std::string>* outputMsg = nullptr);
   int validateFitting(EmulatorOpType opType);
 
   // Encoding powersystems and scenarios
@@ -149,11 +149,11 @@ class Emulator {
   std::vector<bool> _isAtCalibrationMode();
   int _endCalibrationMode( size_t devId );
   // Fitting
-  int _fitBranches(EmulatorOpType opType, std::vector<std::string>* outputMsg = 0);
-  int _fitBusesGPF(std::vector<std::string>* outputMsg = 0);
-  int _fitBusesDCPF(std::vector<std::string>* outputMsg = 0);
-  int _fitGeneratorsTD(std::vector<std::string>* outputMsg = 0);
-  int _fitLoadsTD(std::vector<std::string>* outputMsg =0);
+  int _fitBranches(EmulatorOpType opType, std::vector<std::string>* outputMsg = nullptr);
+  int _fitBusesGPF(std::vector<std::string>* outputMsg = nullptr);
+  int _fitBusesDCPF(std::vector<std::string>* outputMsg = nullptr);
+  int _fitGeneratorsTD(std::vector<std::string>* outputMsg = nullptr);
+  int _fitLoadsTD(std::vector<std::string>* outputMsg =nullptr);
   // Encoding functions
   int _verifyEncoding();
 

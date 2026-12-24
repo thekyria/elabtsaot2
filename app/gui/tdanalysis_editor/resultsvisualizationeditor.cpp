@@ -46,7 +46,7 @@ ResultsVisualizationEditor::ResultsVisualizationEditor( TDResultsBank* trb,
     QSplitter( Qt::Vertical, parent ), _trb(trb) {
 
   // ----- Raw results tab toolbar -----
-  QToolBar* resultsVisualizationEditorToolbar = new QToolBar(this);
+  auto* resultsVisualizationEditorToolbar = new QToolBar(this);
   this->addWidget( resultsVisualizationEditorToolbar );
   resultsVisualizationEditorToolbar->setFixedHeight(30);
 
@@ -60,7 +60,7 @@ ResultsVisualizationEditor::ResultsVisualizationEditor( TDResultsBank* trb,
            this, SLOT(showResultsDBBrowserSlot()) );
 
   // Update resultsDB browser button
-  QAction* updateResultsDBBrowserAct = new QAction( QIcon(":/images/DBupdate.png"),
+  auto* updateResultsDBBrowserAct = new QAction( QIcon(":/images/DBupdate.png"),
                   "Update resultsDB browser", resultsVisualizationEditorToolbar );
   resultsVisualizationEditorToolbar->addAction( updateResultsDBBrowserAct );
   connect( updateResultsDBBrowserAct, SIGNAL(triggered()),
@@ -69,21 +69,21 @@ ResultsVisualizationEditor::ResultsVisualizationEditor( TDResultsBank* trb,
   resultsVisualizationEditorToolbar->addSeparator(); // --- Separator ---
 
   // Add plot button
-  QAction* addPlotAct = new QAction( QIcon(":/images/curve.png"),
+  auto* addPlotAct = new QAction( QIcon(":/images/curve.png"),
                   "Add plot", resultsVisualizationEditorToolbar );
   resultsVisualizationEditorToolbar->addAction( addPlotAct );
   connect( addPlotAct, SIGNAL(triggered()),
            this, SLOT(addPlotSlot()) );
 
   // Plot properties button
-  QAction* plotPropertiesAct = new QAction( QIcon(":/images/curveconf.png"),
+  auto* plotPropertiesAct = new QAction( QIcon(":/images/curveconf.png"),
                    "Plot properties", resultsVisualizationEditorToolbar);
   resultsVisualizationEditorToolbar->addAction( plotPropertiesAct );
   connect( plotPropertiesAct, SIGNAL(triggered()),
            this, SLOT(plotPropertiesSlot()) );
 
   // Delete plot button
-  QAction* deletePlotAct = new QAction( QIcon(":/images/curvedel.png"),
+  auto* deletePlotAct = new QAction( QIcon(":/images/curvedel.png"),
                    "Delete plot", resultsVisualizationEditorToolbar );
   resultsVisualizationEditorToolbar->addAction( deletePlotAct );
   connect( deletePlotAct, SIGNAL(triggered()),
@@ -92,35 +92,35 @@ ResultsVisualizationEditor::ResultsVisualizationEditor( TDResultsBank* trb,
   resultsVisualizationEditorToolbar->addSeparator(); // --- Separator ---
 
   // Add selected results to new plot
-  QAction* addCurveToNewPlotAct = new QAction( QIcon(":/images/resultsadd.png"),
+  auto* addCurveToNewPlotAct = new QAction( QIcon(":/images/resultsadd.png"),
             "Add results curve to new plot", resultsVisualizationEditorToolbar);
   resultsVisualizationEditorToolbar->addAction( addCurveToNewPlotAct );
   connect( addCurveToNewPlotAct, SIGNAL(triggered()),
            this, SLOT(addCurveToNewPlotSlot()) );
 
   // Add selected results to existing plot
-  QAction* addCurveToExistingPlotAct = new QAction( QIcon(":/images/resultsmodify.png"),
+  auto* addCurveToExistingPlotAct = new QAction( QIcon(":/images/resultsmodify.png"),
        "Add results curve to existing plot", resultsVisualizationEditorToolbar);
   resultsVisualizationEditorToolbar->addAction( addCurveToExistingPlotAct );
   connect( addCurveToExistingPlotAct, SIGNAL(triggered()),
            this, SLOT(addCurveToExistingPlotSlot()) );
 
   // Results curve properties button
-  QAction* curvePropertiesAct = new QAction( QIcon(":/images/resultsproperties.png"),
+  auto* curvePropertiesAct = new QAction( QIcon(":/images/resultsproperties.png"),
                     "Results curve Properties", resultsVisualizationEditorToolbar );
   resultsVisualizationEditorToolbar->addAction( curvePropertiesAct );
   connect( curvePropertiesAct, SIGNAL(triggered()),
            this, SLOT(curvePropertiesSlot()) );
 
   // Delete existing curve in a plot
-  QAction* deleteCurveFromPlotAct = new QAction( QIcon(":/images/resultsdelete1.png"),
+  auto* deleteCurveFromPlotAct = new QAction( QIcon(":/images/resultsdelete1.png"),
        "Delete curve from plot", resultsVisualizationEditorToolbar);
   resultsVisualizationEditorToolbar->addAction( deleteCurveFromPlotAct );
   connect( deleteCurveFromPlotAct, SIGNAL(triggered()),
            this, SLOT(deleteCurveFromPlotSlot()) );
 
   // Delete all existing curves in a plot
-  QAction* deleteCurvesFromPlotAct = new QAction( QIcon(":/images/resultsdelete2.png"),
+  auto* deleteCurvesFromPlotAct = new QAction( QIcon(":/images/resultsdelete2.png"),
        "Delete curves from plot", resultsVisualizationEditorToolbar);
   resultsVisualizationEditorToolbar->addAction( deleteCurvesFromPlotAct );
   connect( deleteCurvesFromPlotAct, SIGNAL(triggered()),
@@ -129,7 +129,7 @@ ResultsVisualizationEditor::ResultsVisualizationEditor( TDResultsBank* trb,
   resultsVisualizationEditorToolbar->addSeparator(); // --- Separator ---
 
   // Take snapshot button
-  QAction* snapshotAct = new QAction( QIcon(":/images/screenshot.png"),
+  auto* snapshotAct = new QAction( QIcon(":/images/screenshot.png"),
                      "Take snapshot", resultsVisualizationEditorToolbar );
   resultsVisualizationEditorToolbar->addAction( snapshotAct );
   connect( snapshotAct, SIGNAL(triggered()),
@@ -138,7 +138,7 @@ ResultsVisualizationEditor::ResultsVisualizationEditor( TDResultsBank* trb,
   resultsVisualizationEditorToolbar->addSeparator(); // --- Separator ---
 
   // Main horizontal splitter widget (accommodates resultsDBBrowserBox&plotsBox)
-  QSplitter* mainSplitter = new QSplitter( Qt::Horizontal );
+  auto* mainSplitter = new QSplitter( Qt::Horizontal );
   addWidget( mainSplitter );
 
   resultsDBBrowserBox = new QGroupBox( "ResultsDB browser", this );
@@ -271,12 +271,12 @@ void ResultsVisualizationEditor::addCurveToNewPlotSlot(){
   std::vector<std::vector<double> > const resData = res.data();
   QVector<double> xs( resData.at(timePos).begin(), resData.at(timePos).end() );
   QVector<double> ys( resData.at(pos).begin(), resData.at(pos).end() );
-  QwtPlotCurve* curve = new QwtPlotCurve();
+  auto* curve = new QwtPlotCurve();
   curve->setTitle( QString::fromStdString(res.names().at(pos)) );
   QPen curvePen;
   curvePen.setColor(Qt::black);
   curve->setPen(curvePen);
-  CurveArrayData* curveData = new CurveArrayData( xs, ys );
+  auto* curveData = new CurveArrayData( xs, ys );
   curve->setData(curveData);
   curve->attach( newPlot );
   newPlot->replot();
@@ -326,12 +326,12 @@ void ResultsVisualizationEditor::addCurveToExistingPlotSlot(){
   std::vector<std::vector<double> > const resData = res.data();
   QVector<double> xs( resData.at(timePos).begin(), resData.at(timePos).end() );
   QVector<double> ys( resData.at(pos).begin(), resData.at(pos).end() );
-  QwtPlotCurve* curve = new QwtPlotCurve();
+  auto* curve = new QwtPlotCurve();
   curve->setTitle( QString::fromStdString(res.names().at(pos)) );
   QPen curvePen;
   curvePen.setColor(QColor::fromHsv(QRandomGenerator::global()->bounded(256), 255, 190));
   curve->setPen(curvePen);
-  CurveArrayData* curveData = new CurveArrayData( xs, ys );
+  auto* curveData = new CurveArrayData( xs, ys );
   curve->setData(curveData);
   curve->attach( plot );
   plot->replot();
@@ -414,7 +414,7 @@ QwtPlot* ResultsVisualizationEditor::_addPlot( QString const& name,
                                          TDResultsPlotProperties const& tdrpp ){
 
   // Create and store plot and its properties
-  QwtPlot* newPlot = new QwtPlot();
+  auto* newPlot = new QwtPlot();
   plotsLay->addWidget( newPlot );
   _plots.push_back( newPlot );
   _plotPropertiesMap[newPlot] = tdrpp;
@@ -433,15 +433,15 @@ QwtPlot* ResultsVisualizationEditor::_addPlot( QString const& name,
   newPlot->setAxisScale(QwtPlot::yLeft, -10.0,10.0);
   newPlot->setAxisAutoScale(QwtPlot::xBottom,true);
   newPlot->setAxisAutoScale(QwtPlot::yLeft,true);
-  QwtPlotPicker* picker = new QwtPlotPicker(newPlot->canvas());
+  auto* picker = new QwtPlotPicker(newPlot->canvas());
   picker->setTrackerMode(QwtPicker::AlwaysOn);
-  QwtPlotMagnifier* magnifier = new  QwtPlotMagnifier(newPlot->canvas());
+  auto* magnifier = new  QwtPlotMagnifier(newPlot->canvas());
   magnifier->setMouseButton(Qt::RightButton,Qt::ControlModifier);
   magnifier->setMouseButton(Qt::RightButton,Qt::ControlModifier);
-  QwtPlotPanner* panner = new QwtPlotPanner(newPlot->canvas());
+  auto* panner = new QwtPlotPanner(newPlot->canvas());
   panner->setMouseButton(Qt::LeftButton,Qt::ControlModifier);
   panner->setCursor(Qt::ClosedHandCursor);
-  QwtPlotZoomer* zoomer = new QwtPlotZoomer(newPlot->canvas(),true);
+  auto* zoomer = new QwtPlotZoomer(newPlot->canvas(),true);
   zoomer->setEnabled(true);
 
   return newPlot;

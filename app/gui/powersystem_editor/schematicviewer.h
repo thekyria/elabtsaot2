@@ -35,7 +35,7 @@ class SchematicViewer : public QFrame {
  public:
 
   SchematicViewer( Powersystem const* pws, PwsSchematicModel const* smd,
-                   QWidget* parent = 0 );
+                   QWidget* parent = nullptr );
 
   void paintEvent(QPaintEvent* event) override;
   void mousePressEvent(QMouseEvent* event) override;

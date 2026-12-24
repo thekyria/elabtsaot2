@@ -124,6 +124,7 @@ SHA1& SHA1::operator<<(unsigned char const message_element)
 }
 
 void SHA1::ProcessMessageBlock() {
+    // NOLINTNEXTLINE(*-avoid-c-arrays): vendored SHA-1 code, kept as published
     const unsigned K[] =    {               // Constants defined for SHA-1
                                 0x5A827999,
                                 0x6ED9EBA1,
@@ -132,6 +133,7 @@ void SHA1::ProcessMessageBlock() {
                             };
     int         t = 0;                          // Loop counter
     unsigned    temp = 0;                       // Temporary word value
+    // NOLINTNEXTLINE(*-avoid-c-arrays): vendored SHA-1 code, kept as published
     unsigned    W[80];                      // Word sequence
     unsigned    A = 0, B = 0, C = 0, D = 0, E = 0;              // Word buffers
 

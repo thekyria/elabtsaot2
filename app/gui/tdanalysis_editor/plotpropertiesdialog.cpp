@@ -31,21 +31,21 @@ PlotPropertiesDialog::PlotPropertiesDialog( QwtPlot& plot ) : _plot(plot) {}
 
 int PlotPropertiesDialog::exec(){
 
-  QDialog* dialog = new QDialog();
+  auto* dialog = new QDialog();
   dialog->setWindowTitle("Plot properties");
-  QVBoxLayout* mainLay = new QVBoxLayout();
+  auto* mainLay = new QVBoxLayout();
   dialog->setLayout( mainLay );
 
-  QHBoxLayout* nameLay = new QHBoxLayout();
+  auto* nameLay = new QHBoxLayout();
   mainLay->addLayout( nameLay );
-  QLabel* nameLabel = new QLabel("Name");
+  auto* nameLabel = new QLabel("Name");
   nameLay->addWidget( nameLabel );
-  QLineEdit* nameForm = new QLineEdit( _plot.title().text() );
+  auto* nameForm = new QLineEdit( _plot.title().text() );
   nameLay->addWidget( nameForm );
 
-  QHBoxLayout* legendLay = new QHBoxLayout();
+  auto* legendLay = new QHBoxLayout();
   mainLay->addLayout( legendLay );
-  QLabel* legendLabel = new QLabel("Legend");
+  auto* legendLabel = new QLabel("Legend");
   legendLay->addWidget( legendLabel );
   legendCheck = new QCheckBox("On");
   legendLay->addWidget( legendCheck );
@@ -60,21 +60,21 @@ int PlotPropertiesDialog::exec(){
            this, SLOT(legendCheckChanged(bool)) );
 
   // Horizontal (x-) axis options
-  QGroupBox* xAxisBox = new QGroupBox();
+  auto* xAxisBox = new QGroupBox();
   mainLay->addWidget( xAxisBox );
-  QVBoxLayout* xAxisLay = new QVBoxLayout();
+  auto* xAxisLay = new QVBoxLayout();
   xAxisBox->setLayout( xAxisLay );
 
-  QHBoxLayout* xNameLay = new QHBoxLayout();
+  auto* xNameLay = new QHBoxLayout();
   xAxisLay->addLayout( xNameLay );
-  QLabel* xNameLabel = new QLabel("x-axis name");
+  auto* xNameLabel = new QLabel("x-axis name");
   xNameLay->addWidget(xNameLabel);
-  QLineEdit* xNameForm=new QLineEdit(_plot.axisTitle(QwtPlot::xBottom).text());
+  auto* xNameForm=new QLineEdit(_plot.axisTitle(QwtPlot::xBottom).text());
   xNameLay->addWidget( xNameForm );
 
-  QHBoxLayout* xMinLay = new QHBoxLayout();
+  auto* xMinLay = new QHBoxLayout();
   xAxisLay->addLayout( xMinLay );
-  QLabel* xMinLabel = new QLabel("x-axis min");
+  auto* xMinLabel = new QLabel("x-axis min");
   xMinLay->addWidget(xMinLabel);
   xMinForm = new QDoubleSpinBox();
   xMinLay->addWidget( xMinForm );
@@ -85,9 +85,9 @@ int PlotPropertiesDialog::exec(){
   connect( xMinForm, SIGNAL(valueChanged(double)),
            this, SLOT( xMinValueChanged(double)) );
 
-  QHBoxLayout* xMaxLay = new QHBoxLayout();
+  auto* xMaxLay = new QHBoxLayout();
   xAxisLay->addLayout( xMaxLay );
-  QLabel* xMaxLabel = new QLabel("x-axis max");
+  auto* xMaxLabel = new QLabel("x-axis max");
   xMaxLay->addWidget(xMaxLabel);
   xMaxForm = new QDoubleSpinBox();
   xMaxLay->addWidget( xMaxForm );
@@ -99,21 +99,21 @@ int PlotPropertiesDialog::exec(){
            this, SLOT( xMaxValueChanged(double)) );
 
   // Vertical (y-) axis options
-  QGroupBox* yAxisBox = new QGroupBox();
+  auto* yAxisBox = new QGroupBox();
   mainLay->addWidget( yAxisBox );
-  QVBoxLayout* yAxisLay = new QVBoxLayout();
+  auto* yAxisLay = new QVBoxLayout();
   yAxisBox->setLayout( yAxisLay );
 
-  QHBoxLayout* yNameLay = new QHBoxLayout();
+  auto* yNameLay = new QHBoxLayout();
   yAxisLay->addLayout( yNameLay );
-  QLabel* yNameLabel = new QLabel("y-axis name");
+  auto* yNameLabel = new QLabel("y-axis name");
   yNameLay->addWidget(yNameLabel);
-  QLineEdit* yNameForm=new QLineEdit(_plot.axisTitle(QwtPlot::yLeft).text());
+  auto* yNameForm=new QLineEdit(_plot.axisTitle(QwtPlot::yLeft).text());
   yNameLay->addWidget( yNameForm );
 
-  QHBoxLayout* yMinLay = new QHBoxLayout();
+  auto* yMinLay = new QHBoxLayout();
   yAxisLay->addLayout( yMinLay );
-  QLabel* yMinLabel = new QLabel("y-axis min");
+  auto* yMinLabel = new QLabel("y-axis min");
   yMinLay->addWidget(yMinLabel);
   yMinForm = new QDoubleSpinBox();
   yMinLay->addWidget( yMinForm );
@@ -124,9 +124,9 @@ int PlotPropertiesDialog::exec(){
   connect( yMinForm, SIGNAL(valueChanged(double)),
            this, SLOT( yMinValueChanged(double)) );
 
-  QHBoxLayout* yMaxLay = new QHBoxLayout();
+  auto* yMaxLay = new QHBoxLayout();
   yAxisLay->addLayout( yMaxLay );
-  QLabel* yMaxLabel = new QLabel("y-axis max");
+  auto* yMaxLabel = new QLabel("y-axis max");
   yMaxLay->addWidget(yMaxLabel);
   yMaxForm = new QDoubleSpinBox();
   yMaxLay->addWidget( yMaxForm );
@@ -138,12 +138,12 @@ int PlotPropertiesDialog::exec(){
            this, SLOT( yMaxValueChanged(double)) );
 
   // Ok & Cancel buttons
-  QHBoxLayout* buttonLay = new QHBoxLayout();
+  auto* buttonLay = new QHBoxLayout();
   mainLay->addLayout( buttonLay );
-  QPushButton* okb = new QPushButton("OK");
+  auto* okb = new QPushButton("OK");
   buttonLay->addWidget( okb );
   dialog->connect( okb, SIGNAL(clicked()), dialog, SLOT(accept()) );
-  QPushButton* cancelb = new QPushButton("Cancel");
+  auto* cancelb = new QPushButton("Cancel");
   buttonLay->addWidget( cancelb );
   dialog->connect( cancelb, SIGNAL(clicked()), dialog, SLOT(reject()) );
 

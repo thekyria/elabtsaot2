@@ -10,7 +10,7 @@ class MoteurRenard : public SSEngine {
 
  public:
 
-  MoteurRenard(Logger* log = NULL);
+  MoteurRenard(Logger* log = nullptr);
   ~MoteurRenard() override = default;
 
 private:

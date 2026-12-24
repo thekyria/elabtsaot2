@@ -29,30 +29,30 @@ PowerFlowEditor::PowerFlowEditor( Powersystem*& pws,
   addWidget(_tbl);
 
   // ----- Power flow editor toolbar -----
-  QToolBar* pfToolbar = new QToolBar("Power flow toolbar", this);
+  auto* pfToolbar = new QToolBar("Power flow toolbar", this);
   addWidget( pfToolbar );
   pfToolbar->setFixedHeight(30);
 
   // Update view act
-  QAction* updtAct = new QAction( QIcon(":/images/update.png"), "Update view", pfToolbar );
+  auto* updtAct = new QAction( QIcon(":/images/update.png"), "Update view", pfToolbar );
   pfToolbar->addAction( updtAct );
   connect( updtAct, SIGNAL(triggered()), this, SLOT(updt()) );
 
   pfToolbar->addSeparator(); // -- Separator
 
-  QAction* resetStateAct = new QAction(QIcon(),"Reset PWS state", pfToolbar);
+  auto* resetStateAct = new QAction(QIcon(),"Reset PWS state", pfToolbar);
   pfToolbar->addAction(resetStateAct);
   connect(resetStateAct,SIGNAL(triggered()), this, SLOT(resetPowersystemState()));
 
-  QAction* calculateYAct = new QAction( QIcon(), "Calculate Y", pfToolbar );
+  auto* calculateYAct = new QAction( QIcon(), "Calculate Y", pfToolbar );
   pfToolbar->addAction( calculateYAct );
   connect( calculateYAct, SIGNAL(triggered()), this, SLOT(calculateYSlot()) );
 
-  QAction* solvePowerFlowAct = new QAction( QIcon(), "Solve power flow", pfToolbar );
+  auto* solvePowerFlowAct = new QAction( QIcon(), "Solve power flow", pfToolbar );
   pfToolbar->addAction( solvePowerFlowAct );
   connect( solvePowerFlowAct, SIGNAL(triggered()), this, SLOT(powerFlowPowersystemSlot()) );
 
-  QAction* logPowerFlowAct = new QAction( QIcon(), "Log power flow results", pfToolbar );
+  auto* logPowerFlowAct = new QAction( QIcon(), "Log power flow results", pfToolbar );
   pfToolbar->addAction( logPowerFlowAct );
   connect( logPowerFlowAct, SIGNAL(triggered()), this, SLOT(logPowerFlowResultsSlot()) );
 
@@ -108,24 +108,24 @@ void PowerFlowEditor::logPowerFlowResultsSlot(){
 #include <QPushButton>
 
 int PowerFlowEditor::logPowerFlowDialog(bool* toConsole, QString& filename){
-  QDialog* dialog = new QDialog();
+  auto* dialog = new QDialog();
   dialog->setWindowTitle( "Log power flow results" );
 
   // Main vertical layout
-  QVBoxLayout* layMain = new QVBoxLayout();
+  auto* layMain = new QVBoxLayout();
   dialog->setLayout( layMain );
   // Info label
-  QLabel* infoLabel = new QLabel( "Log power flow results to: " );
+  auto* infoLabel = new QLabel( "Log power flow results to: " );
   layMain->addWidget( infoLabel );
   // Horizontal button layout
-  QHBoxLayout* layButtons = new QHBoxLayout();
+  auto* layButtons = new QHBoxLayout();
   layMain->addLayout( layButtons );
   // Console button
-  QPushButton* consoleButton = new QPushButton("Console");
+  auto* consoleButton = new QPushButton("Console");
   layButtons->addWidget( consoleButton );
   dialog->connect( consoleButton , SIGNAL(clicked()), dialog, SLOT(reject()) );
   // File button
-  QPushButton* fileButton = new QPushButton("File");
+  auto* fileButton = new QPushButton("File");
   layButtons->addWidget( fileButton );
   dialog->connect( fileButton, SIGNAL(clicked()), dialog, SLOT(accept()) );
 

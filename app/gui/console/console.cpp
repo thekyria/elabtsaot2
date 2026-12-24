@@ -27,25 +27,25 @@ Console::Console(QWidget *parent) :
   this->setMinimumHeight(128);
 
   // Container box
-  QGroupBox* containerwidget = new QGroupBox("Console", this);
+  auto* containerwidget = new QGroupBox("Console", this);
   this->addWidget(containerwidget);
   containerwidget->setMaximumHeight(256);
 
   // Layout
-  QVBoxLayout* main= new QVBoxLayout(containerwidget);
+  auto* main= new QVBoxLayout(containerwidget);
   containerwidget->setLayout(main);
 
   // Console text box
   outBox = new QTextEdit(this);
   main->addWidget(outBox);
   outBox->setReadOnly( true );
-  QFont* font = new QFont();
+  auto* font = new QFont();
   font->setStyleHint( QFont::TypeWriter );
   outBox->setFont( *font );
 
   //Console input
-  QHBoxLayout* inputlayout = new QHBoxLayout;
-  QLabel* inlabel = new QLabel(" >> ");
+  auto* inputlayout = new QHBoxLayout;
+  auto* inlabel = new QLabel(" >> ");
   inBox = new QLineEdit;
   connect(inBox,SIGNAL(returnPressed()),this,SLOT(interpretCommand()));
   inputlayout->addWidget(inlabel);
@@ -94,9 +94,9 @@ void Console::interpretCommand(){
   stringwords=inputstring.split(' ');
 
   if (stringwords.at(0)=="add")
-    cout<<"result: "<<stringwords.at(1).toDouble(0) + stringwords.at(2).toDouble(0)<<endl;
+    cout<<"result: "<<stringwords.at(1).toDouble(nullptr) + stringwords.at(2).toDouble(nullptr)<<endl;
   if (stringwords.at(0)=="sub")
-    cout<<"result: "<<stringwords.at(1).toDouble(0) - stringwords.at(2).toDouble(0)<<endl;
+    cout<<"result: "<<stringwords.at(1).toDouble(nullptr) - stringwords.at(2).toDouble(nullptr)<<endl;
 
   return;
 }

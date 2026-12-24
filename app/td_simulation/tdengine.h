@@ -34,18 +34,18 @@ class TDEngine : public PropertyHolder {
 
  public:
 
-  TDEngine( Powersystem const* pws, std::string const& description,
+  TDEngine( Powersystem const* pws, std::string  description,
             double timeStep, Logger* log );
   ~TDEngine() override = default;
   void setLogger(Logger* log);
   std::string getDescription() const;
   bool isEngineCompatible(Scenario const& sce) const;
-  int setTimeStep( double seconds, double* pMismatch = NULL );
+  int setTimeStep( double seconds, double* pMismatch = nullptr );
   double getTimeStep() const;
   int simulate(Scenario const& sce, TDResults& res);
   int checkStability( std::vector<Scenario> const& scenarios,
            std::vector<std::map<unsigned int,bool> >& genStable,
-           std::vector<std::map<unsigned int,double> >* genInstabilityTime = 0);
+           std::vector<std::map<unsigned int,double> >* genInstabilityTime = nullptr);
   int checkCCT( std::vector<Scenario> const& scenarios, double precision,
                 std::vector<double>& cctMin, std::vector<double>& cctMax );
   Powersystem const* getPws() const;
@@ -99,11 +99,11 @@ class TDEngine : public PropertyHolder {
 
   virtual bool do_isEngineCompatible(Scenario const& sce) const = 0;
   virtual int do_setTimeStep(double seconds,
-                             double* pMismatch = NULL );
+                             double* pMismatch = nullptr );
   virtual int do_simulate( Scenario const& sce, TDResults& res ) = 0;
   virtual int do_checkStability( std::vector<Scenario> const& scenarios,
        std::vector<std::map<unsigned int,bool> >& genStable,
-       std::vector<std::map<unsigned int,double> >* genInstabilityTime = 0);
+       std::vector<std::map<unsigned int,double> >* genInstabilityTime = nullptr);
   virtual int do_checkCCT( std::vector<Scenario> const& scenarios,
                            double precision,
                            std::vector<double>& cctMin,

@@ -31,7 +31,7 @@ class MapperSliceWidget : public SliceWidget {
                      Powersystem const* pws,
                      PwsMapperModel const* mmd,
                      int emulatorSize,
-                     QWidget* parent = 0 );
+                     QWidget* parent = nullptr );
   void paintEvent(QPaintEvent *event) override;
   void mousePressEvent(QMouseEvent* event) override;
 

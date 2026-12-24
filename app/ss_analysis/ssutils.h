@@ -9,11 +9,10 @@
 namespace ublas = boost::numeric::ublas;
 
 #include <complex>
-typedef std::complex<double> complex;
+using complex = std::complex<double>;
 
-namespace elabtsaot{
 
-namespace ssutils{
+namespace elabtsaot::ssutils{
 
 /* 'Q=indexVector(V,p);'[cpp] should operate as 'Q=V(c)'[matlab] */
 template<class T, class A>
@@ -59,8 +58,6 @@ void calculateDSdV(ublas::matrix<complex,ublas::column_major> const& Y,
 void updatePowersystem(Powersystem& pws,
                        ublas::matrix<complex,ublas::column_major> const& Y,
                        ublas::vector<complex> const& V);
-} // end of namespace ssutils
-
-} // end of namespace elabtsaot
+} // end of namespace elabtsaot::ssutils
 
 #endif // SSUTILS_H

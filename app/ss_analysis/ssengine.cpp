@@ -1,12 +1,15 @@
 
 #include "ssengine.h"
+
+#include <utility>
+
 using namespace elabtsaot;
 
 using namespace ublas;
 #include "ssutils.h"
 
 SSEngine::SSEngine( std::string description, Logger* log ) :
-  _ssDescription(description), _ssLog(log){}
+  _ssDescription(std::move(description)), _ssLog(log){}
 
 std::string SSEngine::SSDescription() const{ return _ssDescription; }
 void SSEngine::setLogger(Logger* log){ _ssLog = log; }

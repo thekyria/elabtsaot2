@@ -46,13 +46,13 @@ CommunicationEditor::CommunicationEditor( Emulator* emu, QWidget* parent ) :
   devicesList = new QListWidget(devicesBox);
   devicesLay->addWidget( devicesList, 0,0, 3, 1);
 
-  QPushButton* devicesUpdateBut = new QPushButton( QIcon(":/images/update.png"),
+  auto* devicesUpdateBut = new QPushButton( QIcon(":/images/update.png"),
                                                    "Update list", devicesBox);
   devicesLay->addWidget( devicesUpdateBut, 0, 1);
   connect( devicesUpdateBut, SIGNAL(clicked()),
            this, SLOT(devicesUpdateSlot()) );
 
-  QPushButton* devicesViewBut = new QPushButton( QIcon(),
+  auto* devicesViewBut = new QPushButton( QIcon(),
                                                  "View device", devicesBox);
   devicesLay->addWidget( devicesViewBut, 1, 1);
   connect( devicesViewBut, SIGNAL(clicked()),
@@ -69,25 +69,25 @@ CommunicationEditor::CommunicationEditor( Emulator* emu, QWidget* parent ) :
   slicesList = new QListWidget(slicesBox);
   slicesLay->addWidget( slicesList, 0,0, 4,1);
 
-  QPushButton* slicesSetBut = new QPushButton( QIcon(),
+  auto* slicesSetBut = new QPushButton( QIcon(),
                                             "Set number of slices", slicesBox );
   slicesLay->addWidget( slicesSetBut, 0,1 );
   connect( slicesSetBut, SIGNAL(clicked()),
            this, SLOT(slicesSetSlot()) );
 
-  QPushButton* slicesAssignBut = new QPushButton( QIcon(),
+  auto* slicesAssignBut = new QPushButton( QIcon(),
                                          "Assign slices to devices", slicesBox);
   slicesLay->addWidget( slicesAssignBut, 1,1 );
   connect( slicesAssignBut, SIGNAL(clicked()),
            this, SLOT(slicesAssignSlot()) );
 
-  QPushButton* slicesClearAssignBut = new QPushButton( QIcon(),
+  auto* slicesClearAssignBut = new QPushButton( QIcon(),
                                                "Clear assignment", slicesBox );
   slicesLay->addWidget( slicesClearAssignBut, 2,1 );
   connect( slicesClearAssignBut, SIGNAL(clicked()),
            this, SLOT(slicesClearAssignSlot()) );
 
-  QPushButton* slicesValidateBut = new QPushButton( QIcon() ,
+  auto* slicesValidateBut = new QPushButton( QIcon() ,
                                             "Validate assignment", slicesBox );
   slicesLay->addWidget( slicesValidateBut, 3,1 );
   connect( slicesValidateBut, SIGNAL(clicked()),
@@ -97,18 +97,18 @@ CommunicationEditor::CommunicationEditor( Emulator* emu, QWidget* parent ) :
 
   // ---------------------------------------------------------------------------
   // ----- Toolbar -----
-  QToolBar* communicationEditorToolbar = new QToolBar( this );
+  auto* communicationEditorToolbar = new QToolBar( this );
   this->addWidget( communicationEditorToolbar );
 
   // Update devices and slices button
-  QAction* updateDevicesAndSlicesAct = new QAction( QIcon(":/images/update.png"),
+  auto* updateDevicesAndSlicesAct = new QAction( QIcon(":/images/update.png"),
                        "Update devices and slices", communicationEditorToolbar);
   communicationEditorToolbar->addAction( updateDevicesAndSlicesAct );
   connect( updateDevicesAndSlicesAct, SIGNAL(triggered()),
            this, SLOT(updateDevicesAndSlicesSlot()) );
 
   // Auto-assign slices to devices button
-  QAction* autoAssignSlicesToDevicesAct = new QAction( QIcon(":/images/execute.png"),
+  auto* autoAssignSlicesToDevicesAct = new QAction( QIcon(":/images/execute.png"),
                    "Auto assign slices to devices", communicationEditorToolbar);
   communicationEditorToolbar->addAction( autoAssignSlicesToDevicesAct );
   connect( autoAssignSlicesToDevicesAct, SIGNAL(triggered()),
@@ -255,180 +255,180 @@ void CommunicationEditor::_updateSlicesList(){
 
 int CommunicationEditor::_deviceViewDialog( USBDevice const& dev ){
 
-  QDialog* dialog = new QDialog();
+  auto* dialog = new QDialog();
   dialog->setWindowTitle( "View device dialog" );
 
   // Main vertical layout
-  QVBoxLayout* layMain = new QVBoxLayout();
+  auto* layMain = new QVBoxLayout();
   dialog->setLayout( layMain );
 
-  QHBoxLayout* deviceNameLay = new QHBoxLayout();
+  auto* deviceNameLay = new QHBoxLayout();
   layMain->addLayout( deviceNameLay );
-  QLabel* deviceNameLabel = new QLabel("Device name", dialog);
+  auto* deviceNameLabel = new QLabel("Device name", dialog);
   deviceNameLay->addWidget( deviceNameLabel );
-  QLineEdit* deviceNameVal = new QLineEdit(dialog);
+  auto* deviceNameVal = new QLineEdit(dialog);
   deviceNameLay->addWidget( deviceNameVal );
   deviceNameVal->setReadOnly( true );
   deviceNameVal->setText( QString::fromStdString( dev.deviceName ) );
 
-  QHBoxLayout* friendlyNameLay = new QHBoxLayout();
+  auto* friendlyNameLay = new QHBoxLayout();
   layMain->addLayout( friendlyNameLay );
-  QLabel* friendlyNameLabel = new QLabel("Friendly name", dialog);
+  auto* friendlyNameLabel = new QLabel("Friendly name", dialog);
   friendlyNameLay->addWidget( friendlyNameLabel );
-  QLineEdit* friendlyNameVal = new QLineEdit(dialog);
+  auto* friendlyNameVal = new QLineEdit(dialog);
   friendlyNameLay->addWidget( friendlyNameVal );
   friendlyNameVal->setReadOnly( true );
   friendlyNameVal->setText( QString::fromStdString( dev.friendlyName ) );
 
-  QHBoxLayout* isHighSpeedLay = new QHBoxLayout();
+  auto* isHighSpeedLay = new QHBoxLayout();
   layMain->addLayout( isHighSpeedLay );
-  QLabel* isHighSpeedLabel = new QLabel("Is high speed", dialog);
+  auto* isHighSpeedLabel = new QLabel("Is high speed", dialog);
   isHighSpeedLay->addWidget( isHighSpeedLabel );
-  QCheckBox* isHighSpeedVal = new QCheckBox(dialog);
+  auto* isHighSpeedVal = new QCheckBox(dialog);
   isHighSpeedLay->addWidget( isHighSpeedVal );
   isHighSpeedVal->setEnabled( false );
   isHighSpeedVal->setChecked( dev.isHighSpeed );
 
-  QHBoxLayout* USBVersionLay = new QHBoxLayout();
+  auto* USBVersionLay = new QHBoxLayout();
   layMain->addLayout( USBVersionLay );
-  QLabel* USBVersionLabel = new QLabel("USB Version", dialog);
+  auto* USBVersionLabel = new QLabel("USB Version", dialog);
   USBVersionLay->addWidget( USBVersionLabel );
-  QSpinBox* USBVersionVal = new QSpinBox(dialog);
+  auto* USBVersionVal = new QSpinBox(dialog);
   USBVersionLay->addWidget( USBVersionVal );
   USBVersionVal->setRange( numeric_limits<int>::min(), numeric_limits<int>::max() );
   USBVersionVal->setReadOnly( true );
   USBVersionVal->setValue( dev.USBVersion );
 
-  QHBoxLayout* deviceClassLay = new QHBoxLayout();
+  auto* deviceClassLay = new QHBoxLayout();
   layMain->addLayout( deviceClassLay );
-  QLabel* deviceClassLabel = new QLabel("Device class label", dialog);
+  auto* deviceClassLabel = new QLabel("Device class label", dialog);
   deviceClassLay->addWidget( deviceClassLabel );
-  QSpinBox* deviceClassVal = new QSpinBox(dialog);
+  auto* deviceClassVal = new QSpinBox(dialog);
   deviceClassLay->addWidget( deviceClassVal );
   deviceClassVal->setRange( numeric_limits<int>::min(), numeric_limits<int>::max() );
   deviceClassVal->setReadOnly( true );
   deviceClassVal->setValue( dev.deviceClass );
 
-  QHBoxLayout* deviceProtocolLay = new QHBoxLayout();
+  auto* deviceProtocolLay = new QHBoxLayout();
   layMain->addLayout( deviceProtocolLay );
-  QLabel* deviceProtocolLabel = new QLabel("Device protocol label", dialog);
+  auto* deviceProtocolLabel = new QLabel("Device protocol label", dialog);
   deviceProtocolLay->addWidget( deviceProtocolLabel );
-  QSpinBox* deviceProtocolVal = new QSpinBox(dialog);
+  auto* deviceProtocolVal = new QSpinBox(dialog);
   deviceProtocolLay->addWidget( deviceProtocolVal );
   deviceProtocolVal->setRange( numeric_limits<int>::min(), numeric_limits<int>::max() );
   deviceProtocolVal->setReadOnly( true );
   deviceProtocolVal->setValue( dev.deviceProtocol );
 
-  QHBoxLayout* isOpenLay = new QHBoxLayout();
+  auto* isOpenLay = new QHBoxLayout();
   layMain->addLayout( isOpenLay );
-  QLabel* isOpenLabel = new QLabel("Is open", dialog);
+  auto* isOpenLabel = new QLabel("Is open", dialog);
   isOpenLay->addWidget( isOpenLabel );
-  QCheckBox* isOpenVal = new QCheckBox(dialog);
+  auto* isOpenVal = new QCheckBox(dialog);
   isOpenLay->addWidget( isOpenVal );
   isOpenVal->setEnabled( false );
   isOpenVal->setChecked( dev.isOpen );
 
-  QHBoxLayout* manufacturerLay = new QHBoxLayout();
+  auto* manufacturerLay = new QHBoxLayout();
   layMain->addLayout( manufacturerLay );
-  QLabel* manufacturerLabel = new QLabel("Manufacturer label", dialog);
+  auto* manufacturerLabel = new QLabel("Manufacturer label", dialog);
   manufacturerLay->addWidget( manufacturerLabel );
-  QLineEdit* manufacturerVal = new QLineEdit(dialog);
+  auto* manufacturerVal = new QLineEdit(dialog);
   manufacturerLay->addWidget( manufacturerVal );
   manufacturerVal->setReadOnly( true );
   manufacturerVal->setText( QString::fromStdWString( dev.manufacturer ) );
 
-  QHBoxLayout* maxPowerLay = new QHBoxLayout();
+  auto* maxPowerLay = new QHBoxLayout();
   layMain->addLayout( maxPowerLay );
-  QLabel* maxPowerLabel = new QLabel("Max power label", dialog);
+  auto* maxPowerLabel = new QLabel("Max power label", dialog);
   maxPowerLay->addWidget( maxPowerLabel );
-  QSpinBox* maxPowerVal = new QSpinBox(dialog);
+  auto* maxPowerVal = new QSpinBox(dialog);
   maxPowerLay->addWidget( maxPowerVal );
   maxPowerVal->setRange( numeric_limits<int>::min(), numeric_limits<int>::max() );
   maxPowerVal->setReadOnly( true );
   maxPowerVal->setValue( dev.maxPower );
 
-  QHBoxLayout* powerStateLay = new QHBoxLayout();
+  auto* powerStateLay = new QHBoxLayout();
   layMain->addLayout( powerStateLay );
-  QLabel* powerStateLabel = new QLabel("Power state label", dialog);
+  auto* powerStateLabel = new QLabel("Power state label", dialog);
   powerStateLay->addWidget( powerStateLabel );
-  QSpinBox* powerStateVal = new QSpinBox(dialog);
+  auto* powerStateVal = new QSpinBox(dialog);
   powerStateLay->addWidget( powerStateVal );
   powerStateVal->setRange( numeric_limits<int>::min(), numeric_limits<int>::max() );
   powerStateVal->setReadOnly( true );
   powerStateVal->setValue( dev.powerState );
 
-  QHBoxLayout* productLay = new QHBoxLayout();
+  auto* productLay = new QHBoxLayout();
   layMain->addLayout( productLay );
-  QLabel* productLabel = new QLabel("Product label", dialog);
+  auto* productLabel = new QLabel("Product label", dialog);
   productLay->addWidget( productLabel );
-  QLineEdit* productVal = new QLineEdit(dialog);
+  auto* productVal = new QLineEdit(dialog);
   productLay->addWidget( productVal );
   productVal->setReadOnly( true );
   productVal->setText( QString::fromStdWString( dev.product ) );
 
-  QHBoxLayout* productIdLay = new QHBoxLayout();
+  auto* productIdLay = new QHBoxLayout();
   layMain->addLayout( productIdLay );
-  QLabel* productIdLabel = new QLabel("Product ID label", dialog);
+  auto* productIdLabel = new QLabel("Product ID label", dialog);
   productIdLay->addWidget( productIdLabel );
-  QSpinBox* productIdVal = new QSpinBox(dialog);
+  auto* productIdVal = new QSpinBox(dialog);
   productIdLay->addWidget( productIdVal );
   productIdVal->setRange( numeric_limits<int>::min(), numeric_limits<int>::max() );
   productIdVal->setReadOnly( true );
   productIdVal->setValue( dev.productId );
 
-  QHBoxLayout* serialNumberLay = new QHBoxLayout();
+  auto* serialNumberLay = new QHBoxLayout();
   layMain->addLayout( serialNumberLay );
-  QLabel* serialNumberLabel = new QLabel("Serial number label", dialog);
+  auto* serialNumberLabel = new QLabel("Serial number label", dialog);
   serialNumberLay->addWidget( serialNumberLabel );
-  QLineEdit* serialNumberVal = new QLineEdit(dialog);
+  auto* serialNumberVal = new QLineEdit(dialog);
   serialNumberLay->addWidget( serialNumberVal );
   serialNumberVal->setReadOnly( true );
   serialNumberVal->setText( QString::fromStdWString( dev.serialNumber ) );
 
-  QHBoxLayout* languageIdLay = new QHBoxLayout();
+  auto* languageIdLay = new QHBoxLayout();
   layMain->addLayout( languageIdLay );
-  QLabel* languageIdLabel = new QLabel("Language ID label", dialog);
+  auto* languageIdLabel = new QLabel("Language ID label", dialog);
   languageIdLay->addWidget( languageIdLabel );
-  QSpinBox* languageIdVal = new QSpinBox(dialog);
+  auto* languageIdVal = new QSpinBox(dialog);
   languageIdLay->addWidget( languageIdVal );
   languageIdVal->setRange( numeric_limits<int>::min(), numeric_limits<int>::max() );
   languageIdVal->setReadOnly( true );
   languageIdVal->setValue( dev.languageId );
 
-  QHBoxLayout* USBAddressLay = new QHBoxLayout();
+  auto* USBAddressLay = new QHBoxLayout();
   layMain->addLayout( USBAddressLay );
-  QLabel* USBAddressLabel = new QLabel("USB address label", dialog);
+  auto* USBAddressLabel = new QLabel("USB address label", dialog);
   USBAddressLay->addWidget( USBAddressLabel );
-  QSpinBox* USBAddressVal = new QSpinBox(dialog);
+  auto* USBAddressVal = new QSpinBox(dialog);
   USBAddressLay->addWidget( USBAddressVal );
   USBAddressVal->setRange( numeric_limits<int>::min(), numeric_limits<int>::max() );
   USBAddressVal->setReadOnly( true );
   USBAddressVal->setValue( dev.USBAddress );
 
-  QHBoxLayout* USBControlerDriverLay = new QHBoxLayout();
+  auto* USBControlerDriverLay = new QHBoxLayout();
   layMain->addLayout( USBControlerDriverLay );
-  QLabel* USBControlerDriverLabel = new QLabel("USB controller driver label", dialog);
+  auto* USBControlerDriverLabel = new QLabel("USB controller driver label", dialog);
   USBControlerDriverLay->addWidget( USBControlerDriverLabel );
-  QSpinBox* USBControlerDriverVal = new QSpinBox(dialog);
+  auto* USBControlerDriverVal = new QSpinBox(dialog);
   USBControlerDriverLay->addWidget( USBControlerDriverVal );
   USBControlerDriverVal->setRange( numeric_limits<int>::min(), numeric_limits<int>::max() );
   USBControlerDriverVal->setReadOnly( true );
   USBControlerDriverVal->setValue( static_cast<int>(dev.USBControlerDriver) );
 
-  QHBoxLayout* vendorIdLay = new QHBoxLayout();
+  auto* vendorIdLay = new QHBoxLayout();
   layMain->addLayout( vendorIdLay );
-  QLabel* vendorIdLabel = new QLabel("Vendor ID label", dialog);
+  auto* vendorIdLabel = new QLabel("Vendor ID label", dialog);
   vendorIdLay->addWidget( vendorIdLabel );
-  QSpinBox* vendorIdVal = new QSpinBox(dialog);
+  auto* vendorIdVal = new QSpinBox(dialog);
   vendorIdLay->addWidget( vendorIdVal );
   vendorIdVal->setRange( numeric_limits<int>::min(), numeric_limits<int>::max() );
   vendorIdVal->setReadOnly( true );
   vendorIdVal->setValue( dev.vendorId );
 
   // Endpoints display
-  QLabel* epLabel = new QLabel("Endpoints");
+  auto* epLabel = new QLabel("Endpoints");
   layMain->addWidget( epLabel );
-  QTableWidget* epTable = new QTableWidget(dialog);
+  auto* epTable = new QTableWidget(dialog);
   layMain->addWidget( epTable );
   epTable->setRowCount( static_cast<int>(dev.endpoints.size()) );
   epTable->setColumnCount( 7 );
@@ -440,7 +440,7 @@ int CommunicationEditor::_deviceViewDialog( USBDevice const& dev ){
   epLabelList.push_back( QString("Max packet size") );
   epLabelList.push_back( QString("Last err code") );
   epLabelList.push_back( QString("Timeout") );
-  QStringList* epLabels = new QStringList( epLabelList );
+  auto* epLabels = new QStringList( epLabelList );
   epTable->setHorizontalHeaderLabels( *epLabels );
   epTable->verticalHeader()->hide();
   epTable->setSelectionMode( QAbstractItemView::SingleSelection );
@@ -488,14 +488,14 @@ int CommunicationEditor::_deviceViewDialog( USBDevice const& dev ){
   epTable->resizeColumnsToContents();
 
   // Horizontal button layout
-  QHBoxLayout* layButtons = new QHBoxLayout();
+  auto* layButtons = new QHBoxLayout();
   layMain->addLayout( layButtons );
   // Ok button
-  QPushButton* ok = new QPushButton("Ok");
+  auto* ok = new QPushButton("Ok");
   layButtons->addWidget( ok );
   dialog->connect( ok , SIGNAL(clicked()), dialog, SLOT(accept()) );
   // Cancel button
-  QPushButton* cancel = new QPushButton("Cancel");
+  auto* cancel = new QPushButton("Cancel");
   layButtons->addWidget( cancel );
   dialog->connect( cancel, SIGNAL(clicked()), dialog, SLOT(reject()) );
 

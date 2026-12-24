@@ -7,7 +7,7 @@ using namespace elabtsaot;
 
 bool XmlStreamHandler::parse(QIODevice* device){
   _errorString.clear();
-  if (device == NULL){
+  if (device == nullptr){
     _errorString = "no input";
     return false;
   }

@@ -26,7 +26,7 @@ class EmulatorBranchDialog : public QObject {
 
  public:
 
-  EmulatorBranchDialog(EmulatorBranch* embr, QWidget* parent=0);
+  EmulatorBranchDialog(EmulatorBranch* embr, QWidget* parent=nullptr);
   int exec();
 
  private slots:

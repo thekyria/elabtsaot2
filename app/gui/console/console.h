@@ -33,7 +33,7 @@ class Console : public QSplitter, public Logger {
 
  public:
 
-  Console(QWidget *parent = 0); //! Constructor
+  Console(QWidget *parent = nullptr); //! Constructor
   ~Console() override;                   //! Destructor
   Console(Console const&) = delete;
   Console& operator=(Console const&) = delete;

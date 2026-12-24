@@ -36,12 +36,12 @@ MapperEditor::MapperEditor( Emulator* emu, QWidget* parent ) :
            this, SLOT(mappingPositionClickedSlot(int,int,int)) );
 
   // --- Mapper editor toolbar ---
-  QToolBar* mapToolbar = new QToolBar("Mapper editor toolbar", this);
+  auto* mapToolbar = new QToolBar("Mapper editor toolbar", this);
   this->addWidget( mapToolbar );
   mapToolbar->setFixedHeight(30);
 
   // Update view act
-  QAction* updtAct = new QAction( QIcon(":/images/update.png"),
+  auto* updtAct = new QAction( QIcon(":/images/update.png"),
                                   "Update mapper editor view", mapToolbar );
   mapToolbar->addAction( updtAct );
   connect( updtAct, SIGNAL(triggered()),
@@ -50,21 +50,21 @@ MapperEditor::MapperEditor( Emulator* emu, QWidget* parent ) :
   mapToolbar->addSeparator(); // -- Separator
 
   // Reset mapping act (button)
-  QAction* resetMappingAct = new QAction( QIcon(":/images/reset.png"),
+  auto* resetMappingAct = new QAction( QIcon(":/images/reset.png"),
                                           "Reset mapping", mapToolbar );
   mapToolbar->addAction(resetMappingAct);
   connect( resetMappingAct, SIGNAL(triggered()),
            this, SLOT(resetMappingSlot()) );
 
   // Automap act (button)
-  QAction* autoMappingAct = new QAction( QIcon(":/images/execute.png"),
+  auto* autoMappingAct = new QAction( QIcon(":/images/execute.png"),
                                          "Automap", mapToolbar );
   mapToolbar->addAction(autoMappingAct);
   connect( autoMappingAct, SIGNAL(triggered()),
            this, SLOT(autoMappingSlot()) );
 
   // Validate mapping act (button)
-  QAction* validateMappingAct = new QAction( QIcon(":/images/validate.png"),
+  auto* validateMappingAct = new QAction( QIcon(":/images/validate.png"),
                                              "Validate mapping", mapToolbar );
   mapToolbar->addAction(validateMappingAct);
   connect( validateMappingAct, SIGNAL(triggered()),
@@ -73,7 +73,7 @@ MapperEditor::MapperEditor( Emulator* emu, QWidget* parent ) :
   mapToolbar->addSeparator(); // -- Separator
 
   // Unmap act (button)
-  QAction* unmapComponentAct = new QAction( QIcon(":/images/unmap.png"),
+  auto* unmapComponentAct = new QAction( QIcon(":/images/unmap.png"),
                                             "Unmap component", mapToolbar);
   mapToolbar->addAction(unmapComponentAct);
   connect( unmapComponentAct, SIGNAL(triggered()),
@@ -82,19 +82,19 @@ MapperEditor::MapperEditor( Emulator* emu, QWidget* parent ) :
   mapToolbar->addSeparator(); // -- Separator
 
   // Zoom in act (button)
-  QAction* zoomInAct = new QAction( QIcon(":/images/zoom-in.png"),
+  auto* zoomInAct = new QAction( QIcon(":/images/zoom-in.png"),
                                     "Zoom in", mapToolbar );
   mapToolbar->addAction(zoomInAct);
   connect( zoomInAct, SIGNAL(triggered()), mee, SLOT(zoomIn()) );
 
   // Zoom out act (button)
-  QAction* zoomOutAct = new QAction( QIcon(":/images/zoom-out.png"),
+  auto* zoomOutAct = new QAction( QIcon(":/images/zoom-out.png"),
                                      "Zoom out", mapToolbar );
   mapToolbar->addAction(zoomOutAct);
   connect( zoomOutAct, SIGNAL(triggered()), mee, SLOT(zoomOut()) );
 
   // Zoom fit act (button)
-  QAction* zoomFitAct = new QAction( QIcon(":/images/zoom-fit.png"),
+  auto* zoomFitAct = new QAction( QIcon(":/images/zoom-fit.png"),
                                      "Zoom fit", mapToolbar );
   mapToolbar->addAction(zoomFitAct);
   connect( zoomFitAct, SIGNAL(triggered()), mee, SLOT(zoomFit()) );
@@ -169,8 +169,8 @@ void MapperEditor::validateMappingSlot(){
 
 void MapperEditor::unmapComponentSlot(){
 
-  for ( size_t k = 0 ; k != _selected.size() ; ++k )
-    _emu->unmapComponent( _selected.at(k).first, _selected.at(k).second );
+  for (auto& k : _selected)
+    _emu->unmapComponent( k.first, k.second );
 
   updt();
 
@@ -180,7 +180,7 @@ void MapperEditor::unmapComponentSlot(){
 void MapperEditor::componentSelectedSlot(int type, unsigned int extId){
 
   _selected.clear();
-  _selected.push_back( make_pair(type,extId) );
+  _selected.emplace_back(type,extId);
 
   _emu->hintComponent( type, extId );
 

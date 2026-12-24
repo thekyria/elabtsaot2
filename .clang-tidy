@@ -1,8 +1,8 @@
 # clang-tidy settings for the C++ code in app/ and cyusb/. CI runs them on
 # cyusb (see .github/workflows/cyusb.yml) and on app/ (app.yml).
 #
-# Checks: bugprone-*, clang-analyzer-* and the C++ Core Guidelines
-# (cppcoreguidelines-*), except:
+# Checks: bugprone-*, clang-analyzer-*, the C++ Core Guidelines
+# (cppcoreguidelines-*), modernize-* and performance-*, except:
 # - easily-swappable-parameters: the public API takes (devId, epId, ...)
 #   ints by design.
 # - insecureAPI.strcpy: deviceName()/friendlyName() copy into a caller
@@ -20,18 +20,30 @@
 #   data classes (Generator, Node, ...) and the viewer, pipeline and model
 #   base classes expose members by design; hiding them means accessors at
 #   about 1,600 call sites.
+# - use-trailing-return-type: 'auto f() -> int' everywhere is style only.
+# - use-nodiscard: would mark every const getter [[nodiscard]]; mostly noise.
+# - avoid-endl: output goes to the in-app console; dropping endl's flush
+#   could delay messages there.
+# - enum-size: changes the underlying type of enums, which saved data and
+#   the hardware code may depend on.
 Checks: >-
   -*,
   bugprone-*,
   clang-analyzer-*,
   cppcoreguidelines-*,
+  modernize-*,
+  performance-*,
   -bugprone-easily-swappable-parameters,
   -clang-analyzer-security.insecureAPI.strcpy,
   -cppcoreguidelines-avoid-magic-numbers,
   -cppcoreguidelines-owning-memory,
   -cppcoreguidelines-pro-type-vararg,
   -cppcoreguidelines-prefer-member-initializer,
-  -cppcoreguidelines-non-private-member-variables-in-classes
+  -cppcoreguidelines-non-private-member-variables-in-classes,
+  -modernize-use-trailing-return-type,
+  -modernize-use-nodiscard,
+  -performance-avoid-endl,
+  -performance-enum-size
 WarningsAsErrors: '*'
 # Our own headers only: anything under app/, and cyusb's src/ and include/.
 # The Cypress headers in third_party/cypress-cyapi/include/ do not match.

@@ -46,11 +46,11 @@ QVariant TabularMapperInterface::data(QModelIndex const& index,
 
   // Check that a valid index has been provided as an argument
   if( !index.isValid() || index.row()>=rowCount(QModelIndex()) )
-    return QVariant();
+    return {};
 
   // Assert that the interface has a display role
   if( role!=Qt::DisplayRole ){
-    return QVariant();
+    return {};
   }
 
   switch( _type ){
@@ -144,7 +144,7 @@ QVariant TabularMapperInterface::headerData(int section,
   // Assert that the role of the interface is display and that the orientation
   // is horizontal
   if( role!=Qt::DisplayRole || orientation!=Qt::Horizontal )
-    return QVariant();
+    return {};
 
 
   switch( _type ){
@@ -167,7 +167,7 @@ QVariant TabularMapperInterface::headerData(int section,
   }
 
   default:{ // Any other
-    return QVariant();
+    return {};
     break;
   }
 

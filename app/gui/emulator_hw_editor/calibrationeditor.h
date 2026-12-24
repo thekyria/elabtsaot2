@@ -36,15 +36,15 @@ class CalibrationEditor : public QSplitter{
  public:
 
   // ------------------------- Functions -------------------------
-  CalibrationEditor(Emulator* emu, Logger* log, QWidget* parent=0);
+  CalibrationEditor(Emulator* emu, Logger* log, QWidget* parent=nullptr);
   ~CalibrationEditor() override;
   CalibrationEditor(CalibrationEditor const&) = delete;
   CalibrationEditor& operator=(CalibrationEditor const&) = delete;
 
   int init();
   void updt();
-  int exportFile(QString filename);
-  int importFile(QString filename);
+  int exportFile(QString const& filename);
+  int importFile(QString const& filename);
 
   Emulator const* emu() const;
 

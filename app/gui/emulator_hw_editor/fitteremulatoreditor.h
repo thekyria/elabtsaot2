@@ -29,7 +29,7 @@ class FitterEmulatorEditor : public QTabWidget{
 
  public:
 
-  FitterEmulatorEditor( EmulatorHw* emuhw, QWidget *parent = 0 );
+  FitterEmulatorEditor( EmulatorHw* emuhw, QWidget *parent = nullptr );
   int init();
 
   void updt();
