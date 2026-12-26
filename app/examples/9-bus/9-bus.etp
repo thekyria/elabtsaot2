@@ -1,0 +1,9 @@
+$$
+WSCC 9-bus example
+$$
+pws = 9-bus.xml
+sch =
+map =
+scs = 9-bus_scenarios.xml
+$$
+The WSCC 9-bus system (Anderson and Fouad), with three classical generators and constant-impedance loads. One scenario: a three-phase fault at bus 7, cleared after 5 cycles by tripping line 5-7.

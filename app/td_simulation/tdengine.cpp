@@ -454,7 +454,10 @@ int TDEngine::do_checkStability( vector<Scenario> const& scenarios,
   PrecisionTimer timer;
   for ( unsigned int k = 0 ; k != scenarios.size() ; ++k ){
 
-    int criterion(TDE_STABCRITERION_ANGLEDIFFFROMREF);
+    // The largest angle between any two machines: an angle measured from a
+    // fixed reference also counts the drift that all machines share when no
+    // machine acts as an infinite bus
+    int criterion(TDE_STABCRITERION_ANGLEDEVIATION);
     double threshold(std::numbers::pi);
     cout << "  TDEngine::do_checkStability(): ";
     timer.Start();
@@ -574,7 +577,10 @@ int TDEngine::_do_checkCCT( Scenario const& scenario,
     }
 
     bool isStable(true);
-    int criterion(TDE_STABCRITERION_ANGLEDIFFFROMREF);
+    // The largest angle between any two machines: an angle measured from a
+    // fixed reference also counts the drift that all machines share when no
+    // machine acts as an infinite bus
+    int criterion(TDE_STABCRITERION_ANGLEDEVIATION);
     double threshold(std::numbers::pi);
     int ans = _checkStability( sce, criterion, threshold, isStable );
     if (ans) return 2;

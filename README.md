@@ -41,9 +41,11 @@ The side pane on the left switches between views:
 schematic, the mapping onto the emulator, the scenario set and the calibration
 values. **File > Load** opens a project file (`.etp`) that names the power
 system, schematic, mapping and scenario set files and loads them together.
-[`app/examples/`](app/examples/) has three projects to start from (5, 18 and
-59 buses, with fault scenarios); the Windows package carries them in
-`examples/`.
+[`app/examples/`](app/examples/) has four projects to start from (5, 9, 18 and
+59 buses, with fault scenarios; the 9-bus one is the WSCC benchmark); the
+Windows package carries them in `examples/`. Power systems saved in the
+application's first XML format (before October 2013) can be converted with
+`scripts/convert-v1-powersystem.py`.
 
 ## Building
 
