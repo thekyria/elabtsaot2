@@ -137,16 +137,22 @@ jobs:
         run: cmake --build build -- -k 0
 
       - name: Start-up check
-        # As in the Linux job: the app should run until the timeout stops it
-        # (exit code 124). A sanitizer error makes it exit early instead.
-        # Leaks are not checked here, as the timeout kills the app.
+        # The app quits by itself after 10 s and should exit with code 0, so
+        # LeakSanitizer checks for leaks at exit. A sanitizer error or a leak
+        # makes the exit code non-zero; the timeout (exit code 124) only stops
+        # an app that hangs. The suppressions hide leaks in Qt's offscreen
+        # platform plugin.
+        env:
+          QT_QPA_PLATFORM: offscreen
+          ELABTSAOT2_QUIT_AFTER_MS: 10000
+          LSAN_OPTIONS: suppressions=${{ github.workspace }}/app/tests/lsan.supp:print_suppressions=1
         run: |
           set +e
-          QT_QPA_PLATFORM=offscreen timeout 15 build/elab-tsaot2
+          timeout 60 build/elab-tsaot2
           code=$?
           set -e
           echo "exit code $code"
-          test "$code" -eq 124
+          test "$code" -eq 0
 
       - name: Run tests
         run: ctest --test-dir build --output-on-failure

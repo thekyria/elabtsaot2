@@ -21,6 +21,7 @@ using namespace elabtsaot;
 #include <QDebug>
 #include <QApplication>
 #include <QIcon>
+#include <QTimer>
 
 int main(int argc, char *argv[]){
 
@@ -76,10 +77,20 @@ int main(int argc, char *argv[]){
                                         tde, tde_hwe, tde_swe, scs, trb));
   mainWindow->show();
 
+  // For start-up checks: with ELABTSAOT2_QUIT_AFTER_MS set, quit after that
+  // many milliseconds, so the app exits normally and leak checkers can run.
+  bool quitAfterOk = false;
+  const int quitAfterMs = qEnvironmentVariableIntValue("ELABTSAOT2_QUIT_AFTER_MS",
+                                                       &quitAfterOk);
+  if (quitAfterOk && quitAfterMs >= 0)
+    QTimer::singleShot(quitAfterMs, &app, &QCoreApplication::quit);
+
   // Application is event-driven
   ans = app.exec();
 
-  // Garbage collection
+  // Garbage collection. The window goes first, as its editors use the
+  // backend objects below.
+  delete mainWindow;
   delete pws;
   delete emu;
   delete sse_mrn;
