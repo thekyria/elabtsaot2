@@ -44,5 +44,8 @@ package that CI builds uses a `-A x64` build instead; see the top-level README.
 - A MinGW compile check (compile only; MinGW can't link `CyAPI.lib`).
 - cppcheck and clang-tidy (configured in the repository's top-level
   [`.clang-tidy`](../.clang-tidy), shared with `app/`).
+- A complexity check (lizard): no function above a cyclomatic complexity of
+  15, except those already above it, listed in `whitelizard.txt`. An HTML
+  report of every function is attached to each run.
 - An EditorConfig check.
 - A check that no build artifacts are committed outside `lib/`.
