@@ -41,8 +41,9 @@ The side pane on the left switches between views:
 schematic, the mapping onto the emulator, the scenario set and the calibration
 values. **File > Load** opens a project file (`.etp`) that names the power
 system, schematic, mapping and scenario set files and loads them together.
-The repository has no sample files yet, so a first session starts from an
-empty power system or from your own files.
+[`app/examples/`](app/examples/) has three projects to start from (5, 18 and
+59 buses, with fault scenarios); the Windows package carries them in
+`examples/`.
 
 ## Building
 
@@ -152,10 +153,11 @@ both steady-state engines; saving and reopening a power system, schematic,
 mapping and scenario set as XML; rejecting XML files that break the schema;
 and the software time-domain simulator (steady state, a fault trajectory and
 critical clearing times, for the classical and 1.1 generator models).
-They build the power systems in code, so they need no data files. The
-simulator's reference values come from the current code: they catch changes
-in its results, they do not prove the results right. The build above builds
-the tests too (turn them off with `-DBUILD_TESTING=OFF`); run them with:
+Most build their power systems in code; others load the example projects in
+`app/examples/` and check that their power flow solves and that each scenario
+stays stable or not, as its description says. The simulator's reference
+values come from the current code: they catch changes in its results, they do
+not prove the results right. The build above builds the tests too (turn them off with `-DBUILD_TESTING=OFF`); run them with:
 
 ```
 ctest --test-dir build --output-on-failure

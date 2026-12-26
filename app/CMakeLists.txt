@@ -411,5 +411,8 @@ if(BUILD_TESTING)
   add_executable(tst_core tests/tst_core.cpp)
   target_link_libraries(tst_core PRIVATE
     elabtsaot2_core Qt${QT_VERSION_MAJOR}::Test)
+  # The tests load the example projects in examples/
+  target_compile_definitions(tst_core PRIVATE
+    ELABTSAOT2_EXAMPLES_DIR="${CMAKE_CURRENT_SOURCE_DIR}/examples")
   add_test(NAME tst_core COMMAND tst_core)
 endif()

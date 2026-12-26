@@ -1,0 +1,9 @@
+$$
+59-bus example
+$$
+pws = 59-bus.xml
+sch =
+map =
+scs = 59-bus_scenarios.xml
+$$
+Fifty-nine buses, eleven classical generators and 46 constant-current loads. One scenario: a three-phase fault in the middle of branch 6, cleared after 0.6 s, which is too late: one generator loses synchronism.

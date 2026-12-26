@@ -1,0 +1,9 @@
+$$
+18-bus example
+$$
+pws = 18-bus.xml
+sch =
+map =
+scs = 18-bus_scenarios.xml
+$$
+Eighteen buses, six classical generators on PV buses and eight constant-current loads. One scenario: a three-phase fault in the middle of branch 6, cleared after 70 ms by tripping the branch. It stays stable.

@@ -1,0 +1,9 @@
+$$
+5-bus example
+$$
+pws = 5-bus.xml
+sch =
+map =
+scs = 5-bus_scenarios.xml
+$$
+Five buses, four generators (three classical, one with the 1.1 model) and a constant-impedance load. Scenario 0: a three-phase fault in the middle of branch 4, cleared after 0.2 s. Scenarios 1 and 2 (inactive) clear the same fault after 70 ms by tripping the branch. All stay stable.
