@@ -341,6 +341,13 @@ jobs:
     defaults:
       run:
         shell: msys2 {0}
+    env:
+      # ccache: a compiler cache kept between runs (see the ccache steps)
+      CCACHE_DIR: ${{ github.workspace }}/.ccache
+      CCACHE_MAXSIZE: 500M
+      # Hash the compiler itself rather than trust its timestamp, as it is
+      # installed afresh on every run
+      CCACHE_COMPILERCHECK: content
     steps:
       - uses: actions/checkout@v7
         with:
@@ -365,6 +372,7 @@ jobs:
           update: true
           pacboy: >-
             gcc:p
+            ccache:p
             cmake:p
             ninja:p
             qt6-base:p
@@ -375,18 +383,37 @@ jobs:
             libxml2:p
             pkgconf:p
 
+      # Restore and save are separate steps, so that what was compiled is
+      # kept even when a later step fails.
+      - name: Restore ccache
+        uses: actions/cache/restore@v6
+        with:
+          path: ${{ env.CCACHE_DIR }}
+          key: ccache-msys2-qt6-${{ github.run_id }}
+          restore-keys: ccache-msys2-qt6-
+
       - name: Configure
         run: |
           cmake -S app -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DELABTSAOT2_QT_VERSION=6 \
-            -DELABTSAOT2_WERROR=ON -DELABTSAOT2_CYUSB=ON -DCYUSB_PATH="$(cygpath -m "$PWD/cyusb-x64")"
+            -DELABTSAOT2_WERROR=ON -DELABTSAOT2_CYUSB=ON -DCYUSB_PATH="$(cygpath -m "$PWD/cyusb-x64")" \
+            -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
 
       - name: Build
         # -k 0: keep going after a failure, so one run shows every error
         run: |
+          ccache -z
           cmake --build build -- -k 0
+          ccache -s
           # Put CyUSB.dll next to the executables (the application and the
           # tests both link it), where Windows looks first
           cp cyusb-x64/lib/CyUSB.dll build/
+
+      - name: Save ccache
+        if: ${{ !cancelled() }}
+        uses: actions/cache/save@v6
+        with:
+          path: ${{ env.CCACHE_DIR }}
+          key: ccache-msys2-qt6-${{ github.run_id }}
 
       - name: Start-up check
         # The app should start and keep running until the timeout stops it
@@ -482,6 +509,13 @@ jobs:
     defaults:
       run:
         shell: msys2 {0}
+    env:
+      # ccache: a compiler cache kept between runs (see the ccache steps)
+      CCACHE_DIR: ${{ github.workspace }}/.ccache
+      CCACHE_MAXSIZE: 500M
+      # Hash the compiler itself rather than trust its timestamp, as it is
+      # installed afresh on every run
+      CCACHE_COMPILERCHECK: content
     steps:
       - uses: actions/checkout@v7
         with:
@@ -493,6 +527,7 @@ jobs:
           update: true
           pacboy: >-
             gcc:p
+            ccache:p
             cmake:p
             ninja:p
             qt5-base:p
@@ -503,12 +538,31 @@ jobs:
             libxml2:p
             pkgconf:p
 
+      # Restore and save are separate steps, so that what was compiled is
+      # kept even when a later step fails.
+      - name: Restore ccache
+        uses: actions/cache/restore@v6
+        with:
+          path: ${{ env.CCACHE_DIR }}
+          key: ccache-msys2-qt5-${{ github.run_id }}
+          restore-keys: ccache-msys2-qt5-
+
       - name: Configure
-        run: cmake -S app -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DELABTSAOT2_QT_VERSION=5 -DELABTSAOT2_WERROR=ON
+        run: cmake -S app -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DELABTSAOT2_QT_VERSION=5 -DELABTSAOT2_WERROR=ON -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
 
       - name: Build
         # -k 0: keep going after a failure, so one run shows every error
-        run: cmake --build build -- -k 0
+        run: |
+          ccache -z
+          cmake --build build -- -k 0
+          ccache -s
+
+      - name: Save ccache
+        if: ${{ !cancelled() }}
+        uses: actions/cache/save@v6
+        with:
+          path: ${{ env.CCACHE_DIR }}
+          key: ccache-msys2-qt5-${{ github.run_id }}
 
       - name: Start-up check
         run: |
@@ -542,6 +596,12 @@ jobs:
         boost-property-map boost-ptr-container boost-random boost-smart-ptr
         boost-type-traits boost-ublas lapack libxml2
       VCPKG_DEFAULT_BINARY_CACHE: C:/vcpkg-cache
+      # ccache: a compiler cache kept between runs (see the ccache steps)
+      CCACHE_DIR: ${{ github.workspace }}/.ccache
+      CCACHE_MAXSIZE: 500M
+      # Hash the compiler itself rather than trust its timestamp, which can
+      # change with the runner image
+      CCACHE_COMPILERCHECK: content
     steps:
       - uses: actions/checkout@v7
         with:
@@ -621,16 +681,42 @@ jobs:
           path: C:/qwt-msvc
           key: qwt-${{ env.QWT_VERSION }}-qt6.8-msvc
 
+      - name: Install ccache
+        # ccache supports MSVC. The Release flags have no /Zi, whose shared
+        # PDB file ccache cannot cache.
+        run: |
+          choco install ccache -y --no-progress
+          ccache --version
+
+      # Restore and save are separate steps, so that what was compiled is
+      # kept even when a later step fails.
+      - name: Restore ccache
+        uses: actions/cache/restore@v6
+        with:
+          path: ${{ env.CCACHE_DIR }}
+          key: ccache-msvc-${{ github.run_id }}
+          restore-keys: ccache-msvc-
+
       - name: Configure
         run: |
           cmake -S app -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DELABTSAOT2_QT_VERSION=6 \
             -DQWT_PATH="$QWT_DIR" -DELABTSAOT2_WERROR=ON \
             -DCMAKE_TOOLCHAIN_FILE="$VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake" \
-            -DVCPKG_TARGET_TRIPLET="$VCPKG_TRIPLET"
+            -DVCPKG_TARGET_TRIPLET="$VCPKG_TRIPLET" -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
 
       - name: Build
         # -k 0: keep going after a failure, so one run shows every error
-        run: cmake --build build -- -k 0
+        run: |
+          ccache -z
+          cmake --build build -- -k 0
+          ccache -s
+
+      - name: Save ccache
+        if: ${{ !cancelled() }}
+        uses: actions/cache/save@v6
+        with:
+          path: ${{ env.CCACHE_DIR }}
+          key: ccache-msvc-${{ github.run_id }}
 
       - name: Find the DLLs at run time
         # Qt's bin is already on PATH (install-qt-action)
