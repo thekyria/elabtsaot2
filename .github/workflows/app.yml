@@ -224,8 +224,18 @@ jobs:
         run: ctest --test-dir build --output-on-failure
 
   clang-tidy:
-    name: clang-tidy (Ubuntu, Qt 5)
+    # Split into shards that each check every Nth file, as one job took
+    # about 7 minutes. The shard count is in two places: the matrix list and
+    # SHARDS below; change both together.
+    name: clang-tidy (Ubuntu, Qt 5, ${{ matrix.shard }}/4)
     runs-on: ubuntu-24.04
+    strategy:
+      # Let every shard finish, so one run shows all findings
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    env:
+      SHARDS: 4
     steps:
       - uses: actions/checkout@v7
         with:
@@ -240,20 +250,28 @@ jobs:
             libxml2-dev pkg-config ninja-build clang-tidy g++-14
           clang-tidy --version
 
-      - name: Build
-        # CMake writes the compile database (compile_commands.json); the build
-        # generates the moc files the sources need.
+      - name: Generate moc files
+        # CMake writes the compile database (compile_commands.json). clang-tidy
+        # needs only the generated moc files, not a compiled build, so only the
+        # *_autogen targets are built. CMAKE_AUTOGEN_ORIGIN_DEPENDS=OFF stops
+        # them from first compiling the libraries their targets link to.
         run: |
-          cmake -S app -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DELABTSAOT2_QT_VERSION=5 -DCMAKE_CXX_COMPILER=g++-14
-          cmake --build build
+          cmake -S app -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DELABTSAOT2_QT_VERSION=5 -DCMAKE_CXX_COMPILER=g++-14 -DCMAKE_AUTOGEN_ORIGIN_DEPENDS=OFF
+          targets=$(ninja -C build -t targets all | sed -nE 's/^([^:/]+_autogen):.*/\1/p')
+          echo "autogen targets:" $targets
+          test -n "$targets"
+          cmake --build build --target $targets
 
       - name: Run clang-tidy
         # Settings: .clang-tidy. Only app/
-        # sources, tests included, not the generated files in build/.
+        # sources, tests included, not the generated files in build/. This
+        # shard takes every SHARDS-th file of the sorted list.
         run: |
           python3 -c 'import json, sys; print("\n".join(sorted(e["file"] for e in json.load(open("build/compile_commands.json")) if e["file"].startswith(sys.argv[1]))))' "$PWD/app/" > tidy-files.txt
-          echo "$(wc -l < tidy-files.txt) files"
-          xargs -a tidy-files.txt -P"$(nproc)" -n4 clang-tidy -p build --quiet
+          awk -v n="$SHARDS" -v i="${{ matrix.shard }}" '(NR - 1) % n == i' tidy-files.txt > shard-files.txt
+          echo "$(wc -l < shard-files.txt) of $(wc -l < tidy-files.txt) files"
+          test -s shard-files.txt
+          xargs -a shard-files.txt -P"$(nproc)" -n4 clang-tidy -p build --quiet
 
   cppcheck:
     name: cppcheck
