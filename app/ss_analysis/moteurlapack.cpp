@@ -5,6 +5,11 @@ using namespace elabtsaot;
 #include "ssutils.h"
 #include "logger.h"
 #include "precisiontimer.h"
+#include "branch.h"
+#include "bus.h"
+#include "powersystem.h"
+#include "property_t.h"
+#include "ssengine.h"
 
 #include <boost/numeric/ublas/operation.hpp> // for axpy_prod
 #include <boost/numeric/ublas/matrix_proxy.hpp>
@@ -46,6 +51,10 @@ int gesv( ublas::matrix<double,ublas::column_major>& A,
 #include <complex>
 using std::polar;
 #include <iostream>
+#include <boost/any.hpp>
+#include <boost/numeric/ublas/matrix.hpp>
+#include <boost/numeric/ublas/vector.hpp>
+#include <cstddef>
 using std::cout;
 using std::endl;
 

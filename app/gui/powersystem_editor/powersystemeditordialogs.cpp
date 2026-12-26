@@ -3,6 +3,7 @@
 using namespace elabtsaot;
 
 #include "powersystem.h" // IWYU pragma: keep
+#include "load.h"
 
 #include <QDialog>
 #include <QFileDialog>
@@ -17,6 +18,10 @@ using namespace elabtsaot;
 #include <QComboBox>
 #include <QString>
 #include <QButtonGroup>
+#include <QBoxLayout>
+#include <QImage>
+#include <QPixmap>
+#include <cstdlib>
 
 int pwsEditorDialogs::busDialog(Bus *bus){
   // Main dialog

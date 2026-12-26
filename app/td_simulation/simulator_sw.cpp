@@ -14,6 +14,12 @@ using auxiliary::operator <<;
 #include "tdresults.h"
 #include "tdresultsidentifier.h"
 #include "ssutils.h"
+#include "branch.h"
+#include "bus.h"
+#include "event.h"
+#include "generator.h"
+#include "load.h"
+#include "tdengine.h"
 
 #include <QProgressBar>
 
@@ -28,6 +34,12 @@ using std::endl;
 #include <cstdlib>
 
 #include <boost/numeric/ublas/vector.hpp>
+#include <boost/numeric/ublas/lu.hpp>
+#include <boost/numeric/ublas/matrix.hpp>
+#include <complex>
+#include <cstddef>
+#include <exception>
+#include <vector>
 namespace ublas = boost::numeric::ublas;
 
 namespace {

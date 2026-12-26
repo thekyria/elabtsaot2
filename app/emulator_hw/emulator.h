@@ -14,9 +14,17 @@ EPFL
 #include "emulatorhw.h"
 #include "usbfpgainterface.h"
 #include "pwsmappermodel.h"
+#include "gpfpqpipeline.h"
+#include "pwsmodel.h"
+#include "tdconstiloadpipeline.h"
+#include "tdgeneratorpipeline.h"
 
 #include <vector>
 #include <map>
+#include <cstddef>
+#include <cstdint>
+#include <string>
+#include <utility>
 
 constexpr auto GEN_MECHSTARTTIME_THRESHOLD = 100;
 

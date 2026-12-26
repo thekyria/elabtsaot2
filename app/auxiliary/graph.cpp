@@ -1,5 +1,7 @@
 
 #include "graph.h"
+#include "branch.h"
+#include "powersystem.h"
 using namespace elabtsaot;
 
 // GCC reports a false -Wmaybe-uninitialized inside the Boost planarity code
@@ -24,6 +26,13 @@ using namespace elabtsaot;
 #pragma GCC diagnostic pop
 #endif
 #include <boost/version.hpp>
+#include <boost/tuple/tuple.hpp>
+#include <cstddef>
+#include <iostream>
+#include <iterator>
+#include <ostream>
+#include <utility>
+#include <vector>
 
 // Boost 1.93 moved the planar graph helpers into boost::graph and deprecated
 // the boost:: ones.

@@ -4,11 +4,24 @@ using namespace elabtsaot;
 
 #include "slice.h"
 #include "auxiliary.h"
+#include "atom.h"
+#include "dac.h"
+#include "gpfpqpipeline.h"
+#include "gpfslackpipeline.h"
+#include "node.h"
+#include "slicedigital.h"
+#include "tdconstiloadpipeline.h"
+#include "tdconstploadpipeline.h"
+#include "tdconstzloadpipeline.h"
+#include "tdgeneratorpipeline.h"
 
 using std::vector;
 #include <cmath>
 #include <numbers>
 #include <bitset>
+#include <complex>
+#include <cstddef>
+#include <cstdint>
 using std::bitset;
 using std::complex;
 

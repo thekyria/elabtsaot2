@@ -58,20 +58,22 @@ cmake --build build
 clang-tidy -p build app/path/to/file.cpp
 ```
 
-### Unused includes
+### Includes
 
-CI also fails on an include that the file does not use, with
-`scripts/check-includes.sh` (it runs `clang-include-cleaner`, from the
-`clang-tools` package) on the same files as clang-tidy:
+Each file, source or header, includes the headers that declare what it
+uses, and no others ("include what you use"): a header that arrives through
+another header does not count. CI checks this with
+`scripts/check-includes.py`, which runs `clang-include-cleaner` (from the
+`clang-tools` package):
 
 ```bash
-scripts/check-includes.sh -p build app/path/to/file.cpp
+scripts/check-includes.py -p build app/path/to/file.cpp app/path/to/file.h
 ```
 
-If a file needs an include for a reason the tool cannot see, such as a
-header that provides names through another one, end the line with
-`// IWYU pragma: keep`. The check does not ask for missing includes. Unused
-`using` declarations are a clang-tidy check (`misc-unused-using-decls`).
+It names the header to add. For Qt it names the file (`<qwidget.h>`):
+include the class header (`<QWidget>`) as usual. If a file needs an include
+for a reason the tool cannot see, end the line with `// IWYU pragma: keep`
+and say why. Unused `using` declarations are a clang-tidy check (`misc-unused-using-decls`).
 Unused functions are not checked automatically; please remove code you
 leave without callers.
 

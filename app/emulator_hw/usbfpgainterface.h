@@ -24,6 +24,7 @@ constexpr auto USBFPGAMEMORYSIZE = 32768;
 #include <vector>
 #include <string>
 #include <stdint.h>
+#include <cstddef>
 
 class CyUSB;
 

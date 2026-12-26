@@ -1,5 +1,6 @@
 
 #include "emulatorbranchdialog.h"
+#include "emulatorbranch.h"
 using namespace elabtsaot;
 
 #include <QDialog>
@@ -11,6 +12,9 @@ using namespace elabtsaot;
 #include <QDoubleSpinBox>
 #include <QSpinBox>
 #include <QPushButton>
+#include <QBoxLayout>
+#include <QObject>
+#include <QWidget>
 
 EmulatorBranchDialog::EmulatorBranchDialog(EmulatorBranch* embr, QWidget* parent) :
     QObject(parent), _embr(embr), _embrLocal(*embr){}

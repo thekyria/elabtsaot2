@@ -17,6 +17,7 @@ EPFL
 
 #include <QSplitter>
 #include <QLineEdit>
+#include <QWidget>
 
 class QTextEdit;
 class QProgressBar;

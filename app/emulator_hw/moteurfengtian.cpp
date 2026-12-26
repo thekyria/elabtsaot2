@@ -7,6 +7,14 @@ using namespace elabtsaot;
 #include "encoder.h"
 #include "precisiontimer.h"
 #include "auxiliary.h"
+#include "bus.h"
+#include "gpfpqpipeline.h"
+#include "powersystem.h"
+#include "property_t.h"
+#include "pwsmappermodel.h"
+#include "pwsmodelelement.h"
+#include "slicedigital.h"
+#include "ssengine.h"
 
 
 #include <cmath>
@@ -16,6 +24,11 @@ using std::endl;
 using std::vector;
 using std::polar;
 #include <limits>
+#include <boost/any.hpp>
+#include <boost/numeric/ublas/vector.hpp>
+#include <complex>
+#include <cstddef>
+#include <cstdint>
 using std::numeric_limits;
 
 enum MoteurFengtianProperties{

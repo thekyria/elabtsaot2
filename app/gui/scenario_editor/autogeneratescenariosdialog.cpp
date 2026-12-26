@@ -9,6 +9,9 @@ using namespace elabtsaot;
 #include <QHBoxLayout>
 #include <QCheckBox>
 #include <QDoubleSpinBox>
+#include <QBoxLayout>
+#include <QObject>
+#include <QWidget>
 
 constexpr auto FAULTSTART = 2.0; // set to 0.0, for faster scenarios
 constexpr auto FAULTSTOP = 2.2; // set to 0.2, for faster scenarios

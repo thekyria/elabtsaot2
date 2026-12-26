@@ -3,6 +3,11 @@
 #define MOTEURFENGTIAN_H
 
 #include "ssengine.h"
+#include "powersystem.h"
+#include <boost/numeric/ublas/vector.hpp>
+#include <cstddef>
+#include <cstdint>
+#include <vector>
 
 namespace elabtsaot{
 

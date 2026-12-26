@@ -3,6 +3,9 @@
 using namespace elabtsaot;
 
 #include "bus.h"
+#include "pipeline.h"
+#include <complex>
+#include <cstddef>
 
 using std::complex;
 using std::make_pair;

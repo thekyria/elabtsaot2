@@ -3,6 +3,8 @@
 #define POWERFLOWEDITOR_H
 
 #include <QSplitter>
+#include <QObject>
+#include <QWidget>
 
 namespace elabtsaot{
 

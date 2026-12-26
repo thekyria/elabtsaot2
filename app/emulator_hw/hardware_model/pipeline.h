@@ -12,9 +12,9 @@ EPFL
 #ifndef PIPELINE_H
 #define PIPELINE_H
 
-#include <string>
 #include <vector>
 #include <utility>
+#include <cstddef>
 
 namespace elabtsaot{
 

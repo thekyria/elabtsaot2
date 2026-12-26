@@ -15,6 +15,7 @@ EPFL
 
 #include <QSplitter>
 #include <QVector>
+#include <QWidget>
 class QGroupBox;
 class QVBoxLayout;
 class QHBoxLayout;

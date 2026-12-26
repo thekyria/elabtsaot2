@@ -6,6 +6,7 @@ using namespace elabtsaot;
 
 #include "tdanalysiseditordialogs.h"
 #include "resultsrequestdetailsdialog.h"
+#include "tdresultsidentifier.h"
 
 #include <QDialog>
 #include <QHBoxLayout>
@@ -16,7 +17,11 @@ using namespace elabtsaot;
 #include <QSignalMapper>
 #include <QTableWidget>
 #include <QVBoxLayout>
+#include <QBoxLayout>
+#include <QObject>
+#include <QWidget>
 #include <utility>
+#include <cstddef>
 
 using std::vector;
 

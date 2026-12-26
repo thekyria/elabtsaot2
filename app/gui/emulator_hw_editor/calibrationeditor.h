@@ -12,6 +12,7 @@ EPFL
 
 #include <QVector>
 #include <QSplitter>
+#include <QWidget>
 class QLabel;
 class QwtPlot;
 class QCheckBox;
@@ -20,6 +21,7 @@ class QByteArray;
 class QAction;
 
 #include <stdint.h>
+#include <cstddef>
 
 namespace elabtsaot{
 

@@ -15,6 +15,10 @@ using namespace elabtsaot;
 #include <qwt_plot_panner.h>
 #include <qwt_plot_zoomer.h>
 #include "qwtcompat.h"
+#include "atom.h"
+#include "dac.h"
+#include "potentiometer.h"
+#include "slice.h"
 
 #include <QSpinBox>
 #include <QToolBar>
@@ -34,6 +38,12 @@ using namespace elabtsaot;
 #include <algorithm>
 #include <QGroupBox>
 #include <QDir>
+#include <QBoxLayout>
+#include <QFont>
+#include <QGridLayout>
+#include <QIcon>
+#include <QSplitter>
+#include <QWidget>
 
 
 #include <cmath>
@@ -46,6 +56,10 @@ using std::ostream;
 using std::string;
 using std::vector;
 #include <cstdio>
+#include <cstdint>
+#include <iterator>
+#include <string>
+#include <qwt_picker.h>
 
 constexpr auto CONSTRES = 2200.0;
 constexpr auto START_RESET_LOCATION = 334;

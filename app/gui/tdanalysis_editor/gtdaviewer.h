@@ -14,6 +14,8 @@ EPFL
 #include "schematicviewer.h"
 
 #include <map>
+#include <QWidget>
+#include <utility>
 
 namespace elabtsaot{
 

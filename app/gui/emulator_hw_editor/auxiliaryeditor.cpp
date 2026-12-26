@@ -27,6 +27,14 @@ using namespace elabtsaot;
 #include <QLabel>
 #include <QPushButton>
 #include <QGroupBox>
+#include <QObject>
+#include <QSplitter>
+#include <QWidget>
+#include <boost/numeric/ublas/matrix.hpp>
+#include <cstddef>
+#include <cstdint>
+#include <iostream>
+#include <string>
 
 using std::cout;
 using std::endl;

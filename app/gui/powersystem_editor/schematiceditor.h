@@ -14,6 +14,7 @@ EPFL
 #define SCHEMATICEDITOR_H
 
 #include "schematicviewer.h"
+#include <QWidget>
 
 namespace elabtsaot{
 

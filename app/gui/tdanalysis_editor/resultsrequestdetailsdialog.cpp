@@ -13,6 +13,12 @@ using namespace elabtsaot;
 #include <QTableWidget>
 #include <QHeaderView>
 #include <QPushButton>
+#include <QAbstractItemView>
+#include <QBoxLayout>
+#include <QList>
+#include <QObject>
+#include <QWidget>
+#include <cstddef>
 
 ResultsRequestDetailsDialog::ResultsRequestDetailsDialog( TDResults* res,
                                                           bool request,

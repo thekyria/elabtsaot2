@@ -14,6 +14,8 @@ using std::cout;
 using std::endl;
 #include <sstream>
 #include <utility>
+#include <cstddef>
+#include <string>
 using std::stringstream;
 
 constexpr auto SCE_DEFSTOPTIME = 5.0;

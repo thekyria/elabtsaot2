@@ -1,5 +1,6 @@
 
 #include "slicedigital.h"
+#include <cstddef>
 using namespace elabtsaot;
 
 constexpr auto MAXPQNODES = 24;

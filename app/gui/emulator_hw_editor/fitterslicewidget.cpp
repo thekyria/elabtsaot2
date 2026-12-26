@@ -4,11 +4,26 @@ using namespace elabtsaot;
 
 #include "slice.h"
 #include "emulatorbranch.h"
+#include "atom.h"
+#include "slicewidget.h"
 
 #include <QPaintEvent>
 #include <QPainter>
+#include <QBrush>
+#include <QColor>
+#include <QFont>
+#include <QLine>
+#include <QMouseEvent>
+#include <QObject>
+#include <QPen>
+#include <QPoint>
+#include <QSize>
+#include <QTextOption>
+#include <QTransform>
+#include <QWidget>
 #include <cmath>
 #include <numbers>
+#include <cstddef>
 
 using std::vector;
 

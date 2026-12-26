@@ -16,12 +16,19 @@ using namespace elabtsaot;
 #include "tdresults.h"
 #include "auxiliary.h"
 #include "calibrationeditor.h"
+#include "pwsmodelelement.h"
+#include "tdresultsidentifier.h"
 
 #include <QFileDialog>
 #include <QFile>
 #include <QTextStream>
 #include <QRegularExpression>
 #include <QXmlStreamReader>
+#include <QDir>
+#include <QFileDevice>
+#include <QFileInfo>
+#include <QList>
+#include <QVector>
 
 #include <libxml/parser.h>
 #include <libxml/xmlschemas.h>
@@ -40,6 +47,11 @@ using std::endl;
 #include <limits>
 using std::numeric_limits;
 #include <fstream>
+#include <cstdint>
+#include <cstdio>
+#include <libxml/tree.h>
+#include <libxml/valid.h>
+#include <libxml/xmlversion.h>
 using std::ofstream;
 
 using std::vector;

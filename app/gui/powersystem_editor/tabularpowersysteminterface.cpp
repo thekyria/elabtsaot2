@@ -6,6 +6,14 @@ using namespace elabtsaot;
 
 #include "powersystem.h"
 #include "pwsmappermodelelement.h" // IWYU pragma: keep
+#include "branch.h"
+#include "bus.h"
+#include "generator.h"
+#include "load.h"
+#include "pwsmodelelement.h"
+#include <QAbstractItemModel>
+#include <QObject>
+#include <QVariant>
 
 
 // Implementation of methods of base class

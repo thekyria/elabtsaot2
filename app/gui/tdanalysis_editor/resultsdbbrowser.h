@@ -12,6 +12,7 @@ EPFL
 #define RESULTSDBBROWSER_H
 
 #include <QTreeWidget>
+#include <QWidget>
 
 #include "tdresultsbank.h"
 

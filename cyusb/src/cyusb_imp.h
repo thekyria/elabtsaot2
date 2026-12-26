@@ -10,7 +10,7 @@
 // the original sizes (0xFFFF and 0x8000) could overflow when the command
 // buffers or the GPIF read count were near their limits.
 
-#include <windows.h>
+#include <windows.h> // IWYU pragma: keep (CyAPI.h needs it included first)
 #include "CyAPI.h"
 
 #include "cyusb.h"

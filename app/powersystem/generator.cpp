@@ -5,6 +5,9 @@ using namespace elabtsaot;
 using std::string;
 using std::complex;
 #include <sstream>
+#include <complex>
+#include <cstdlib>
+#include <string>
 using std::stringstream;
 
 Generator::Generator() :

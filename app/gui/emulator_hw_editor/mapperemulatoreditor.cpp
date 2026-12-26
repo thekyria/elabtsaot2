@@ -9,6 +9,10 @@ using namespace elabtsaot;
 #include "mapperslicewidget.h"
 
 #include <QSplitter>
+#include <QObject>
+#include <QTabWidget>
+#include <QWidget>
+#include <cstddef>
 
 
 MapperEmulatorEditor::MapperEmulatorEditor( Powersystem const* pws,

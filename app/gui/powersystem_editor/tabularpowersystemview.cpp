@@ -4,10 +4,15 @@ using namespace elabtsaot;
 
 #include "tabularpowersysteminterface.h"
 #include "pwsmappermodelelement.h" // IWYU pragma: keep
+#include "pwsmodelelement.h"
 
 #include <QLabel>
 #include <QTableView>
 #include <QHeaderView>
+#include <QAbstractItemModel>
+#include <QAbstractItemView>
+#include <QSplitter>
+#include <QWidget>
 
 TabularPowersystemView::TabularPowersystemView(int type,
                                                Powersystem* pws,

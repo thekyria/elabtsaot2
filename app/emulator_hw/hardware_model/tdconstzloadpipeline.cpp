@@ -3,6 +3,8 @@
 using namespace elabtsaot;
 
 #include "load.h"
+#include "pipeline.h"
+#include <cstddef>
 
 using std::conj;
 using std::complex;

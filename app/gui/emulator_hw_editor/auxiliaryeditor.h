@@ -12,6 +12,7 @@ EPFL
 #define AUXILIARYEDITOR_H
 
 #include <QSplitter>
+#include <QWidget>
 
 class QGroupBox;
 class QDoubleSpinBox;

@@ -1,5 +1,16 @@
 
 #include "resultsdbbrowser.h"
+#include "tdresults.h"
+#include "tdresultsbank.h"
+#include "tdresultsidentifier.h"
+#include <QIcon>
+#include <QList>
+#include <QObject>
+#include <QTreeWidget>
+#include <QVariant>
+#include <QWidget>
+#include <cstddef>
+#include <string>
 using namespace elabtsaot;
 
 using std::string;

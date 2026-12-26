@@ -15,6 +15,13 @@ using namespace elabtsaot;
 #include <QString>
 #include <QStringList>
 #include <QPushButton>
+#include <QBoxLayout>
+#include <QFont>
+#include <QList>
+#include <QObject>
+#include <QSizePolicy>
+#include <QSplitter>
+#include <QWidget>
 
 #include <iostream>
 using std::cout;

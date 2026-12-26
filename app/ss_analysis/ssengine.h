@@ -9,6 +9,7 @@
 namespace ublas = boost::numeric::ublas;
 
 #include <complex>
+#include <string>
 using complex = std::complex<double>;
 
 namespace elabtsaot{

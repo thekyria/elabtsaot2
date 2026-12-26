@@ -13,6 +13,7 @@ EPFL
 #define PWSMODEL_H
 
 #include <boost/ptr_container/ptr_vector.hpp> //using boost::ptr_vector;
+#include <cstddef>
 
 #include "pwsmodelelement.h"
 

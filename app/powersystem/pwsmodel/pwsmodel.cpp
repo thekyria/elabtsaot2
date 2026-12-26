@@ -1,8 +1,10 @@
 
 #include "pwsmodel.h"
+#include "pwsmodelelement.h"
 
 #include <memory>
 #include <utility>
+#include <cstddef>
 using namespace elabtsaot;
 
 PwsModel::PwsModel( Powersystem const* pws ) :

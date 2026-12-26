@@ -17,6 +17,8 @@ EPFL
 #include "pwsmappermodelelement.h"
 
 #include <vector>
+#include <cstddef>
+#include <utility>
 
 namespace elabtsaot{
 

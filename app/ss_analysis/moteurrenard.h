@@ -3,6 +3,9 @@
 #define MOTEURRENARD_H
 
 #include "ssengine.h"
+#include "powersystem.h"
+#include <boost/numeric/ublas/vector.hpp>
+#include <cstddef>
 
 namespace elabtsaot{
 

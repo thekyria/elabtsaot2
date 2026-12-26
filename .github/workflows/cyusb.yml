@@ -9,7 +9,7 @@ on:
       - 'cyusb/**'
       - 'third_party/cypress-cyapi/**'
       - '.clang-tidy'
-      - 'scripts/check-includes.sh'
+      - 'scripts/check-includes.py'
       - '.editorconfig'
       - '.github/workflows/cyusb.yml'
   pull_request:
@@ -17,7 +17,7 @@ on:
       - 'cyusb/**'
       - 'third_party/cypress-cyapi/**'
       - '.clang-tidy'
-      - 'scripts/check-includes.sh'
+      - 'scripts/check-includes.py'
       - '.editorconfig'
       - '.github/workflows/cyusb.yml'
   workflow_dispatch:
@@ -160,14 +160,16 @@ jobs:
               -I"$PWD/../third_party/cypress-cyapi/include" -I"$PWD/src" -Wno-unknown-pragmas
           done
 
-      # Unused includes, with the same compiler arguments (see scripts/check-includes.sh)
-      - name: Check for unused includes
+      # Include what you use, with the same compiler arguments plus -x c++ for
+      # the headers (see scripts/check-includes.py)
+      - name: Check includes (include what you use)
         if: ${{ !cancelled() }}
         run: |
           for target in i686-w64-mingw32 x86_64-w64-mingw32; do
             echo "== $target"
-            ../scripts/check-includes.sh src/cyusb.cpp src/cyusb_imp.cpp test/main.cpp -- \
-              --target="$target" -std=c++11 -I"$PWD/include" \
+            ../scripts/check-includes.py src/cyusb.cpp src/cyusb_imp.cpp test/main.cpp \
+              include/cyusb.h src/cyusb_imp.h -- \
+              -x c++ --target="$target" -std=c++11 -I"$PWD/include" \
               -I"$PWD/../third_party/cypress-cyapi/include" -I"$PWD/src" -Wno-unknown-pragmas
           done
 

@@ -3,6 +3,11 @@
 using namespace elabtsaot;
 
 #include <QTextEdit>
+#include <cstddef>
+#include <ios>
+#include <ostream>
+#include <streambuf>
+#include <string>
 
 QDebugStream::QDebugStream(std::ostream& stream, QTextEdit* text_edit) :
     m_stream(&stream), m_old_buf(stream.rdbuf()), log_window(text_edit) {

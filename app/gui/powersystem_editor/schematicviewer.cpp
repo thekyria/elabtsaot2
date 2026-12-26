@@ -7,6 +7,11 @@ using namespace elabtsaot;
 #include "powersystem.h"
 #include "pwsschematicmodel.h"
 #include "guiauxiliary.h"
+#include "branch.h"
+#include "bus.h"
+#include "generator.h"
+#include "load.h"
+#include "pwsmodelelement.h"
 
 #include <QColor>
 #include <QBrush>
@@ -18,6 +23,17 @@ using namespace elabtsaot;
 #include <QMouseEvent>
 #include <QKeyEvent>
 #include <QPalette>
+#include <QFont>
+#include <QFrame>
+#include <QImage>
+#include <QLine>
+#include <QObject>
+#include <QPaintEvent>
+#include <QPoint>
+#include <QTransform>
+#include <QVector>
+#include <QWheelEvent>
+#include <QWidget>
 
 #include <cmath>
 using std::pair;
@@ -26,6 +42,7 @@ using std::pair;
 using std::min;
 using std::max;
 #include <iostream>
+#include <cstddef>
 using std::cout;
 using std::endl;
 

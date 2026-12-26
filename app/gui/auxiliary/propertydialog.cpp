@@ -3,6 +3,8 @@
 using namespace elabtsaot;
 
 #include "auxiliary.h"
+#include "property.h"
+#include "property_t.h"
 
 #include <QDialog>
 #include <QVBoxLayout>
@@ -12,6 +14,11 @@ using namespace elabtsaot;
 #include <QSpinBox>
 #include <QDoubleSpinBox>
 #include <QCheckBox>
+#include <QBoxLayout>
+#include <QObject>
+#include <boost/any.hpp>
+#include <cmath>
+#include <cstddef>
 
 using std::vector;
 using std::list;

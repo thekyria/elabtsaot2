@@ -9,6 +9,7 @@ using namespace elabtsaot;
 using std::cout;
 using std::endl;
 #include <cmath>
+#include <array>
 // for the round and the power operator: double pow(double,double)
 
 Potentiometer::Potentiometer() :

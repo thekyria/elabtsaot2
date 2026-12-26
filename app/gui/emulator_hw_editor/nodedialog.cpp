@@ -13,6 +13,11 @@ using namespace elabtsaot;
 #include <QPushButton>
 #include <QLabel>
 #include <QCheckBox>
+#include <QBoxLayout>
+#include <QImage>
+#include <QObject>
+#include <QPixmap>
+#include <QWidget>
 
 NodeDialog::NodeDialog(Atom* a, bool real, QWidget* parent) :
     QObject(parent), _a(a), _real(real){}

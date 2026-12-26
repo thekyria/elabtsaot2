@@ -12,6 +12,7 @@ EPFL
 #define TDANALYSISEDITOR_H
 
 #include <QSplitter>
+#include <QWidget>
 class QToolBar;
 class QComboBox;
 

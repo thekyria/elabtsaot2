@@ -14,6 +14,10 @@ EPFL
 #define SLICEWIDGET_H
 
 #include <QFrame>
+#include <QPoint>
+#include <QTransform>
+#include <QWidget>
+#include <cstddef>
 
 namespace elabtsaot{
 

@@ -12,12 +12,15 @@ EPFL
 #define TDEMULATOR_H
 
 #include "tdengine.h"
+#include "property.h"
 
 #include <stdint.h> // for uintX_t
 #include <stdlib.h> // for size_t
 #include <vector>
 #include <map>
 #include <set>
+#include <list>
+#include <utility>
 
 namespace elabtsaot{
 

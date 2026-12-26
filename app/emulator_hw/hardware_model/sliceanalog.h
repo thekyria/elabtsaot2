@@ -13,8 +13,12 @@ EPFL
 #define SLICEANALOG_H
 
 #include "atom.h"
+#include "dac.h"
 
 #include <boost/numeric/ublas/matrix.hpp>
+#include <boost/numeric/ublas/vector.hpp>
+#include <cstddef>
+#include <vector>
 namespace ublas = boost::numeric::ublas;
 
 namespace elabtsaot{

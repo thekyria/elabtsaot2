@@ -15,6 +15,7 @@ using namespace elabtsaot;
 #include <boost/numeric/ublas/io.hpp>
 
 #include <iostream>
+#include <boost/numeric/ublas/matrix.hpp>
 using std::cout;
 using std::endl;
 
@@ -106,6 +107,11 @@ void PowerFlowEditor::logPowerFlowResultsSlot(){
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QPushButton>
+#include <QBoxLayout>
+#include <QIcon>
+#include <QObject>
+#include <QSplitter>
+#include <QWidget>
 
 int PowerFlowEditor::logPowerFlowDialog(bool* toConsole, QString& filename){
   auto* dialog = new QDialog();

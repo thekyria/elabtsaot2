@@ -9,6 +9,14 @@ using namespace elabtsaot;
 #include "emulatorhw.h"
 #include "graph.h"
 #include "auxiliary.h"
+#include "atom.h"
+#include "branch.h"
+#include "bus.h"
+#include "generator.h"
+#include "load.h"
+#include "pwsmappermodelelement.h"
+#include "pwsmodel.h"
+#include "pwsmodelelement.h"
 
 using std::vector;
 #include <stack>
@@ -16,6 +24,8 @@ using std::stack;
 #include <set>
 using std::set;
 #include <iostream>
+#include <cmath>
+#include <cstddef>
 using std::cout;
 using std::endl;
 using std::pair;

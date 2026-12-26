@@ -24,9 +24,16 @@ using namespace elabtsaot;
 #include <QSpinBox>
 #include <QDoubleSpinBox>
 #include <QFormLayout>
+#include <QBoxLayout>
+#include <QObject>
+#include <QSplitter>
+#include <QVariant>
+#include <QWidget>
 
 #include <cmath>
 #include <iostream>
+#include <cstddef>
+#include <cstdlib>
 using std::cout;
 using std::endl;
 

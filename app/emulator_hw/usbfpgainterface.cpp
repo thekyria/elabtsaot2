@@ -11,6 +11,9 @@ using std::string;
 using std::wstring;
 #include <iostream>
 #include <cmath>
+#include <cstddef>
+#include <cstdint>
+#include <string>
 using std::ceil; // NOLINT(misc-unused-using-decls): used only when ELABTSAOT2_CYUSB is on
 
 //#define VERBOSE_USB

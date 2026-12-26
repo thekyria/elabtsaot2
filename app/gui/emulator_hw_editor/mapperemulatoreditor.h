@@ -14,6 +14,7 @@ EPFL
 #define MAPPEREMULATOREDITOR_H
 
 #include <QTabWidget>
+#include <QWidget>
 
 #include <vector>
 

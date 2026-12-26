@@ -13,6 +13,8 @@ EPFL
 #define TDCONSTILOADPIPELINE_H
 
 #include <complex>
+#include <cstddef>
+#include <vector>
 
 #include "pipeline.h" // includes <string>, <vector>, <utility>
 

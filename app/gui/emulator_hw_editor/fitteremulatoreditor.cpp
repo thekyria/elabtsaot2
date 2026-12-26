@@ -7,6 +7,9 @@ using namespace elabtsaot;
 #include "fitterslicetab.h"
 
 #include <QSplitter>
+#include <QObject>
+#include <QWidget>
+#include <cstddef>
 
 
 FitterEmulatorEditor::FitterEmulatorEditor( EmulatorHw* emuhw, QWidget *parent) :

@@ -1,5 +1,6 @@
 
 #include "sha1.h"
+#include <cstddef>
 using namespace elabtsaot;
 
 SHA1::SHA1() {

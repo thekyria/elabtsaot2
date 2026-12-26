@@ -14,6 +14,8 @@ EPFL
 #define FITTERSLICEWIDGET_H
 
 #include "slicewidget.h"
+#include <QPoint>
+#include <QWidget>
 
 namespace elabtsaot{
 

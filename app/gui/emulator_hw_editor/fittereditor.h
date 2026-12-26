@@ -14,6 +14,8 @@ EPFL
 #define FITTEREDITOR_H
 
 #include <QSplitter>
+#include <QObject>
+#include <QWidget>
 class QToolBar;
 class QAction;
 

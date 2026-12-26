@@ -12,6 +12,8 @@ EPFL
 #define RESULTSVISUALIZATIONEDITOR_H
 
 #include <QSplitter>
+#include <QObject>
+#include <QWidget>
 class QGroupBox;
 class QHBoxLayout;
 class QVBoxLayout;

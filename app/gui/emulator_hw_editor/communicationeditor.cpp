@@ -23,12 +23,20 @@ using namespace elabtsaot;
 #include <QList>
 #include <QHeaderView>
 #include <QComboBox>
+#include <QAbstractItemView>
+#include <QBoxLayout>
+#include <QFrame>
+#include <QObject>
+#include <QSplitter>
+#include <QWidget>
 
 using std::cout;
 using std::endl;
 using std::vector;
 using std::map;
 #include <limits>
+#include <cstddef>
+#include <iostream>
 using std::numeric_limits;
 
 CommunicationEditor::CommunicationEditor( Emulator* emu, QWidget* parent ) :

@@ -9,6 +9,16 @@ using namespace elabtsaot;
 #include <QPainter>
 #include <QMouseEvent>
 #include <QKeyEvent>
+#include <QBrush>
+#include <QColor>
+#include <QFrame>
+#include <QObject>
+#include <QPaintEvent>
+#include <QPalette>
+#include <QPen>
+#include <QPoint>
+#include <QWheelEvent>
+#include <QWidget>
 
 
 constexpr auto SCALEMIN = 0.25;

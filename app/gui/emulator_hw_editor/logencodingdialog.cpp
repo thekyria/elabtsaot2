@@ -11,6 +11,13 @@ using namespace elabtsaot;
 #include <QPushButton>
 #include <QFileDialog>
 #include <QSpinBox>
+#include <QBoxLayout>
+#include <QDir>
+#include <QIcon>
+#include <QObject>
+#include <QVariant>
+#include <cstddef>
+#include <string>
 
 using std::string;
 

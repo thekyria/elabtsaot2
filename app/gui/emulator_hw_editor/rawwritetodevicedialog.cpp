@@ -14,6 +14,12 @@ using namespace elabtsaot;
 #include <QSplitter>
 #include <QDoubleSpinBox>
 #include <QLineEdit>
+#include <QBoxLayout>
+#include <QFrame>
+#include <QObject>
+#include <QWidget>
+#include <cstddef>
+#include <cstdint>
 
 using std::vector;
 

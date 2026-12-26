@@ -14,6 +14,7 @@ EPFL
 #define FITTEREMULATOREDITOR_H
 
 #include <QTabWidget>
+#include <QWidget>
 
 #include <vector>
 

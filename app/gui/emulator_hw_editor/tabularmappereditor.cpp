@@ -4,8 +4,12 @@ using namespace elabtsaot;
 
 #include "tabularmapperview.h"
 #include "pwsmappermodelelement.h" // IWYU pragma: keep
+#include "pwsmodelelement.h"
 
 #include <QMouseEvent>
+#include <QAbstractItemModel>
+#include <QSplitter>
+#include <QWidget>
 
 TabularMapperEditor::TabularMapperEditor( PwsMapperModel const* mmd,
                                           bool editable,

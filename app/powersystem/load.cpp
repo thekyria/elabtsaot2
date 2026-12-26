@@ -5,6 +5,7 @@ using namespace elabtsaot;
 using std::string;
 using std::complex;
 #include <sstream>
+#include <string>
 using std::stringstream;
 
 Load::Load() :

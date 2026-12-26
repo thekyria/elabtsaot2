@@ -3,6 +3,10 @@
 using namespace elabtsaot;
 
 #include "pwsmappermodel.h"
+#include "pwsmodelelement.h"
+#include <QAbstractItemModel>
+#include <QObject>
+#include <QVariant>
 
 TabularMapperInterface::TabularMapperInterface(int type,
                                                PwsMapperModel const* mmd,

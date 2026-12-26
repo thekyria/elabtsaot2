@@ -8,6 +8,7 @@ using std::cout;
 using std::endl;
 #include <sstream>
 #include <utility>
+#include <string>
 using std::stringstream;
 
 Event::Event(string  name,

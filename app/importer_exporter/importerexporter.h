@@ -15,6 +15,8 @@ EPFL
 #define IMPORTEREXPORTER_H
 
 #include <string>
+#include <cstddef>
+#include <ostream>
 
 namespace elabtsaot{
 

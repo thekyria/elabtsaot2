@@ -4,10 +4,20 @@ using namespace elabtsaot;
 
 #include "powersystem.h"
 #include "pwsschematicmodel.h"
+#include "pwsmodelelement.h"
+#include "pwsschematicmodelelement.h"
+#include "schematicviewer.h"
 
 #include <QPaintEvent>
 #include <QPainter>
+#include <QBrush>
+#include <QColor>
+#include <QObject>
+#include <QPen>
+#include <QPoint>
+#include <QWidget>
 #include <utility>
+#include <map>
 
 using std::map;
 using std::pair;

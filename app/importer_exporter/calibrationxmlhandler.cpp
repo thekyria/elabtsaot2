@@ -6,8 +6,13 @@ using namespace elabtsaot;
 #include <QDomDocument>
 #include <QDomElement>
 #include <QDomNode>
+#include <QFileDevice>
+#include <QObject>
+#include <QVector>
 
 #include <iostream>
+#include <cstddef>
+#include <string>
 using std::cout;
 using std::endl;
 using std::string;

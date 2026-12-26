@@ -20,6 +20,10 @@
 
 #include <QTemporaryDir>
 #include <QtTest> // IWYU pragma: keep
+#include <QChar>
+#include <QDir>
+#include <QFileInfo>
+#include <QObject>
 
 #include <algorithm>
 #include <cmath>
@@ -27,6 +31,10 @@
 #include <memory>
 #include <array>
 #include <numbers>
+#include <cstddef>
+#include <map>
+#include <string>
+#include <vector>
 
 using namespace elabtsaot;
 using cplx = std::complex<double>;
@@ -969,3 +977,13 @@ void TestCore::wscc9PowerFlow() {
 
 QTEST_GUILESS_MAIN(TestCore)
 #include "tst_core.moc"
+#include "atom.h"
+#include "branch.h"
+#include "bus.h"
+#include "generator.h"
+#include "load.h"
+#include "pwsmappermodelelement.h"
+#include "pwsmodel.h"
+#include "pwsmodelelement.h"
+#include "ssengine.h"
+#include "tdresultsidentifier.h"

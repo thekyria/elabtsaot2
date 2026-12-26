@@ -2,11 +2,15 @@
 #include "ssengine.h"
 
 #include <utility>
+#include <boost/numeric/ublas/matrix.hpp>
+#include <boost/numeric/ublas/vector.hpp>
+#include <string>
 
 using namespace elabtsaot;
 
 using namespace ublas;
 #include "ssutils.h"
+#include "powersystem.h"
 
 SSEngine::SSEngine( std::string description, Logger* log ) :
   _ssDescription(std::move(description)), _ssLog(log){}
