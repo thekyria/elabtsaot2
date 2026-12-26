@@ -65,6 +65,15 @@ and versions follow [Semantic Versioning](https://semver.org/).
   not constant impedance: the load's admittance grew without bound as the
   fault pulled the voltage to zero. Below 0.7 pu, loads are now modelled as
   constant impedance.
+- A fault with zero resistance or reactance made the software simulator work
+  with infinite admittances, and its results then depended on the compiler
+  (the MSVC build and GCC disagreed on whether the 59-bus example is stable).
+  Values below 1e-6 pu are now taken as 1e-6 pu, which gives the same results
+  as the zero-impedance limit.
+- A fault in the middle of a branch leaked the bus and two branches the
+  software simulator adds for it (found by AddressSanitizer).
+- Deleting a bus together with its branches, generators and loads moved an
+  iterator before the start of the list when the first one matched.
 - USB errors from CyUSB were ignored; they are now reported.
 - The results request dialog buttons did nothing with Qt 6.
 - Bugs found by the tests, clang-tidy and the clang static analyzer,

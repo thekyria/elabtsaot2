@@ -40,6 +40,23 @@ using std::endl;
 namespace ublas = boost::numeric::ublas;
 
 namespace {
+
+// Smallest fault resistance or reactance [pu] that the simulator uses. A
+// fault adds a shunt conductance 1/R and susceptance -1/X at its location;
+// a zero would make them infinite, and how infinities pass through complex
+// arithmetic differs between compilers (the MSVC build and GCC gave opposite
+// stability results). 1e-6 pu gives the same results as the zero limit.
+constexpr double kMinFaultImpedance = 1e-6;
+
+// 1/z, where a z smaller than kMinFaultImpedance in magnitude counts as
+// kMinFaultImpedance: a solid fault
+double faultAdmittance(double z) {
+  return 1 / (std::abs(z) < kMinFaultImpedance ? kMinFaultImpedance : z);
+}
+
+}  // namespace
+
+namespace {
 constexpr double EQ_TOLERANCE = 0.0000000001;
 // True if x lies strictly within EQ_TOLERANCE of v.
 bool doubleEq(double x, double v){
@@ -1038,8 +1055,8 @@ void Simulator_sw::_parseBusFault(Event &event){
       _oldbsh.push_back(bus->Bsh);
       double gsh = NAN;
       double bsh = NAN;
-      gsh=1/event.double_arg_1();
-      bsh=-1/event.double_arg_2();
+      gsh=faultAdmittance(event.double_arg_1());
+      bsh=-faultAdmittance(event.double_arg_2());
       bus->Gsh = gsh;
       bus->Bsh = bsh;
     }
@@ -1086,8 +1103,8 @@ int Simulator_sw::_parseBrFault(Event &event){
         _br_frombus_oldbsh.push_back(busofevent->Bsh);
         double gsh = NAN;
         double bsh = NAN;
-        gsh=1/event.double_arg_1();
-        bsh=-1/event.double_arg_2();
+        gsh=faultAdmittance(event.double_arg_1());
+        bsh=-faultAdmittance(event.double_arg_2());
         busofevent->Gsh = gsh;
         busofevent->Bsh = bsh;
       }
@@ -1101,8 +1118,8 @@ int Simulator_sw::_parseBrFault(Event &event){
         _br_tobus_intid.push_back(_pwsLocal.getBus_intId(branchofevent->toBusExtId));
         _br_tobus_oldgsh.push_back(busofevent->Gsh);
         _br_tobus_oldbsh.push_back(busofevent->Bsh);
-        double gsh = 1/event.double_arg_1();
-        double bsh = -1/event.double_arg_2();
+        double gsh = faultAdmittance(event.double_arg_1());
+        double bsh = -faultAdmittance(event.double_arg_2());
         busofevent->Gsh = gsh;
         busofevent->Bsh = bsh;
       }
@@ -1123,8 +1140,8 @@ int Simulator_sw::_parseBrFault(Event &event){
 //        if ( _pwsLocal.getBus_intId( maxextid ) == -1 )
 //        break;
         busofevent.extId = maxextid+1;
-        double gsh = 1/event.double_arg_1();
-        double bsh = -1/event.double_arg_2();
+        double gsh = faultAdmittance(event.double_arg_1());
+        double bsh = -faultAdmittance(event.double_arg_2());
         busofevent.Gsh = gsh;
         busofevent.Bsh = bsh;
         branchofevent->status = false; //trip the old line

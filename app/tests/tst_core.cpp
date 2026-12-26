@@ -252,6 +252,8 @@ class TestCore : public QObject {
   void simulatorSwConstantPowerLoad_data();
   void simulatorSwConstantPowerLoad();
   void simulatorSwCompatibility();
+  void simulatorSwZeroFaultImpedance_data();
+  void simulatorSwZeroFaultImpedance();
   void deleteBusRecursive();
   void examplesLoadAndSolve_data();
   void examplesLoadAndSolve();
@@ -796,6 +798,48 @@ void TestCore::simulatorSwCompatibility() {
   genTrip.insertEvent(Event("trip", 0.1, EVENT_ELEMENT_TYPE_GEN, 1,
                             EVENT_EVENTTYPE_GENTRIP, true));
   QVERIFY(!sim.isEngineCompatible(genTrip));
+}
+
+void TestCore::simulatorSwZeroFaultImpedance_data() {
+  QTest::addColumn<bool>("busFault");
+  QTest::addColumn<double>("location");  // along the branch, for branch faults
+  QTest::newRow("bus fault") << true << 0.0;
+  QTest::newRow("branch fault, from end") << false << 0.0;
+  QTest::newRow("branch fault, middle") << false << 0.5;
+  QTest::newRow("branch fault, to end") << false << 1.0;
+}
+
+// A fault with zero resistance and reactance is simulated as one of
+// 1e-6 pu (a solid fault), not with infinite admittances: the results are
+// the same and finite
+void TestCore::simulatorSwZeroFaultImpedance() {
+  QFETCH(bool, busFault);
+  QFETCH(double, location);
+  Powersystem pws = dynamicThreeBusSystem(GENMODEL_0p0);
+  auto fault = [&](double z) {
+    Scenario sce;
+    sce.set_stopTime(1.0);
+    unsigned int const type = busFault ? EVENT_ELEMENT_TYPE_BUS
+                                       : EVENT_ELEMENT_TYPE_BRANCH;
+    unsigned int const event = busFault ? EVENT_EVENTTYPE_BUSFAULT
+                                        : EVENT_EVENTTYPE_BRFAULT;
+    unsigned int const element = 3;  // bus 3, or branch 3 (bus 2 to bus 3)
+    sce.insertEvent(Event("fault on", 0.1, type, element, event, true,
+                          location, z, z));
+    sce.insertEvent(Event("fault off", 0.2, type, element, event, false,
+                          location, z, z));
+    return simulate(pws, sce);
+  };
+  auto const zero = fault(0);
+  auto const small = fault(1e-6);
+  QCOMPARE(zero.size(), small.size());
+  for (size_t v = 0; v != zero.size(); ++v) {
+    QCOMPARE(zero[v].size(), small[v].size());
+    for (size_t k = 0; k != zero[v].size(); ++k) {
+      QVERIFY(std::isfinite(zero[v][k]));
+      QCOMPARE(zero[v][k], small[v][k]);
+    }
+  }
 }
 
 // Deleting a bus with recursive set also deletes the branches and generators
