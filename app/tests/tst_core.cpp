@@ -15,6 +15,16 @@
 #include "auxiliary.h"
 #include "simulator_sw.h"
 #include "tdresults.h"
+#include "atom.h"
+#include "branch.h"
+#include "bus.h"
+#include "generator.h"
+#include "load.h"
+#include "pwsmappermodelelement.h"
+#include "pwsmodel.h"
+#include "pwsmodelelement.h"
+#include "ssengine.h"
+#include "tdresultsidentifier.h"
 
 #include <QBuffer>
 
@@ -977,13 +987,3 @@ void TestCore::wscc9PowerFlow() {
 
 QTEST_GUILESS_MAIN(TestCore)
 #include "tst_core.moc"
-#include "atom.h"
-#include "branch.h"
-#include "bus.h"
-#include "generator.h"
-#include "load.h"
-#include "pwsmappermodelelement.h"
-#include "pwsmodel.h"
-#include "pwsmodelelement.h"
-#include "ssengine.h"
-#include "tdresultsidentifier.h"
