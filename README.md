@@ -157,7 +157,8 @@ Most build their power systems in code; others load the example projects in
 `app/examples/` and check that their power flow solves and that each scenario
 stays stable or not, as its description says. The simulator's reference
 values come from the current code: they catch changes in its results, they do
-not prove the results right. The build above builds the tests too (turn them off with `-DBUILD_TESTING=OFF`); run them with:
+not prove the results right. The build above builds the tests too (turn them
+off with `-DBUILD_TESTING=OFF`); run them with:
 
 ```
 ctest --test-dir build --output-on-failure
