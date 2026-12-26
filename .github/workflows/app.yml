@@ -422,8 +422,10 @@ jobs:
           arch: win64_msvc2022_64
           cache: true
 
-      - name: Cache vcpkg packages
-        uses: actions/cache@v6
+      # Restore and save are separate steps, so that what was built is kept
+      # even when a later step fails.
+      - name: Restore vcpkg packages
+        uses: actions/cache/restore@v6
         with:
           path: C:/vcpkg-cache
           key: vcpkg-${{ env.VCPKG_TRIPLET }}-${{ github.run_id }}
@@ -435,14 +437,20 @@ jobs:
           # shellcheck disable=SC2086 # the port list is meant to split
           "$VCPKG_INSTALLATION_ROOT/vcpkg" install --triplet "$VCPKG_TRIPLET" $VCPKG_PORTS
 
-      - name: Cache Qwt
+      - name: Save vcpkg packages
+        uses: actions/cache/save@v6
+        with:
+          path: C:/vcpkg-cache
+          key: vcpkg-${{ env.VCPKG_TRIPLET }}-${{ github.run_id }}
+
+      - name: Restore Qwt
         id: qwt-cache
-        uses: actions/cache@v6
+        uses: actions/cache/restore@v6
         with:
           path: C:/qwt-msvc
           key: qwt-${{ env.QWT_VERSION }}-qt6.8-msvc
 
-      - name: Build Qwt
+      - name: Download Qwt
         if: steps.qwt-cache.outputs.cache-hit != 'true'
         run: |
           cd "$RUNNER_TEMP"
@@ -457,9 +465,24 @@ jobs:
             -e "s|^(\s*QWT_INSTALL_PREFIX\s*=).*|\1 ${QWT_DIR}|" \
             -e "s|^(QWT_CONFIG\s*\+=\s*Qwt(Designer\|Examples\|Playground\|Tests))\s*$|#\1|" \
             qwtconfig.pri
-          qmake qwt.pro "CONFIG-=debug_and_release" "CONFIG+=release"
-          nmake
-          nmake install
+
+      - name: Build Qwt
+        if: steps.qwt-cache.outputs.cache-hit != 'true'
+        # cmd, not bash: Git Bash's coreutils 'link' would shadow MSVC's
+        # link.exe
+        shell: cmd
+        working-directory: ${{ runner.temp }}/qwt-${{ env.QWT_VERSION }}
+        run: |
+          qmake qwt.pro "CONFIG-=debug_and_release" "CONFIG+=release" || exit /b 1
+          nmake || exit /b 1
+          nmake install || exit /b 1
+
+      - name: Save Qwt
+        if: steps.qwt-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: C:/qwt-msvc
+          key: qwt-${{ env.QWT_VERSION }}-qt6.8-msvc
 
       - name: Configure
         run: |
