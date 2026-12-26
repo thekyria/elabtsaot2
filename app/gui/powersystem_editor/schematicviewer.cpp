@@ -105,8 +105,7 @@ void SchematicViewer::mousePressEvent(QMouseEvent* event){
 //    } else
     if( comp.first>=0 ){ // Point is an unselected component
       _selected.clear();
-      if( comp.first>=0 )
-        _selected.push_back( comp );
+      _selected.push_back( comp );
     }else{ // Point is in free-space
       _selected.clear();
       _state = SCHVIEW_STATE_SELECT;

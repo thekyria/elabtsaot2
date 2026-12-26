@@ -78,7 +78,7 @@ class CalibrationEditor : public QSplitter{
   // --- Other essential functions-------------
   void _displayCurve();
   int _parseRawResults(size_t sliceindex);
-  void _displayCalibrationData(QVector<bool> dialogoptions,int devId);
+  void _displayCalibrationData(QVector<bool> const& dialogoptions,int devId);
   void _leastSquares(QVector<double> const& data,
                      QVector<double> const& xdata,
                      double* alpha, double* beta);

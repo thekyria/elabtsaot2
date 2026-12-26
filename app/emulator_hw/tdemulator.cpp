@@ -2075,7 +2075,7 @@ int TDEmulator::_encodeScenarioBase( Scenario const& sce_,
     double maxBrX = -1;
     unsigned int maxBrX_brExtId = 0;
     Branch const* pBr = nullptr;
-    for ( it = incidentBrExtIds.begin() ; it != incidentBrExtIds.end() ; it++ ){
+    for ( it = incidentBrExtIds.begin() ; it != incidentBrExtIds.end() ; ++it ){
       unsigned int brExtId = *it;
       ans = _pws->getBranch( brExtId, pBr );
       if ( ans )

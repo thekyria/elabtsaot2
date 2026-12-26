@@ -28,6 +28,10 @@ and versions follow [Semantic Versioning](https://semver.org/).
   CI builds with it on.
 - A Clang build in CI, with warnings as errors.
 - An MSVC build in CI (Qt 6, warnings as errors), and README steps for it.
+- cppcheck on `app/` in CI (it already ran on `cyusb/`).
+- CMake option `ELABTSAOT2_SANITIZE` to build with AddressSanitizer and
+  UndefinedBehaviorSanitizer; a CI job runs the start-up check and the tests
+  with it.
 
 ### Changed
 
@@ -55,6 +59,8 @@ and versions follow [Semantic Versioning](https://semver.org/).
   including unchecked return codes, a use of an unset generator pointer, a
   missing error check in DC power flow fitting, and a memory leak in the
   node dialog.
+- Importing a mapping or a scenario set leaked a temporary copy of it on
+  every import (found by AddressSanitizer).
 - The mapper model freed its arrays with `delete` instead of `delete[]`,
   and two string helpers leaked their buffers.
 - The raw read and write dialogs of the emulator hardware editor kept a
@@ -64,6 +70,14 @@ and versions follow [Semantic Versioning](https://semver.org/).
   `class`/`struct` declarations, unused constants and fields, and a
   self-assignment. Boost uBLAS's use of the deprecated `std::iterator` is
   hidden from Clang for uBLAS only.
+- Bugs found by cppcheck: the schematic editor and mover dereferenced a
+  null element after logging that its lookup failed, the results bank editor
+  leaked its header labels, and the XML exporter printed unsigned ids with
+  `%d`.
+- Branches between two slices on the first column of the emulator grid were
+  not recognised as left-extension branches: their mapping failed, and so
+  did time-domain scenarios with an event on them. A check compared the
+  column pointer with null instead of the column with 0.
 - Typos in comments and messages.
 
 ### Removed

@@ -349,8 +349,8 @@ int io::importMapping( string const& filename_,
   }
 
   QFile xmlFile( filename );
-  auto* temp_mmd = new PwsMapperModel( pws, emuhw );
-  MappingXMLHandler handler( temp_mmd );
+  PwsMapperModel temp_mmd( pws, emuhw );
+  MappingXMLHandler handler( &temp_mmd );
   if ( !handler.parse( &xmlFile ) ){
     cout << "Error parsing xml file: "
          << handler.errorString().toStdString() << endl;
@@ -359,14 +359,14 @@ int io::importMapping( string const& filename_,
 
   // Validate the imported mapping model against the emulator and the
   // powersystem provided as arguments
-  int ans = temp_mmd->validate();
+  int ans = temp_mmd.validate();
   if( ans ){
     cout << "Mapping contained in the XML file cannot be validated" << endl;
     cout << "Exit code: " << ans << " Aborting ... " << endl;
     return 3;
   }
 
-  return mmd->copy( *temp_mmd );
+  return mmd->copy( temp_mmd );
 }
 
 int io::importEncoding(string const& filename_, size_t sliceId, Emulator& emu, bool force){
@@ -418,15 +418,15 @@ int io::importScenarioSet(string const& filename_, ScenarioSet* scs){
   }
 
   QFile xmlFile( filename );
-  auto* temp_scs = new ScenarioSet();
-  ScenarioSetXMLHandler handler( temp_scs );
+  ScenarioSet temp_scs;
+  ScenarioSetXMLHandler handler( &temp_scs );
   if ( !handler.parse( &xmlFile ) ){
     cout << "Error parsing xml file: "
          << handler.errorString().toStdString() << endl;
     return 2;
   }
 
-  *scs = *temp_scs;
+  *scs = temp_scs;
   return 0;
 }
 
@@ -643,7 +643,7 @@ int io::exportPowersystem( string const& filename, Powersystem const* pws){
     Bus const* bus = pws->getBus(k);
     // Write its parameters to the xml file
     fprintf(f, "\t<bus>\n");
-    fprintf(f, "\t\t<extId> %d </extId>\n", bus->extId);
+    fprintf(f, "\t\t<extId> %u </extId>\n", bus->extId);
     fprintf(f, "\t\t<name> %s </name>\n", bus->name.c_str());
     fprintf(f, "\t\t<type> %d </type>\n", bus->type);
     fprintf(f, "\t\t<Gsh> %.12f </Gsh>\n", bus->Gsh);
@@ -665,7 +665,7 @@ int io::exportPowersystem( string const& filename, Powersystem const* pws){
     Branch const* br = pws->getBranch(k);
     // Write its parameters to the xml file
     fprintf(f, "\t<branch>\n");
-    fprintf(f, "\t\t<extId> %d </extId>\n", br->extId);
+    fprintf(f, "\t\t<extId> %u </extId>\n", br->extId);
     fprintf(f, "\t\t<status> %d </status>\n", static_cast<int>( br->status ) );
     fprintf(f, "\t\t<fromBusExtId> %d </fromBusExtId>\n", br->fromBusExtId);
     fprintf(f, "\t\t<toBusExtId> %d </toBusExtId>\n", br->toBusExtId);
@@ -690,7 +690,7 @@ int io::exportPowersystem( string const& filename, Powersystem const* pws){
     // Write its parameters to the xml file
     fprintf(f, "\t<generator>\n");
 
-    fprintf(f, "\t\t<extId> %d </extId>\n", gen->extId);
+    fprintf(f, "\t\t<extId> %u </extId>\n", gen->extId);
     fprintf(f, "\t\t<status>%d</status>\n", static_cast<int>(gen->status) );
     fprintf(f, "\t\t<name> %s </name>\n", gen->name.c_str());
     fprintf(f, "\t\t<busExtId> %d </busExtId>\n", gen->busExtId );
@@ -729,7 +729,7 @@ int io::exportPowersystem( string const& filename, Powersystem const* pws){
     // And write its parameters to the xml file
     fprintf(f, "\t<load>\n");
 
-    fprintf(f, "\t\t<extId> %d </extId>\n", load->extId);
+    fprintf(f, "\t\t<extId> %u </extId>\n", load->extId);
     fprintf(f, "\t\t<busExtId> %d </busExtId>\n", load->busExtId);
     fprintf(f, "\t\t<Pdemand> %.12f </Pdemand>\n", load->Pdemand);
     fprintf(f, "\t\t<Qdemand> %.12f </Qdemand>\n", load->Qdemand);
@@ -768,7 +768,7 @@ int io::exportSchematic( string const& filename, PwsSchematicModel const* smd ){
 
     fprintf(f, "<element>\n");
     fprintf(f, "\t<type> %d </type>\n", cd->type );
-    fprintf(f, "\t<id> %d </id>\n", cd->extId);
+    fprintf(f, "\t<id> %u </id>\n", cd->extId);
     fprintf(f, "\t<x1> %.12f </x1>\n", cd->x1);
     fprintf(f, "\t<y1> %.12f </y1>\n", cd->y1);
     fprintf(f, "\t<x2> %.12f </x2>\n", cd->x2);
@@ -783,7 +783,7 @@ int io::exportSchematic( string const& filename, PwsSchematicModel const* smd ){
 
     fprintf(f, "<element>\n");
     fprintf(f, "\t<type> %d </type>\n", cd->type);
-    fprintf(f, "\t<id> %d </id>\n", cd->extId);
+    fprintf(f, "\t<id> %u </id>\n", cd->extId);
     fprintf(f, "\t<x1> %.12f </x1>\n", cd->x1);
     fprintf(f, "\t<y1> %.12f </y1>\n", cd->y1);
     fprintf(f, "\t<x2> %.12f </x2>\n", cd->x2);
@@ -798,7 +798,7 @@ int io::exportSchematic( string const& filename, PwsSchematicModel const* smd ){
 
     fprintf(f, "<element>\n");
     fprintf(f, "\t<type> %d </type>\n", cd->type);
-    fprintf(f, "\t<id> %d </id>\n", cd->extId);
+    fprintf(f, "\t<id> %u </id>\n", cd->extId);
     fprintf(f, "\t<x1> %.12f </x1>\n", cd->x1);
     fprintf(f, "\t<y1> %.12f </y1>\n", cd->y1);
     fprintf(f, "\t<x2> %.12f </x2>\n", cd->x2);
@@ -813,7 +813,7 @@ int io::exportSchematic( string const& filename, PwsSchematicModel const* smd ){
 
     fprintf(f, "<element>\n");
     fprintf(f, "\t<type> %d </type>\n", cd->type);
-    fprintf(f, "\t<id> %d </id>\n", cd->extId);
+    fprintf(f, "\t<id> %u </id>\n", cd->extId);
     fprintf(f, "\t<x1> %.12f </x1>\n", cd->x1);
     fprintf(f, "\t<y1> %.12f </y1>\n", cd->y1);
     fprintf(f, "\t<x2> %.12f </x2>\n", cd->x2);
@@ -846,7 +846,7 @@ int io::exportMapping( string const& filename, PwsMapperModel const* mmd ){
 
     fprintf(f, "<element>\n");
     fprintf(f, "\t<type> %d </type>\n", cd->type );
-    fprintf(f, "\t<id> %d </id>\n", cd->extId);
+    fprintf(f, "\t<id> %u </id>\n", cd->extId);
     fprintf(f, "\t<mapped> %d </mapped>\n", static_cast<int>(cd->mapped));
     fprintf(f, "\t<tab> %d </tab>\n", cd->tab);
     fprintf(f, "\t<row> %d </row>\n", cd->row);
@@ -861,7 +861,7 @@ int io::exportMapping( string const& filename, PwsMapperModel const* mmd ){
 
     fprintf(f, "<element>\n");
     fprintf(f, "\t<type> %d </type>\n", cd->type);
-    fprintf(f, "\t<id> %d </id>\n", cd->extId);
+    fprintf(f, "\t<id> %u </id>\n", cd->extId);
     fprintf(f, "\t<mapped> %d </mapped>\n", static_cast<int>(cd->mapped));
     fprintf(f, "\t<tab> %d </tab>\n", cd->tab);
     fprintf(f, "\t<row> %d </row>\n", cd->row);
@@ -876,7 +876,7 @@ int io::exportMapping( string const& filename, PwsMapperModel const* mmd ){
 
     fprintf(f, "<element>\n");
     fprintf(f, "\t<type> %d </type>\n", cd->type);
-    fprintf(f, "\t<id> %d </id>\n", cd->extId);
+    fprintf(f, "\t<id> %u </id>\n", cd->extId);
     fprintf(f, "\t<mapped> %d </mapped>\n", static_cast<int>(cd->mapped));
     fprintf(f, "\t<tab> %d </tab>\n", cd->tab);
     fprintf(f, "\t<row> %d </row>\n", cd->row);
@@ -891,7 +891,7 @@ int io::exportMapping( string const& filename, PwsMapperModel const* mmd ){
 
     fprintf(f, "<element>\n");
     fprintf(f, "\t<type> %d </type>\n", cd->type);
-    fprintf(f, "\t<id> %d </id>\n", cd->extId);
+    fprintf(f, "\t<id> %u </id>\n", cd->extId);
     fprintf(f, "\t<mapped> %d </mapped>\n", static_cast<int>(cd->mapped));
     fprintf(f, "\t<tab> %d </tab>\n", cd->tab);
     fprintf(f, "\t<row> %d </row>\n", cd->row);
@@ -917,7 +917,7 @@ int io::exportScenarioSet( string const& filename, ScenarioSet const* scs ){
   fprintf(f, "\n");
 
   // --------------- Output scenarioSet's general info ---------------
-  fprintf(f, "<id> %d </id>\n", scs->extId() );
+  fprintf(f, "<id> %u </id>\n", scs->extId() );
   fprintf(f, "<name> %s </name>\n", scs->name().c_str() );
   fprintf(f, "<description> %s </description>\n", scs->description().c_str() );
   fprintf(f, "\n");
@@ -927,7 +927,7 @@ int io::exportScenarioSet( string const& filename, ScenarioSet const* scs ){
   for (auto const& scenario : scs->scenarios){
     fprintf(f, "<scenario>\n");
 
-    fprintf(f, "\t<extId> %d </extId>\n", scenario.extId() );
+    fprintf(f, "\t<extId> %u </extId>\n", scenario.extId() );
     fprintf(f, "\t<name> %s </name>\n", scenario.name().c_str() );
     fprintf(f, "\t<description> %s </description>\n", scenario.description().c_str() );
     fprintf(f, "\t<startTime> %.12f </startTime>\n", scenario.startTime() );
@@ -943,14 +943,14 @@ int io::exportScenarioSet( string const& filename, ScenarioSet const* scs ){
       fprintf(f, "\t\t<time> %.12f </time>\n", evn.time() );
       fprintf(f, "\t\t<description> %s </description>\n", evn.description().c_str() );
       fprintf(f, "\t\t<status> %d </status>\n", evn.status() );
-      fprintf(f, "\t\t<element_type> %d </element_type>\n", evn.element_type() );
-      fprintf(f,"\t\t<element_extId> %d </element_extId>\n", evn.element_extId());
-      fprintf(f, "\t\t<event_type> %d </event_type>\n", evn.event_type() );
+      fprintf(f, "\t\t<element_type> %u </element_type>\n", evn.element_type() );
+      fprintf(f,"\t\t<element_extId> %u </element_extId>\n", evn.element_extId());
+      fprintf(f, "\t\t<event_type> %u </event_type>\n", evn.event_type() );
       fprintf(f, "\t\t<bool_arg> %d </bool_arg>\n", evn.bool_arg() );
       fprintf(f, "\t\t<double_arg> %.12f </double_arg>\n", evn.double_arg() );
       fprintf(f,"\t\t<double_arg_1> %.12f </double_arg_1>\n", evn.double_arg_1());
       fprintf(f,"\t\t<double_arg_2> %.12f </double_arg_2>\n", evn.double_arg_2());
-      fprintf(f,"\t\t<uint_arg> %d </uint_arg>\n", evn.uint_arg());
+      fprintf(f,"\t\t<uint_arg> %u </uint_arg>\n", evn.uint_arg());
 
       fprintf(f, "\t</event>\n");
       fprintf(f, "\n");
@@ -1004,7 +1004,7 @@ int io::exportTDResults( string const& filename, TDResults const* res ){
     fprintf(f, "%s $ ", res->units().at(k).c_str());
     fprintf(f, "%d $ ", res->identifiers().at(k).elementType);
     fprintf(f, "%d $ ", res->identifiers().at(k).variable);
-    fprintf(f, "%d $ ", res->identifiers().at(k).extId);
+    fprintf(f, "%u $ ", res->identifiers().at(k).extId);
     fprintf(f, "2 $ 9\n"); // Q2.9 format for all results // TODO change!
     fflush(f);
     auxiliary::stayAlive();

@@ -101,6 +101,54 @@ jobs:
       - name: Run tests
         run: ctest --test-dir build --output-on-failure
 
+  linux-sanitize:
+    # AddressSanitizer (with its leak checker) and UndefinedBehaviorSanitizer.
+    # Debug, so that Boost uBLAS checks its indices too.
+    name: Linux (Ubuntu, Qt 5, ASan + UBSan)
+    runs-on: ubuntu-24.04
+    env:
+      ASAN_OPTIONS: detect_leaks=1
+      UBSAN_OPTIONS: print_stacktrace=1
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            qtbase5-dev libqt5svg5-dev libqt5opengl5-dev libqwt-qt5-dev \
+            libboost-dev liblapack-dev libblas-dev \
+            libxml2-dev pkg-config ninja-build g++-14
+
+      - name: Limit address randomization
+        # ASan cannot map its shadow memory with the kernel's highest mmap
+        # randomization; 28 bits is the usual setting it works with.
+        run: sudo sysctl vm.mmap_rnd_bits=28
+
+      - name: Configure
+        run: cmake -S app -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug -DELABTSAOT2_QT_VERSION=5 -DCMAKE_CXX_COMPILER=g++-14 -DELABTSAOT2_WERROR=ON -DELABTSAOT2_SANITIZE=ON
+
+      - name: Build
+        # -k 0: keep going after a failure, so one run shows every error
+        run: cmake --build build -- -k 0
+
+      - name: Start-up check
+        # As in the Linux job: the app should run until the timeout stops it
+        # (exit code 124). A sanitizer error makes it exit early instead.
+        # Leaks are not checked here, as the timeout kills the app.
+        run: |
+          set +e
+          QT_QPA_PLATFORM=offscreen timeout 15 build/elab-tsaot2
+          code=$?
+          set -e
+          echo "exit code $code"
+          test "$code" -eq 124
+
+      - name: Run tests
+        run: ctest --test-dir build --output-on-failure
+
   linux-qt6:
     name: Linux (Ubuntu, Qt 6)
     runs-on: ubuntu-24.04
@@ -198,6 +246,35 @@ jobs:
           python3 -c 'import json, sys; print("\n".join(sorted(e["file"] for e in json.load(open("build/compile_commands.json")) if e["file"].startswith(sys.argv[1]))))' "$PWD/app/" > tidy-files.txt
           echo "$(wc -l < tidy-files.txt) files"
           xargs -a tidy-files.txt -P"$(nproc)" -n4 clang-tidy -p build --quiet
+
+  cppcheck:
+    name: cppcheck
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
+
+      - name: Install cppcheck
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends cppcheck
+
+      # Same checks as the cyusb/ job: fails on warning, performance and
+      # portability findings; style findings are not checked. --library=qt
+      # teaches it Qt's macros (slots, signals), which it would otherwise
+      # report as unknown and skip the file. Every app/ source folder is an
+      # include path, as the sources include each other's headers by name.
+      # Findings that are intentional are suppressed in the code with a
+      # '// cppcheck-suppress <id>' comment on the line above.
+      - name: Run cppcheck
+        run: |
+          cppcheck --version
+          mapfile -t includes < <(find app -type d -not -path 'app/resources*' -not -path 'app/cmake' -printf '-I%p\n')
+          cppcheck --enable=warning,performance,portability --std=c++20 \
+            --library=qt --inline-suppr "${includes[@]}" \
+            --suppress=missingIncludeSystem --error-exitcode=1 --quiet \
+            -j"$(nproc)" app
 
   msys2:
     name: Windows (MSYS2 UCRT64, Qt 6)

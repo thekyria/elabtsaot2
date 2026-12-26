@@ -527,6 +527,8 @@ int Emulator::embrSetXtimesTap(size_t id_tab, size_t id_ver, size_t id_hor, size
   double tap = br.Xratio;
   if (tap==0.) tap=1.; // assuming that (tap==0) => denotes line
   double XtimesTap = br.X*tap;
+  // The resistance is split evenly between the near and far ends
+  // cppcheck-suppress duplicateAssignExpression
   double r_near = XtimesTap*_ratioZ*0.5;
   double r_far  = XtimesTap*_ratioZ*0.5;
   if (br.status) return slc->ana.embrConnect(id_ver,id_hor,pos,r_near,r_far);

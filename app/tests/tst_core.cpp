@@ -220,6 +220,7 @@ class TestCore : public QObject {
   void xmlStreamHandlerEvents();
   void schematicXmlRoundTrip();
   void mappingXmlRoundTrip();
+  void mappingIntertabVerticalBranches();
   void scenarioSetXmlRoundTrip();
   void exportsHandleBadAndLongPaths();
   void scenarioTsaCompatibility();
@@ -484,6 +485,45 @@ void TestCore::mappingXmlRoundTrip() {
   QCOMPARE(io::importMapping(first.toStdString(), &back, &emuhw, &pws), 0);
   QCOMPARE(io::exportMapping(second.toStdString(), &back), 0);
   QCOMPARE(readAll(second), readAll(first));
+}
+
+// Vertical branches between two slices: mapper positions with an odd tab and
+// an even row and column. Which emulator branch (embr) of the atom they use
+// depends on where the atom is in the grid.
+void TestCore::mappingIntertabVerticalBranches() {
+  Powersystem pws = threeBusSystem();
+  QCOMPARE(pws.validate(), 0);
+  EmulatorHw emuhw;
+  QCOMPARE(emuhw.init(2), 0);
+  PwsMapperModel mmd(&pws, &emuhw);
+  QCOMPARE(mmd.init(), 0);
+  size_t rows = 0, cols = 0;
+  emuhw.sliceSet[0].ana.size(rows, cols);
+  QVERIFY(rows >= 3 && cols >= 3);
+  int const top = static_cast<int>(rows) - 1, last = static_cast<int>(cols) - 1;
+
+  // Put branch 1 at atom (row, col) between slices 0 and 1, and return the
+  // embr it gets, or -1 if getElementMapping fails. The position is set
+  // directly: mapComponent() would also need the buses to be mapped.
+  PwsMapperModelElement* br = mmd.element(PWSMODELELEMENTTYPE_BR, 1);
+  QVERIFY(br != nullptr);
+  auto embrAt = [&](int row, int col) {
+    br->tab = 1;
+    br->row = 2 * row;
+    br->col = 2 * col;
+    br->mapped = true;
+    int tab = 0, r = 0, c = 0;
+    size_t embr = 0;
+    if (mmd.getElementMapping(PWSMODELELEMENTTYPE_BR, 1, &tab, &r, &c, &embr) != 0)
+      return -1;
+    return static_cast<int>(embr);
+  };
+  QCOMPARE(embrAt(top, 1), static_cast<int>(EMBRPOS_U));  // top row
+  QCOMPARE(embrAt(1, last), static_cast<int>(EMBRPOS_R)); // last column
+  QCOMPARE(embrAt(1, 0), static_cast<int>(EMBRPOS_L));    // first column
+  QCOMPARE(embrAt(0, 0), static_cast<int>(EMBRPOS_L));    // bottom-left corner
+  QCOMPARE(embrAt(0, 1), static_cast<int>(EMBRPOS_D));    // bottom row
+  QCOMPARE(embrAt(1, 1), -1); // inside the grid: no such branch
 }
 
 void TestCore::scenarioSetXmlRoundTrip() {
