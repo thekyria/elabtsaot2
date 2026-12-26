@@ -34,6 +34,9 @@ and versions follow [Semantic Versioning](https://semver.org/).
 - CMake option `ELABTSAOT2_SANITIZE` to build with AddressSanitizer and
   UndefinedBehaviorSanitizer; a CI job runs the start-up check and the tests
   with it.
+- Environment variable `ELABTSAOT2_QUIT_AFTER_MS`: the application quits after
+  that many milliseconds, so start-up checks can end it normally and check for
+  leaks at exit.
 
 ### Changed
 
@@ -51,6 +54,7 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- The console leaked the font it sets on its output box.
 - The software simulator left a bus shorted after a fault when its load was
   not constant impedance: the load's admittance grew without bound as the
   fault pulled the voltage to zero. Below 0.7 pu, loads are now modelled as

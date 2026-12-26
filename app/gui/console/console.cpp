@@ -39,9 +39,9 @@ Console::Console(QWidget *parent) :
   outBox = new QTextEdit(this);
   main->addWidget(outBox);
   outBox->setReadOnly( true );
-  auto* font = new QFont();
-  font->setStyleHint( QFont::TypeWriter );
-  outBox->setFont( *font );
+  QFont font;
+  font.setStyleHint( QFont::TypeWriter );
+  outBox->setFont( font );
 
   //Console input
   auto* inputlayout = new QHBoxLayout;
