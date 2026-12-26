@@ -131,6 +131,9 @@ To run it, put Qt's `bin`, Qwt's `lib` and vcpkg's `installed\x64-windows\bin`
 on `PATH`. The MSVC job in [CI](.github/workflows/app.yml) shows every step.
 The Windows package is still built with MSYS2.
 
+The MSVC build can link CyUSB as well (see below): `-DELABTSAOT2_CYUSB=ON`
+with a 64-bit `CyUSB.dll` built from `cyusb/`, which CI also checks.
+
 ### Emulator hardware (CyUSB)
 
 The link to the FPGA-based emulator goes through the CyUSB wrapper in

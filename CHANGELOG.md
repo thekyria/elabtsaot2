@@ -28,6 +28,7 @@ and versions follow [Semantic Versioning](https://semver.org/).
   CI builds with it on.
 - A Clang build in CI, with warnings as errors.
 - An MSVC build in CI (Qt 6, warnings as errors), and README steps for it.
+- The MSVC build can use CyUSB (`-DELABTSAOT2_CYUSB=ON`); CI builds it so.
 - Example projects (`app/examples/`): 5-, 18- and 59-bus power systems with
   fault scenarios, from the original test cases. The tests load them, and the
   Windows package includes them.

@@ -88,8 +88,8 @@ int USBFPGAInterface::init(){
   wchar_t* serialNumber;
   serialNumber = new wchar_t[256];
 
-  // Iterate through all devices
-  for( size_t k = 0 ; k != static_cast<size_t>(deviceCount) ; ++k ){
+  // Iterate through all devices (CyUSB numbers them with int)
+  for( int k = 0 ; k != deviceCount ; ++k ){
 
     bool isHighSpeed = false;
     ans = _dev->isHighSpeed(k, &isHighSpeed);
@@ -166,7 +166,7 @@ int USBFPGAInterface::init(){
     devices[k].endpoints.resize(endpointCount);
 
     // Iterate through all endpoint of the device k
-    for(size_t m = 0; m != static_cast<size_t>(endpointCount); ++m){
+    for(int m = 0; m != endpointCount; ++m){
 
       int ep_address = 0;
       ans = _dev->endpoint_address(k,m, &ep_address);
@@ -211,7 +211,8 @@ int USBFPGAInterface::set_endpoint_timeout( [[maybe_unused]] size_t deviceId,
 #ifndef ELABTSAOT2_CYUSB
   return 1; // built without CyUSB support (-DELABTSAOT2_CYUSB=ON)
 #else
-  return _dev->set_endpoint_timeout( deviceId, endpointId, timeoutVal );
+  return _dev->set_endpoint_timeout( static_cast<int>(deviceId),
+                                     static_cast<int>(endpointId), timeoutVal );
 #endif // ELABTSAOT2_CYUSB
 }
 
@@ -257,7 +258,8 @@ int USBFPGAInterface::write( [[maybe_unused]] size_t devId,
   vector<unsigned int> add( number_of_subpackets );
   vector<vector<uint32_t> > dta( number_of_subpackets );
   for ( size_t k = 0 ; k != static_cast<size_t>(number_of_subpackets) ; ++k ){
-    add[k] = starting_cypress_address + k*(maxPacketSize/2);
+    add[k] = static_cast<unsigned int>(
+               starting_cypress_address + k*(maxPacketSize/2) );
     dta[k].insert( dta[k].begin(),
                    data.begin()+k*(maxPacketSize/2),
                    (k+1)*(maxPacketSize/2) < data.size()
@@ -280,16 +282,18 @@ int USBFPGAInterface::write( [[maybe_unused]] size_t devId,
     }
 
     // Build write packet
-    unsigned short words_to_write = 2 *dta[k].size();
+    unsigned short words_to_write =
+        static_cast<unsigned short>( 2*dta[k].size() );
     unsigned short startAddress = static_cast<unsigned short>(2*add[k]);
 
     int addToWrBufResult;
     int sendDataResult;
     { // Atomic operation
-      addToWrBufResult = _dev->addWriteCommand( devId, words_to_write,
+      addToWrBufResult = _dev->addWriteCommand( static_cast<int>(devId),
+                                                words_to_write,
                                                 startAddress, __wrdata );
       // Send write packet
-      sendDataResult = _dev->sendData( devId, __rddata, 4096 );
+      sendDataResult = _dev->sendData( static_cast<int>(devId), __rddata, 4096 );
     }
 
     // Update result accordingly
@@ -346,20 +350,21 @@ int USBFPGAInterface::read( [[maybe_unused]] size_t devId,
   vector<unsigned int> rdcnt( number_of_subpackets );
   vector<unsigned int> rdadd( number_of_subpackets );
   for ( size_t k = 0 ; k != static_cast<size_t>(number_of_subpackets) ; ++k ){
-    rdcnt[k] = (k+1)*maxPacketSize < words_to_read
-                 ? maxPacketSize : words_to_read-k*maxPacketSize;
-    rdadd[k] = starting_cypress_address + k*maxPacketSize;
+    rdcnt[k] = static_cast<unsigned int>( (k+1)*maxPacketSize < words_to_read
+                 ? maxPacketSize : words_to_read-k*maxPacketSize );
+    rdadd[k] = static_cast<unsigned int>(
+                 starting_cypress_address + k*maxPacketSize );
 
     int addToRdBufResult;
     int sendDataResult;
     // --- low 16-bit nibbles ---
     { // Atomic operation
       // Build read packet (low 16-bit nibbles)
-      addToRdBufResult = _dev->addReadCommand( devId,
+      addToRdBufResult = _dev->addReadCommand( static_cast<int>(devId),
                               static_cast<unsigned short>(rdcnt[k]),
                               static_cast<unsigned short>(rdadd[k]) );
       // Send read packet (low 16-bit nibbles)
-      sendDataResult = _dev->sendData( devId, __rddata, 4096 );
+      sendDataResult = _dev->sendData( static_cast<int>(devId), __rddata, 4096 );
     }
     // Update result accordingly
     ans |= addToRdBufResult;
@@ -371,11 +376,11 @@ int USBFPGAInterface::read( [[maybe_unused]] size_t devId,
     // --- High 16-bit nibbles ---
     { // Atomic operation
       // Build read packet (high 16-bit nibbles)
-      addToRdBufResult = _dev->addReadCommand( devId,
+      addToRdBufResult = _dev->addReadCommand( static_cast<int>(devId),
                               static_cast<unsigned short>(rdcnt[k]),
                               static_cast<unsigned short>(rdadd[k] + (1<<15)) );
       // Send read packet (high 16-bit nibbles)
-      sendDataResult = _dev->sendData( devId, __rddata, 4096 );
+      sendDataResult = _dev->sendData( static_cast<int>(devId), __rddata, 4096 );
     }
     // Update result accordingly
     ans |= addToRdBufResult;
