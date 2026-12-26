@@ -10,11 +10,17 @@ using namespace elabtsaot;
   #include "simulator_sw.h"
 #include "tdanalysiseditordialogs.h"
 #include "propertydialog.h"
+#include "property.h"
+#include "property_t.h"
 
 #include <QToolBar>
 #include <QAction>
 #include <QIcon>
 #include <QComboBox>
+#include <QSplitter>
+#include <QTabWidget>
+#include <QVariant>
+#include <QWidget>
 
 #include <string>
 using std::string;

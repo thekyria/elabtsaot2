@@ -3,9 +3,15 @@
 using namespace elabtsaot;
 
 #include <fstream> // ofstream;
+#include <cstdint>
+#include <ios>
+#include <ostream>
+#include <string>
+#include <vector>
 #include <QCoreApplication>
 #include <QLayout>
 #include <QWidget>
+#include <QLayoutItem>
 
 void auxiliary::stayAlive(){
   QCoreApplication::processEvents();

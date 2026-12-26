@@ -17,8 +17,13 @@ using namespace elabtsaot;
 #include <QTableWidget>
 #include <QLabel>
 #include <QHeaderView>
+#include <QAbstractItemView>
+#include <QList>
+#include <QSplitter>
+#include <QWidget>
 
 #include <iostream>
+#include <string>
 using std::cout;
 using std::endl;
 using std::string;

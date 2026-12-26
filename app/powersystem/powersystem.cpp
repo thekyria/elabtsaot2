@@ -3,6 +3,10 @@
 using namespace elabtsaot;
 
 #include "graph.h"
+#include "branch.h"
+#include "bus.h"
+#include "generator.h"
+#include "load.h"
 
 using std::set;
 using std::string;
@@ -13,6 +17,8 @@ using std::stringstream;
 #include <ctime> // for time(), ctime()
 #include <utility>
 #include <vector>
+#include <cstddef>
+#include <string>
 
 using UintPair = UintUintBimap::value_type; //!< Auxiliary definition for UintUintBimap
 using UintUintBimapConstIt = UintUintBimap::const_iterator; //!< Auxiliary definition for UintUintBimap

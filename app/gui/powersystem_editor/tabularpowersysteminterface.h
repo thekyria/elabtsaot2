@@ -14,6 +14,9 @@ EPFL
 #define TABULARPOWERSYSTEMINTERFACE_H
 
 #include <QAbstractTableModel>
+#include <QAbstractItemModel>
+#include <QObject>
+#include <QVariant>
 
 namespace elabtsaot{
 

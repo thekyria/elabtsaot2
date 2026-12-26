@@ -7,6 +7,7 @@ using namespace elabtsaot;
 #include "tdresultsidentifier.h"
 #include "powersystem.h"
 #include "tdresults.h"
+#include "event.h"
 
 using std::map;
 #include <cmath>
@@ -17,6 +18,10 @@ using std::vector;
 #include <limits>
 #include <numbers>
 #include <utility>
+#include <cstddef>
+#include <map>
+#include <string>
+#include <vector>
 using std::numeric_limits;
 
 

@@ -16,6 +16,7 @@ EPFL
 #include "pwsmodel.h"
 
 #include "pwsschematicmodelelement.h"
+#include <cstddef>
 
 namespace elabtsaot{
 

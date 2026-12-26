@@ -11,7 +11,7 @@ on:
       - 'LICENSE'
       - 'README.md'
       - '.clang-tidy'
-      - 'scripts/check-includes.sh'
+      - 'scripts/check-includes.py'
       - 'whitelizard.txt'
       - '.github/workflows/app.yml'
   pull_request:
@@ -22,7 +22,7 @@ on:
       - 'LICENSE'
       - 'README.md'
       - '.clang-tidy'
-      - 'scripts/check-includes.sh'
+      - 'scripts/check-includes.py'
       - 'whitelizard.txt'
       - '.github/workflows/app.yml'
   workflow_dispatch:
@@ -275,11 +275,16 @@ jobs:
           test -s shard-files.txt
           xargs -a shard-files.txt -P"$(nproc)" -n4 clang-tidy -p build --quiet
 
-      - name: Check for unused includes
-        # The same files as clang-tidy. An include a file needs for a reason the
-        # tool cannot see is marked '// IWYU pragma: keep' (see the script).
+      - name: Check includes (include what you use)
+        # The clang-tidy files plus app/'s headers, split into shards the same
+        # way. ublascompat.h is left out: CMake force-includes it, so it does
+        # not compile on its own. See the script for the rules.
         if: ${{ !cancelled() }}
-        run: xargs -a shard-files.txt -P"$(nproc)" -n8 scripts/check-includes.sh -p build
+        run: |
+          { cat tidy-files.txt; git ls-files 'app/*.h' | grep -vx 'app/ublascompat.h'; } > include-files.txt
+          awk -v n="$SHARDS" -v i="${{ matrix.shard }}" '(NR - 1) % n == i' include-files.txt > shard-include-files.txt
+          echo "$(wc -l < shard-include-files.txt) of $(wc -l < include-files.txt) files"
+          xargs -a shard-include-files.txt scripts/check-includes.py -p build
 
   cppcheck:
     name: cppcheck

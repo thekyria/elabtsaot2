@@ -15,6 +15,7 @@ EPFL
 #include "powersystem.h"
 
 #include <vector>   // std::vector, std::pair
+#include <utility>
 
 namespace elabtsaot::graph{
 

@@ -3,6 +3,7 @@
 using namespace elabtsaot;
 
 #include <limits>
+#include <cstddef>
 using std::numeric_limits;
 
 int EmulatorHw::init(size_t sliceCount){

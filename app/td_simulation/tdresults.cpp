@@ -6,6 +6,10 @@ using namespace elabtsaot;
 #include "sha1.h"
 #include "auxiliary.h"
 #include "powersystem.h"
+#include "bus.h"
+#include "generator.h"
+#include "load.h"
+#include "tdresultsidentifier.h"
 
 using std::vector;
 using std::string;

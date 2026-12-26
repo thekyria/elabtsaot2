@@ -7,9 +7,18 @@ using namespace elabtsaot;
 #include "moteurrenard.h"
 #include "moteurlapack.h"
 #include "moteurfengtian.h"
+#include "property.h"
+#include "property_t.h"
 
 #include <QToolBar>
 #include <QAction>
+#include <QComboBox>
+#include <QIcon>
+#include <QObject>
+#include <QSplitter>
+#include <QTabWidget>
+#include <QVariant>
+#include <QWidget>
 
 using std::vector;
 using std::list;

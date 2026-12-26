@@ -12,6 +12,11 @@ EPFL
 #define SCHEMATICVIEWER_H
 
 #include <QFrame>
+#include <QPoint>
+#include <QTransform>
+#include <QVector>
+#include <QWidget>
+#include <utility>
 
 namespace elabtsaot{
 

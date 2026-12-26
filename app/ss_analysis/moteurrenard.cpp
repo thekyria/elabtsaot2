@@ -5,6 +5,10 @@ using namespace elabtsaot;
 #include "ssutils.h"
 #include "logger.h"
 #include "precisiontimer.h"
+#include "bus.h"
+#include "powersystem.h"
+#include "property_t.h"
+#include "ssengine.h"
 
 #include <boost/numeric/ublas/lu.hpp> // for matrix operations
 using namespace ublas;
@@ -13,6 +17,13 @@ using namespace ublas;
 #include <complex>
 using std::polar;
 #include <iostream>
+#include <boost/any.hpp>
+#include <boost/numeric/ublas/matrix.hpp>
+#include <boost/numeric/ublas/matrix_proxy.hpp>
+#include <boost/numeric/ublas/vector.hpp>
+#include <cstddef>
+#include <exception>
+#include <vector>
 using std::cout;
 using std::endl;
 

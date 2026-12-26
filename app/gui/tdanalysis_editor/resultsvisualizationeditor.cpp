@@ -21,6 +21,11 @@ using namespace elabtsaot;
 
 #include <QPen>
 #include <QRandomGenerator>
+#include <QFont>
+#include <QSize>
+#include <QSplitter>
+#include <QVector>
+#include <QWidget>
 #include <qwt_plot.h>
 #include <qwt_text.h>
 #include <qwt_plot_curve.h>
@@ -31,9 +36,15 @@ using namespace elabtsaot;
 #include <qwt_plot_panner.h>
 #include <qwt_plot_zoomer.h>
 #include "qwtcompat.h"
+#include "physics.h"
+#include "tdresultsbank.h"
+#include "tdresultsidentifier.h"
 
 using std::vector;
 #include <iostream>
+#include <vector>
+#include <qwt_picker.h>
+#include <qwt_plot_item.h>
 using std::cout;
 using std::endl;
 

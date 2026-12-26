@@ -1,5 +1,7 @@
 
 #include "pipeline.h"
+#include <cstddef>
+#include <string>
 using namespace elabtsaot;
 
 using std::string;

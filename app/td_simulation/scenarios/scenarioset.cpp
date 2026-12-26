@@ -4,6 +4,9 @@ using namespace elabtsaot;
 
 #include "powersystem.h"
 #include "auxiliary.h"
+#include "branch.h"
+#include "event.h"
+#include "scenario.h"
 
 using std::string;
 #include <iostream>
@@ -12,6 +15,9 @@ using std::endl;
 #include <sstream>
 using std::stringstream;
 #include <complex>
+#include <cstddef>
+#include <cstdlib>
+#include <string>
 using std::complex;
 
 ScenarioSet::ScenarioSet() :

@@ -1,5 +1,11 @@
 
 #include "cyusb_imp.h"
+#include "CyAPI.h"
+#include "cyusb.h"
+#include <cstddef>
+#include <cstring>
+#include <cwchar>
+#include <windows.h>
 
 namespace {
 

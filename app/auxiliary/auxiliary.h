@@ -22,9 +22,13 @@ EPFL
 #include <ctime> // std::time
 #include <boost/mpl/if.hpp>
 #include <boost/type_traits/is_floating_point.hpp>
-#include <boost/random.hpp>
 #include <chrono> // std::chrono::steady_clock
 #include <stdint.h>
+#include <boost/random/mersenne_twister.hpp>
+#include <boost/random/uniform_int.hpp>
+#include <boost/random/uniform_real.hpp>
+#include <boost/random/variate_generator.hpp>
+#include <memory>
 
 class QLayout;
 

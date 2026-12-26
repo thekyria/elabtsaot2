@@ -12,6 +12,7 @@ EPFL
 #define SCENARIOEDITOR_H
 
 #include <QSplitter>
+#include <QWidget>
 class QTreeWidgetItem;
 class QTreeWidget;
 class QComboBox;

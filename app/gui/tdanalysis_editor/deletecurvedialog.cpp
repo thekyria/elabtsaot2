@@ -4,6 +4,7 @@ using namespace elabtsaot;
 
 #include <qwt_plot.h>
 #include <qwt_text.h>
+#include <qwt_plot_item.h>
 
 #include <QDialog>
 #include <QComboBox>
@@ -11,6 +12,9 @@ using namespace elabtsaot;
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QPushButton>
+#include <QBoxLayout>
+#include <QObject>
+#include <QWidget>
 
 using std::vector;
 

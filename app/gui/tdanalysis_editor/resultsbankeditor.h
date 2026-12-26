@@ -12,6 +12,7 @@ EPFL
 #define RESULTSBANKEDITOR_H
 
 #include <QSplitter>
+#include <QWidget>
 class QTableWidget;
 
 namespace elabtsaot{

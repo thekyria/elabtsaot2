@@ -14,6 +14,7 @@ EPFL
 #define SIDEPANE_H
 
 #include <QSplitter>
+#include <QWidget>
 class QPushButton;
 
 namespace elabtsaot{

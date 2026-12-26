@@ -14,6 +14,9 @@ EPFL
 #define MAPPERSLICEWIDGET_H
 
 #include "slicewidget.h"
+#include <QObject>
+#include <QPoint>
+#include <QWidget>
 
 namespace elabtsaot{
 

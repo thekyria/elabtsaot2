@@ -13,6 +13,7 @@ EPFL
 
 #include <vector>
 #include <string>
+#include <cstddef>
 
 #include "scenario.h"
 

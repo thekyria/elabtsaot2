@@ -14,6 +14,7 @@ the Ecole Polytechnique Federal de Lausanne.
 #include "tdengine.h"
 #include "powersystem.h"
 #include "scenario.h"
+#include "event.h"
 
 #include <vector>
 #include <complex>
@@ -21,6 +22,8 @@ using complex = std::complex<double>;
 
 #include <boost/numeric/ublas/lu.hpp>
 #include <boost/numeric/ublas/matrix.hpp>
+#include <boost/numeric/ublas/vector.hpp>
+#include <cstddef>
 namespace ublas = boost::numeric::ublas;
 
 namespace elabtsaot{

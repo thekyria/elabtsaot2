@@ -6,6 +6,8 @@ using namespace elabtsaot;
 #include <QFrame>
 #include <QIcon>
 #include <QLabel>
+#include <QSplitter>
+#include <QWidget>
 
 SidePane::SidePane(QWidget *parent) :
     QSplitter(Qt::Vertical, parent) {

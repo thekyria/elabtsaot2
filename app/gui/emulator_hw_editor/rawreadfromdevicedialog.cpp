@@ -12,6 +12,14 @@ using namespace elabtsaot;
 #include <QLineEdit>
 #include <QLabel>
 #include <QComboBox>
+#include <QBoxLayout>
+#include <QDir>
+#include <QIcon>
+#include <QObject>
+#include <QVariant>
+#include <QWidget>
+#include <cstddef>
+#include <string>
 
 using std::string;
 

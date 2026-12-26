@@ -14,9 +14,9 @@ EPFL
 #define POWERSYSTEMEDITOR_H
 
 #include <QSplitter>
+#include <QWidget>
 class QComboBox;
 
-#include <vector>
 
 namespace elabtsaot{
 

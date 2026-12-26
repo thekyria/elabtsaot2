@@ -1,5 +1,8 @@
 
 #include "sliceanalog.h"
+#include "atom.h"
+#include "dac.h"
+#include "potentiometer.h"
 using namespace elabtsaot;
 
 #include <boost/numeric/ublas/operation.hpp> // for axpy_prod
@@ -10,6 +13,9 @@ using ublas::vector;
 #include <limits>
 using std::numeric_limits;
 #include <iostream>
+#include <boost/numeric/ublas/matrix.hpp>
+#include <cstddef>
+#include <vector>
 using std::cout;
 using std::endl;
 

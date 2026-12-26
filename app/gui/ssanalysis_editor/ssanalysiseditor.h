@@ -13,6 +13,7 @@ EPFL
 
 #include <QSplitter>
 #include <QComboBox>
+#include <QWidget>
 
 namespace elabtsaot{
 

@@ -13,6 +13,7 @@ EPFL
 #define COMMUNICATIONEDITOR_H
 
 #include <QSplitter>
+#include <QWidget>
 class QGroupBox;
 class QGridLayout;
 class QListWidget;

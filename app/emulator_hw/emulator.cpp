@@ -9,6 +9,18 @@ using namespace elabtsaot;
 #include "auxiliary.h"
 #include "precisiontimer.h"
 #include "ssutils.h"
+#include "atom.h"
+#include "branch.h"
+#include "bus.h"
+#include "emulatorhw.h"
+#include "generator.h"
+#include "load.h"
+#include "node.h"
+#include "pwsmappermodel.h"
+#include "pwsmappermodelelement.h"
+#include "pwsmodelelement.h"
+#include "slicedigital.h"
+#include "usbfpgainterface.h"
 
 #include <boost/numeric/ublas/operation.hpp> // for axpy_prod
 
@@ -26,6 +38,13 @@ using std::endl;
 using std::make_pair;
 #include <cmath>
 #include <algorithm>
+#include <boost/numeric/ublas/matrix.hpp>
+#include <boost/numeric/ublas/vector.hpp>
+#include <complex>
+#include <cstddef>
+#include <cstdint>
+#include <string>
+#include <vector>
 
 constexpr auto REAL_VOLTAGE_REF_MEASURED_VAL = 2.5;
 constexpr auto IMAG_VOLTAGE_REF_MEASURED_VAL = 2.5;

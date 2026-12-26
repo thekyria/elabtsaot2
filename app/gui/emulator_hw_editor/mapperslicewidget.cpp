@@ -5,9 +5,24 @@ using namespace elabtsaot;
 #include "slice.h"
 #include "powersystem.h"
 #include "pwsmappermodel.h"
+#include "atom.h"
+#include "branch.h"
+#include "bus.h"
+#include "generator.h"
+#include "load.h"
+#include "pwsmodelelement.h"
+#include "slicewidget.h"
 
 #include <QPainter>
 #include <QPaintEvent>
+#include <QBrush>
+#include <QColor>
+#include <QLine>
+#include <QMouseEvent>
+#include <QObject>
+#include <QPen>
+#include <QPoint>
+#include <QWidget>
 
 #include <cmath>
 #include <vector>
@@ -16,6 +31,7 @@ using std::vector;
 using std::cout;
 using std::endl;
 #include <cmath> // for fmod(double,double)
+#include <cstddef>
 
 using std::pair;
 

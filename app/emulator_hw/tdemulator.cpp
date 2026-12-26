@@ -11,6 +11,21 @@ using namespace elabtsaot;
 #include "precisiontimer.h"
 #include "encoder.h"
 #include "tdresults.h"
+#include "atom.h"
+#include "branch.h"
+#include "bus.h"
+#include "event.h"
+#include "generator.h"
+#include "load.h"
+#include "pipeline.h"
+#include "property.h"
+#include "property_t.h"
+#include "propertyholder.h"
+#include "pwsmappermodel.h"
+#include "pwsmappermodelelement.h"
+#include "pwsmodelelement.h"
+#include "tdengine.h"
+#include "tdresultsidentifier.h"
 
 using std::vector;
 using std::map;
@@ -28,6 +43,9 @@ using std::make_pair;
 #include <list>
 using std::list;
 #include <bitset>
+#include <boost/any.hpp>
+#include <cstddef>
+#include <cstdint>
 using std::bitset;
 
 namespace {

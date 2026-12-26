@@ -7,6 +7,7 @@ using namespace elabtsaot;
 #include "tdresultsbank.h"
 #include "resultsrequestdialog.h"
 #include "precisiontimer.h"
+#include "event.h"
 
 #include <QTreeWidget>
 #include <QTreeWidgetItem>
@@ -19,6 +20,14 @@ using namespace elabtsaot;
 #include <QDoubleSpinBox>
 #include <QPushButton>
 #include <QLabel>
+#include <QBoxLayout>
+#include <QColor>
+#include <QList>
+#include <QObject>
+#include <QSpinBox>
+#include <QSplitter>
+#include <QVariant>
+#include <QWidget>
 
 #include <cmath>
 #include <string>
@@ -29,6 +38,7 @@ using std::endl;
 using std::vector;
 using std::map;
 #include <cmath>
+#include <cstddef>
 
 ResultsRequestEditor::ResultsRequestEditor( ScenarioSet const* scs,
                                             TDEngine* const& tde,

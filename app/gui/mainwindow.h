@@ -14,6 +14,7 @@ EPFL
 #define MAINWINDOW_H
 
 #include <QMainWindow>
+#include <QObject>
 class QStackedWidget;
 
 namespace elabtsaot{

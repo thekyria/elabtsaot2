@@ -12,6 +12,7 @@ EPFL
 #define RESULTSREQUESTEDITOR_H
 
 #include <QSplitter>
+#include <QWidget>
 class QTreeWidget;
 class QTreeWidgetItem;
 

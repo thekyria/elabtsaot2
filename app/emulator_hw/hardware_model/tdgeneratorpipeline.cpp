@@ -3,6 +3,8 @@
 using namespace elabtsaot;
 
 #include "generator.h"
+#include "pipeline.h"
+#include <cstddef>
 
 using std::complex;
 using std::conj;

@@ -1,5 +1,8 @@
 
 #include "propertyholder.h"
+#include "property.h"
+#include "property_t.h"
+#include <boost/any.hpp>
 using namespace elabtsaot;
 
 using std::vector;

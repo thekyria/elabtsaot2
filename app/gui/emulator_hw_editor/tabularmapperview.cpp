@@ -4,11 +4,16 @@ using namespace elabtsaot;
 
 #include "pwsmappermodelelement.h" // IWYU pragma: keep
 #include "tabularmapperinterface.h"
+#include "pwsmodelelement.h"
 
 #include <QLabel>
 #include <QTableView>
 #include <QHeaderView>
 #include <QMouseEvent>
+#include <QAbstractItemModel>
+#include <QAbstractItemView>
+#include <QSplitter>
+#include <QWidget>
 
 TabularMapperView::TabularMapperView(int type,
                                      PwsMapperModel const* mmd,

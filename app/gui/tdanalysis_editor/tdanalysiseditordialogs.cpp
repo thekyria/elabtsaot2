@@ -20,9 +20,11 @@ using namespace elabtsaot;
 #include <QHeaderView>
 #include <QGroupBox>
 #include <QTextEdit>
+#include <QBoxLayout>
 
 #include <qwt_plot.h>
 #include <qwt_text.h>
+#include <cstddef>
 
 using std::vector;
 using std::map;

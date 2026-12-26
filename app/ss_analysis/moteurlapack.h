@@ -2,6 +2,8 @@
 #define MOTEURLAPACK_H
 
 #include "ssengine.h"
+#include "powersystem.h"
+#include <boost/numeric/ublas/vector.hpp>
 
 namespace elabtsaot{
 

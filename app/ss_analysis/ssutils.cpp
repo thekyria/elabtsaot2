@@ -1,9 +1,20 @@
 
 #include "ssutils.h"
+#include "branch.h"
+#include "bus.h"
+#include "generator.h"
+#include "load.h"
+#include "powersystem.h"
 using namespace elabtsaot;
 
 #include <boost/numeric/ublas/operation.hpp> // for axpy_prod
 #include <boost/numeric/ublas/banded.hpp> // for diagonal_matrix
+#include <boost/numeric/ublas/matrix.hpp>
+#include <boost/numeric/ublas/vector.hpp>
+#include <cmath>
+#include <complex>
+#include <cstddef>
+#include <cstdlib>
 using namespace ublas;
 
 using std::polar;

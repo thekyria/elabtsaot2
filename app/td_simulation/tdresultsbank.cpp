@@ -1,5 +1,8 @@
 
 #include "tdresultsbank.h"
+#include "tdresults.h"
+#include <cstddef>
+#include <string>
 using namespace elabtsaot;
 
 using std::map;

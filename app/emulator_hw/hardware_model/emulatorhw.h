@@ -15,6 +15,7 @@ EPFL
 #include "slice.h"
 
 #include <vector>
+#include <cstddef>
 
 namespace elabtsaot{
 

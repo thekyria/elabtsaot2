@@ -7,8 +7,17 @@ using namespace elabtsaot;
 
 #include "powersystem.h"
 #include "graph.h"
+#include "branch.h"
+#include "bus.h"
+#include "generator.h"
+#include "load.h"
+#include "pwsmodel.h"
+#include "pwsmodelelement.h"
+#include "pwsschematicmodelelement.h"
 
 #include <vector>
+#include <cstddef>
+#include <cstdlib>
 using std::vector;
 using std::pair;
 

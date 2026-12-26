@@ -5,6 +5,7 @@ using namespace elabtsaot;
 #include <qwt_plot.h>
 #include <qwt_text.h>
 #include <qwt_plot_curve.h>
+#include <qwt_plot_item.h>
 
 #include <QDialog>
 #include <QVBoxLayout>
@@ -16,6 +17,10 @@ using namespace elabtsaot;
 #include <QPushButton>
 #include <QSpinBox>
 #include <QColorDialog>
+#include <QBoxLayout>
+#include <QIcon>
+#include <QObject>
+#include <QWidget>
 
 using std::vector;
 

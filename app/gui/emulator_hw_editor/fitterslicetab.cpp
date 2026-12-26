@@ -20,12 +20,17 @@ using namespace elabtsaot;
 #include <QTableWidget>
 #include <QStringList>
 #include <QToolBox>
+#include <QList>
+#include <QObject>
+#include <QSplitter>
+#include <QWidget>
 
 #include <vector>
 using std::vector;
 #include <string>
 using std::string;
 #include <complex>
+#include <cstddef>
 using std::complex;
 using std::pair;
 

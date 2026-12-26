@@ -7,9 +7,13 @@ using namespace elabtsaot;
 #include "fitteremulatoreditor.h"
 #include "nodedialog.h"
 #include "emulatorbranchdialog.h"
+#include "emulatorbranch.h"
 
 #include <QToolBar>
 #include <QAction>
+#include <QIcon>
+#include <QSplitter>
+#include <QWidget>
 
 #include <ctime>
 #include <iostream>

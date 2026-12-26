@@ -15,6 +15,7 @@ EPFL
 #include <string>
 
 #include <tdresults.h>
+#include <cstddef>
 
 namespace elabtsaot{
 

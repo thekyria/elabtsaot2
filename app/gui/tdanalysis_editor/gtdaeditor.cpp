@@ -9,6 +9,7 @@ using namespace elabtsaot;
 #include "precisiontimer.h"
 
 #include "gtdaviewer.h"
+#include "event.h"
 
 #include <QToolBar>
 #include <QAction>
@@ -19,6 +20,11 @@ using namespace elabtsaot;
 #include <QDoubleSpinBox>
 #include <QCheckBox>
 #include <QPushButton>
+#include <QBoxLayout>
+#include <QIcon>
+#include <QSpinBox>
+#include <QSplitter>
+#include <QWidget>
 
 #include <cmath>
 #include <vector>
@@ -28,6 +34,7 @@ using std::map;
 using std::pair;
 using std::make_pair;
 #include <iostream>
+#include <cstddef>
 using std::cout;
 using std::endl;
 

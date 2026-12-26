@@ -15,6 +15,7 @@ EPFL
 
 #include <vector>
 #include <string>
+#include <cstddef>
 
 namespace elabtsaot{
 

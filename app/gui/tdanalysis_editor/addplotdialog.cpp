@@ -13,6 +13,10 @@ using namespace elabtsaot;
 #include <QComboBox>
 #include <QPushButton>
 #include <QStandardItemModel>
+#include <QBoxLayout>
+#include <QIcon>
+#include <QObject>
+#include <QWidget>
 
 
 AddPlotDialog::AddPlotDialog( QString& name,

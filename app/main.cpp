@@ -22,6 +22,7 @@ using namespace elabtsaot;
 #include <QApplication>
 #include <QIcon>
 #include <QTimer>
+#include <QCoreApplication>
 
 int main(int argc, char *argv[]){
 

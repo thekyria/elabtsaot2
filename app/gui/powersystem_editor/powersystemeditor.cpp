@@ -7,10 +7,16 @@ using namespace elabtsaot;
 #include "tabularpowersystemeditor.h"
 #include "schematiceditor.h"
 #include "pwsschematicmodel.h"
+#include "pwsmodelelement.h"
 
 #include <QToolBar>
 #include <QAction>
 #include <QComboBox>
+#include <QIcon>
+#include <QPoint>
+#include <QSplitter>
+#include <QVector>
+#include <QWidget>
 
 #include <iostream>
 using std::cout;

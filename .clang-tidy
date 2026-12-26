@@ -28,7 +28,7 @@
 #   the hardware code may depend on.
 #
 # Also on: misc-unused-using-decls. Unused includes are found by
-# clang-include-cleaner in the same CI jobs (see scripts/check-includes.sh).
+# clang-include-cleaner in the same CI jobs (see scripts/check-includes.py).
 Checks: >-
   -*,
   bugprone-*,

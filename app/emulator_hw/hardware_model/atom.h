@@ -14,7 +14,6 @@ EPFL
 
 #include "node.h"
 #include "emulatorbranch.h"
-#include "dac.h"
 
 #include <vector>
 #include <stdlib.h>

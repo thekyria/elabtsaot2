@@ -14,10 +14,12 @@ EPFL
 #define MAPPEREDITOR_H
 
 #include <QSplitter>
+#include <QWidget>
 class QToolBar;
 class QAction;
 
 #include <vector>
+#include <utility>
 
 namespace elabtsaot{
 

@@ -34,8 +34,12 @@ using namespace elabtsaot;
 #include <QDebug>
 #include <QSplitter>
 #include <QStackedWidget>
+#include <QFileInfo>
+#include <QFrame>
+#include <QObject>
 
 #include <iostream>
+#include <string>
 using std::cout;
 using std::endl;
 using std::string;

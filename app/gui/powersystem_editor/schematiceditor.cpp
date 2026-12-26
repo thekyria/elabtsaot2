@@ -6,12 +6,25 @@ using namespace elabtsaot;
 
 #include "powersystem.h"
 #include "pwsschematicmodel.h"
+#include "branch.h"
+#include "bus.h"
+#include "generator.h"
+#include "load.h"
+#include "pwsmodelelement.h"
+#include "pwsschematicmodelelement.h"
+#include "schematicviewer.h"
 
 #include <QMouseEvent>
+#include <QFrame>
+#include <QPoint>
+#include <QWheelEvent>
+#include <QWidget>
 
 using std::set;
 using std::pair;
 #include <iostream>
+#include <cstddef>
+#include <cstdlib>
 using std::cout;
 using std::endl;
 

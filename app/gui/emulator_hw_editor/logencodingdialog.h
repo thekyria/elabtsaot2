@@ -18,6 +18,7 @@ class QPushButton;
 
 #include <string>
 #include <map>
+#include <cstddef>
 
 namespace elabtsaot{
 

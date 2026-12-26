@@ -10,6 +10,8 @@ using namespace elabtsaot;
 #include <QToolBar>
 #include <QAction>
 #include <QIcon>
+#include <QSplitter>
+#include <QWidget>
 
 #include <iostream>
 using std::cout;

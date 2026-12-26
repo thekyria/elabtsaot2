@@ -15,6 +15,8 @@ EPFL
 
 #include <QSplitter>
 #include <QModelIndex>
+#include <QAbstractItemModel>
+#include <QWidget>
 class QLabel;
 class QTableView;
 

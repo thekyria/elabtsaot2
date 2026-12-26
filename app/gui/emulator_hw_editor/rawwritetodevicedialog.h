@@ -19,6 +19,7 @@ class QDoubleSpinBox;
 
 #include <vector>
 #include <stdint.h>
+#include <cstddef>
 
 namespace elabtsaot{
 

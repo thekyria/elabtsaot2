@@ -12,6 +12,7 @@ using namespace elabtsaot;
 #include <QComboBox>
 #include <QDoubleSpinBox>
 #include <QPushButton>
+#include <QBoxLayout>
 
 #include <qwt_plot.h>
 #include <qwt_text.h>

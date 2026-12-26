@@ -32,7 +32,7 @@ repos:
       - id: gitleaks
 
   # Commented-out includes and using-declarations: delete them instead
-  # (unused ones are found by scripts/check-includes.sh and clang-tidy).
+  # (unused ones are found by scripts/check-includes.py and clang-tidy).
   - repo: local
     hooks:
       - id: no-commented-out-includes

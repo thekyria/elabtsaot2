@@ -12,6 +12,7 @@ EPFL
 #define GTDAEDITOR_H
 
 #include <QSplitter>
+#include <QWidget>
 
 namespace elabtsaot{
 
