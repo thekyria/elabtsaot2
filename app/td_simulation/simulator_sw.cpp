@@ -1111,7 +1111,7 @@ int Simulator_sw::_parseBrFault(Event &event){
       else {
         // Create a new fault bus in location
         double loc = event.double_arg();
-        Bus* busofevent = new Bus();
+        Bus busofevent;
         // Set the default first ext id
         unsigned int maxextid = _pwsLocal.getBus_extId(0);
         for (size_t m = 0; m < _pwsLocal.getBusCount(); m++){
@@ -1122,16 +1122,16 @@ int Simulator_sw::_parseBrFault(Event &event){
 //        for ( maxextid = 0 ; maxextid != 0 ; ++maxextid )
 //        if ( _pwsLocal.getBus_intId( maxextid ) == -1 )
 //        break;
-        busofevent->extId = maxextid+1;
+        busofevent.extId = maxextid+1;
         double gsh = 1/event.double_arg_1();
         double bsh = -1/event.double_arg_2();
-        busofevent->Gsh = gsh;
-        busofevent->Bsh = bsh;
+        busofevent.Gsh = gsh;
+        busofevent.Bsh = bsh;
         branchofevent->status = false; //trip the old line
         // Create a new branch  frombus the new faulty bus
-        _pwsLocal.addBus(*busofevent);
+        _pwsLocal.addBus(busofevent);
 
-        auto* newfromline = new Branch();
+        Branch newfromline;
         unsigned int maxextidfrombr=_pwsLocal.getBr_extId(0);//Set the default first ext id
         for (size_t m=0;m<_pwsLocal.getBranchCount();m++){
           if(_pwsLocal.getBr_extId(m)>maxextidfrombr)
@@ -1141,21 +1141,21 @@ int Simulator_sw::_parseBrFault(Event &event){
 //        for ( maxextidfrombr = 0 ; maxextidfrombr != 0 ; ++maxextidfrombr )
 //        if ( _pwsLocal.getBr_intId( maxextidfrombr ) == -1 )
 //        break;
-        newfromline->extId = maxextidfrombr+1;
-        newfromline->status = true;
-        newfromline->fromBusExtId = branchofevent->fromBusExtId;
-        newfromline->toBusExtId = static_cast<int>(maxextid+1);//the fault bus extid
-        newfromline->R = branchofevent->R*loc;
-        newfromline->X = branchofevent->X*loc;
-        newfromline->Bfrom = branchofevent->Bfrom*loc;
-        newfromline->Bto = branchofevent->Bto*loc;
-        newfromline->Gfrom = branchofevent->Gfrom*loc;
-        newfromline->Gto = branchofevent->Gto*loc;
+        newfromline.extId = maxextidfrombr+1;
+        newfromline.status = true;
+        newfromline.fromBusExtId = branchofevent->fromBusExtId;
+        newfromline.toBusExtId = static_cast<int>(maxextid+1);//the fault bus extid
+        newfromline.R = branchofevent->R*loc;
+        newfromline.X = branchofevent->X*loc;
+        newfromline.Bfrom = branchofevent->Bfrom*loc;
+        newfromline.Bto = branchofevent->Bto*loc;
+        newfromline.Gfrom = branchofevent->Gfrom*loc;
+        newfromline.Gto = branchofevent->Gto*loc;
 
 
         // Create a new branch  tobus the new faulty bus
 //        _pwsLocal.getBranch(event.element_extId(),branchofevent);
-        auto* newtoline = new Branch();
+        Branch newtoline;
         unsigned int maxextidtobr=_pwsLocal.getBr_extId(0);//Set the default first ext id
         for (size_t m=0;m<_pwsLocal.getBranchCount();m++){
           if (_pwsLocal.getBr_extId(m)>maxextidtobr)
@@ -1165,22 +1165,22 @@ int Simulator_sw::_parseBrFault(Event &event){
 //        for ( maxextidtobr = 0 ; maxextidtobr != 0 ; ++maxextidtobr )
 //        if ( _pwsLocal.getBr_intId( maxextidtobr ) == -1 )
 //        break;
-        newtoline->extId = maxextidtobr+2;
-        newtoline->status = true;
-        newtoline->toBusExtId = branchofevent->toBusExtId;
-        newtoline->fromBusExtId = static_cast<int>(maxextid+1);
-        newtoline->R = branchofevent->R*(1-loc);
-        newtoline->X = branchofevent->X*(1-loc);
-        newtoline->Bfrom = branchofevent->Bfrom*(1-loc);
-        newtoline->Bto = branchofevent->Bto*(1-loc);
-        newtoline->Gfrom = branchofevent->Gfrom*(1-loc);
-        newtoline->Gto = branchofevent->Gto*(1-loc);
+        newtoline.extId = maxextidtobr+2;
+        newtoline.status = true;
+        newtoline.toBusExtId = branchofevent->toBusExtId;
+        newtoline.fromBusExtId = static_cast<int>(maxextid+1);
+        newtoline.R = branchofevent->R*(1-loc);
+        newtoline.X = branchofevent->X*(1-loc);
+        newtoline.Bfrom = branchofevent->Bfrom*(1-loc);
+        newtoline.Bto = branchofevent->Bto*(1-loc);
+        newtoline.Gfrom = branchofevent->Gfrom*(1-loc);
+        newtoline.Gto = branchofevent->Gto*(1-loc);
 
         _br_branchoffault_extid.push_back(branchofevent->extId);
         _br_faultbus_extid.push_back(maxextid+1);
 
-        _pwsLocal.addBranch(*newfromline);
-        _pwsLocal.addBranch(*newtoline);
+        _pwsLocal.addBranch(newfromline);
+        _pwsLocal.addBranch(newtoline);
         //We dont keep the old gsh bsh because in the bus we create is always 0
         //We keep only the exintid! of the fault bus and the two new lines
 

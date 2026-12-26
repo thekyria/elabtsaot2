@@ -251,6 +251,7 @@ class TestCore : public QObject {
   void simulatorSwConstantPowerLoad_data();
   void simulatorSwConstantPowerLoad();
   void simulatorSwCompatibility();
+  void deleteBusRecursive();
   void examplesLoadAndSolve_data();
   void examplesLoadAndSolve();
   void examplesStability_data();
@@ -761,6 +762,24 @@ void TestCore::simulatorSwCompatibility() {
   genTrip.insertEvent(Event("trip", 0.1, EVENT_ELEMENT_TYPE_GEN, 1,
                             EVENT_EVENTTYPE_GENTRIP, true));
   QVERIFY(!sim.isEngineCompatible(genTrip));
+}
+
+// Deleting a bus with recursive set also deletes the branches and generators
+// connected to it; bus 1's branches are the first ones in the set
+void TestCore::deleteBusRecursive() {
+  Powersystem pws = threeBusSystem();
+  QCOMPARE(pws.deleteBus(1, false), 2);  // branches still connected
+  QCOMPARE(pws.deleteBus(1, true), 0);
+  QCOMPARE(static_cast<int>(pws.getBusCount()), 2);
+  QCOMPARE(static_cast<int>(pws.getBranchCount()), 1);
+  QCOMPARE(pws.getBranch(0)->extId, 3u);
+  QCOMPARE(static_cast<int>(pws.getGenCount()), 1);
+
+  Powersystem other = threeBusSystem();
+  QCOMPARE(other.deleteBus(2, true), 0);
+  QCOMPARE(static_cast<int>(other.getBranchCount()), 1);
+  QCOMPARE(other.getBranch(0)->extId, 2u);
+  QCOMPARE(static_cast<int>(other.getGenCount()), 0);
 }
 
 void TestCore::examplesLoadAndSolve_data() {
