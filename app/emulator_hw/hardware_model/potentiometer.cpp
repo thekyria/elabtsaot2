@@ -13,7 +13,6 @@ using std::endl;
 
 Potentiometer::Potentiometer() :
     _rab(POTENTIOMETER_RAB), _rw(POTENTIOMETER_RW),
-    _resolution(POTENTIOMETER_RESOLUTION),
     _tap_max(static_cast<unsigned int>(pow(2,POTENTIOMETER_RESOLUTION))),
     _sw(true), _swA(POTENTIOMETER_SWA){
   set_tap( POTENTIOMETER_DEFTAPVALUE );
@@ -21,7 +20,6 @@ Potentiometer::Potentiometer() :
 
 Potentiometer::Potentiometer(double r) :
     _rab(POTENTIOMETER_RAB), _rw(POTENTIOMETER_RW),
-    _resolution(POTENTIOMETER_RESOLUTION),
     _tap_max(static_cast<unsigned int>(pow(2,POTENTIOMETER_RESOLUTION))),
     _sw(true), _swA(POTENTIOMETER_SWA){
   double temp = NAN;
@@ -30,7 +28,6 @@ Potentiometer::Potentiometer(double r) :
 
 Potentiometer::Potentiometer(unsigned int tap) :
     _rab(POTENTIOMETER_RAB), _rw(POTENTIOMETER_RW),
-    _resolution(POTENTIOMETER_RESOLUTION),
     _tap_max(static_cast<unsigned int>(pow(2,POTENTIOMETER_RESOLUTION))),
     _sw(true), _swA(POTENTIOMETER_SWA){
   set_tap( tap );
@@ -178,7 +175,6 @@ int Potentiometer::set_swA(bool status, bool updateTap){
 // --- getters ---
 double Potentiometer::rab() const{ return _rab; }
 double Potentiometer::rw() const{ return _rw; }
-unsigned int Potentiometer::resolution() const{ return _resolution; }
 double Potentiometer::r() const{ return _r; }
 unsigned int Potentiometer::tap() const{ return _tap; }
 unsigned int Potentiometer::tap_max() const{ return _tap_max; }

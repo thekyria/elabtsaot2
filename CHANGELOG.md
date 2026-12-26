@@ -120,5 +120,11 @@ and versions follow [Semantic Versioning](https://semver.org/).
 ### Removed
 
 - The qmake build: CMake is now the only build.
+- The `ELABTSAOT2_NOSPIES` build option and its code: that variant had not
+  compiled since 2013.
+- Unused code in `app/`: 50 functions that nothing called, two unused GUI
+  classes (`FitterEmuTab`, `SchematicMover`), two members that were written
+  but never read, an unused constant, and unused includes and
+  using-declarations, as well as commented-out ones.
 
 [Unreleased]: https://github.com/thekyria/elabtsaot2/compare/v2.0.0...HEAD

@@ -136,7 +136,6 @@ class Potentiometer{
   // --- getters ---
   double rab() const;              //!< getter for _rab
   double rw() const;               //!< getter for _rw
-  unsigned int resolution() const; //!< getter for _resolution
   double r() const;                //!< getter for _r
   unsigned int tap() const;        //!< getter for _tap
   unsigned int tap_max() const;    //!< getter for _tap_max
@@ -193,8 +192,6 @@ class Potentiometer{
                                           // between terminals A and B
   //! Resistance of the wiper
   double _rw;                             // Resistance of the wiper
-  //! Resolution of the potentiometer [number of bits]
-  unsigned int _resolution;               // Resolution of the potentiom. [bits]
   //! Resistance of the potentiometer [Ohm]
   double _r{};                              // Resistance of the potentiom. [Ohm]
   //! Current tap value of the potentiometer; allowed values [0, _tap_max]

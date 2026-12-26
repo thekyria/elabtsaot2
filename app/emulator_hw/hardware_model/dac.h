@@ -28,7 +28,6 @@ class DAC{
   // Setters
   int set_out(double val, double* p_mismatch = nullptr, bool force = true);
   int set_tap(unsigned int val);
-  int set_out_min(double val, bool updateTap);
   int set_out_max(double val, bool updateTap);
 
   // Getters
@@ -36,9 +35,7 @@ class DAC{
   unsigned int tap() const;
   unsigned int resolution() const;
   double out_min() const;
-  double out_min_original() const;
   double out_max() const;
-  double out_max_original() const;
   unsigned int tap_max() const;
 
  private:

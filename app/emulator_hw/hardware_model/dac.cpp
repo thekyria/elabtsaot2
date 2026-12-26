@@ -74,15 +74,6 @@ int DAC::set_tap(unsigned int val){
   return 0;
 }
 
-int DAC::set_out_min(double out_min, bool updateTap){
-  _out_min = out_min;
-  if (updateTap)
-    return set_out(_out);
-  else
-    return set_tap(_tap);
-  return 0;
-}
-
 int DAC::set_out_max( double out_max, bool updateTap ){
   _out_max = out_max;
   if (updateTap)
@@ -97,7 +88,5 @@ double DAC::out() const{ return _out; }
 unsigned int DAC::tap() const{ return _tap; }
 unsigned int DAC::resolution() const{ return _resolution; }
 double DAC::out_min() const{ return _out_min; }
-double DAC::out_min_original() const{ return _out_min_original; }
 double DAC::out_max() const{ return _out_max; }
-double DAC::out_max_original() const{ return _out_max_original; }
 unsigned int DAC::tap_max() const{ return _tap_max; }

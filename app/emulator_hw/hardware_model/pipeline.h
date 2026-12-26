@@ -74,10 +74,8 @@ class Pipeline {
     \return array index of element in the _position array if search successful; -1 otherwise */
   int search_element(size_t row, size_t col) const;
 
-  std::vector<std::string> stages() const;            //!< getter for _stages
   size_t element_count_max() const;             //!< getter for _element_count_max
   size_t element_count() const;                 //!< getter for _element_count
-  size_t ver_id_max() const;                    //!< getter for _ver_id_max
   size_t hor_id_max() const;                    //!< getter for _hor_id_max
   std::vector<std::pair<int, int> > position() const; //!< getter for _position
 
@@ -99,7 +97,6 @@ class Pipeline {
 
     \return pseudo id resulting from the input arguments */
 
-  std::vector<std::string> _stages; //!< Names of the pipeline stages
   size_t _elementCountMax; //!< Maximum element count in this pipeline
   size_t _elementCount{0}; //!< Current element count in this pipeline
   size_t _verIdMax;        //!< Maximum number of rows (topology)

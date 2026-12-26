@@ -194,17 +194,6 @@ bool ScenarioSetXMLHandler::endElement(QString const& qName){
   return true;
 }
 
-int ScenarioSetXMLHandler::set_scs( ScenarioSet* scs ){
-
-  if ( scs ){
-    _scs = scs;
-    return 0;
-  } else {
-    // Non-valid (NULL) argument provided as argument!
-    return 1;
-  }
-}
-
 ScenarioSet* ScenarioSetXMLHandler::scs() const{ return _scs; }
 
 void ScenarioSetXMLHandler::_resetScenario(){

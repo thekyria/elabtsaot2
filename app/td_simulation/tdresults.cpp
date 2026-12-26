@@ -289,12 +289,6 @@ int TDResults::set_name( size_t pos, string const& newName ){
   _names[pos] = newName;
   return 0;
 }
-int TDResults::set_units( size_t pos, string const& newUnit ){
-  if ( pos >= _units.size() )
-    return 1;
-  _units[pos] = newUnit;
-  return 0;
-}
 int TDResults::set_data( size_t pos, vector<double> const& newData){
 //  if ( pos >= _data.size() )
   if ( pos >= _dataExists.size() )

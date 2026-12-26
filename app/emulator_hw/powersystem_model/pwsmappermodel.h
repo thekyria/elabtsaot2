@@ -95,7 +95,6 @@ class PwsMapperModel final : public PwsModel{
   // --- getters ---
   std::vector<std::vector<std::vector<int> > > hints() const;
   void display_hints() const;
-  void display_mask() const;
 
  private:
 
@@ -106,7 +105,6 @@ class PwsMapperModel final : public PwsModel{
   void _hintGenerator( int mdlId );
   void _hintLoad( int mdlId );
   void _andMask();
-  void _orMask();
   void _setMask( int state );
   size_t _countAvailablePositions();
   MappingPosition _getAvailablePosition( int nth_pos );

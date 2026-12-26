@@ -27,7 +27,6 @@ using std::numeric_limits;
 using std::make_pair;
 #include <list>
 using std::list;
-#include <complex>
 #include <bitset>
 using std::bitset;
 
@@ -1349,16 +1348,6 @@ int TDEmulator::_setNIOSSampleRate( int val ){
   return 0;
 }
 
-int TDEmulator::_setDampIt( int val ){
-  property prop(TDEHWE_PROPERTY_DAMPIT, val);
-  return updateProperty( prop );
-}
-
-int TDEmulator::_setTrigDelay( int val ){
-  property prop(TDEHWE_PROPERTY_TRIGD, val);
-  return updateProperty( prop );
-}
-
 void TDEmulator::_updateTimeStep(){
   int intTStepOption = _getIntTStepOption();
   double intTStepValue = _int_tstep_values[intTStepOption];
@@ -2079,68 +2068,6 @@ void TDEmulator::_resetSpiesEncoding(){
     _emu->encoding[*][553] (cyp.add 554) = switchConf
     _emu->encoding[*][554] (cyp.add 555) = NIOSconfirm + stopSample
   ( _emu->encoding[*][559] (cyp.add 560) = pertStopStart )  */
-int TDEmulator::_encodeScenarioCCT( Scenario const& sce,
-                                    double maxFaultTime,
-                                    double precision,
-                                    size_t& sceSliceId ){
-  // ----- Validation -----
-  // If the state of the TDEmulator is not at least EMU_STATE_PWSENCODED
-  // then the function is not executed (returns non-zero)
-  if (_emu->state() < EMU_STATE_PWSENCODED)
-    return -1;
-  // Assert that the scenario is compatible with TDEmulator
-  if (!isEngineCompatible(sce)) return 1;
-
-  // ----- Encode scenario base -----
-  size_t sliceId = 0;
-  unsigned int stopStartIter = 0, dampIter = 0, switchConf = 0, stopSample = 0;
-  bool refittingPerformed = false;
-  int ans = _encodeScenarioBase( sce, sliceId, stopStartIter, dampIter,
-                                 switchConf, stopSample, refittingPerformed );
-  if ( ans ) return 2;
-//  // DEBUG
-//  cout << "Scenario{"
-//       << " sliceId:" << sliceId
-//       << " stopStartIter:" << stopStartIter
-//       << " switchConf:" << switchConf
-//       << " stopSample:" << stopSample
-//       << " refit:"<<refittingPerformed
-//       << "}" << endl;
-  if ( refittingPerformed ){
-    ans = _emu->encodePowersystem(EMU_OPTYPE_TD);
-    if ( ans ) return 3;
-  }
-
-  // ----- Reset Damping and Spies encoding -----
-  _resetDampingEncoding();
-  _resetSpiesEncoding();
-
-  // ----- Set CCT analysis specifics -----
-  /* maxFaultIter : maximum CCT test time [in hw integrator iterations]
-     precisionIter: precision [in hw integrator iterations] */
-  size_t intTimeStepOption = _getIntTStepOption();
-  double intTimeStepValue = _int_tstep_values[intTimeStepOption];
-  auto maxFaultIter(static_cast<uint32_t>(auxiliary::round(maxFaultTime/intTimeStepValue)));
-  auto precisionIter(static_cast<uint32_t>(auxiliary::round(precision/intTimeStepValue)));
-
-  for (auto& k : _emu->encoding){
-
-    /* NEW IMPLEMENTATION:
-      _emu->encoding[k][551, 552, 553, 554, (559)] written to all boards */
-    k[551] = static_cast<uint32_t>(maxFaultIter);
-    k[552] = static_cast<uint32_t>(precisionIter);
-    k[553] = static_cast<uint32_t>(switchConf);
-    k[554] = static_cast<uint32_t>(stopSample);
-    encoder::stamp_NIOS_confirm( k[554] );
-//    // Fill in encoding position [560] for every board
-//    _emu->encoding[k][559] = static_cast<uint32_t>(stopStartIter);
-  }
-
-  // Update output argument
-  sceSliceId = sliceId;
-
-  return 0;
-}
 
 /* Modifies the following:
   _emu->encoding[*][551] (wr @cyp.add 552) = sce start for slice 2

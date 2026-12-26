@@ -12,7 +12,6 @@ using namespace elabtsaot;
 #include <QAction>
 #include <QComboBox>
 
-#include <list>
 #include <iostream>
 using std::cout;
 using std::endl;

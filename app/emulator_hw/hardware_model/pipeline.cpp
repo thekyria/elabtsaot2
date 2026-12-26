@@ -38,10 +38,8 @@ int Pipeline::search_element(size_t row, size_t col) const{
 }
 
 // Low level getters
-vector<string> Pipeline::stages() const{ return _stages; }
 size_t Pipeline::element_count_max() const{ return _elementCountMax; }
 size_t Pipeline::element_count() const{ return _elementCount; }
-size_t Pipeline::ver_id_max() const{ return _verIdMax; }
 size_t Pipeline::hor_id_max() const{ return _horIdMax; }
 vector<pair<int, int> > Pipeline::position() const{  return _position; }
 

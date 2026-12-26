@@ -15,7 +15,6 @@ EPFL
 #include "powersystem.h"
 
 #include <vector>   // std::vector, std::pair
-#include <iostream> // std::cout, std::endl
 
 namespace elabtsaot::graph{
 
@@ -23,7 +22,6 @@ namespace elabtsaot::graph{
 std::vector< std::pair<int,int> >
 planarizeGraph( int vertexCount, std::vector<std::pair<int,int> > e );
 int countIslands( Powersystem const& pws );
-bool isConnected( int vertexCount, std::vector<std::pair<int,int> > const& e );
 bool isPlanar( Powersystem const& pws );
 bool isPlanar( int vertexCount, std::vector<std::pair<int,int> > const& e );
 

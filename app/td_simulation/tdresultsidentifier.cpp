@@ -251,23 +251,6 @@ bool TDResultIdentifier::isValid( int elementType, int variable,
   }
 }
 
-string TDResultIdentifier::elementTypeToString( int val ){
-  switch ( val ){
-  case TDRESULTS_OTHER:
-    return "other";
-  case TDRESULTS_BUS:
-    return "bus";
-  case TDRESULTS_BRANCH:
-    return "branch";
-  case TDRESULTS_GENERATOR:
-    return "generator";
-  case TDRESULTS_LOAD:
-    return "load";
-  default:
-    return "unknown element type";
-  }
-}
-
 int TDResultIdentifier::variableType( int variable ){
   switch ( variable ){
   case TDRESULTS_TIME:

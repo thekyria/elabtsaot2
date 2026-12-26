@@ -70,14 +70,12 @@ class EmulatorBranch{
   int set_pot_near_r( double pot_near_r, double* p_r_mismatch ); //!< setter for _pot_near._r
   int set_pot_near_tap( unsigned int val ); //!< setter for _pot_near._tap
   void set_pot_near_sw( bool val ); //!< setter for _pot_near._sw
-  int set_pot_near_swA( bool val, bool updateTap ); //!< setter for _pot_near._swA
 
   int set_pot_far_rab( double val, bool updateTap ); //!< setter for _pot_far._rab
   int set_pot_far_rw( double val, bool updateTap ); //!< setter for _pot_far._rw
   int set_pot_far_r( double pot_far_r, double* p_r_mismatch ); //!< setter for _pot_far._r
   int set_pot_far_tap( unsigned int val ); //!< setter for _pot_far._tap
   void set_pot_far_sw( bool val ); //!< setter for _pot_far._s
-  int set_pot_far_swA( bool val, bool updateTap ); //!< setter for _pot_far._swA
   //@}
 
  private:

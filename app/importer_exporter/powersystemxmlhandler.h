@@ -38,8 +38,6 @@ class PowersystemXMLHandler : public XmlStreamHandler{
   bool endElement(QString const& qName) override;
 
   // Getters & setters
-  int set_p_ps( Powersystem* p_ps );
-  Powersystem* p_ps() const;
 
  private:
 

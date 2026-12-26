@@ -24,13 +24,7 @@ TDGeneratorPipeline::TDGeneratorPipeline(size_t element_capacity,
     gain6(_elementCountMax, 0.5),
     pa0(_elementCountMax, 0),
     omega0(_elementCountMax, 0),
-    delta0(_elementCountMax, 0) {
-
-  // Initialize stages
-  _stages.emplace_back("pa");
-  _stages.emplace_back("omega");
-  _stages.emplace_back("delta");
-}
+    delta0(_elementCountMax, 0) {}
 
 void TDGeneratorPipeline::reset(){
 

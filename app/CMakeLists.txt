@@ -120,7 +120,6 @@ set(ELABTSAOT2_SOURCES
   gui/console/qdebugstream.cpp
   gui/powersystem_editor/powersystemeditor.cpp
   gui/powersystem_editor/schematicviewer.cpp
-  gui/powersystem_editor/schematicmover.cpp
   gui/powersystem_editor/schematiceditor.cpp
   gui/powersystem_editor/tabularpowersysteminterface.cpp
   gui/powersystem_editor/tabularpowersystemview.cpp
@@ -136,7 +135,6 @@ set(ELABTSAOT2_SOURCES
   gui/emulator_hw_editor/mappereditor.cpp
   gui/emulator_hw_editor/fitterslicewidget.cpp
   gui/emulator_hw_editor/fitterslicetab.cpp
-  gui/emulator_hw_editor/fitteremutab.cpp
   gui/emulator_hw_editor/fitteremulatoreditor.cpp
   gui/emulator_hw_editor/fittereditor.cpp
   gui/emulator_hw_editor/tabularmapperinterface.cpp
@@ -239,7 +237,6 @@ set(ELABTSAOT2_HEADERS
   gui/console/qdebugstream.h
   gui/powersystem_editor/powersystemeditor.h
   gui/powersystem_editor/schematicviewer.h
-  gui/powersystem_editor/schematicmover.h
   gui/powersystem_editor/schematiceditor.h
   gui/powersystem_editor/tabularpowersysteminterface.h
   gui/powersystem_editor/tabularpowersystemview.h
@@ -255,7 +252,6 @@ set(ELABTSAOT2_HEADERS
   gui/emulator_hw_editor/mappereditor.h
   gui/emulator_hw_editor/fitterslicewidget.h
   gui/emulator_hw_editor/fitterslicetab.h
-  gui/emulator_hw_editor/fitteremutab.h
   gui/emulator_hw_editor/fittereditor.h
   gui/emulator_hw_editor/fitteremulatoreditor.h
   gui/emulator_hw_editor/tabularmapperinterface.h

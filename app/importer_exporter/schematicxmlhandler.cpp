@@ -86,15 +86,6 @@ bool SchematicXMLHandler::endElement(QString const& qName){
   return true;
 }
 
-int SchematicXMLHandler::set_smd( PwsSchematicModel* smd ){
-  if ( smd ){
-    _smd = smd;
-    return 0;
-  } else {
-    // Non-valid (NULL) argument provided as argument!
-    return 1;
-  }
-}
 PwsSchematicModel* SchematicXMLHandler::smd() const{ return _smd; }
 
 void SchematicXMLHandler::_resetState(){

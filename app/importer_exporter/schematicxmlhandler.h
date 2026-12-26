@@ -33,7 +33,6 @@ class SchematicXMLHandler : public XmlStreamHandler{
   bool endElement(QString const& qName) override;
 
   // Getters & setters
-  int set_smd( PwsSchematicModel* smd );
   PwsSchematicModel* smd() const;
 
  private:

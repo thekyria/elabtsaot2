@@ -10,7 +10,6 @@ using namespace elabtsaot;
 #include <QMouseEvent>
 #include <QKeyEvent>
 
-#include <vector>
 
 constexpr auto SCALEMIN = 0.25;
 

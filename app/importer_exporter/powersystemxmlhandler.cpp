@@ -203,17 +203,6 @@ bool PowersystemXMLHandler::endElement(QString const& qName){
   return true;
 }
 
-int PowersystemXMLHandler::set_p_ps( Powersystem* p_ps ){
-  if ( p_ps ){
-    _p_ps = p_ps;
-    return 0;
-  } else {
-    // Non-valid (NULL) pointer provided as argument!
-    return 1;
-  }
-}
-Powersystem* PowersystemXMLHandler::p_ps() const{  return _p_ps; }
-
 void PowersystemXMLHandler::_resetState(){ // Reset handler to its first stage
   if( _p_bus ){
     delete _p_bus;

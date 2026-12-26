@@ -20,7 +20,6 @@ using namespace elabtsaot;
 #include <QPalette>
 
 #include <cmath>
-#include <vector>
 using std::pair;
 #include <algorithm>
 #include <cmath>

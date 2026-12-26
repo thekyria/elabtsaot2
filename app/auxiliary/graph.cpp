@@ -394,31 +394,6 @@ int graph::countIslands( Powersystem const& pws ){
 //  return num;
 }
 
-bool graph::isConnected( int vertexCount, std::vector<std::pair<int,int> > const& e ){
-
-  using namespace boost;
-
-  // ---------- Populate the graph ----------
-  typedef adjacency_list< vecS, vecS, undirectedS,
-                          property<vertex_index_t, int>,
-                          property<edge_index_t, int>
-                        > graph;
-  graph g(vertexCount);
-  // Populate graph with edges
-  for (auto& k : e)
-    add_edge( k.first, k.second, g );
-
-  // ---------- Ensure that the graph is connected ----------
-  vector< graph_traits<graph>::vertices_size_type > component(num_vertices(g));
-  vector< graph_traits<graph>::vertices_size_type >::value_type connectedComponents = 0;
-  connectedComponents = connected_components(g, &component[0]);
-  if ( static_cast<int>(connectedComponents) != 1 )
-    // If graph is not connected it is considered not planar (by convention)
-    return false;
-  else
-    return true;
-}
-
 bool graph::isPlanar( Powersystem const& pws ){
 
   // ---------- Initialize topology graph from powersystem ----------

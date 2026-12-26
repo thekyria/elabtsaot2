@@ -22,7 +22,6 @@ using std::pair;
 #include <iostream>
 using std::cout;
 using std::endl;
-#include <limits>
 #include <utility>
 using std::make_pair;
 #include <cmath>
@@ -735,11 +734,6 @@ int Emulator::usbRead( size_t devId,
                        size_t words_to_read,
                        std::vector<uint32_t>& read_buffer ){
   return _usb->read( devId, starting_cypress_address, words_to_read, read_buffer );
-}
-
-int Emulator::resetCalibration( size_t devId ){
-  vector<uint32_t> data(1, 2222);
-  return _usb->write( devId, START_RESET_CHANGE_LOC, data );
 }
 
 int Emulator::endCalibrationMode(){
