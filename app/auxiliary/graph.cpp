@@ -348,7 +348,7 @@ graph::planarizeGraph( int vertexCount,
   vector< pair<int,int> > ans;
   for( tie(vi,vi_end) = vertices(g); vi != vi_end; ++vi){
     coord_t coord(get(straight_line_drawing,*vi));
-    ans.emplace_back(coord.x, coord.y);
+    ans.emplace_back(static_cast<int>(coord.x), static_cast<int>(coord.y));
   }
 
   return ans;
