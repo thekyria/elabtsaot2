@@ -23,6 +23,7 @@ namespace elabtsaot{
 
 class Logger;
 class Emulator;
+class Event;
 struct TDResultIdentifier;
 
 class TDEmulator : public TDEngine {
@@ -68,6 +69,16 @@ class TDEmulator : public TDEngine {
                            unsigned int& switchConf,
                            unsigned int& stopSample,
                            bool& refittingPerformed );
+  // Parts of _encodeScenarioBase()
+  uint32_t _faultStopStartIter( std::vector<Event> const& on_events,
+                                std::vector<Event> const& off_events ) const;
+  int _refitFaultedBranch( int error_type, Event const& fault,
+                           int& tab, int& row, int& col, size_t& embr_pos,
+                           bool& refittingPerformed );
+  int _refitBranchFault( Event const& fault, int tab, int row, int col,
+                         size_t embr_pos );
+  int _refitBusFault( Event const& fault, int& tab, int& row, int& col,
+                      size_t& embr_pos );
   int _encodeScenario(Scenario const& sce);
   void _resetDampingEncoding();
   void _resetSpiesEncoding();

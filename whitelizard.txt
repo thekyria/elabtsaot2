@@ -23,7 +23,6 @@ app/emulator_hw/powersystem_model/pwsmappermodel.cpp:PwsMapperModel::mapComponen
 app/emulator_hw/powersystem_model/pwsmappermodel.cpp:PwsMapperModel::validate
 app/emulator_hw/tdemulator.cpp:TDEmulator::_encodeMultiCCT
 app/emulator_hw/tdemulator.cpp:TDEmulator::_encodeMultiScenarios
-app/emulator_hw/tdemulator.cpp:TDEmulator::_encodeScenarioBase
 app/emulator_hw/tdemulator.cpp:TDEmulator::_getStartCode
 app/emulator_hw/tdemulator.cpp:TDEmulator::_waitForStopCodes
 app/emulator_hw/tdemulator.cpp:TDEmulator::do_checkCCT
