@@ -36,7 +36,8 @@ and versions follow [Semantic Versioning](https://semver.org/).
   with it.
 - Environment variable `ELABTSAOT2_QUIT_AFTER_MS`: the application quits after
   that many milliseconds, so start-up checks can end it normally and check for
-  leaks at exit.
+  leaks at exit. The sanitizer CI job uses it, so its start-up check now also
+  checks for leaks.
 
 ### Changed
 
