@@ -1,0 +1,2536 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<powersystem xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<!-- Converted from laurent59_slack_0.0gens_iloads.xml by scripts/convert-v1-powersystem.py -->
+<info>
+	<name> laurent59 (2012) </name>
+	<baseMVA> 100.000000000000 </baseMVA>
+	<baseFreq> 50.000000000000 </baseFreq>
+</info>
+<buses>
+	<bus>
+		<extId> 1 </extId>
+		<name> Kanawha </name>
+		<type> 0 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 11.000000000000 </baseKV>
+		<P> 0.340000052003 </P>
+		<Q> 0.793029332324 </Q>
+		<V> 1.000000000000 </V>
+		<theta> 0.000000000000 </theta>
+	</bus>
+	<bus>
+		<extId> 2 </extId>
+		<name> Turner </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 11.000000000000 </baseKV>
+		<P> -0.100000001490 </P>
+		<Q> -0.100000001490 </Q>
+		<V> 0.984714065260 </V>
+		<theta> -0.003097866579 </theta>
+	</bus>
+	<bus>
+		<extId> 3 </extId>
+		<name> Logan </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 11.000000000000 </baseKV>
+		<P> -0.100000000000 </P>
+		<Q> -0.100000001490 </Q>
+		<V> 0.965698787612 </V>
+		<theta> 0.010312133278 </theta>
+	</bus>
+	<bus>
+		<extId> 4 </extId>
+		<name> Sprigg 1 </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 11.000000000000 </baseKV>
+		<P> -0.100000001490 </P>
+		<Q> -0.100000001490 </Q>
+		<V> 0.954096545437 </V>
+		<theta> 0.042878102306 </theta>
+	</bus>
+	<bus>
+		<extId> 5 </extId>
+		<name> Bus5 </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 11.000000000000 </baseKV>
+		<P> -0.100000001490 </P>
+		<Q> -0.100000001490 </Q>
+		<V> 0.940169043371 </V>
+		<theta> 0.028385036097 </theta>
+	</bus>
+	<bus>
+		<extId> 6 </extId>
+		<name> Beaver Ck </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 11.000000000000 </baseKV>
+		<P> -0.449999988079 </P>
+		<Q> -0.100000001490 </Q>
+		<V> 0.972805891917 </V>
+		<theta> 0.217350257194 </theta>
+	</bus>
+	<bus>
+		<extId> 7 </extId>
+		<name> Bus7 </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 11.000000000000 </baseKV>
+		<P> 0.300000011921 </P>
+		<Q> 0.200000000000 </Q>
+		<V> 0.994337215347 </V>
+		<theta> 0.284530434150 </theta>
+	</bus>
+	<bus>
+		<extId> 8 </extId>
+		<name> Clinch Rv </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 11.000000000000 </baseKV>
+		<P> 0.699999988079 </P>
+		<Q> 0.200000000000 </Q>
+		<V> 0.996934221445 </V>
+		<theta> 0.300502539757 </theta>
+	</bus>
+	<bus>
+		<extId> 9 </extId>
+		<name> Saltville </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 11.000000000000 </baseKV>
+		<P> 0.699999988079 </P>
+		<Q> 0.100000001490 </Q>
+		<V> 0.997081494175 </V>
+		<theta> 0.122998073743 </theta>
+	</bus>
+	<bus>
+		<extId> 10 </extId>
+		<name> Bus10 </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 11.000000000000 </baseKV>
+		<P> -0.100000001490 </P>
+		<Q> -0.100000001490 </Q>
+		<V> 0.984149498232 </V>
+		<theta> 0.049167574455 </theta>
+	</bus>
+	<bus>
+		<extId> 11 </extId>
+		<name> Tazewell </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 11.000000000000 </baseKV>
+		<P> 0.550000011921 </P>
+		<Q> 0.200000002980 </Q>
+		<V> 0.997363711281 </V>
+		<theta> 0.024307456228 </theta>
+	</bus>
+	<bus>
+		<extId> 12 </extId>
+		<name> Glen Lyn </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 11.000000000000 </baseKV>
+		<P> 0.550000011921 </P>
+		<Q> 0.500000000000 </Q>
+		<V> 0.997051729226 </V>
+		<theta> 0.032987302588 </theta>
+	</bus>
+	<bus>
+		<extId> 13 </extId>
+		<name> Bus13 </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 11.000000000000 </baseKV>
+		<P> -0.200000002980 </P>
+		<Q> -0.100000001490 </Q>
+		<V> 0.976233974340 </V>
+		<theta> -0.003236840420 </theta>
+	</bus>
+	<bus>
+		<extId> 14 </extId>
+		<name> Bus14 </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 11.000000000000 </baseKV>
+		<P> -0.100000001490 </P>
+		<Q> -0.100000001490 </Q>
+		<V> 0.968583832980 </V>
+		<theta> -0.017164218341 </theta>
+	</bus>
+	<bus>
+		<extId> 15 </extId>
+		<name> Bus15 </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 11.000000000000 </baseKV>
+		<P> -0.250000000000 </P>
+		<Q> -0.100000001490 </Q>
+		<V> 0.972646603800 </V>
+		<theta> -0.008762846483 </theta>
+	</bus>
+	<bus>
+		<extId> 16 </extId>
+		<name> Bus16 </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 11.000000000000 </baseKV>
+		<P> -0.400000005960 </P>
+		<Q> -0.050000000745 </Q>
+		<V> 0.994920514928 </V>
+		<theta> -0.005671028126 </theta>
+	</bus>
+	<bus>
+		<extId> 17 </extId>
+		<name> Bus17 </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 11.000000000000 </baseKV>
+		<P> -0.400000005960 </P>
+		<Q> -0.100000001490 </Q>
+		<V> 0.992005576350 </V>
+		<theta> -0.014196557571 </theta>
+	</bus>
+	<bus>
+		<extId> 18 </extId>
+		<name> Sprigg 2 </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 11.000000000000 </baseKV>
+		<P> -0.300000011921 </P>
+		<Q> -0.100000001490 </Q>
+		<V> 0.960997771178 </V>
+		<theta> 0.174132618006 </theta>
+	</bus>
+	<bus>
+		<extId> 19 </extId>
+		<name> Bus19 </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 11.000000000000 </baseKV>
+		<P> 0.400000005960 </P>
+		<Q> 0.050000000745 </Q>
+		<V> 0.977060644796 </V>
+		<theta> 0.310933927633 </theta>
+	</bus>
+	<bus>
+		<extId> 20 </extId>
+		<name> Bus20 </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 11.000000000000 </baseKV>
+		<P> 0.000000000000 </P>
+		<Q> 0.000000000000 </Q>
+		<V> 0.986784070519 </V>
+		<theta> 0.319283090128 </theta>
+	</bus>
+	<bus>
+		<extId> 21 </extId>
+		<name> Bus21 </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 11.000000000000 </baseKV>
+		<P> 0.000000000000 </P>
+		<Q> 0.000000000000 </Q>
+		<V> 0.996574938435 </V>
+		<theta> 0.327468760971 </theta>
+	</bus>
+	<bus>
+		<extId> 22 </extId>
+		<name> Bus22 </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 11.000000000000 </baseKV>
+		<P> 0.000000000000 </P>
+		<Q> 0.000000000000 </Q>
+		<V> 1.000509726123 </V>
+		<theta> 0.330698080073 </theta>
+	</bus>
+	<bus>
+		<extId> 23 </extId>
+		<name> Bus23 </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 11.000000000000 </baseKV>
+		<P> -0.100000000000 </P>
+		<Q> -0.050000000745 </Q>
+		<V> 0.998827566834 </V>
+		<theta> 0.327348338673 </theta>
+	</bus>
+	<bus>
+		<extId> 24 </extId>
+		<name> Bus24 </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 11.000000000000 </baseKV>
+		<P> 0.000000000000 </P>
+		<Q> 0.000000000000 </Q>
+		<V> 0.983305518642 </V>
+		<theta> 0.294737074507 </theta>
+	</bus>
+	<bus>
+		<extId> 25 </extId>
+		<name> Bus25 </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 11.000000000000 </baseKV>
+		<P> -0.100000001490 </P>
+		<Q> -0.050000000745 </Q>
+		<V> 0.967354822930 </V>
+		<theta> 0.271080668142 </theta>
+	</bus>
+	<bus>
+		<extId> 26 </extId>
+		<name> Bus26 </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 11.000000000000 </baseKV>
+		<P> 0.000000000000 </P>
+		<Q> 0.000000000000 </Q>
+		<V> 0.985325515981 </V>
+		<theta> 0.295844851036 </theta>
+	</bus>
+	<bus>
+		<extId> 27 </extId>
+		<name> Cloverdle1 </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 11.000000000000 </baseKV>
+		<P> -0.100000000000 </P>
+		<Q> 0.000000000000 </Q>
+		<V> 0.997977492286 </V>
+		<theta> 0.302666717219 </theta>
+	</bus>
+	<bus>
+		<extId> 28 </extId>
+		<name> Cloverdle2 </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 11.000000000000 </baseKV>
+		<P> 0.500000000000 </P>
+		<Q> 0.200000002980 </Q>
+		<V> 1.002866634638 </V>
+		<theta> 0.314705997819 </theta>
+	</bus>
+	<bus>
+		<extId> 29 </extId>
+		<name> Bus29 </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 11.000000000000 </baseKV>
+		<P> -0.200000002980 </P>
+		<Q> -0.050000000745 </Q>
+		<V> 0.994424065012 </V>
+		<theta> 0.292627152092 </theta>
+	</bus>
+	<bus>
+		<extId> 30 </extId>
+		<name> Bus30 </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 11.000000000000 </baseKV>
+		<P> -0.050000000745 </P>
+		<Q> -0.050000000000 </Q>
+		<V> 0.956847379083 </V>
+		<theta> 0.260276782244 </theta>
+	</bus>
+	<bus>
+		<extId> 31 </extId>
+		<name> Bus31 </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 11.000000000000 </baseKV>
+		<P> 0.000000000000 </P>
+		<Q> 0.000000000000 </Q>
+		<V> 0.956847379083 </V>
+		<theta> 0.260276782244 </theta>
+	</bus>
+	<bus>
+		<extId> 32 </extId>
+		<name> Bus32 </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 11.000000000000 </baseKV>
+		<P> 0.000000000000 </P>
+		<Q> 0.000000000000 </Q>
+		<V> 0.956847379083 </V>
+		<theta> 0.260276782244 </theta>
+	</bus>
+	<bus>
+		<extId> 33 </extId>
+		<name> Bus33 </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 11.000000000000 </baseKV>
+		<P> 0.000000000000 </P>
+		<Q> 0.000000000000 </Q>
+		<V> 0.956847379083 </V>
+		<theta> 0.260276782244 </theta>
+	</bus>
+	<bus>
+		<extId> 34 </extId>
+		<name> Bus34 </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 11.000000000000 </baseKV>
+		<P> 0.300000000000 </P>
+		<Q> 0.200000002980 </Q>
+		<V> 1.007854851968 </V>
+		<theta> 0.343094906546 </theta>
+	</bus>
+	<bus>
+		<extId> 35 </extId>
+		<name> Bus35 </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 11.000000000000 </baseKV>
+		<P> -0.050000000745 </P>
+		<Q> -0.050000000745 </Q>
+		<V> 1.003862365299 </V>
+		<theta> 0.339141340887 </theta>
+	</bus>
+	<bus>
+		<extId> 36 </extId>
+		<name> Bus36 </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 11.000000000000 </baseKV>
+		<P> 0.500000000000 </P>
+		<Q> 0.300000011921 </Q>
+		<V> 0.987162015729 </V>
+		<theta> -0.005577922483 </theta>
+	</bus>
+	<bus>
+		<extId> 37 </extId>
+		<name> Bus37 </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 11.000000000000 </baseKV>
+		<P> 0.000000000000 </P>
+		<Q> 0.000000000000 </Q>
+		<V> 0.978988265415 </V>
+		<theta> -0.019000880356 </theta>
+	</bus>
+	<bus>
+		<extId> 38 </extId>
+		<name> Bus38 </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 11.000000000000 </baseKV>
+		<P> -0.100000001490 </P>
+		<Q> -0.100000001490 </Q>
+		<V> 0.964914244603 </V>
+		<theta> -0.040346791043 </theta>
+	</bus>
+	<bus>
+		<extId> 39 </extId>
+		<name> Bus39 </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 11.000000000000 </baseKV>
+		<P> 0.000000000000 </P>
+		<Q> 0.000000000000 </Q>
+		<V> 0.976633843154 </V>
+		<theta> -0.024132890604 </theta>
+	</bus>
+	<bus>
+		<extId> 40 </extId>
+		<name> Bus40 </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 11.000000000000 </baseKV>
+		<P> -0.100000001490 </P>
+		<Q> -0.050000000745 </Q>
+		<V> 0.982334684375 </V>
+		<theta> -0.014637554236 </theta>
+	</bus>
+	<bus>
+		<extId> 41 </extId>
+		<name> Tazewell 2 </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 11.000000000000 </baseKV>
+		<P> -0.100000001490 </P>
+		<Q> -0.050000000745 </Q>
+		<V> 0.981888487759 </V>
+		<theta> -0.006486313466 </theta>
+	</bus>
+	<bus>
+		<extId> 42 </extId>
+		<name> Bus42 </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 11.000000000000 </baseKV>
+		<P> -0.100000001490 </P>
+		<Q> -0.050000000745 </Q>
+		<V> 0.965867010724 </V>
+		<theta> -0.038124693153 </theta>
+	</bus>
+	<bus>
+		<extId> 43 </extId>
+		<name> Tazewell 3 </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 11.000000000000 </baseKV>
+		<P> 0.000000000000 </P>
+		<Q> 0.000000000000 </Q>
+		<V> 0.981888487759 </V>
+		<theta> -0.006486313466 </theta>
+	</bus>
+	<bus>
+		<extId> 44 </extId>
+		<name> Bus44 </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 11.000000000000 </baseKV>
+		<P> -0.119999997318 </P>
+		<Q> 0.000000000000 </Q>
+		<V> 0.966443720987 </V>
+		<theta> -0.039741765023 </theta>
+	</bus>
+	<bus>
+		<extId> 45 </extId>
+		<name> Bus45 </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 11.000000000000 </baseKV>
+		<P> 0.000000000000 </P>
+		<Q> 0.000000000000 </Q>
+		<V> 0.969774938990 </V>
+		<theta> -0.022482195573 </theta>
+	</bus>
+	<bus>
+		<extId> 46 </extId>
+		<name> Bus46 </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 11.000000000000 </baseKV>
+		<P> 0.000000000000 </P>
+		<Q> 0.000000000000 </Q>
+		<V> 0.957533453252 </V>
+		<theta> -0.046372011396 </theta>
+	</bus>
+	<bus>
+		<extId> 47 </extId>
+		<name> Bus47 </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 11.000000000000 </baseKV>
+		<P> -0.300000011921 </P>
+		<Q> -0.100000001490 </Q>
+		<V> 0.948235880256 </V>
+		<theta> -0.073421461488 </theta>
+	</bus>
+	<bus>
+		<extId> 48 </extId>
+		<name> Bus48 </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 11.000000000000 </baseKV>
+		<P> 0.000000000000 </P>
+		<Q> 0.000000000000 </Q>
+		<V> 0.947454288900 </V>
+		<theta> -0.075462827082 </theta>
+	</bus>
+	<bus>
+		<extId> 49 </extId>
+		<name> Bus49 </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 11.000000000000 </baseKV>
+		<P> -0.180000007153 </P>
+		<Q> -0.100000001490 </Q>
+		<V> 0.944113217112 </V>
+		<theta> -0.084347482753 </theta>
+	</bus>
+	<bus>
+		<extId> 50 </extId>
+		<name> Bus50 </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 11.000000000000 </baseKV>
+		<P> -0.209999993443 </P>
+		<Q> -0.100000001490 </Q>
+		<V> 0.929673017148 </V>
+		<theta> -0.115455932071 </theta>
+	</bus>
+	<bus>
+		<extId> 51 </extId>
+		<name> Bus51 </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 11.000000000000 </baseKV>
+		<P> -0.180000007153 </P>
+		<Q> -0.050000000745 </Q>
+		<V> 0.980495973266 </V>
+		<theta> 0.036109593933 </theta>
+	</bus>
+	<bus>
+		<extId> 52 </extId>
+		<name> Bus52 </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 11.000000000000 </baseKV>
+		<P> -0.050000000745 </P>
+		<Q> -0.050000000745 </Q>
+		<V> 0.977972334444 </V>
+		<theta> 0.282858549365 </theta>
+	</bus>
+	<bus>
+		<extId> 53 </extId>
+		<name> Bus53 </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 11.000000000000 </baseKV>
+		<P> -0.200000002980 </P>
+		<Q> -0.100000001490 </Q>
+		<V> 0.974451119638 </V>
+		<theta> 0.282858547802 </theta>
+	</bus>
+	<bus>
+		<extId> 54 </extId>
+		<name> Bus54 </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 11.000000000000 </baseKV>
+		<P> 0.500000000000 </P>
+		<Q> 0.200000002980 </Q>
+		<V> 0.991080229679 </V>
+		<theta> 0.330507493204 </theta>
+	</bus>
+	<bus>
+		<extId> 55 </extId>
+		<name> Saltville </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 11.000000000000 </baseKV>
+		<P> -0.300000011921 </P>
+		<Q> -0.100000001490 </Q>
+		<V> 0.965946426387 </V>
+		<theta> 0.261510731725 </theta>
+	</bus>
+	<bus>
+		<extId> 56 </extId>
+		<name> Bus56 </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 11.000000000000 </baseKV>
+		<P> -0.100000001490 </P>
+		<Q> -0.050000000745 </Q>
+		<V> 0.969159314058 </V>
+		<theta> -0.038495257532 </theta>
+	</bus>
+	<bus>
+		<extId> 57 </extId>
+		<name> Bus57 </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 11.000000000000 </baseKV>
+		<P> -0.100000001490 </P>
+		<Q> 0.000000000000 </Q>
+		<V> 0.959812311163 </V>
+		<theta> -0.063401877066 </theta>
+	</bus>
+	<bus>
+		<extId> 58 </extId>
+		<name> Bus22b </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 11.000000000000 </baseKV>
+		<P> 0.000000000000 </P>
+		<Q> 0.000000000000 </Q>
+		<V> 1.000509871473 </V>
+		<theta> 0.330698329818 </theta>
+	</bus>
+	<bus>
+		<extId> 59 </extId>
+		<name> Bus54b </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 11.000000000000 </baseKV>
+		<P> 0.000000000000 </P>
+		<Q> 0.000000000000 </Q>
+		<V> 0.991080104989 </V>
+		<theta> 0.330507187779 </theta>
+	</bus>
+</buses>
+
+<branches>
+	<branch>
+		<extId> 0 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 1 </fromBusExtId>
+		<toBusExtId> 2 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.039999999106 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 1 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 2 </fromBusExtId>
+		<toBusExtId> 3 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.090000003576 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 2 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 3 </fromBusExtId>
+		<toBusExtId> 4 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.050000000745 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 3 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 4 </fromBusExtId>
+		<toBusExtId> 5 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.129999995232 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 4 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 6 </fromBusExtId>
+		<toBusExtId> 7 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.100000001490 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 5 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 6 </fromBusExtId>
+		<toBusExtId> 8 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.170000001788 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 6 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 9 </fromBusExtId>
+		<toBusExtId> 10 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.180000007153 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 7 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 9 </fromBusExtId>
+		<toBusExtId> 12 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.300000011921 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 8 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 13 </fromBusExtId>
+		<toBusExtId> 14 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.039999999106 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 9 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 13 </fromBusExtId>
+		<toBusExtId> 15 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.090000003576 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 10 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 1 </fromBusExtId>
+		<toBusExtId> 15 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.090000003576 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 11 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 1 </fromBusExtId>
+		<toBusExtId> 16 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.200000002980 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 12 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 1 </fromBusExtId>
+		<toBusExtId> 17 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.100000001490 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 13 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 3 </fromBusExtId>
+		<toBusExtId> 15 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.050000000745 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 14 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 4 </fromBusExtId>
+		<toBusExtId> 18 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.150000005960 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 15 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 18 </fromBusExtId>
+		<toBusExtId> 6 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.059999998659 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 16 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 7 </fromBusExtId>
+		<toBusExtId> 8 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.070000000298 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 17 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 10 </fromBusExtId>
+		<toBusExtId> 12 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.129999995232 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 18 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 11 </fromBusExtId>
+		<toBusExtId> 12 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.070000000298 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 19 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 12 </fromBusExtId>
+		<toBusExtId> 13 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.059999998659 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 20 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 11 </fromBusExtId>
+		<toBusExtId> 16 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.079999998212 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 21 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 12 </fromBusExtId>
+		<toBusExtId> 17 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.180000007153 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 22 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 14 </fromBusExtId>
+		<toBusExtId> 15 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.059999998659 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 23 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 18 </fromBusExtId>
+		<toBusExtId> 19 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.300000011921 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 24 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 19 </fromBusExtId>
+		<toBusExtId> 20 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.300000011921 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 25 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 21 </fromBusExtId>
+		<toBusExtId> 20 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.300000011921 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 26 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 21 </fromBusExtId>
+		<toBusExtId> 22 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.119999997318 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 27 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 22 </fromBusExtId>
+		<toBusExtId> 23 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.014999999665 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 28 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 23 </fromBusExtId>
+		<toBusExtId> 24 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.259999990463 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 29 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 24 </fromBusExtId>
+		<toBusExtId> 25 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.150000005960 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 30 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 24 </fromBusExtId>
+		<toBusExtId> 26 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.039999999106 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 31 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 26 </fromBusExtId>
+		<toBusExtId> 27 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.250000000000 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 32 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 27 </fromBusExtId>
+		<toBusExtId> 28 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.094999998808 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 33 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 28 </fromBusExtId>
+		<toBusExtId> 29 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.059000000358 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 34 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 7 </fromBusExtId>
+		<toBusExtId> 29 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.064999997616 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 35 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 25 </fromBusExtId>
+		<toBusExtId> 30 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.200000002980 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 36 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 30 </fromBusExtId>
+		<toBusExtId> 31 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.300000011921 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 37 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 31 </fromBusExtId>
+		<toBusExtId> 32 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.300000011921 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 38 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 32 </fromBusExtId>
+		<toBusExtId> 33 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.039999999106 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 99 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 34 </fromBusExtId>
+		<toBusExtId> 35 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.079999998212 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 39 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 34 </fromBusExtId>
+		<toBusExtId> 58 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.050000000745 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 41 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 36 </fromBusExtId>
+		<toBusExtId> 37 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.039999999106 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 42 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 37 </fromBusExtId>
+		<toBusExtId> 38 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.100000001490 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 43 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 37 </fromBusExtId>
+		<toBusExtId> 39 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.039999999106 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 44 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 36 </fromBusExtId>
+		<toBusExtId> 40 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.050000000745 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 45 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 2 </fromBusExtId>
+		<toBusExtId> 38 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.300000011921 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 46 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 11 </fromBusExtId>
+		<toBusExtId> 41 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.100000000000 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 47 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 41 </fromBusExtId>
+		<toBusExtId> 42 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.300000011921 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 48 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 41 </fromBusExtId>
+		<toBusExtId> 43 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.300000011921 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 49 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 38 </fromBusExtId>
+		<toBusExtId> 44 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.059999998659 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 50 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 15 </fromBusExtId>
+		<toBusExtId> 45 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.100000001490 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 51 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 14 </fromBusExtId>
+		<toBusExtId> 46 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.075000002980 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 52 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 46 </fromBusExtId>
+		<toBusExtId> 47 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.068000003695 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 53 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 47 </fromBusExtId>
+		<toBusExtId> 48 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.029999999329 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 54 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 48 </fromBusExtId>
+		<toBusExtId> 49 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.129999995232 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 55 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 49 </fromBusExtId>
+		<toBusExtId> 50 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.129999995232 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 56 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 10 </fromBusExtId>
+		<toBusExtId> 51 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.070000000298 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 57 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 57 </fromBusExtId>
+		<toBusExtId> 49 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.189999997616 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 58 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 29 </fromBusExtId>
+		<toBusExtId> 52 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.189999997616 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 59 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 52 </fromBusExtId>
+		<toBusExtId> 53 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.100000001490 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 60 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 53 </fromBusExtId>
+		<toBusExtId> 54 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.230000004172 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 61 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 59 </fromBusExtId>
+		<toBusExtId> 55 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.219999998808 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 63 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 44 </fromBusExtId>
+		<toBusExtId> 45 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.125000000000 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 64 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 40 </fromBusExtId>
+		<toBusExtId> 56 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.300000011921 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 65 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 56 </fromBusExtId>
+		<toBusExtId> 41 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.300000011921 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 66 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 39 </fromBusExtId>
+		<toBusExtId> 57 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.300000011921 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 67 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 57 </fromBusExtId>
+		<toBusExtId> 56 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.300000011921 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 68 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 38 </fromBusExtId>
+		<toBusExtId> 49 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.174999997020 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 69 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 22 </fromBusExtId>
+		<toBusExtId> 58 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.000001000000 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 70 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 54 </fromBusExtId>
+		<toBusExtId> 59 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.000001000000 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+</branches>
+
+<generators>
+	<generator>
+		<extId> 1 </extId>
+		<status>1</status>
+		<name> Slack </name>
+		<busExtId> 1 </busExtId>
+		<Pgen> 0.340000052003 </Pgen>
+		<Qgen> 0.793029332324 </Qgen>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<model> 2 </model>
+		<xl> 0.000000000000 </xl>
+		<ra> 0.000000000000 </ra>
+		<xd> 0.000000000000 </xd>
+		<xd_1> 0.000000000100 </xd_1>
+		<xd_2> 0.000000000000 </xd_2>
+		<Td0_1> 0.000000000000 </Td0_1>
+		<Td0_2> 0.000000000000 </Td0_2>
+		<xq> 0.000000000000 </xq>
+		<xq_1> 0.000000000000 </xq_1>
+		<xq_2> 0.000000000000 </xq_2>
+		<Tq0_1> 0.000000000000 </Tq0_1>
+		<Tq0_2> 0.000000000000 </Tq0_2>
+		<M> 1000000.000000000000 </M>
+		<D> 0.000000000000 </D>
+	</generator>
+	<generator>
+		<extId> 7 </extId>
+		<status>1</status>
+		<name> GEN7 </name>
+		<busExtId> 7 </busExtId>
+		<Pgen> 0.300000011921 </Pgen>
+		<Qgen> 0.200000000000 </Qgen>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<model> 2 </model>
+		<xl> 0.000000000000 </xl>
+		<ra> 0.000000000000 </ra>
+		<xd> 0.000000000000 </xd>
+		<xd_1> 0.300000000000 </xd_1>
+		<xd_2> 0.000000000000 </xd_2>
+		<Td0_1> 0.000000000000 </Td0_1>
+		<Td0_2> 0.000000000000 </Td0_2>
+		<xq> 0.000000000000 </xq>
+		<xq_1> 0.000000000000 </xq_1>
+		<xq_2> 0.000000000000 </xq_2>
+		<Tq0_1> 0.000000000000 </Tq0_1>
+		<Tq0_2> 0.000000000000 </Tq0_2>
+		<M> 3.000000000000 </M>
+		<D> 0.000000000000 </D>
+	</generator>
+	<generator>
+		<extId> 8 </extId>
+		<status>1</status>
+		<name> GEN8 </name>
+		<busExtId> 8 </busExtId>
+		<Pgen> 0.699999988079 </Pgen>
+		<Qgen> 0.200000000000 </Qgen>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<model> 2 </model>
+		<xl> 0.000000000000 </xl>
+		<ra> 0.000000000000 </ra>
+		<xd> 0.000000000000 </xd>
+		<xd_1> 0.300000000000 </xd_1>
+		<xd_2> 0.000000000000 </xd_2>
+		<Td0_1> 0.000000000000 </Td0_1>
+		<Td0_2> 0.000000000000 </Td0_2>
+		<xq> 0.000000000000 </xq>
+		<xq_1> 0.000000000000 </xq_1>
+		<xq_2> 0.000000000000 </xq_2>
+		<Tq0_1> 0.000000000000 </Tq0_1>
+		<Tq0_2> 0.000000000000 </Tq0_2>
+		<M> 7.000000000000 </M>
+		<D> 0.000000000000 </D>
+	</generator>
+	<generator>
+		<extId> 9 </extId>
+		<status>1</status>
+		<name> GEN9 </name>
+		<busExtId> 9 </busExtId>
+		<Pgen> 0.699999988079 </Pgen>
+		<Qgen> 0.100000001490 </Qgen>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<model> 2 </model>
+		<xl> 0.000000000000 </xl>
+		<ra> 0.000000000000 </ra>
+		<xd> 0.000000000000 </xd>
+		<xd_1> 0.300000000000 </xd_1>
+		<xd_2> 0.000000000000 </xd_2>
+		<Td0_1> 0.000000000000 </Td0_1>
+		<Td0_2> 0.000000000000 </Td0_2>
+		<xq> 0.000000000000 </xq>
+		<xq_1> 0.000000000000 </xq_1>
+		<xq_2> 0.000000000000 </xq_2>
+		<Tq0_1> 0.000000000000 </Tq0_1>
+		<Tq0_2> 0.000000000000 </Tq0_2>
+		<M> 7.000000000000 </M>
+		<D> 0.000000000000 </D>
+	</generator>
+	<generator>
+		<extId> 11 </extId>
+		<status>1</status>
+		<name> GEN11 </name>
+		<busExtId> 11 </busExtId>
+		<Pgen> 0.550000011921 </Pgen>
+		<Qgen> 0.200000002980 </Qgen>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<model> 2 </model>
+		<xl> 0.000000000000 </xl>
+		<ra> 0.000000000000 </ra>
+		<xd> 0.000000000000 </xd>
+		<xd_1> 0.300000000000 </xd_1>
+		<xd_2> 0.000000000000 </xd_2>
+		<Td0_1> 0.000000000000 </Td0_1>
+		<Td0_2> 0.000000000000 </Td0_2>
+		<xq> 0.000000000000 </xq>
+		<xq_1> 0.000000000000 </xq_1>
+		<xq_2> 0.000000000000 </xq_2>
+		<Tq0_1> 0.000000000000 </Tq0_1>
+		<Tq0_2> 0.000000000000 </Tq0_2>
+		<M> 5.500000000000 </M>
+		<D> 0.000000000000 </D>
+	</generator>
+	<generator>
+		<extId> 12 </extId>
+		<status>1</status>
+		<name> GEN12 </name>
+		<busExtId> 12 </busExtId>
+		<Pgen> 0.550000011921 </Pgen>
+		<Qgen> 0.500000000000 </Qgen>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<model> 2 </model>
+		<xl> 0.000000000000 </xl>
+		<ra> 0.000000000000 </ra>
+		<xd> 0.000000000000 </xd>
+		<xd_1> 0.300000000000 </xd_1>
+		<xd_2> 0.000000000000 </xd_2>
+		<Td0_1> 0.000000000000 </Td0_1>
+		<Td0_2> 0.000000000000 </Td0_2>
+		<xq> 0.000000000000 </xq>
+		<xq_1> 0.000000000000 </xq_1>
+		<xq_2> 0.000000000000 </xq_2>
+		<Tq0_1> 0.000000000000 </Tq0_1>
+		<Tq0_2> 0.000000000000 </Tq0_2>
+		<M> 5.500000000000 </M>
+		<D> 0.000000000000 </D>
+	</generator>
+	<generator>
+		<extId> 19 </extId>
+		<status>1</status>
+		<name> GEN19 </name>
+		<busExtId> 19 </busExtId>
+		<Pgen> 0.400000005960 </Pgen>
+		<Qgen> 0.050000000745 </Qgen>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<model> 2 </model>
+		<xl> 0.000000000000 </xl>
+		<ra> 0.000000000000 </ra>
+		<xd> 0.000000000000 </xd>
+		<xd_1> 0.300000000000 </xd_1>
+		<xd_2> 0.000000000000 </xd_2>
+		<Td0_1> 0.000000000000 </Td0_1>
+		<Td0_2> 0.000000000000 </Td0_2>
+		<xq> 0.000000000000 </xq>
+		<xq_1> 0.000000000000 </xq_1>
+		<xq_2> 0.000000000000 </xq_2>
+		<Tq0_1> 0.000000000000 </Tq0_1>
+		<Tq0_2> 0.000000000000 </Tq0_2>
+		<M> 4.000000000000 </M>
+		<D> 0.000000000000 </D>
+	</generator>
+	<generator>
+		<extId> 28 </extId>
+		<status>1</status>
+		<name> GEN28 </name>
+		<busExtId> 28 </busExtId>
+		<Pgen> 0.500000000000 </Pgen>
+		<Qgen> 0.200000002980 </Qgen>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<model> 2 </model>
+		<xl> 0.000000000000 </xl>
+		<ra> 0.000000000000 </ra>
+		<xd> 0.000000000000 </xd>
+		<xd_1> 0.300000000000 </xd_1>
+		<xd_2> 0.000000000000 </xd_2>
+		<Td0_1> 0.000000000000 </Td0_1>
+		<Td0_2> 0.000000000000 </Td0_2>
+		<xq> 0.000000000000 </xq>
+		<xq_1> 0.000000000000 </xq_1>
+		<xq_2> 0.000000000000 </xq_2>
+		<Tq0_1> 0.000000000000 </Tq0_1>
+		<Tq0_2> 0.000000000000 </Tq0_2>
+		<M> 5.000000000000 </M>
+		<D> 0.000000000000 </D>
+	</generator>
+	<generator>
+		<extId> 34 </extId>
+		<status>1</status>
+		<name> GEN34 </name>
+		<busExtId> 34 </busExtId>
+		<Pgen> 0.300000000000 </Pgen>
+		<Qgen> 0.200000002980 </Qgen>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<model> 2 </model>
+		<xl> 0.000000000000 </xl>
+		<ra> 0.000000000000 </ra>
+		<xd> 0.000000000000 </xd>
+		<xd_1> 0.300000000000 </xd_1>
+		<xd_2> 0.000000000000 </xd_2>
+		<Td0_1> 0.000000000000 </Td0_1>
+		<Td0_2> 0.000000000000 </Td0_2>
+		<xq> 0.000000000000 </xq>
+		<xq_1> 0.000000000000 </xq_1>
+		<xq_2> 0.000000000000 </xq_2>
+		<Tq0_1> 0.000000000000 </Tq0_1>
+		<Tq0_2> 0.000000000000 </Tq0_2>
+		<M> 3.000000000000 </M>
+		<D> 0.000000000000 </D>
+	</generator>
+	<generator>
+		<extId> 36 </extId>
+		<status>1</status>
+		<name> GEN36 </name>
+		<busExtId> 36 </busExtId>
+		<Pgen> 0.500000000000 </Pgen>
+		<Qgen> 0.300000011921 </Qgen>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<model> 2 </model>
+		<xl> 0.000000000000 </xl>
+		<ra> 0.000000000000 </ra>
+		<xd> 0.000000000000 </xd>
+		<xd_1> 0.300000000000 </xd_1>
+		<xd_2> 0.000000000000 </xd_2>
+		<Td0_1> 0.000000000000 </Td0_1>
+		<Td0_2> 0.000000000000 </Td0_2>
+		<xq> 0.000000000000 </xq>
+		<xq_1> 0.000000000000 </xq_1>
+		<xq_2> 0.000000000000 </xq_2>
+		<Tq0_1> 0.000000000000 </Tq0_1>
+		<Tq0_2> 0.000000000000 </Tq0_2>
+		<M> 5.000000000000 </M>
+		<D> 0.000000000000 </D>
+	</generator>
+	<generator>
+		<extId> 54 </extId>
+		<status>1</status>
+		<name> GEN54 </name>
+		<busExtId> 54 </busExtId>
+		<Pgen> 0.500000000000 </Pgen>
+		<Qgen> 0.200000002980 </Qgen>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<model> 2 </model>
+		<xl> 0.000000000000 </xl>
+		<ra> 0.000000000000 </ra>
+		<xd> 0.000000000000 </xd>
+		<xd_1> 0.300000000000 </xd_1>
+		<xd_2> 0.000000000000 </xd_2>
+		<Td0_1> 0.000000000000 </Td0_1>
+		<Td0_2> 0.000000000000 </Td0_2>
+		<xq> 0.000000000000 </xq>
+		<xq_1> 0.000000000000 </xq_1>
+		<xq_2> 0.000000000000 </xq_2>
+		<Tq0_1> 0.000000000000 </Tq0_1>
+		<Tq0_2> 0.000000000000 </Tq0_2>
+		<M> 5.000000000000 </M>
+		<D> 0.000000000000 </D>
+	</generator>
+</generators>
+
+<loads>
+	<load>
+		<extId> 2 </extId>
+		<busExtId> 2 </busExtId>
+		<Pdemand> 0.100000001490 </Pdemand>
+		<Qdemand> 0.100000001490 </Qdemand>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<Vexpa> 1.000000000000 </Vexpa>
+		<Vexpb> 1.000000000000 </Vexpb>
+		<kpf> 0.000000000000 </kpf>
+		<kqf> 0.000000000000 </kqf>
+	</load>
+	<load>
+		<extId> 3 </extId>
+		<busExtId> 3 </busExtId>
+		<Pdemand> 0.100000000000 </Pdemand>
+		<Qdemand> 0.100000001490 </Qdemand>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<Vexpa> 1.000000000000 </Vexpa>
+		<Vexpb> 1.000000000000 </Vexpb>
+		<kpf> 0.000000000000 </kpf>
+		<kqf> 0.000000000000 </kqf>
+	</load>
+	<load>
+		<extId> 4 </extId>
+		<busExtId> 4 </busExtId>
+		<Pdemand> 0.100000001490 </Pdemand>
+		<Qdemand> 0.100000001490 </Qdemand>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<Vexpa> 1.000000000000 </Vexpa>
+		<Vexpb> 1.000000000000 </Vexpb>
+		<kpf> 0.000000000000 </kpf>
+		<kqf> 0.000000000000 </kqf>
+	</load>
+	<load>
+		<extId> 5 </extId>
+		<busExtId> 5 </busExtId>
+		<Pdemand> 0.100000001490 </Pdemand>
+		<Qdemand> 0.100000001490 </Qdemand>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<Vexpa> 1.000000000000 </Vexpa>
+		<Vexpb> 1.000000000000 </Vexpb>
+		<kpf> 0.000000000000 </kpf>
+		<kqf> 0.000000000000 </kqf>
+	</load>
+	<load>
+		<extId> 6 </extId>
+		<busExtId> 6 </busExtId>
+		<Pdemand> 0.449999988079 </Pdemand>
+		<Qdemand> 0.100000001490 </Qdemand>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<Vexpa> 1.000000000000 </Vexpa>
+		<Vexpb> 1.000000000000 </Vexpb>
+		<kpf> 0.000000000000 </kpf>
+		<kqf> 0.000000000000 </kqf>
+	</load>
+	<load>
+		<extId> 10 </extId>
+		<busExtId> 10 </busExtId>
+		<Pdemand> 0.100000001490 </Pdemand>
+		<Qdemand> 0.100000001490 </Qdemand>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<Vexpa> 1.000000000000 </Vexpa>
+		<Vexpb> 1.000000000000 </Vexpb>
+		<kpf> 0.000000000000 </kpf>
+		<kqf> 0.000000000000 </kqf>
+	</load>
+	<load>
+		<extId> 13 </extId>
+		<busExtId> 13 </busExtId>
+		<Pdemand> 0.200000002980 </Pdemand>
+		<Qdemand> 0.100000001490 </Qdemand>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<Vexpa> 1.000000000000 </Vexpa>
+		<Vexpb> 1.000000000000 </Vexpb>
+		<kpf> 0.000000000000 </kpf>
+		<kqf> 0.000000000000 </kqf>
+	</load>
+	<load>
+		<extId> 14 </extId>
+		<busExtId> 14 </busExtId>
+		<Pdemand> 0.100000001490 </Pdemand>
+		<Qdemand> 0.100000001490 </Qdemand>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<Vexpa> 1.000000000000 </Vexpa>
+		<Vexpb> 1.000000000000 </Vexpb>
+		<kpf> 0.000000000000 </kpf>
+		<kqf> 0.000000000000 </kqf>
+	</load>
+	<load>
+		<extId> 15 </extId>
+		<busExtId> 15 </busExtId>
+		<Pdemand> 0.250000000000 </Pdemand>
+		<Qdemand> 0.100000001490 </Qdemand>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<Vexpa> 1.000000000000 </Vexpa>
+		<Vexpb> 1.000000000000 </Vexpb>
+		<kpf> 0.000000000000 </kpf>
+		<kqf> 0.000000000000 </kqf>
+	</load>
+	<load>
+		<extId> 16 </extId>
+		<busExtId> 16 </busExtId>
+		<Pdemand> 0.400000005960 </Pdemand>
+		<Qdemand> 0.050000000745 </Qdemand>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<Vexpa> 1.000000000000 </Vexpa>
+		<Vexpb> 1.000000000000 </Vexpb>
+		<kpf> 0.000000000000 </kpf>
+		<kqf> 0.000000000000 </kqf>
+	</load>
+	<load>
+		<extId> 17 </extId>
+		<busExtId> 17 </busExtId>
+		<Pdemand> 0.400000005960 </Pdemand>
+		<Qdemand> 0.100000001490 </Qdemand>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<Vexpa> 1.000000000000 </Vexpa>
+		<Vexpb> 1.000000000000 </Vexpb>
+		<kpf> 0.000000000000 </kpf>
+		<kqf> 0.000000000000 </kqf>
+	</load>
+	<load>
+		<extId> 18 </extId>
+		<busExtId> 18 </busExtId>
+		<Pdemand> 0.300000011921 </Pdemand>
+		<Qdemand> 0.100000001490 </Qdemand>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<Vexpa> 1.000000000000 </Vexpa>
+		<Vexpb> 1.000000000000 </Vexpb>
+		<kpf> 0.000000000000 </kpf>
+		<kqf> 0.000000000000 </kqf>
+	</load>
+	<load>
+		<extId> 20 </extId>
+		<busExtId> 20 </busExtId>
+		<Pdemand> 0.000000000000 </Pdemand>
+		<Qdemand> 0.000000000000 </Qdemand>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<Vexpa> 1.000000000000 </Vexpa>
+		<Vexpb> 1.000000000000 </Vexpb>
+		<kpf> 0.000000000000 </kpf>
+		<kqf> 0.000000000000 </kqf>
+	</load>
+	<load>
+		<extId> 21 </extId>
+		<busExtId> 21 </busExtId>
+		<Pdemand> 0.000000000000 </Pdemand>
+		<Qdemand> 0.000000000000 </Qdemand>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<Vexpa> 1.000000000000 </Vexpa>
+		<Vexpb> 1.000000000000 </Vexpb>
+		<kpf> 0.000000000000 </kpf>
+		<kqf> 0.000000000000 </kqf>
+	</load>
+	<load>
+		<extId> 22 </extId>
+		<busExtId> 22 </busExtId>
+		<Pdemand> 0.000000000000 </Pdemand>
+		<Qdemand> 0.000000000000 </Qdemand>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<Vexpa> 1.000000000000 </Vexpa>
+		<Vexpb> 1.000000000000 </Vexpb>
+		<kpf> 0.000000000000 </kpf>
+		<kqf> 0.000000000000 </kqf>
+	</load>
+	<load>
+		<extId> 23 </extId>
+		<busExtId> 23 </busExtId>
+		<Pdemand> 0.100000000000 </Pdemand>
+		<Qdemand> 0.050000000745 </Qdemand>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<Vexpa> 1.000000000000 </Vexpa>
+		<Vexpb> 1.000000000000 </Vexpb>
+		<kpf> 0.000000000000 </kpf>
+		<kqf> 0.000000000000 </kqf>
+	</load>
+	<load>
+		<extId> 24 </extId>
+		<busExtId> 24 </busExtId>
+		<Pdemand> 0.000000000000 </Pdemand>
+		<Qdemand> 0.000000000000 </Qdemand>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<Vexpa> 1.000000000000 </Vexpa>
+		<Vexpb> 1.000000000000 </Vexpb>
+		<kpf> 0.000000000000 </kpf>
+		<kqf> 0.000000000000 </kqf>
+	</load>
+	<load>
+		<extId> 25 </extId>
+		<busExtId> 25 </busExtId>
+		<Pdemand> 0.100000001490 </Pdemand>
+		<Qdemand> 0.050000000745 </Qdemand>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<Vexpa> 1.000000000000 </Vexpa>
+		<Vexpb> 1.000000000000 </Vexpb>
+		<kpf> 0.000000000000 </kpf>
+		<kqf> 0.000000000000 </kqf>
+	</load>
+	<load>
+		<extId> 26 </extId>
+		<busExtId> 26 </busExtId>
+		<Pdemand> 0.000000000000 </Pdemand>
+		<Qdemand> 0.000000000000 </Qdemand>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<Vexpa> 1.000000000000 </Vexpa>
+		<Vexpb> 1.000000000000 </Vexpb>
+		<kpf> 0.000000000000 </kpf>
+		<kqf> 0.000000000000 </kqf>
+	</load>
+	<load>
+		<extId> 27 </extId>
+		<busExtId> 27 </busExtId>
+		<Pdemand> 0.100000000000 </Pdemand>
+		<Qdemand> 0.000000000000 </Qdemand>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<Vexpa> 1.000000000000 </Vexpa>
+		<Vexpb> 1.000000000000 </Vexpb>
+		<kpf> 0.000000000000 </kpf>
+		<kqf> 0.000000000000 </kqf>
+	</load>
+	<load>
+		<extId> 29 </extId>
+		<busExtId> 29 </busExtId>
+		<Pdemand> 0.200000002980 </Pdemand>
+		<Qdemand> 0.050000000745 </Qdemand>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<Vexpa> 1.000000000000 </Vexpa>
+		<Vexpb> 1.000000000000 </Vexpb>
+		<kpf> 0.000000000000 </kpf>
+		<kqf> 0.000000000000 </kqf>
+	</load>
+	<load>
+		<extId> 30 </extId>
+		<busExtId> 30 </busExtId>
+		<Pdemand> 0.050000000745 </Pdemand>
+		<Qdemand> 0.050000000000 </Qdemand>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<Vexpa> 1.000000000000 </Vexpa>
+		<Vexpb> 1.000000000000 </Vexpb>
+		<kpf> 0.000000000000 </kpf>
+		<kqf> 0.000000000000 </kqf>
+	</load>
+	<load>
+		<extId> 31 </extId>
+		<busExtId> 31 </busExtId>
+		<Pdemand> 0.000000000000 </Pdemand>
+		<Qdemand> 0.000000000000 </Qdemand>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<Vexpa> 1.000000000000 </Vexpa>
+		<Vexpb> 1.000000000000 </Vexpb>
+		<kpf> 0.000000000000 </kpf>
+		<kqf> 0.000000000000 </kqf>
+	</load>
+	<load>
+		<extId> 32 </extId>
+		<busExtId> 32 </busExtId>
+		<Pdemand> 0.000000000000 </Pdemand>
+		<Qdemand> 0.000000000000 </Qdemand>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<Vexpa> 1.000000000000 </Vexpa>
+		<Vexpb> 1.000000000000 </Vexpb>
+		<kpf> 0.000000000000 </kpf>
+		<kqf> 0.000000000000 </kqf>
+	</load>
+	<load>
+		<extId> 33 </extId>
+		<busExtId> 33 </busExtId>
+		<Pdemand> 0.000000000000 </Pdemand>
+		<Qdemand> 0.000000000000 </Qdemand>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<Vexpa> 1.000000000000 </Vexpa>
+		<Vexpb> 1.000000000000 </Vexpb>
+		<kpf> 0.000000000000 </kpf>
+		<kqf> 0.000000000000 </kqf>
+	</load>
+	<load>
+		<extId> 35 </extId>
+		<busExtId> 35 </busExtId>
+		<Pdemand> 0.050000000745 </Pdemand>
+		<Qdemand> 0.050000000745 </Qdemand>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<Vexpa> 1.000000000000 </Vexpa>
+		<Vexpb> 1.000000000000 </Vexpb>
+		<kpf> 0.000000000000 </kpf>
+		<kqf> 0.000000000000 </kqf>
+	</load>
+	<load>
+		<extId> 37 </extId>
+		<busExtId> 37 </busExtId>
+		<Pdemand> 0.000000000000 </Pdemand>
+		<Qdemand> 0.000000000000 </Qdemand>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<Vexpa> 1.000000000000 </Vexpa>
+		<Vexpb> 1.000000000000 </Vexpb>
+		<kpf> 0.000000000000 </kpf>
+		<kqf> 0.000000000000 </kqf>
+	</load>
+	<load>
+		<extId> 38 </extId>
+		<busExtId> 38 </busExtId>
+		<Pdemand> 0.100000001490 </Pdemand>
+		<Qdemand> 0.100000001490 </Qdemand>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<Vexpa> 1.000000000000 </Vexpa>
+		<Vexpb> 1.000000000000 </Vexpb>
+		<kpf> 0.000000000000 </kpf>
+		<kqf> 0.000000000000 </kqf>
+	</load>
+	<load>
+		<extId> 39 </extId>
+		<busExtId> 39 </busExtId>
+		<Pdemand> 0.000000000000 </Pdemand>
+		<Qdemand> 0.000000000000 </Qdemand>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<Vexpa> 1.000000000000 </Vexpa>
+		<Vexpb> 1.000000000000 </Vexpb>
+		<kpf> 0.000000000000 </kpf>
+		<kqf> 0.000000000000 </kqf>
+	</load>
+	<load>
+		<extId> 40 </extId>
+		<busExtId> 40 </busExtId>
+		<Pdemand> 0.100000001490 </Pdemand>
+		<Qdemand> 0.050000000745 </Qdemand>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<Vexpa> 1.000000000000 </Vexpa>
+		<Vexpb> 1.000000000000 </Vexpb>
+		<kpf> 0.000000000000 </kpf>
+		<kqf> 0.000000000000 </kqf>
+	</load>
+	<load>
+		<extId> 41 </extId>
+		<busExtId> 41 </busExtId>
+		<Pdemand> 0.100000001490 </Pdemand>
+		<Qdemand> 0.050000000745 </Qdemand>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<Vexpa> 1.000000000000 </Vexpa>
+		<Vexpb> 1.000000000000 </Vexpb>
+		<kpf> 0.000000000000 </kpf>
+		<kqf> 0.000000000000 </kqf>
+	</load>
+	<load>
+		<extId> 42 </extId>
+		<busExtId> 42 </busExtId>
+		<Pdemand> 0.100000001490 </Pdemand>
+		<Qdemand> 0.050000000745 </Qdemand>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<Vexpa> 1.000000000000 </Vexpa>
+		<Vexpb> 1.000000000000 </Vexpb>
+		<kpf> 0.000000000000 </kpf>
+		<kqf> 0.000000000000 </kqf>
+	</load>
+	<load>
+		<extId> 43 </extId>
+		<busExtId> 43 </busExtId>
+		<Pdemand> 0.000000000000 </Pdemand>
+		<Qdemand> 0.000000000000 </Qdemand>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<Vexpa> 1.000000000000 </Vexpa>
+		<Vexpb> 1.000000000000 </Vexpb>
+		<kpf> 0.000000000000 </kpf>
+		<kqf> 0.000000000000 </kqf>
+	</load>
+	<load>
+		<extId> 44 </extId>
+		<busExtId> 44 </busExtId>
+		<Pdemand> 0.119999997318 </Pdemand>
+		<Qdemand> 0.000000000000 </Qdemand>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<Vexpa> 1.000000000000 </Vexpa>
+		<Vexpb> 1.000000000000 </Vexpb>
+		<kpf> 0.000000000000 </kpf>
+		<kqf> 0.000000000000 </kqf>
+	</load>
+	<load>
+		<extId> 45 </extId>
+		<busExtId> 45 </busExtId>
+		<Pdemand> 0.000000000000 </Pdemand>
+		<Qdemand> 0.000000000000 </Qdemand>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<Vexpa> 1.000000000000 </Vexpa>
+		<Vexpb> 1.000000000000 </Vexpb>
+		<kpf> 0.000000000000 </kpf>
+		<kqf> 0.000000000000 </kqf>
+	</load>
+	<load>
+		<extId> 46 </extId>
+		<busExtId> 46 </busExtId>
+		<Pdemand> 0.000000000000 </Pdemand>
+		<Qdemand> 0.000000000000 </Qdemand>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<Vexpa> 1.000000000000 </Vexpa>
+		<Vexpb> 1.000000000000 </Vexpb>
+		<kpf> 0.000000000000 </kpf>
+		<kqf> 0.000000000000 </kqf>
+	</load>
+	<load>
+		<extId> 47 </extId>
+		<busExtId> 47 </busExtId>
+		<Pdemand> 0.300000011921 </Pdemand>
+		<Qdemand> 0.100000001490 </Qdemand>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<Vexpa> 1.000000000000 </Vexpa>
+		<Vexpb> 1.000000000000 </Vexpb>
+		<kpf> 0.000000000000 </kpf>
+		<kqf> 0.000000000000 </kqf>
+	</load>
+	<load>
+		<extId> 48 </extId>
+		<busExtId> 48 </busExtId>
+		<Pdemand> 0.000000000000 </Pdemand>
+		<Qdemand> 0.000000000000 </Qdemand>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<Vexpa> 1.000000000000 </Vexpa>
+		<Vexpb> 1.000000000000 </Vexpb>
+		<kpf> 0.000000000000 </kpf>
+		<kqf> 0.000000000000 </kqf>
+	</load>
+	<load>
+		<extId> 49 </extId>
+		<busExtId> 49 </busExtId>
+		<Pdemand> 0.180000007153 </Pdemand>
+		<Qdemand> 0.100000001490 </Qdemand>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<Vexpa> 1.000000000000 </Vexpa>
+		<Vexpb> 1.000000000000 </Vexpb>
+		<kpf> 0.000000000000 </kpf>
+		<kqf> 0.000000000000 </kqf>
+	</load>
+	<load>
+		<extId> 50 </extId>
+		<busExtId> 50 </busExtId>
+		<Pdemand> 0.209999993443 </Pdemand>
+		<Qdemand> 0.100000001490 </Qdemand>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<Vexpa> 1.000000000000 </Vexpa>
+		<Vexpb> 1.000000000000 </Vexpb>
+		<kpf> 0.000000000000 </kpf>
+		<kqf> 0.000000000000 </kqf>
+	</load>
+	<load>
+		<extId> 51 </extId>
+		<busExtId> 51 </busExtId>
+		<Pdemand> 0.180000007153 </Pdemand>
+		<Qdemand> 0.050000000745 </Qdemand>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<Vexpa> 1.000000000000 </Vexpa>
+		<Vexpb> 1.000000000000 </Vexpb>
+		<kpf> 0.000000000000 </kpf>
+		<kqf> 0.000000000000 </kqf>
+	</load>
+	<load>
+		<extId> 52 </extId>
+		<busExtId> 52 </busExtId>
+		<Pdemand> 0.050000000745 </Pdemand>
+		<Qdemand> 0.050000000745 </Qdemand>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<Vexpa> 1.000000000000 </Vexpa>
+		<Vexpb> 1.000000000000 </Vexpb>
+		<kpf> 0.000000000000 </kpf>
+		<kqf> 0.000000000000 </kqf>
+	</load>
+	<load>
+		<extId> 53 </extId>
+		<busExtId> 53 </busExtId>
+		<Pdemand> 0.200000002980 </Pdemand>
+		<Qdemand> 0.100000001490 </Qdemand>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<Vexpa> 1.000000000000 </Vexpa>
+		<Vexpb> 1.000000000000 </Vexpb>
+		<kpf> 0.000000000000 </kpf>
+		<kqf> 0.000000000000 </kqf>
+	</load>
+	<load>
+		<extId> 55 </extId>
+		<busExtId> 55 </busExtId>
+		<Pdemand> 0.300000011921 </Pdemand>
+		<Qdemand> 0.100000001490 </Qdemand>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<Vexpa> 1.000000000000 </Vexpa>
+		<Vexpb> 1.000000000000 </Vexpb>
+		<kpf> 0.000000000000 </kpf>
+		<kqf> 0.000000000000 </kqf>
+	</load>
+	<load>
+		<extId> 56 </extId>
+		<busExtId> 56 </busExtId>
+		<Pdemand> 0.100000001490 </Pdemand>
+		<Qdemand> 0.050000000745 </Qdemand>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<Vexpa> 1.000000000000 </Vexpa>
+		<Vexpb> 1.000000000000 </Vexpb>
+		<kpf> 0.000000000000 </kpf>
+		<kqf> 0.000000000000 </kqf>
+	</load>
+	<load>
+		<extId> 57 </extId>
+		<busExtId> 57 </busExtId>
+		<Pdemand> 0.100000001490 </Pdemand>
+		<Qdemand> 0.000000000000 </Qdemand>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<Vexpa> 1.000000000000 </Vexpa>
+		<Vexpb> 1.000000000000 </Vexpb>
+		<kpf> 0.000000000000 </kpf>
+		<kqf> 0.000000000000 </kqf>
+	</load>
+</loads>
+
+</powersystem>
