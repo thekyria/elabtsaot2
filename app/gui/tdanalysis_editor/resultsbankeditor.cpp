@@ -44,8 +44,7 @@ ResultsBankEditor::ResultsBankEditor( TDResultsBank* trb, QWidget* parent ) :
   labelList.push_back( QString("Description") );
   labelList.push_back( QString("SHA1 digest") );
   labelList.push_back( QString("Footer") );
-  auto* labels = new QStringList( labelList );
-  _resultsDBTable->setHorizontalHeaderLabels( *labels );
+  _resultsDBTable->setHorizontalHeaderLabels( labelList );
   _resultsDBTable->verticalHeader()->hide();
   _resultsDBTable->setSelectionMode( QAbstractItemView::SingleSelection );
   _resultsDBTable->setEditTriggers( QAbstractItemView::NoEditTriggers );

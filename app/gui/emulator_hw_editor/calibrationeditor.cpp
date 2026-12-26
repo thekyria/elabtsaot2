@@ -3246,7 +3246,7 @@ int CalibrationEditor::_parseRawResults( size_t sliceindex ){
 }
 
 
-void CalibrationEditor::_displayCalibrationData(QVector<bool> dialogoptions, int devId){
+void CalibrationEditor::_displayCalibrationData(QVector<bool> const& dialogoptions, int devId){
   cout<<endl<<endl;
   //Reinitialize with the correct for the selected device
   QVector <QVector<QString> > calibrationnamedata = _master_store.at(devId)->nameData;

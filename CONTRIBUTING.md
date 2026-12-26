@@ -57,6 +57,18 @@ cmake --build build
 clang-tidy -p build app/path/to/file.cpp
 ```
 
+### cppcheck
+
+CI runs cppcheck on `app/` and `cyusb/`, and fails on warning, performance
+and portability findings. The command for `app/` is in the `cppcheck` job
+of `.github/workflows/app.yml`; it needs no build. If a finding is
+intentional, suppress it on the line above with a comment that says why:
+
+```cpp
+// The resistance is split evenly between the near and far ends
+// cppcheck-suppress duplicateAssignExpression
+```
+
 ### Sanitizers
 
 A CI job builds with AddressSanitizer and UndefinedBehaviorSanitizer and runs
