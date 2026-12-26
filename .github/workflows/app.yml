@@ -627,16 +627,3 @@ jobs:
 
       - name: Run tests
         run: ctest --test-dir build --output-on-failure
-
-      - name: Diagnose test failure (temporary)
-        if: failure()
-        shell: pwsh
-        run: |
-          $env:QT_QPA_PLATFORM = "offscreen"
-          $fns = & build\tst_core.exe -functions | ForEach-Object { $_ -replace '\(\)$', '' }
-          foreach ($f in $fns) {
-            & build\tst_core.exe $f -o result.txt,txt *> out.txt
-            "{0}: exit 0x{1:X8}" -f $f, $LASTEXITCODE
-            if ($LASTEXITCODE -ne 0) { Get-Content result.txt }
-          }
-          exit 0
