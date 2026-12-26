@@ -46,8 +46,9 @@ empty power system or from your own files.
 
 ## Building
 
-The application is built with CMake 3.19 or later and needs:
+The application is C++20, built with CMake 3.19 or later, and needs:
 
+- A C++20 compiler, GCC or Clang (with Qwt 6.1, GCC 14 or later; see below)
 - Qt 5.15 or Qt 6, with the Widgets, Xml and Svg modules
 - Qwt built for the same Qt version: 6.1 or later for Qt 5, 6.2 or later
   for Qt 6
@@ -74,9 +75,15 @@ found in the default locations or through `CMAKE_PREFIX_PATH`, and
 sudo apt install cmake ninja-build qtbase5-dev libqt5svg5-dev \
   libqt5opengl5-dev libqwt-qt5-dev libboost-dev \
   liblapack-dev libblas-dev libxml2-dev pkg-config
-cmake -S app -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DELABTSAOT2_QT_VERSION=5
+sudo apt install g++-14
+cmake -S app -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DELABTSAOT2_QT_VERSION=5 \
+  -DCMAKE_CXX_COMPILER=g++-14
 cmake --build build
 ```
+
+Ubuntu's Qwt for Qt 5 is version 6.1, whose headers do not compile as C++20
+with GCC 13 (Ubuntu 24.04's default), hence GCC 14; CMake stops with a hint
+if it finds that combination. Clang works too.
 
 For Qt 6, install `qt6-base-dev`, `qt6-svg-dev` and `libqt6opengl6-dev`
 instead of the Qt 5 packages. Ubuntu 24.04 has no Qwt built for Qt 6, so

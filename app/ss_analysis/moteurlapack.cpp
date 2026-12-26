@@ -48,8 +48,6 @@ int gesv( ublas::matrix<double,ublas::column_major>& A,
 
 #include <complex>
 using std::polar;
-#include <cmath>                      // for M_PI constant
-#define _USE_MATH_DEFINES
 #include <iostream>
 using std::cout;
 using std::endl;

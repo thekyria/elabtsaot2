@@ -24,6 +24,7 @@ using std::set;
 using std::cout;
 using std::endl;
 #include <limits>
+#include <numbers>
 using std::numeric_limits;
 #include <utility>
 using std::make_pair;
@@ -3578,7 +3579,7 @@ void TDEmulator::_parseGenAngles( vector<uint32_t> const& resultsRead,
       last_res = curr_res;
       curr_res += base_angle;
     }
-    angle = curr_res * M_PI / 2;
+    angle = curr_res * std::numbers::pi / 2;
     ys.push_back( angle );
   }
 

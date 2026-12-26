@@ -49,10 +49,11 @@ jobs:
           sudo apt-get install -y --no-install-recommends \
             qtbase5-dev libqt5svg5-dev libqt5opengl5-dev libqwt-qt5-dev \
             libboost-dev liblapack-dev libblas-dev \
-            libxml2-dev pkg-config ninja-build
+            libxml2-dev pkg-config ninja-build g++-14
 
       - name: Configure
-        run: cmake -S app -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DELABTSAOT2_QT_VERSION=5 -DELABTSAOT2_WERROR=ON
+        # GCC 14: Ubuntu's Qwt 6.1 does not compile as C++20 with GCC 13
+        run: cmake -S app -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DELABTSAOT2_QT_VERSION=5 -DCMAKE_CXX_COMPILER=g++-14 -DELABTSAOT2_WERROR=ON
 
       - name: Build
         # -k 0: keep going after a failure, so one run shows every error
@@ -152,18 +153,18 @@ jobs:
           sudo apt-get install -y --no-install-recommends \
             qtbase5-dev libqt5svg5-dev libqt5opengl5-dev libqwt-qt5-dev \
             libboost-dev liblapack-dev libblas-dev \
-            libxml2-dev pkg-config ninja-build clang-tidy
+            libxml2-dev pkg-config ninja-build clang-tidy g++-14
           clang-tidy --version
 
       - name: Build
         # CMake writes the compile database (compile_commands.json); the build
         # generates the moc files the sources need.
         run: |
-          cmake -S app -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DELABTSAOT2_QT_VERSION=5
+          cmake -S app -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DELABTSAOT2_QT_VERSION=5 -DCMAKE_CXX_COMPILER=g++-14
           cmake --build build
 
       - name: Run clang-tidy
-        # Settings: .clang-tidy, and app/.clang-tidy on top of it. Only app/
+        # Settings: .clang-tidy. Only app/
         # sources, tests included, not the generated files in build/.
         run: |
           python3 -c 'import json, sys; print("\n".join(sorted(e["file"] for e in json.load(open("build/compile_commands.json")) if e["file"].startswith(sys.argv[1]))))' "$PWD/app/" > tidy-files.txt

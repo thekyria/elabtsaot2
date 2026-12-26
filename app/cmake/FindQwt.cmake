@@ -7,7 +7,7 @@
 # - MSYS2 Qt 6: include/qwt-qt6/, lib/libqwt-qt6.dll.a
 # QT_VERSION_MAJOR must be set (5 or 6) before find_package(Qwt).
 #
-# Defines Qwt_FOUND and the imported target Qwt::Qwt.
+# Defines Qwt_FOUND, Qwt_VERSION and the imported target Qwt::Qwt.
 
 set(_qwt_qt "qt${QT_VERSION_MAJOR}")
 
@@ -23,12 +23,18 @@ find_library(Qwt_LIBRARY_DEBUG
   NAMES "qwt-${_qwt_qt}d" qwtd
   HINTS "${QWT_PATH}/lib"
 )
+if(Qwt_INCLUDE_DIR AND EXISTS "${Qwt_INCLUDE_DIR}/qwt_global.h")
+  file(STRINGS "${Qwt_INCLUDE_DIR}/qwt_global.h" _qwt_version_line
+    REGEX "^#define[ \t]+QWT_VERSION_STR[ \t]+\"[0-9.]+\"")
+  string(REGEX REPLACE ".*\"([0-9.]+)\".*" "\\1" Qwt_VERSION "${_qwt_version_line}")
+endif()
 include(SelectLibraryConfigurations)
 select_library_configurations(Qwt)
 
 include(FindPackageHandleStandardArgs)
 find_package_handle_standard_args(Qwt
   REQUIRED_VARS Qwt_LIBRARY Qwt_INCLUDE_DIR
+  VERSION_VAR Qwt_VERSION
 )
 
 if(Qwt_FOUND AND NOT TARGET Qwt::Qwt)

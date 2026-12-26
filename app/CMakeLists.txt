@@ -10,7 +10,7 @@
 cmake_minimum_required(VERSION 3.19)
 project(elab-tsaot2 VERSION 2.1.0 LANGUAGES CXX)
 
-set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 set(CMAKE_AUTOMOC ON)
@@ -39,6 +39,16 @@ if(QT_VERSION_MAJOR EQUAL 5 AND QT_VERSION VERSION_LESS 5.15)
 endif()
 find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Core Gui Widgets Xml Svg)
 find_package(Qwt REQUIRED)
+# Qwt before 6.2 declares '~QwtSeriesStore<T>()', which C++20 forbids. GCC 14
+# only warns about it (and not in system headers), Clang accepts it, but
+# GCC 13 and older reject it.
+if(Qwt_VERSION VERSION_LESS 6.2 AND CMAKE_CXX_COMPILER_ID STREQUAL "GNU"
+   AND CMAKE_CXX_COMPILER_VERSION VERSION_LESS 14)
+  message(FATAL_ERROR
+    "Qwt ${Qwt_VERSION} does not compile as C++20 with GCC "
+    "${CMAKE_CXX_COMPILER_VERSION}. Use GCC 14 or later (e.g. "
+    "-DCMAKE_CXX_COMPILER=g++-14), Clang, or Qwt 6.2 or later (-DQWT_PATH).")
+endif()
 # Boost's own CMake package (Boost 1.70 or later); only its headers are used
 find_package(Boost REQUIRED CONFIG)
 find_package(LAPACK REQUIRED)

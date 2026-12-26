@@ -8,6 +8,7 @@ using namespace elabtsaot;
 #include <QPaintEvent>
 #include <QPainter>
 #include <cmath>
+#include <numbers>
 
 using std::vector;
 
@@ -502,7 +503,7 @@ void FitterSliceWidget::_drawFitterBranch(QPainter& painter,
       }
     } else {
       // Non-horizontal emulator branch
-      angle = static_cast<float>(atan( (q-p).y()/(q-p).x()  )*180./M_PI);
+      angle = static_cast<float>(atan( (q-p).y()/(q-p).x()  )*180./std::numbers::pi);
     }
   } else if ( q.y() < p.y() ){ // && q.x() == p.x()
     // Emulator branch is vertical - pointing up

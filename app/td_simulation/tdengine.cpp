@@ -18,6 +18,7 @@ using std::endl;
 //#include <vector>
 using std::vector;
 #include <limits>
+#include <numbers>
 #include <utility>
 using std::numeric_limits;
 
@@ -454,7 +455,7 @@ int TDEngine::do_checkStability( vector<Scenario> const& scenarios,
   for ( unsigned int k = 0 ; k != scenarios.size() ; ++k ){
 
     int criterion(TDE_STABCRITERION_ANGLEDIFFFROMREF);
-    double threshold(M_PI);
+    double threshold(std::numbers::pi);
     cout << "  TDEngine::do_checkStability(): ";
     timer.Start();
     int ans = _checkStability(scenarios[k], criterion, threshold, tempGenStable);
@@ -574,7 +575,7 @@ int TDEngine::_do_checkCCT( Scenario const& scenario,
 
     bool isStable(true);
     int criterion(TDE_STABCRITERION_ANGLEDIFFFROMREF);
-    double threshold(M_PI);
+    double threshold(std::numbers::pi);
     int ans = _checkStability( sce, criterion, threshold, isStable );
     if (ans) return 2;
 

@@ -1,7 +1,0 @@
-# clang-tidy settings for app/: the root .clang-tidy plus an option for the
-# Windows maths header. CI (.github/workflows/app.yml) runs clang-tidy on app/
-# with these settings, so any new finding fails it.
-InheritParentConfig: true
-CheckOptions:
-  # Asks the Windows <cmath> for M_PI and friends; it must have this name.
-  bugprone-reserved-identifier.AllowedIdentifiers: '_USE_MATH_DEFINES'

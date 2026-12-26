@@ -19,8 +19,8 @@ and versions follow [Semantic Versioning](https://semver.org/).
 - Core tests (`app/tests/`) for power flow, the XML importers and exporters,
   scenarios and the software time-domain simulator, run with `ctest`.
 - A usage overview in the README.
-- CI on Linux and Windows, each with Qt 5 and Qt 6, clang-tidy (bugprone, clang static analyzer and
-  C++ Core Guidelines checks), codespell, gitleaks, pre-commit and
+- CI on Linux and Windows, each with Qt 5 and Qt 6, clang-tidy (bugprone, clang static analyzer,
+  C++ Core Guidelines, modernize and performance checks), codespell, gitleaks, pre-commit and
   Dependabot.
 - `CONTRIBUTING.md`, `SECURITY.md` and this changelog, and a Release
   workflow that publishes the Windows package.
@@ -29,6 +29,9 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- The application is built as C++20 (was C++17); `M_PI` is replaced by
+  `std::numbers::pi`. With Ubuntu's Qwt 6.1 (Qt 5) it needs GCC 14 or
+  Clang.
 - Ported from Qt 4 to Qt 5.15 and Qt 6; Windows-only calls replaced.
 - XML schema validation uses libxml2 instead of QtXmlPatterns, and the XML
   importers use QXmlStreamReader.
