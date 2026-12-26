@@ -69,6 +69,24 @@ intentional, suppress it on the line above with a comment that says why:
 // cppcheck-suppress duplicateAssignExpression
 ```
 
+### Complexity (lizard)
+
+CI fails if a function in `app/` has a cyclomatic complexity above 15.
+Functions that were already above it are listed in `whitelizard.txt` and
+not checked; remove a line once its function is simplified, and split a new
+complex function rather than adding it there. To run the check locally,
+with [uv](https://docs.astral.sh/uv/):
+
+```bash
+uvx lizard app -C 15 -w -W whitelizard.txt
+```
+
+For an HTML report of every function:
+
+```bash
+uvx --with jinja2 lizard app --html > complexity.html
+```
+
 ## Code style
 
 - C++ uses 2-space indents; `.editorconfig` has the details.

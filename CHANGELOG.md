@@ -28,6 +28,8 @@ and versions follow [Semantic Versioning](https://semver.org/).
   CI builds with it on.
 - A Clang build in CI, with warnings as errors.
 - cppcheck on `app/` in CI (it already ran on `cyusb/`).
+- A complexity check on `app/` in CI (lizard): new functions must keep a
+  cyclomatic complexity of 15 or less.
 
 ### Changed
 

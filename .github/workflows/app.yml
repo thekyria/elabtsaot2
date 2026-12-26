@@ -11,6 +11,7 @@ on:
       - 'LICENSE'
       - 'README.md'
       - '.clang-tidy'
+      - 'whitelizard.txt'
       - '.github/workflows/app.yml'
   pull_request:
     paths:
@@ -20,6 +21,7 @@ on:
       - 'LICENSE'
       - 'README.md'
       - '.clang-tidy'
+      - 'whitelizard.txt'
       - '.github/workflows/app.yml'
   workflow_dispatch:
   # The Release workflow runs this whole workflow and attaches the Windows
@@ -227,6 +229,23 @@ jobs:
             --library=qt --inline-suppr "${includes[@]}" \
             --suppress=missingIncludeSystem --error-exitcode=1 --quiet \
             -j"$(nproc)" app
+
+  lizard:
+    name: lizard (complexity)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
+
+      # Fails on any function with a cyclomatic complexity above 15, except
+      # those listed in whitelizard.txt, which already were when this check
+      # was added.
+      - name: Run lizard
+        run: |
+          pipx run --spec lizard==1.26.2 lizard --version
+          pipx run --spec lizard==1.26.2 lizard app -C 15 --warnings_only \
+            --whitelist whitelizard.txt
 
   msys2:
     name: Windows (MSYS2 UCRT64, Qt 6)
