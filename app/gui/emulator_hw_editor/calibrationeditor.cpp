@@ -538,7 +538,13 @@ CalibrationEditor::CalibrationEditor(Emulator* emu, Logger* log, QWidget* parent
   _dacCodeSecond.append(2866);
 }
 
-CalibrationEditor::~CalibrationEditor(){ delete _cal_emuhw; }
+CalibrationEditor::~CalibrationEditor(){
+  delete _cal_emuhw;
+  delete devices_set;
+  delete devices_set_labels;
+  delete References_Real;
+  delete References_Imag;
+}
 
 int CalibrationEditor::init(){
   // Update local emulator according to _emu->emuhw()

@@ -56,6 +56,8 @@ and versions follow [Semantic Versioning](https://semver.org/).
 ### Fixed
 
 - The console leaked the font it sets on its output box.
+- The main window was never deleted at exit, and the calibration editor leaked
+  four of its widget lists.
 - The software simulator left a bus shorted after a fault when its load was
   not constant impedance: the load's admittance grew without bound as the
   fault pulled the voltage to zero. Below 0.7 pu, loads are now modelled as
