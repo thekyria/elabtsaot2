@@ -27,7 +27,6 @@ using std::vector;
 using std::string;
 #include <complex>
 using std::complex;
-//#include <utility>
 using std::pair;
 
 FitterSliceTab::FitterSliceTab(Slice* slc, QWidget* parent) :

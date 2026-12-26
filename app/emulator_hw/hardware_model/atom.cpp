@@ -2,8 +2,6 @@
 #include "atom.h"
 using namespace elabtsaot;
 
-//#include <vector>
-using std::vector;
 #include <limits>
 using std::numeric_limits;
 

@@ -21,8 +21,6 @@ using namespace elabtsaot;
 
 #include <cmath>
 #include <vector>
-using std::vector;
-//#include <utility>
 using std::pair;
 #include <algorithm>
 #include <cmath>
@@ -31,8 +29,6 @@ using std::max;
 #include <iostream>
 using std::cout;
 using std::endl;
-//#include <set>
-using std::set;
 
 constexpr auto GRID = 10;
 

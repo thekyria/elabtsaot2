@@ -6,11 +6,9 @@ using namespace elabtsaot;
 #include "resultsbankeditor.h"
 #include "resultsvisualizationeditor.h"
 #include "gtdaeditor.h"
-//#include "tdengine.h"
   #include "tdemulator.h"
   #include "simulator_sw.h"
 #include "tdanalysiseditordialogs.h"
-#include "auxiliary.h"
 #include "propertydialog.h"
 
 #include <QToolBar>
@@ -23,9 +21,7 @@ using std::string;
 #include <iostream>
 using std::cout;
 using std::endl;
-//#include <vector>
 using std::vector;
-//#include <list>
 using std::list;
 
 enum TDAnalysisEditorTDESelection{

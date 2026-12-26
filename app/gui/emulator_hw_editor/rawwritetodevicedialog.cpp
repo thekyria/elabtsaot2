@@ -15,10 +15,7 @@ using namespace elabtsaot;
 #include <QDoubleSpinBox>
 #include <QLineEdit>
 
-//#include <vector>
 using std::vector;
-//#include <limits>
-//using std::numeric_limits;
 
 RawWriteToDeviceDialog::RawWriteToDeviceDialog( size_t deviceCount,
                                                 size_t& devId,

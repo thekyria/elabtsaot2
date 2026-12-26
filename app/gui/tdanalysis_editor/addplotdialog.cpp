@@ -15,7 +15,6 @@ using namespace elabtsaot;
 #include <QStandardItemModel>
 
 #include <vector>
-using std::vector;
 
 AddPlotDialog::AddPlotDialog( QString& name,
                               TDResultsPlotProperties& plotProperties,

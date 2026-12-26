@@ -9,7 +9,6 @@ using namespace elabtsaot;
 #include <qwt_text.h>
 #include <qwt_plot_curve.h>
 #include <qwt_plot_item.h>
-#include <qwt_series_data.h>
 #include <qwt_legend.h>
 #include <qwt_plot_picker.h>
 #include <qwt_plot_magnifier.h>
@@ -45,7 +44,6 @@ using std::endl;
 using std::ios;
 using std::ostream;
 using std::string;
-#include <iomanip>
 using std::vector;
 #include <cstdio>
 

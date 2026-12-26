@@ -4,7 +4,6 @@ using namespace elabtsaot;
 
 #include "propertydialog.h"
 #include "powerfloweditor.h"
-//#include "ssengine.h"
 #include "moteurrenard.h"
 #include "moteurlapack.h"
 #include "moteurfengtian.h"
@@ -12,9 +11,7 @@ using namespace elabtsaot;
 #include <QToolBar>
 #include <QAction>
 
-//#include <vector>
 using std::vector;
-//#include <list>
 using std::list;
 #include <iostream>
 using std::cout;

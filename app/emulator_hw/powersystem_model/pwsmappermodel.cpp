@@ -10,7 +10,6 @@ using namespace elabtsaot;
 #include "graph.h"
 #include "auxiliary.h"
 
-//#include <vector>
 using std::vector;
 #include <stack>
 using std::stack;
@@ -19,7 +18,6 @@ using std::set;
 #include <iostream>
 using std::cout;
 using std::endl;
-using std::make_pair;
 using std::pair;
 
 PwsMapperModel::PwsMapperModel( Powersystem const* pws, EmulatorHw const* emuhw ) :

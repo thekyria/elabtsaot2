@@ -17,26 +17,17 @@ using auxiliary::operator <<;
 
 #include <QProgressBar>
 
-//#include <vector>
 using std::vector;
 #include <cmath>
-#include <iomanip>
 #include <numbers>
 #include <iostream>
 using std::cout;
-using std::cin;
 using std::endl;
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
 
 #include <boost/numeric/ublas/vector.hpp>
-#include <boost/numeric/ublas/vector_proxy.hpp>
-#include <boost/numeric/ublas/triangular.hpp>
-#include <boost/numeric/ublas/io.hpp>
-#include <boost/numeric/ublas/operation.hpp>
-//#include <boost/numeric/ublas/matrix.hpp>
-//#include <boost/numeric/ublas/lu.hpp>
 namespace ublas = boost::numeric::ublas;
 
 namespace {

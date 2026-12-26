@@ -20,7 +20,6 @@ using namespace elabtsaot;
 #include <boost/graph/make_maximal_planar.hpp>
 #include <boost/graph/planar_canonical_ordering.hpp>
 #include <boost/graph/chrobak_payne_drawing.hpp>
-#include <boost/graph/is_straight_line_drawing.hpp>
 #if defined(__GNUC__) && !defined(__clang__)
 #pragma GCC diagnostic pop
 #endif
@@ -34,7 +33,6 @@ namespace planar = boost::graph;
 namespace planar = boost;
 #endif
 
-//#include <vector>
 using std::vector;
 
 // Struct to hold coordinates of the planar embedding

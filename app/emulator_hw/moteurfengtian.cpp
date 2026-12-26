@@ -2,7 +2,6 @@
 #include "moteurfengtian.h"
 using namespace elabtsaot;
 
-//using namespace ublas;
 
 #include "emulator.h"
 #include "encoder.h"

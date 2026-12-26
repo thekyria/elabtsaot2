@@ -28,12 +28,9 @@ using namespace elabtsaot;
 #include <QPushButton>
 #include <QGroupBox>
 
-//#include <iostream>
 using std::cout;
 using std::endl;
-//#include <vector>
 using std::vector;
-//#include <string>
 using std::string;
 
 AuxiliaryEditor::AuxiliaryEditor(Emulator* emu, TDEmulator* tde_hwe, MoteurFengtian* sse_fen, QWidget* parent) :

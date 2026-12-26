@@ -4,13 +4,9 @@ using namespace elabtsaot;
 
 #include "generator.h"
 
-//#include <complex>
 using std::complex;
 using std::conj;
-// #include <utility> // from parent class
 using std::make_pair;
-//#include <vector>
-using std::vector;
 
 constexpr auto SSFREQUENCY = 50.; //!< steady state frequency = 50 Hz
 

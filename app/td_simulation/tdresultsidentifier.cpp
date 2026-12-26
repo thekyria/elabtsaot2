@@ -5,7 +5,6 @@ using namespace elabtsaot;
 #include "auxiliary.h"
 #include "physics.h"
 
-//#include <string>
 using std::string;
 
 bool TDResultIdentifier::isValid( int elementType, int variable,

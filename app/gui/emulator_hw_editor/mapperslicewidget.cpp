@@ -5,7 +5,6 @@ using namespace elabtsaot;
 #include "slice.h"
 #include "powersystem.h"
 #include "pwsmappermodel.h"
-#include "auxiliary.h"
 
 #include <QPainter>
 #include <QPaintEvent>

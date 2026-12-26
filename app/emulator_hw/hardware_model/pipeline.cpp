@@ -2,11 +2,8 @@
 #include "pipeline.h"
 using namespace elabtsaot;
 
-//#include <string>
 using std::string;
-//#include <vector>
 using std::vector;
-// #include <utility>
 using std::pair;
 using std::make_pair;
 

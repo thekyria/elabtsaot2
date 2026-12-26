@@ -20,7 +20,6 @@ list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
 
 option(ELABTSAOT2_CYUSB
   "Link CyUSB.dll for the emulator hardware (Windows only)" OFF)
-option(ELABTSAOT2_NOSPIES "Build without spy support" OFF)
 option(BUILD_TESTING "Build the tests in tests/" ON)
 option(ELABTSAOT2_WERROR "Treat compiler warnings as errors (CI turns this on)" OFF)
 option(ELABTSAOT2_SANITIZE
@@ -357,7 +356,6 @@ target_compile_options(elabtsaot2_core PUBLIC
   "$<$<CXX_COMPILER_ID:Clang,AppleClang>:SHELL:-include \"${CMAKE_CURRENT_SOURCE_DIR}/auxiliary/ublascompat.h\">")
 target_compile_definitions(elabtsaot2_core PUBLIC
   $<$<NOT:$<CONFIG:Debug>>:BOOST_UBLAS_NDEBUG BOOST_UBLAS_CHECK_FALSE>
-  $<$<BOOL:${ELABTSAOT2_NOSPIES}>:BUILD_NOSPIES>
 )
 
 # CyUSB: the link to the emulator hardware. cyusb/lib/CyUSB.dll is 32-bit;
@@ -394,9 +392,6 @@ endif()
 
 #------------------ Application ------------------
 set(ELABTSAOT2_TARGET elab-tsaot2)
-if(ELABTSAOT2_NOSPIES)
-  set(ELABTSAOT2_TARGET elab-tsaot2_nospies)
-endif()
 add_executable(${ELABTSAOT2_TARGET} WIN32 main.cpp)
 if(WIN32)
   # Application icon

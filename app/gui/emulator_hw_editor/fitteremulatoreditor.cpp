@@ -5,12 +5,9 @@ using namespace elabtsaot;
 #include "emulatorhw.h"
 
 #include "fitterslicetab.h"
-#include "fitteremutab.h"
 
 #include <QSplitter>
 
-//#include <vector>
-using std::vector;
 
 FitterEmulatorEditor::FitterEmulatorEditor( EmulatorHw* emuhw, QWidget *parent) :
     QTabWidget( parent ), _emuhw(emuhw){

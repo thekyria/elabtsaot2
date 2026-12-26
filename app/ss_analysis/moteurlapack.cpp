@@ -4,12 +4,9 @@ using namespace elabtsaot;
 
 #include "ssutils.h"
 #include "logger.h"
-#include "auxiliary.h"
-using auxiliary::operator<<;
 #include "precisiontimer.h"
 
 #include <boost/numeric/ublas/operation.hpp> // for axpy_prod
-#include <boost/numeric/ublas/io.hpp>
 #include <boost/numeric/ublas/matrix_proxy.hpp>
 using namespace ublas;
 #include <algorithm>                  // for std::max

@@ -11,14 +11,10 @@ using namespace elabtsaot;
 #include <QAction>
 #include <QIcon>
 
-//#include <vector>
-using std::vector;
-using std::pair;
 #include <iostream>
 using std::cout;
 using std::endl;
 #include <utility>
-using std::make_pair;
 
 MapperEditor::MapperEditor( Emulator* emu, QWidget* parent ) :
     QSplitter(Qt::Vertical, parent ), _emu(emu){

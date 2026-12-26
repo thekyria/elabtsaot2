@@ -7,9 +7,7 @@ using namespace elabtsaot;
 #include "auxiliary.h"
 #include "powersystem.h"
 
-//#include <vector>
 using std::vector;
-//#include <string>
 using std::string;
 #include <ctime>
 #include <string>

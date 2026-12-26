@@ -10,10 +10,7 @@ using namespace elabtsaot;
 #include <QMouseEvent>
 
 #include <vector>
-using std::vector;
-//#include <set>
 using std::set;
-//#include <utility>
 using std::pair;
 #include <iostream>
 using std::cout;

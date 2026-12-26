@@ -10,8 +10,6 @@ using namespace elabtsaot;
 
 #include <QSplitter>
 
-//#include <vector>
-using std::vector;
 
 MapperEmulatorEditor::MapperEmulatorEditor( Powersystem const* pws,
                                             PwsMapperModel const* mmd,

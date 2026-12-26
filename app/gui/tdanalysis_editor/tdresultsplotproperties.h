@@ -12,8 +12,6 @@ EPFL
 #define TDRESULTSPLOTPROPERTIES_H
 
 #include <string>
-//#include <set>
-//using std::set;
 
 #include "physics.h"
 

@@ -13,10 +13,7 @@ using namespace elabtsaot;
 #include <QLabel>
 #include <QComboBox>
 
-//#include <string>
 using std::string;
-//#include <map>
-using std::map;
 
 RawReadFromDeviceDialog::RawReadFromDeviceDialog( size_t deviceCount,
                                                   size_t& devId,

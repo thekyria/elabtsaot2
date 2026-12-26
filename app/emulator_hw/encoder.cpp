@@ -4,26 +4,13 @@ using namespace elabtsaot;
 
 #include "slice.h"
 #include "auxiliary.h"
-#include "scenario.h"
-#include "emulator.h"
-#include "powersystem.h"
 
-//#include <vector>
 using std::vector;
-//#include <set>
-using std::set;
 #include <cmath>
-#include <iostream>
-using std::cout;
-using std::endl;
 #include <numbers>
 #include <bitset>
 using std::bitset;
-#include <limits>
-using std::numeric_limits;
-//#include <complex>
 using std::complex;
-using std::conj;
 
 using std::pair;
 

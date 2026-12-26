@@ -11,7 +11,6 @@ using namespace elabtsaot;
 #include <QKeyEvent>
 
 #include <vector>
-using std::vector;
 
 constexpr auto SCALEMIN = 0.25;
 

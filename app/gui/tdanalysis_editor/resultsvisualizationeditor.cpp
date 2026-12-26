@@ -24,7 +24,6 @@ using namespace elabtsaot;
 #include <qwt_plot.h>
 #include <qwt_text.h>
 #include <qwt_plot_curve.h>
-#include <qwt_series_data.h>
 #include <qwt_legend.h>
 #include <qwt_plot_renderer.h>
 #include <qwt_plot_picker.h>
@@ -33,10 +32,7 @@ using namespace elabtsaot;
 #include <qwt_plot_zoomer.h>
 #include "qwtcompat.h"
 
-//#include <vector>
 using std::vector;
-//#include <map>
-using std::map;
 #include <iostream>
 using std::cout;
 using std::endl;

@@ -4,13 +4,9 @@ using namespace elabtsaot;
 
 #include "load.h"
 
-// #include <complex>
 using std::conj;
 using std::complex;
-// #include <utility> // from parent class
 using std::make_pair;
-//#include <vector> // from parent class
-using std::vector;
 
 TDConstPLoadPipeline::TDConstPLoadPipeline(size_t element_capacity,
                                        size_t ver_dim, size_t hor_dim) :

@@ -12,14 +12,10 @@ using namespace elabtsaot;
 
 #include <boost/numeric/ublas/operation.hpp> // for axpy_prod
 
-//#include <string>
 using std::string;
 using std::wstring;
-//#include <vector>
 using std::vector;
-//#include <complex>
 using std::polar;
-//#include <map>
 using std::map;
 using std::pair;
 #include <cmath>
@@ -27,12 +23,10 @@ using std::pair;
 using std::cout;
 using std::endl;
 #include <limits>
-using std::numeric_limits;
 #include <utility>
 using std::make_pair;
 #include <cmath>
 #include <algorithm>
-using std::min;
 
 constexpr auto REAL_VOLTAGE_REF_MEASURED_VAL = 2.5;
 constexpr auto IMAG_VOLTAGE_REF_MEASURED_VAL = 2.5;

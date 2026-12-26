@@ -16,7 +16,6 @@ using namespace elabtsaot;
 #include <QStringList>
 #include <QPushButton>
 
-#include <string>
 #include <iostream>
 using std::cout;
 using std::endl;

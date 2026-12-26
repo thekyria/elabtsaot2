@@ -6,14 +6,10 @@ using namespace elabtsaot;
 #include "cyusb.h"
 #endif // ELABTSAOT2_CYUSB
 
-//#include <vector>
 using std::vector;
-//#include <string>
 using std::string;
 using std::wstring;
 #include <iostream>
-using std::cout;
-using std::endl;
 #include <cmath>
 using std::ceil;
 

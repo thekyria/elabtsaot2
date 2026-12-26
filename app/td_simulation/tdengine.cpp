@@ -7,15 +7,12 @@ using namespace elabtsaot;
 #include "tdresultsidentifier.h"
 #include "powersystem.h"
 #include "tdresults.h"
-//#include "auxiliary.h"
 
-//#include <map>
 using std::map;
 #include <cmath>
 #include <iostream>
 using std::cout;
 using std::endl;
-//#include <vector>
 using std::vector;
 #include <limits>
 #include <numbers>

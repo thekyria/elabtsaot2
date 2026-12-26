@@ -2,12 +2,8 @@
 #include "propertyholder.h"
 using namespace elabtsaot;
 
-//#include <vector>
 using std::vector;
-//#include <list>
 using std::list;
-//#include <map>
-using std::map;
 
 vector<property_type> PropertyHolder::getPropertyTypes() const{
   vector<property_type> options;

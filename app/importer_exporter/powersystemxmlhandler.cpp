@@ -6,7 +6,6 @@ using namespace elabtsaot;
 
 #include <QString>
 
-//#include <complex>
 using std::complex;
 
 PowersystemXMLHandler::PowersystemXMLHandler( Powersystem* p_ps ) :
