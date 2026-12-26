@@ -28,6 +28,9 @@ solves and that each scenario stays stable or not, as above.
 
 The files come from the test cases used when the application was developed at
 ELAB, EPFL. They are unchanged except for the power systems' names, line
-endings and trailing spaces. The project files have no schematic or mapping,
-so the power system opens without a drawing and is not mapped onto the
-emulator.
+endings and trailing spaces, and the faults' resistance and reactance: 1e-6 pu
+instead of zero. A zero gives the simulator infinite admittances, whose result
+depends on the compiler's complex arithmetic (the MSVC build found the 59-bus
+case stable); 1e-6 pu gives the same results as zero does with GCC. The
+project files have no schematic or mapping, so the power system opens without
+a drawing and is not mapped onto the emulator.
