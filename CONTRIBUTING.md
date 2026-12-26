@@ -69,6 +69,19 @@ intentional, suppress it on the line above with a comment that says why:
 // cppcheck-suppress duplicateAssignExpression
 ```
 
+### Sanitizers
+
+A CI job builds with AddressSanitizer and UndefinedBehaviorSanitizer and runs
+the tests; a memory error, a leak or undefined behaviour fails them. It needs
+GCC or Clang on Linux or macOS (MinGW's GCC has no sanitizer runtime; on
+Windows, use WSL). With Ubuntu's Qwt for Qt 5, use GCC 14 or Clang as above:
+
+```bash
+cmake -S app -B build-san -DCMAKE_BUILD_TYPE=Debug -DELABTSAOT2_SANITIZE=ON
+cmake --build build-san
+ctest --test-dir build-san --output-on-failure
+```
+
 ## Code style
 
 - C++ uses 2-space indents; `.editorconfig` has the details.
