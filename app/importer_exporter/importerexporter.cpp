@@ -349,8 +349,8 @@ int io::importMapping( string const& filename_,
   }
 
   QFile xmlFile( filename );
-  auto* temp_mmd = new PwsMapperModel( pws, emuhw );
-  MappingXMLHandler handler( temp_mmd );
+  PwsMapperModel temp_mmd( pws, emuhw );
+  MappingXMLHandler handler( &temp_mmd );
   if ( !handler.parse( &xmlFile ) ){
     cout << "Error parsing xml file: "
          << handler.errorString().toStdString() << endl;
@@ -359,14 +359,14 @@ int io::importMapping( string const& filename_,
 
   // Validate the imported mapping model against the emulator and the
   // powersystem provided as arguments
-  int ans = temp_mmd->validate();
+  int ans = temp_mmd.validate();
   if( ans ){
     cout << "Mapping contained in the XML file cannot be validated" << endl;
     cout << "Exit code: " << ans << " Aborting ... " << endl;
     return 3;
   }
 
-  return mmd->copy( *temp_mmd );
+  return mmd->copy( temp_mmd );
 }
 
 int io::importEncoding(string const& filename_, size_t sliceId, Emulator& emu, bool force){
@@ -418,15 +418,15 @@ int io::importScenarioSet(string const& filename_, ScenarioSet* scs){
   }
 
   QFile xmlFile( filename );
-  auto* temp_scs = new ScenarioSet();
-  ScenarioSetXMLHandler handler( temp_scs );
+  ScenarioSet temp_scs;
+  ScenarioSetXMLHandler handler( &temp_scs );
   if ( !handler.parse( &xmlFile ) ){
     cout << "Error parsing xml file: "
          << handler.errorString().toStdString() << endl;
     return 2;
   }
 
-  *scs = *temp_scs;
+  *scs = temp_scs;
   return 0;
 }
 

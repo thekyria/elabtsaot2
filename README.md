@@ -139,3 +139,7 @@ the tests too (turn them off with `-DBUILD_TESTING=OFF`); run them with:
 ```
 ctest --test-dir build --output-on-failure
 ```
+
+To run them under AddressSanitizer and UndefinedBehaviorSanitizer (Linux or
+macOS), configure with `-DELABTSAOT2_SANITIZE=ON`; see
+[CONTRIBUTING.md](CONTRIBUTING.md#sanitizers).
