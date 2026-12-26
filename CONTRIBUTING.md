@@ -81,7 +81,8 @@ with [uv](https://docs.astral.sh/uv/):
 uvx lizard app -C 15 -w -W whitelizard.txt
 ```
 
-For an HTML report of every function:
+For an HTML report of every function (CI uploads the same report as the
+`lizard-report` artifact of each run):
 
 ```bash
 uvx --with jinja2 lizard app --html > complexity.html
