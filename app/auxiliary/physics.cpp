@@ -2,7 +2,6 @@
 #include "physics.h"
 using namespace elabtsaot;
 
-//#include <string>
 using std::string;
 
 string physics::variableToString( int variable ){

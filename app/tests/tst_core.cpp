@@ -19,7 +19,7 @@
 #include <QBuffer>
 
 #include <QTemporaryDir>
-#include <QtTest>
+#include <QtTest> // IWYU pragma: keep
 
 #include <algorithm>
 #include <cmath>

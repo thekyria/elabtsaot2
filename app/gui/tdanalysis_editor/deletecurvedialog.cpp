@@ -4,9 +4,6 @@ using namespace elabtsaot;
 
 #include <qwt_plot.h>
 #include <qwt_text.h>
-#include <qwt_plot_curve.h>
-#include <qwt_series_data.h>
-#include <qwt_legend.h>
 
 #include <QDialog>
 #include <QComboBox>
@@ -15,7 +12,6 @@ using namespace elabtsaot;
 #include <QLabel>
 #include <QPushButton>
 
-//#include <vector>
 using std::vector;
 
 DeleteCurveDialog::DeleteCurveDialog( vector<QwtPlot*> const& plots,

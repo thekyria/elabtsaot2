@@ -2,7 +2,6 @@
 #include "bus.h"
 using namespace elabtsaot;
 
-//#include <string>
 using std::string;
 #include <sstream>
 using std::stringstream;

@@ -14,8 +14,6 @@ using namespace elabtsaot;
 #include <QPushButton>
 #include <QStandardItemModel>
 
-#include <vector>
-using std::vector;
 
 AddPlotDialog::AddPlotDialog( QString& name,
                               TDResultsPlotProperties& plotProperties,

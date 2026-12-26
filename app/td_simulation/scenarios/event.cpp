@@ -2,11 +2,9 @@
 #include "event.h"
 using namespace elabtsaot;
 
-//#include <string>
 using std::string;
 #include <iostream>
 using std::cout;
-using std::cin;
 using std::endl;
 #include <sstream>
 #include <utility>

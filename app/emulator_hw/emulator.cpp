@@ -12,27 +12,20 @@ using namespace elabtsaot;
 
 #include <boost/numeric/ublas/operation.hpp> // for axpy_prod
 
-//#include <string>
 using std::string;
 using std::wstring;
-//#include <vector>
 using std::vector;
-//#include <complex>
 using std::polar;
-//#include <map>
 using std::map;
 using std::pair;
 #include <cmath>
 #include <iostream>
 using std::cout;
 using std::endl;
-#include <limits>
-using std::numeric_limits;
 #include <utility>
 using std::make_pair;
 #include <cmath>
 #include <algorithm>
-using std::min;
 
 constexpr auto REAL_VOLTAGE_REF_MEASURED_VAL = 2.5;
 constexpr auto IMAG_VOLTAGE_REF_MEASURED_VAL = 2.5;
@@ -741,11 +734,6 @@ int Emulator::usbRead( size_t devId,
                        size_t words_to_read,
                        std::vector<uint32_t>& read_buffer ){
   return _usb->read( devId, starting_cypress_address, words_to_read, read_buffer );
-}
-
-int Emulator::resetCalibration( size_t devId ){
-  vector<uint32_t> data(1, 2222);
-  return _usb->write( devId, START_RESET_CHANGE_LOC, data );
 }
 
 int Emulator::endCalibrationMode(){

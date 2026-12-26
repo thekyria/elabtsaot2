@@ -7,7 +7,6 @@ using namespace elabtsaot;
 #include "precisiontimer.h"
 
 #include <boost/numeric/ublas/lu.hpp> // for matrix operations
-#include <boost/numeric/ublas/io.hpp> // for ublas::matrix '<<'
 using namespace ublas;
 
 #include <cmath>

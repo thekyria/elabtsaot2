@@ -2,9 +2,7 @@
 #include "tdanalysiseditordialogs.h"
 using namespace elabtsaot;
 
-#include "tdresults.h"
 #include "tdresultsplotproperties.h"
-#include "emulator.h"
 
 #include <QDialog>
 #include <QFileDialog>
@@ -26,9 +24,7 @@ using namespace elabtsaot;
 #include <qwt_plot.h>
 #include <qwt_text.h>
 
-//#include <vector>
 using std::vector;
-//#include <map>
 using std::map;
 
 int TDAnalysisEditorDialogs::setTDEngineTimeStepDialog( double* timeStep ){

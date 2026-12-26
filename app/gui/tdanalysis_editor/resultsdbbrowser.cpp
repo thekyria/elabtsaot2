@@ -2,7 +2,6 @@
 #include "resultsdbbrowser.h"
 using namespace elabtsaot;
 
-//#include <string>
 using std::string;
 
 ResultsDBBrowser::ResultsDBBrowser( TDResultsBank* trb, QWidget* parent ) :

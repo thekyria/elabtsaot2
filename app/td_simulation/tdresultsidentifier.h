@@ -46,7 +46,6 @@ struct TDResultIdentifier{
 
   static bool isValid( int elementType, int variable,
                        std::string* name = nullptr, int* unit = nullptr);
-  static std::string elementTypeToString( int elementType );
   static int variableType( int variable ); // returns physics::variable
   static std::string variableToString( int variable );
   static std::string defaultName( TDResultIdentifier tdri );

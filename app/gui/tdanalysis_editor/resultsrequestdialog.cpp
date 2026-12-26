@@ -18,7 +18,6 @@ using namespace elabtsaot;
 #include <QVBoxLayout>
 #include <utility>
 
-//#include <vector>
 using std::vector;
 
 ResultsRequestDialog::ResultsRequestDialog( vector<TDResults*> res,

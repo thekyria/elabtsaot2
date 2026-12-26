@@ -35,12 +35,9 @@ using namespace elabtsaot;
 #include <QSplitter>
 #include <QStackedWidget>
 
-//#include <vector>
-using std::vector;
 #include <iostream>
 using std::cout;
 using std::endl;
-//#include <string>
 using std::string;
 
 enum MWShowEditor{

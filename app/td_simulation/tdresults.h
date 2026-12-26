@@ -44,7 +44,6 @@ class TDResults{
   void set_description( std::string const& val );
   int set_dataExists( size_t pos, bool dataExists );
   int set_name( size_t pos, std::string const& newName );
-  int set_units( size_t pos, std::string const& newUnit );
   int set_data( size_t pos, std::vector<double> const& newData );
   void set_footer( std::string const& val);
 

@@ -11,9 +11,6 @@ using namespace elabtsaot;
 #include <vector>
 using std::vector;
 using std::pair;
-#include <iostream>
-using std::cout;
-using std::endl;
 
 PwsSchematicModel::PwsSchematicModel( Powersystem const* pws ) :
     PwsModel(pws){

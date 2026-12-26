@@ -2,10 +2,8 @@
 #include "tdresultsbank.h"
 using namespace elabtsaot;
 
-//#include <map>
 using std::map;
 using std::pair;
-//#include <string>
 using std::string;
 
 void TDResultsBank::reset(){

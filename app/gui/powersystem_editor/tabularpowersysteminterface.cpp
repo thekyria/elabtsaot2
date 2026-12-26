@@ -5,10 +5,8 @@
 using namespace elabtsaot;
 
 #include "powersystem.h"
-#include "pwsmappermodelelement.h"
+#include "pwsmappermodelelement.h" // IWYU pragma: keep
 
-//#include <complex>
-using std::complex;
 
 // Implementation of methods of base class
 TabularPowersystemInterface::TabularPowersystemInterface(int type,

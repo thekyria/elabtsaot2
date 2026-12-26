@@ -7,9 +7,7 @@ using namespace elabtsaot;
 #include "auxiliary.h"
 #include "powersystem.h"
 
-//#include <vector>
 using std::vector;
-//#include <string>
 using std::string;
 #include <ctime>
 #include <string>
@@ -289,12 +287,6 @@ int TDResults::set_name( size_t pos, string const& newName ){
   if ( pos >= _names.size() )
     return 1;
   _names[pos] = newName;
-  return 0;
-}
-int TDResults::set_units( size_t pos, string const& newUnit ){
-  if ( pos >= _units.size() )
-    return 1;
-  _units[pos] = newUnit;
   return 0;
 }
 int TDResults::set_data( size_t pos, vector<double> const& newData){

@@ -34,7 +34,6 @@ class ScenarioSetXMLHandler : public XmlStreamHandler{
   bool endElement(QString const& qName) override;
 
   // Getters & setters
-  int set_scs( ScenarioSet* scs );
   ScenarioSet* scs() const;
 
  private:

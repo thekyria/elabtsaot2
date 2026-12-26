@@ -19,8 +19,6 @@ EPFL
 #include <cstring> // std::memcpy
 #include <iostream> // std::cout, std::endl, std::right, std::hex, std::dec
 #include <cmath> // std::floor, std::ceil
-#include <numbers> // std::numbers::pi
-#include <complex> // std::complex
 #include <ctime> // std::time
 #include <boost/mpl/if.hpp>
 #include <boost/type_traits/is_floating_point.hpp>
@@ -137,13 +135,6 @@ inline std::string dec2bin(unsigned int n){
   return result;
 }
 
-inline int str2int (std::string const& str) {
-  std::stringstream ss(str);
-  int n = 0;
-  ss >> n;
-  return n;
-}
-
 /*! Symmetric rounding function;
   That's how the C99 round function works (rounding halfway numbers always away
   from zero).  e.g. The function will round -0.5 down to -1.0.
@@ -168,34 +159,8 @@ inline int countToFirstDecimal(double num){
   return count;
 }
 
-inline double deg2rad(double deg){ return deg*std::numbers::pi/180; } //!< Degrees to rad converter
-inline double rad2deg(double rad){ return rad*180/std::numbers::pi; } //!< Rad to degrees converter
-
 //! SHA1 message digest: 5 unsigned ints
 using SHA1Digest = std::array<unsigned int, 5>;
-
-/*! Display SHA1 Message Digest array
-  Displays the 5 unsigned integers of a SHA1 message digest in human readable
-  form
-  \param sha1_digest SHA1 message digest of 5 unsigned ints
-  \return integer exit code; 0 when successful */
-inline int displaySHA1(SHA1Digest const& sha1_digest) {
-
-  std::ios::fmtflags flags{};
-
-  std::cout << '\t';
-
-  flags = std::cout.setf(std::ios::hex|std::ios::uppercase,std::ios::basefield);
-  std::cout.setf(std::ios::uppercase);
-
-  for(unsigned int const word : sha1_digest)
-    std::cout << word << ' ';
-  std::cout << std::endl;
-
-  std::cout.setf(flags);
-
-  return 0;
-}
 
 /*! Convert SHA1 message digest array to std::string
   \param sha1_digest SHA1 message digest of 5 unsigned ints
@@ -216,53 +181,6 @@ inline std::string SHA1toStr( SHA1Digest const& sha1_digest ){
   ss.setf(flags);
 
   return ss.str();
-}
-
-template<class T_>
-void invertVector(std::vector<std::vector<T_> >& vec ){
-
-  // Find size of the 2d vector to be inverted
-  size_t rows = vec.size();
-  size_t cols = 0;
-  for ( size_t r = 0 ; r != rows ; ++r )
-    if ( vec[r].size() > cols )
-      cols = vec[r].size();
-
-  // Create temporary storage
-  std::vector<std::vector<T_> > tmp(cols, std::vector<T_>(rows) );
-  for ( size_t r = 0 ; r != rows ; ++r )
-    for ( size_t c = 0 ; c != cols ; ++c )
-      tmp[c][r] = vec[r][c];
-
-  // Invert input(&output in the same time) argument
-  vec = tmp;
-}
-
-inline void printVector(std::vector<std::vector<double> > const& vec){
-  for ( size_t k = 0 ; k != vec.size() ; ++k ){
-    for ( size_t m = 0 ; m != vec[k].size() ; ++m ){
-      std::cout << "("<<k<<","<<m<<"):" << vec[k][m] << " ";
-    }
-    std::cout << std::endl;
-  }
-}
-inline void printVector(std::vector<std::vector<std::complex<double> > > const& vec){
-  for ( size_t k = 0 ; k != vec.size() ; ++k ){
-    for ( size_t m = 0 ; m != vec[k].size() ; ++m ){
-      std::cout << "("<<k<<","<<m<<"):" << vec[k][m] << " ";
-    }
-    std::cout << std::endl;
-  }
-}
-inline void print1DVector(std::vector<double> const& vec){
-  for ( size_t k = 0 ; k != vec.size() ; ++k )
-    std::cout << "("<<k<<"):" << vec[k] << " ";
-  std::cout << std::endl;
-}
-inline void print1DVector(std::vector<std::complex<double> > const& vec){
-  for ( size_t k = 0 ; k != vec.size() ; ++k )
-    std::cout << "("<<k<<"):" << vec[k] << " ";
-  std::cout << std::endl;
 }
 
 } // end of namespace elabtsaot::auxiliary

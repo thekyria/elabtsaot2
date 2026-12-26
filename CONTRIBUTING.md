@@ -39,7 +39,8 @@ pre-commit install
 ```
 
 The hooks then run on the files of each commit: whitespace, line endings,
-YAML and JSON syntax, large files, merge markers, gitleaks and codespell.
+YAML and JSON syntax, large files, merge markers, gitleaks, codespell, and
+commented-out `#include` or `using` lines (delete those instead).
 `pre-commit run --all-files` runs them on everything. If codespell flags a
 word that must stay as it is, such as a name in a file format, add it to
 `.codespellrc` rather than skipping the hook.
@@ -56,6 +57,23 @@ cmake -S app -B build
 cmake --build build
 clang-tidy -p build app/path/to/file.cpp
 ```
+
+### Unused includes
+
+CI also fails on an include that the file does not use, with
+`scripts/check-includes.sh` (it runs `clang-include-cleaner`, from the
+`clang-tools` package) on the same files as clang-tidy:
+
+```bash
+scripts/check-includes.sh -p build app/path/to/file.cpp
+```
+
+If a file needs an include for a reason the tool cannot see, such as a
+header that provides names through another one, end the line with
+`// IWYU pragma: keep`. The check does not ask for missing includes. Unused
+`using` declarations are a clang-tidy check (`misc-unused-using-decls`).
+Unused functions are not checked automatically; please remove code you
+leave without callers.
 
 ### cppcheck
 

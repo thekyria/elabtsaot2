@@ -2,7 +2,7 @@
 #include "tabularmapperview.h"
 using namespace elabtsaot;
 
-#include "pwsmappermodelelement.h"
+#include "pwsmappermodelelement.h" // IWYU pragma: keep
 #include "tabularmapperinterface.h"
 
 #include <QLabel>

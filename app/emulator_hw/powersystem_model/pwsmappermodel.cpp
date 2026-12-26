@@ -10,7 +10,6 @@ using namespace elabtsaot;
 #include "graph.h"
 #include "auxiliary.h"
 
-//#include <vector>
 using std::vector;
 #include <stack>
 using std::stack;
@@ -19,7 +18,6 @@ using std::set;
 #include <iostream>
 using std::cout;
 using std::endl;
-using std::make_pair;
 using std::pair;
 
 PwsMapperModel::PwsMapperModel( Powersystem const* pws, EmulatorHw const* emuhw ) :
@@ -1335,29 +1333,6 @@ void PwsMapperModel::display_hints() const{
   return;
 }
 
-void PwsMapperModel::display_mask() const{
-
-  if ( _tabs == 0 || _rows == 0 || _cols == 0 ){
-    // The emulator has invalid structure!
-    cout << "PwsMapperModel::display_hints(): The emulator has invalid structure!";
-    cout << endl;
-    return;
-  }
-
-  for ( size_t k = 0 ; k != 2*_tabs - 1 ; ++k ){
-    cout << "Slice " << static_cast<double>(k)/2.0 << endl;
-    for ( size_t m = 0 ; m != 2*_rows - 1 ; ++m ){
-      for (size_t n = 0 ; n != 2*_cols - 1 ; ++n ){
-        cout << _mask[k][m][n] << " ";
-      }
-      cout << endl;
-    }
-    cout << endl;
-  }
-
-  return;
-}
-
 void PwsMapperModel::_hintBus( int mdlId ){
 
   // Retrieve bus component element
@@ -1972,21 +1947,6 @@ void PwsMapperModel::_andMask(){
   }
 
   return;
-}
-
-void PwsMapperModel::_orMask(){
-
-  for ( size_t i = 0 ; i != 2*_tabs-1 ; ++i ){
-    for ( size_t j = 0 ; j != 2*_rows-1 ; ++j ){
-      for ( size_t k = 0 ; k != 2*_cols-1 ; ++k ){
-        if(     _mask[i][j][k] == MAPHINT_ACTIVEVALID
-            || _hints[i][j][k] == MAPHINT_ACTIVEVALID )
-          _hints[i][j][k] = MAPHINT_ACTIVEVALID;
-        else
-          _hints[i][j][k] = MAPHINT_INACTIVE;
-      }
-    }
-  }
 }
 
 void PwsMapperModel::_setMask( int state ){

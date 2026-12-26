@@ -86,15 +86,6 @@ bool MappingXMLHandler::endElement(QString const& qName){
   return true;
 }
 
-int MappingXMLHandler::set_mmd( PwsMapperModel* mmd ){
-  if ( mmd ){
-    _mmd = mmd;
-    return 0;
-  } else {
-    // Non-valid (NULL) argument provided as argument!
-    return 1;
-  }
-}
 PwsMapperModel* MappingXMLHandler::mmd() const{ return _mmd; }
 
 void MappingXMLHandler::_resetState(){

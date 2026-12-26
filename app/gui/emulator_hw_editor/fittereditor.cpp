@@ -2,11 +2,8 @@
 #include "fittereditor.h"
 using namespace elabtsaot;
 
-#include "powersystem.h"
-#include "auxiliary.h"
 #include "emulator.h"
 
-#include "guiauxiliary.h"
 #include "fitteremulatoreditor.h"
 #include "nodedialog.h"
 #include "emulatorbranchdialog.h"

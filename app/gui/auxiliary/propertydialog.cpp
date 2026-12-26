@@ -1,7 +1,6 @@
 
 #include "propertydialog.h"
 using namespace elabtsaot;
-//using elabtsaot::property;
 
 #include "auxiliary.h"
 
@@ -14,11 +13,8 @@ using namespace elabtsaot;
 #include <QDoubleSpinBox>
 #include <QCheckBox>
 
-//#include <vector>
 using std::vector;
-//#include <list>
 using std::list;
-//#include <iostream>
 
 PropertyDialog::PropertyDialog( vector<property_type> const& propertyTypes,
                                 list<elabtsaot::property>& propertyList ) :

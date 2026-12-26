@@ -6,21 +6,12 @@ using namespace elabtsaot;
 #include "cyusb.h"
 #endif // ELABTSAOT2_CYUSB
 
-//#include <vector>
 using std::vector;
-//#include <string>
 using std::string;
 using std::wstring;
 #include <iostream>
-using std::cout;
-using std::endl;
 #include <cmath>
-using std::ceil;
-
-//#include <boost/shared_ptr.hpp>
-//using boost::shared_ptr;
-#include <boost/bind.hpp>
-using boost::bind;
+using std::ceil; // NOLINT(misc-unused-using-decls): used only when ELABTSAOT2_CYUSB is on
 
 //#define VERBOSE_USB
 

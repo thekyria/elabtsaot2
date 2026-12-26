@@ -3,7 +3,7 @@
 using namespace elabtsaot;
 
 #include "tabularpowersystemview.h"
-#include "pwsmappermodelelement.h"
+#include "pwsmappermodelelement.h" // IWYU pragma: keep
 
 TabularPowersystemEditor::TabularPowersystemEditor( Powersystem* pws,
                                                     bool editable,

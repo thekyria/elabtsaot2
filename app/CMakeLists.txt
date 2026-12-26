@@ -20,7 +20,6 @@ list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
 
 option(ELABTSAOT2_CYUSB
   "Link CyUSB.dll for the emulator hardware (Windows only)" OFF)
-option(ELABTSAOT2_NOSPIES "Build without spy support" OFF)
 option(BUILD_TESTING "Build the tests in tests/" ON)
 option(ELABTSAOT2_WERROR "Treat compiler warnings as errors (CI turns this on)" OFF)
 option(ELABTSAOT2_SANITIZE
@@ -121,7 +120,6 @@ set(ELABTSAOT2_SOURCES
   gui/console/qdebugstream.cpp
   gui/powersystem_editor/powersystemeditor.cpp
   gui/powersystem_editor/schematicviewer.cpp
-  gui/powersystem_editor/schematicmover.cpp
   gui/powersystem_editor/schematiceditor.cpp
   gui/powersystem_editor/tabularpowersysteminterface.cpp
   gui/powersystem_editor/tabularpowersystemview.cpp
@@ -137,7 +135,6 @@ set(ELABTSAOT2_SOURCES
   gui/emulator_hw_editor/mappereditor.cpp
   gui/emulator_hw_editor/fitterslicewidget.cpp
   gui/emulator_hw_editor/fitterslicetab.cpp
-  gui/emulator_hw_editor/fitteremutab.cpp
   gui/emulator_hw_editor/fitteremulatoreditor.cpp
   gui/emulator_hw_editor/fittereditor.cpp
   gui/emulator_hw_editor/tabularmapperinterface.cpp
@@ -240,7 +237,6 @@ set(ELABTSAOT2_HEADERS
   gui/console/qdebugstream.h
   gui/powersystem_editor/powersystemeditor.h
   gui/powersystem_editor/schematicviewer.h
-  gui/powersystem_editor/schematicmover.h
   gui/powersystem_editor/schematiceditor.h
   gui/powersystem_editor/tabularpowersysteminterface.h
   gui/powersystem_editor/tabularpowersystemview.h
@@ -256,7 +252,6 @@ set(ELABTSAOT2_HEADERS
   gui/emulator_hw_editor/mappereditor.h
   gui/emulator_hw_editor/fitterslicewidget.h
   gui/emulator_hw_editor/fitterslicetab.h
-  gui/emulator_hw_editor/fitteremutab.h
   gui/emulator_hw_editor/fittereditor.h
   gui/emulator_hw_editor/fitteremulatoreditor.h
   gui/emulator_hw_editor/tabularmapperinterface.h
@@ -357,7 +352,6 @@ target_compile_options(elabtsaot2_core PUBLIC
   "$<$<CXX_COMPILER_ID:Clang,AppleClang>:SHELL:-include \"${CMAKE_CURRENT_SOURCE_DIR}/auxiliary/ublascompat.h\">")
 target_compile_definitions(elabtsaot2_core PUBLIC
   $<$<NOT:$<CONFIG:Debug>>:BOOST_UBLAS_NDEBUG BOOST_UBLAS_CHECK_FALSE>
-  $<$<BOOL:${ELABTSAOT2_NOSPIES}>:BUILD_NOSPIES>
 )
 
 # CyUSB: the link to the emulator hardware. cyusb/lib/CyUSB.dll is 32-bit;
@@ -394,9 +388,6 @@ endif()
 
 #------------------ Application ------------------
 set(ELABTSAOT2_TARGET elab-tsaot2)
-if(ELABTSAOT2_NOSPIES)
-  set(ELABTSAOT2_TARGET elab-tsaot2_nospies)
-endif()
 add_executable(${ELABTSAOT2_TARGET} WIN32 main.cpp)
 if(WIN32)
   # Application icon

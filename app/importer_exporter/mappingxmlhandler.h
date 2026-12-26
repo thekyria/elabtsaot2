@@ -33,7 +33,6 @@ class MappingXMLHandler : public XmlStreamHandler{
   bool endElement(QString const& qName) override;
 
   // Getters & setters
-  int set_mmd( PwsMapperModel* mmd );
   PwsMapperModel* mmd() const;
 
  private:

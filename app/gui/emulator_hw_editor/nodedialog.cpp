@@ -2,7 +2,6 @@
 #include "nodedialog.h"
 using namespace elabtsaot;
 
-#include "slicewidget.h"
 
 #include "atom.h"
 

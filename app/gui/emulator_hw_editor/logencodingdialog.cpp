@@ -12,10 +12,7 @@ using namespace elabtsaot;
 #include <QFileDialog>
 #include <QSpinBox>
 
-//#include <string>
 using std::string;
-//#include <map>
-using std::map;
 
 LogEncodingDialog::LogEncodingDialog( size_t sliceCount,
                                       size_t& sliceId,

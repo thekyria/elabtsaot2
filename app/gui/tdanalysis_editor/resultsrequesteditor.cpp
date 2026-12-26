@@ -6,7 +6,6 @@ using namespace elabtsaot;
 #include "tdengine.h"
 #include "tdresultsbank.h"
 #include "resultsrequestdialog.h"
-#include "auxiliary.h"
 #include "precisiontimer.h"
 
 #include <QTreeWidget>
@@ -27,9 +26,7 @@ using std::string;
 #include <iostream>
 using std::cout;
 using std::endl;
-//#include <vector>
 using std::vector;
-//#include <map>
 using std::map;
 #include <cmath>
 

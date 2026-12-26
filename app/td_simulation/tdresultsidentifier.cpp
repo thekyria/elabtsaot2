@@ -5,7 +5,6 @@ using namespace elabtsaot;
 #include "auxiliary.h"
 #include "physics.h"
 
-//#include <string>
 using std::string;
 
 bool TDResultIdentifier::isValid( int elementType, int variable,
@@ -249,23 +248,6 @@ bool TDResultIdentifier::isValid( int elementType, int variable,
 
   default:
     return false;
-  }
-}
-
-string TDResultIdentifier::elementTypeToString( int val ){
-  switch ( val ){
-  case TDRESULTS_OTHER:
-    return "other";
-  case TDRESULTS_BUS:
-    return "bus";
-  case TDRESULTS_BRANCH:
-    return "branch";
-  case TDRESULTS_GENERATOR:
-    return "generator";
-  case TDRESULTS_LOAD:
-    return "load";
-  default:
-    return "unknown element type";
   }
 }
 

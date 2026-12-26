@@ -3,7 +3,7 @@
 using namespace elabtsaot;
 
 #include "tabularmapperview.h"
-#include "pwsmappermodelelement.h"
+#include "pwsmappermodelelement.h" // IWYU pragma: keep
 
 #include <QMouseEvent>
 

@@ -31,6 +31,16 @@ repos:
     hooks:
       - id: gitleaks
 
+  # Commented-out includes and using-declarations: delete them instead
+  # (unused ones are found by scripts/check-includes.sh and clang-tidy).
+  - repo: local
+    hooks:
+      - id: no-commented-out-includes
+        name: no commented-out includes or using-declarations
+        language: pygrep
+        entry: '^\s*//\s*(#\s*include\s*[<"]|using\s+(namespace\s+)?[\w:]+\s*;)'
+        files: \.(c|cc|cpp|h|hpp)$
+
   # Settings, and the words it must leave alone, in .codespellrc.
   - repo: https://github.com/codespell-project/codespell
     rev: v2.4.1

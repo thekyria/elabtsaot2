@@ -20,7 +20,6 @@ using namespace elabtsaot;
 #include <boost/graph/make_maximal_planar.hpp>
 #include <boost/graph/planar_canonical_ordering.hpp>
 #include <boost/graph/chrobak_payne_drawing.hpp>
-#include <boost/graph/is_straight_line_drawing.hpp>
 #if defined(__GNUC__) && !defined(__clang__)
 #pragma GCC diagnostic pop
 #endif
@@ -34,7 +33,6 @@ namespace planar = boost::graph;
 namespace planar = boost;
 #endif
 
-//#include <vector>
 using std::vector;
 
 // Struct to hold coordinates of the planar embedding
@@ -394,31 +392,6 @@ int graph::countIslands( Powersystem const& pws ){
 //    }
 //  }
 //  return num;
-}
-
-bool graph::isConnected( int vertexCount, std::vector<std::pair<int,int> > const& e ){
-
-  using namespace boost;
-
-  // ---------- Populate the graph ----------
-  typedef adjacency_list< vecS, vecS, undirectedS,
-                          property<vertex_index_t, int>,
-                          property<edge_index_t, int>
-                        > graph;
-  graph g(vertexCount);
-  // Populate graph with edges
-  for (auto& k : e)
-    add_edge( k.first, k.second, g );
-
-  // ---------- Ensure that the graph is connected ----------
-  vector< graph_traits<graph>::vertices_size_type > component(num_vertices(g));
-  vector< graph_traits<graph>::vertices_size_type >::value_type connectedComponents = 0;
-  connectedComponents = connected_components(g, &component[0]);
-  if ( static_cast<int>(connectedComponents) != 1 )
-    // If graph is not connected it is considered not planar (by convention)
-    return false;
-  else
-    return true;
 }
 
 bool graph::isPlanar( Powersystem const& pws ){

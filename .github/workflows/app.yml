@@ -11,6 +11,7 @@ on:
       - 'LICENSE'
       - 'README.md'
       - '.clang-tidy'
+      - 'scripts/check-includes.sh'
       - 'whitelizard.txt'
       - '.github/workflows/app.yml'
   pull_request:
@@ -21,6 +22,7 @@ on:
       - 'LICENSE'
       - 'README.md'
       - '.clang-tidy'
+      - 'scripts/check-includes.sh'
       - 'whitelizard.txt'
       - '.github/workflows/app.yml'
   workflow_dispatch:
@@ -247,7 +249,7 @@ jobs:
           sudo apt-get install -y --no-install-recommends \
             qtbase5-dev libqt5svg5-dev libqt5opengl5-dev libqwt-qt5-dev \
             libboost-dev liblapack-dev libblas-dev \
-            libxml2-dev pkg-config ninja-build clang-tidy g++-14
+            libxml2-dev pkg-config ninja-build clang-tidy clang-tools g++-14
           clang-tidy --version
 
       - name: Generate moc files
@@ -272,6 +274,12 @@ jobs:
           echo "$(wc -l < shard-files.txt) of $(wc -l < tidy-files.txt) files"
           test -s shard-files.txt
           xargs -a shard-files.txt -P"$(nproc)" -n4 clang-tidy -p build --quiet
+
+      - name: Check for unused includes
+        # The same files as clang-tidy. An include a file needs for a reason the
+        # tool cannot see is marked '// IWYU pragma: keep' (see the script).
+        if: ${{ !cancelled() }}
+        run: xargs -a shard-files.txt -P"$(nproc)" -n8 scripts/check-includes.sh -p build
 
   cppcheck:
     name: cppcheck

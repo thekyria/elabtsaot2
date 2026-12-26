@@ -21,7 +21,6 @@ using namespace elabtsaot;
 #include <iostream>
 using std::cout;
 using std::endl;
-//#include <string>
 using std::string;
 
 ResultsBankEditor::ResultsBankEditor( TDResultsBank* trb, QWidget* parent ) :

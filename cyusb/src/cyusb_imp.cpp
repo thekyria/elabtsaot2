@@ -11,8 +11,6 @@ T& rawAt(T* array, size_t k){
 }
 
 } // namespace
-//#include <algorithm>
-//using std::copy;
 
 void CYUSBAPI CyUSB_impl::destroy(){
 

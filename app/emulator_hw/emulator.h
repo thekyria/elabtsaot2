@@ -97,7 +97,6 @@ class Emulator {
               std::vector<uint32_t>& read_buffer);
 
   // Calibration
-  int resetCalibration(size_t devId);
   int endCalibrationMode(); // ends calibration to all devices
 
   // Powersystem model - mapping

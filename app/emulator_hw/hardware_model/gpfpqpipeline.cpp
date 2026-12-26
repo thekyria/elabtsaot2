@@ -4,7 +4,6 @@ using namespace elabtsaot;
 
 #include "bus.h"
 
-//#include <complex>
 using std::complex;
 using std::make_pair;
 using std::polar;

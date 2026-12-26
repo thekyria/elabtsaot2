@@ -5,15 +5,12 @@ using namespace elabtsaot;
 #include "event.h"
 #include "powersystem.h"
 
-//#include <vector>
 using std::vector;
-//#include <string>
 using std::string;
 #include <algorithm>
 using std::swap;
 #include <iostream>
 using std::cout;
-using std::cin;
 using std::endl;
 #include <sstream>
 #include <utility>

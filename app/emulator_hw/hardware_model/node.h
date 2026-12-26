@@ -14,7 +14,6 @@ EPFL
 
 #include "potentiometer.h"
 
-constexpr auto NODE_ADC_RES = 12;
 constexpr auto NODE_ADC_OFFSET_CORR_NOMINAL = 0.0;
 constexpr auto NODE_ADC_GAIN_CORR_NOMINAL = 1.0;
 constexpr auto NODE_DAC_RES = 12;
@@ -94,9 +93,6 @@ class Node{
   inline double pot_current_rab(bool real) const{
     return real ? real_pot_current_rab() : imag_pot_current_rab();
   }
-  inline double pot_current_rw(bool real) const{
-    return real ? real_pot_current_rw() : imag_pot_current_rw();
-  }
   inline double pot_current_r(bool real) const{
     return real ? real_pot_current_r() : imag_pot_current_r();
   }
@@ -106,17 +102,8 @@ class Node{
   inline bool pot_current_sw(bool real) const{
     return real ? real_pot_current_sw() : imag_pot_current_sw();
   }
-  inline bool pot_current_swA(bool real) const{
-    return real ? real_pot_current_swA() : imag_pot_current_swA();
-  }
-  inline double pot_current_getRMax(bool real) const{
-    return real ? real_pot_current_getRMax() : imag_pot_current_getRMax();
-  }
   inline double pot_resistance_rab(bool real) const{
     return real ? real_pot_resistance_rab() : imag_pot_resistance_rab();
-  }
-  inline double pot_resistance_rw(bool real) const{
-    return real ? real_pot_resistance_rw() : imag_pot_resistance_rw();
   }
   inline double pot_resistance_r(bool real) const{
     return real ? real_pot_resistance_r() : imag_pot_resistance_r();
@@ -126,12 +113,6 @@ class Node{
   }
   inline bool pot_resistance_sw(bool real) const{
     return real ? real_pot_resistance_sw() : imag_pot_resistance_sw();
-  }
-  inline bool pot_resistance_swA(bool real) const{
-    return real ? real_pot_resistance_swA() :imag_pot_resistance_swA();
-  }
-  inline double pot_resistance_getRMax(bool real) const{
-    return real ? real_pot_resistance_getRMax() : imag_pot_resistance_getRMax();
   }
   //@}
 
@@ -164,41 +145,17 @@ class Node{
   void set_imag_pot_resistance_sw(bool val); //!< setter for _imag_pot_resistance._sw
   int set_imag_pot_resistance_swA(bool val, bool updateTap); //!< setter for _imag_pot_resistance._swA
 
-  inline int set_pot_current_rab(double val, bool updateTap, bool real){
-    return real ? set_real_pot_current_rab(val, updateTap) : set_imag_pot_current_rab(val, updateTap);
-  }
-  inline int set_pot_current_rw(double val, bool updateTap, bool real){
-    return real ? set_real_pot_current_rw(val, updateTap) : set_imag_pot_current_rw(val, updateTap);
-  }
-  inline int set_pot_current_r(double val, bool real){
-    return real ? set_real_pot_current_r(val) : set_imag_pot_current_r(val);
-  }
   inline int set_pot_current_tap(unsigned int val, bool real){
     return real ? set_real_pot_current_tap(val) : set_imag_pot_current_tap(val);
   }
   inline void set_pot_current_sw(bool val, bool real){
     return real ? set_real_pot_current_sw(val) : set_imag_pot_current_sw(val);
   }
-  inline int set_pot_current_swA(bool val, bool updateTap, bool real){
-    return real ? set_real_pot_current_swA(val, updateTap) : set_imag_pot_current_swA(val, updateTap);
-  }
-  inline int set_pot_resistance_rab(double val, bool updateTap, bool real){
-    return real ? set_real_pot_resistance_rab(val, updateTap) : set_imag_pot_resistance_rab(val, updateTap);
-  }
-  inline int set_pot_resistance_rw(double val, bool updateTap, bool real){
-    return real ? set_real_pot_resistance_rw(val, updateTap) : set_imag_pot_resistance_rw(val, updateTap);
-  }
-  inline int set_pot_resistance_r(double val, bool real){
-    return real ? set_real_pot_resistance_r(val) : set_imag_pot_resistance_r(val);
-  }
   inline int set_pot_resistance_tap(unsigned int val, bool real){
     return real ? set_real_pot_resistance_tap(val) : set_imag_pot_resistance_tap(val);
   }
   inline void set_pot_resistance_sw(bool val, bool real){
     return real ? set_real_pot_resistance_sw(val) : set_imag_pot_resistance_sw(val);
-  }
-  inline int set_pot_resistance_swA(bool val, bool updateTap, bool real){
-    return real ? set_real_pot_resistance_swA(val, updateTap) : set_imag_pot_resistance_swA(val, updateTap);
   }
   //@}
 

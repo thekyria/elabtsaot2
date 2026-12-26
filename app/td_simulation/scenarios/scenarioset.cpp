@@ -5,9 +5,6 @@ using namespace elabtsaot;
 #include "powersystem.h"
 #include "auxiliary.h"
 
-//#include <vector>
-using std::vector;
-//#include <string>
 using std::string;
 #include <iostream>
 using std::cout;

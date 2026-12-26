@@ -2,7 +2,6 @@
 #include "gtdaviewer.h"
 using namespace elabtsaot;
 
-#include "branch.h"
 #include "powersystem.h"
 #include "pwsschematicmodel.h"
 
@@ -10,7 +9,6 @@ using namespace elabtsaot;
 #include <QPainter>
 #include <utility>
 
-//#include <map>
 using std::map;
 using std::pair;
 

@@ -24,12 +24,9 @@ using namespace elabtsaot;
 #include <QHeaderView>
 #include <QComboBox>
 
-//#include <iostream>
 using std::cout;
 using std::endl;
-//#include <vector>
 using std::vector;
-//#include <map>
 using std::map;
 #include <limits>
 using std::numeric_limits;

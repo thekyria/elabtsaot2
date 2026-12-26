@@ -56,8 +56,6 @@ class TDEmulator : public TDEngine {
   int _getTrigDelay() const;
   int _setIntTStepOption(int val);
   int _setNIOSSampleRate(int val);
-  int _setDampIt(int val);
-  int _setTrigDelay(int val);
   void _updateTimeStep();
 
   // Encoding functions
@@ -82,10 +80,6 @@ class TDEmulator : public TDEngine {
   int _encodeScenario(Scenario const& sce);
   void _resetDampingEncoding();
   void _resetSpiesEncoding();
-  int _encodeScenarioCCT( Scenario const& sce,
-                          double maxFaultTime,
-                          double precision,
-                          size_t& sceSliceId );
   /*! \param[out] sceRunCount scenarios that were actually encoded (the other
                   were deemed as incompatible with this kind of analysis)
       \param[out] map containing the index mapping between the actual scenario

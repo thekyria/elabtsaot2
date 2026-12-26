@@ -4,13 +4,9 @@ using namespace elabtsaot;
 
 #include "generator.h"
 
-//#include <complex>
 using std::complex;
 using std::conj;
-// #include <utility> // from parent class
 using std::make_pair;
-//#include <vector>
-using std::vector;
 
 constexpr auto SSFREQUENCY = 50.; //!< steady state frequency = 50 Hz
 
@@ -28,13 +24,7 @@ TDGeneratorPipeline::TDGeneratorPipeline(size_t element_capacity,
     gain6(_elementCountMax, 0.5),
     pa0(_elementCountMax, 0),
     omega0(_elementCountMax, 0),
-    delta0(_elementCountMax, 0) {
-
-  // Initialize stages
-  _stages.emplace_back("pa");
-  _stages.emplace_back("omega");
-  _stages.emplace_back("delta");
-}
+    delta0(_elementCountMax, 0) {}
 
 void TDGeneratorPipeline::reset(){
 
