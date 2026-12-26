@@ -27,6 +27,7 @@ and versions follow [Semantic Versioning](https://semver.org/).
 - CMake option `ELABTSAOT2_WERROR` to treat compiler warnings as errors;
   CI builds with it on.
 - A Clang build in CI, with warnings as errors.
+- An MSVC build in CI (Qt 6, warnings as errors), and README steps for it.
 - cppcheck on `app/` in CI (it already ran on `cyusb/`).
 - A complexity check on `app/` and `cyusb/` in CI (lizard): new functions must keep a
   cyclomatic complexity of 15 or less.

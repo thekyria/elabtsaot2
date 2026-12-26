@@ -331,6 +331,12 @@ target_link_libraries(elabtsaot2_core PUBLIC
 if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
   target_compile_options(elabtsaot2_core PUBLIC -Wall -Wextra
     $<$<BOOL:${ELABTSAOT2_WERROR}>:-Werror>)
+elseif(MSVC)
+  # /W3 is CMake's default for MSVC. /utf-8: some sources are UTF-8 (with
+  # and without a BOM). /external:W0: no warnings from the headers of the
+  # libraries (Qt, Qwt, Boost), which CMake passes as external includes.
+  target_compile_options(elabtsaot2_core PUBLIC /utf-8 /external:W0
+    $<$<BOOL:${ELABTSAOT2_WERROR}>:/WX>)
 endif()
 # ASan and UBSan for the core, the application and the tests. Undefined
 # behaviour stops the program, so that a test that hits it fails.
