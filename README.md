@@ -109,6 +109,27 @@ For Qt 5, install `qt5-base`, `qt5-svg` and `qwt-qt5` instead and add
 `-DELABTSAOT2_QT_VERSION=5`. CI builds and tests with both Qt 5 and Qt 6, on
 MSYS2 and on Ubuntu.
 
+### Windows (MSVC)
+
+The application also builds with Visual Studio's compiler, which CI checks
+too. From a Developer Command Prompt for x64:
+
+- Qt 6 for MSVC, from the Qt installer;
+- Qwt 6.2 or later, built from source with that Qt's `qmake` and `nmake`,
+  then `nmake install`; pass its install prefix as `-DQWT_PATH=...`;
+- the other libraries from [vcpkg](https://vcpkg.io/):
+
+```
+vcpkg install --triplet x64-windows boost-any boost-bimap boost-bind boost-graph boost-mpl boost-property-map boost-ptr-container boost-random boost-smart-ptr boost-type-traits boost-ublas lapack libxml2
+cmake -S app -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DQWT_PATH=C:/path/to/qwt ^
+  -DCMAKE_TOOLCHAIN_FILE=%VCPKG_ROOT%/scripts/buildsystems/vcpkg.cmake
+cmake --build build
+```
+
+To run it, put Qt's `bin`, Qwt's `lib` and vcpkg's `installed\x64-windows\bin`
+on `PATH`. The MSVC job in [CI](.github/workflows/app.yml) shows every step.
+The Windows package is still built with MSYS2.
+
 ### Emulator hardware (CyUSB)
 
 The link to the FPGA-based emulator goes through the CyUSB wrapper in
