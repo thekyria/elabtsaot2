@@ -30,8 +30,11 @@ and versions follow [Semantic Versioning](https://semver.org/).
 - An MSVC build in CI (Qt 6, warnings as errors), and README steps for it.
 - The MSVC build can use CyUSB (`-DELABTSAOT2_CYUSB=ON`); CI builds it so.
 - Example projects (`app/examples/`): 5-, 18- and 59-bus power systems with
-  fault scenarios, from the original test cases. The tests load them, and the
-  Windows package includes them.
+  fault scenarios, from the original test cases, and the WSCC 9-bus system.
+  The tests load them, and check the 9-bus power flow against its published
+  solution. The Windows package includes them.
+- `scripts/convert-v1-powersystem.py` converts power systems from the
+  application's first XML format (before October 2013) to the current one.
 - cppcheck on `app/` in CI (it already ran on `cyusb/`).
 - A complexity check on `app/` and `cyusb/` in CI (lizard): new functions must keep a
   cyclomatic complexity of 15 or less.
@@ -45,6 +48,13 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- Stability checks and critical clearing times judge a scenario by the
+  largest angle between any two machines, not by each machine's angle from
+  0 rad. The old criterion counted the drift all machines share when none
+  acts as an infinite bus (the WSCC 9-bus system was "unstable" after any
+  fault), and the reference machine's own angle. The 5-, 18- and 59-bus
+  examples give the same results; the 1.1-model test case's critical
+  clearing time rises from about 0.47 s to 0.59 s.
 - The application is built as C++20 (was C++17); `M_PI` is replaced by
   `std::numbers::pi`. With Ubuntu's Qwt 6.1 (Qt 5) it needs GCC 14 or
   Clang.

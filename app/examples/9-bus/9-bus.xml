@@ -1,0 +1,366 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<powersystem xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<!-- Converted from wscc9_no_slack_0.0gens_iloads.xml by scripts/convert-v1-powersystem.py, then made the standard case: no bus shunts (the old file had four), 60 Hz (was 50 Hz) and constant-impedance loads (were constant current). Description: Taken from P.M.Anderson, A.A.Fouad Power System Control and Stability, 2nd Edition -->
+<info>
+	<name> WSCC 9-bus: 3 classical generators, constant-impedance loads </name>
+	<baseMVA> 100.000000000000 </baseMVA>
+	<baseFreq> 60.000000000000 </baseFreq>
+</info>
+<buses>
+	<bus>
+		<extId> 1 </extId>
+		<name> BUS1 </name>
+		<type> 0 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 16.500000000000 </baseKV>
+		<P> 0.716400000000 </P>
+		<Q> 0.270500000000 </Q>
+		<V> 1.040000000000 </V>
+		<theta> 0.000000000000 </theta>
+	</bus>
+	<bus>
+		<extId> 2 </extId>
+		<name> BUS2 </name>
+		<type> 1 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 18.000000000000 </baseKV>
+		<P> 1.630000000000 </P>
+		<Q> 0.066500000000 </Q>
+		<V> 1.025000000000 </V>
+		<theta> 0.000000000000 </theta>
+	</bus>
+	<bus>
+		<extId> 3 </extId>
+		<name> BUS3 </name>
+		<type> 1 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 13.800000000000 </baseKV>
+		<P> 0.850000000000 </P>
+		<Q> -0.108600000000 </Q>
+		<V> 1.025000000000 </V>
+		<theta> 0.000000000000 </theta>
+	</bus>
+	<bus>
+		<extId> 4 </extId>
+		<name> BUS4 </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 230.000000000000 </baseKV>
+		<P> 0.000000000000 </P>
+		<Q> 0.000000000000 </Q>
+		<V> 1.000000000000 </V>
+		<theta> 0.000000000000 </theta>
+	</bus>
+	<bus>
+		<extId> 5 </extId>
+		<name> BUS5 </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 230.000000000000 </baseKV>
+		<P> -1.250000000000 </P>
+		<Q> -0.500000000000 </Q>
+		<V> 1.000000000000 </V>
+		<theta> 0.000000000000 </theta>
+	</bus>
+	<bus>
+		<extId> 6 </extId>
+		<name> BUS6 </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 230.000000000000 </baseKV>
+		<P> -0.900000000000 </P>
+		<Q> -0.300000000000 </Q>
+		<V> 1.000000000000 </V>
+		<theta> 0.000000000000 </theta>
+	</bus>
+	<bus>
+		<extId> 7 </extId>
+		<name> BUS7 </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 230.000000000000 </baseKV>
+		<P> 0.000000000000 </P>
+		<Q> 0.000000000000 </Q>
+		<V> 1.000000000000 </V>
+		<theta> 0.000000000000 </theta>
+	</bus>
+	<bus>
+		<extId> 8 </extId>
+		<name> BUS8 </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 230.000000000000 </baseKV>
+		<P> -1.000000000000 </P>
+		<Q> -0.350000000000 </Q>
+		<V> 1.000000000000 </V>
+		<theta> 0.000000000000 </theta>
+	</bus>
+	<bus>
+		<extId> 9 </extId>
+		<name> BUS9 </name>
+		<type> 2 </type>
+		<Gsh> 0.000000000000 </Gsh>
+		<Bsh> 0.000000000000 </Bsh>
+		<baseKV> 230.000000000000 </baseKV>
+		<P> 0.000000000000 </P>
+		<Q> 0.000000000000 </Q>
+		<V> 1.000000000000 </V>
+		<theta> 0.000000000000 </theta>
+	</bus>
+</buses>
+
+<branches>
+	<branch>
+		<extId> 1 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 9 </fromBusExtId>
+		<toBusExtId> 8 </toBusExtId>
+		<R> 0.011900000000 </R>
+		<X> 0.100800000000 </X>
+		<Bfrom> 0.104500000000 </Bfrom>
+		<Bto> 0.104500000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 2 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 7 </fromBusExtId>
+		<toBusExtId> 8 </toBusExtId>
+		<R> 0.008500000000 </R>
+		<X> 0.072000000000 </X>
+		<Bfrom> 0.074500000000 </Bfrom>
+		<Bto> 0.074500000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 3 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 9 </fromBusExtId>
+		<toBusExtId> 6 </toBusExtId>
+		<R> 0.039000000000 </R>
+		<X> 0.170000000000 </X>
+		<Bfrom> 0.179000000000 </Bfrom>
+		<Bto> 0.179000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 4 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 7 </fromBusExtId>
+		<toBusExtId> 5 </toBusExtId>
+		<R> 0.032000000000 </R>
+		<X> 0.161000000000 </X>
+		<Bfrom> 0.153000000000 </Bfrom>
+		<Bto> 0.153000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 5 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 5 </fromBusExtId>
+		<toBusExtId> 4 </toBusExtId>
+		<R> 0.010000000000 </R>
+		<X> 0.085000000000 </X>
+		<Bfrom> 0.088000000000 </Bfrom>
+		<Bto> 0.088000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 6 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 6 </fromBusExtId>
+		<toBusExtId> 4 </toBusExtId>
+		<R> 0.017000000000 </R>
+		<X> 0.092000000000 </X>
+		<Bfrom> 0.079000000000 </Bfrom>
+		<Bto> 0.079000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 0.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 7 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 2 </fromBusExtId>
+		<toBusExtId> 7 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.062500000000 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 1.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 8 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 3 </fromBusExtId>
+		<toBusExtId> 9 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.058600000000 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 1.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+	<branch>
+		<extId> 9 </extId>
+		<status> 1 </status>
+		<fromBusExtId> 1 </fromBusExtId>
+		<toBusExtId> 4 </toBusExtId>
+		<R> 0.000000000000 </R>
+		<X> 0.057600000000 </X>
+		<Bfrom> 0.000000000000 </Bfrom>
+		<Bto> 0.000000000000 </Bto>
+		<Gfrom> 0.000000000000 </Gfrom>
+		<Gto> 0.000000000000 </Gto>
+		<Xratio> 1.000000000000 </Xratio>
+		<Xshift> 0.000000000000 </Xshift>
+	</branch>
+</branches>
+
+<generators>
+	<generator>
+		<extId> 1 </extId>
+		<status>1</status>
+		<name> GEN1 </name>
+		<busExtId> 1 </busExtId>
+		<Pgen> 0.716400000000 </Pgen>
+		<Qgen> 0.270500000000 </Qgen>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<model> 2 </model>
+		<xl> 0.033600000000 </xl>
+		<ra> 0.000000000000 </ra>
+		<xd> 0.146000000000 </xd>
+		<xd_1> 0.060800000000 </xd_1>
+		<xd_2> 0.000000000000 </xd_2>
+		<Td0_1> 8.960000000000 </Td0_1>
+		<Td0_2> 0.000000000000 </Td0_2>
+		<xq> 0.096900000000 </xq>
+		<xq_1> 0.096900000000 </xq_1>
+		<xq_2> 0.000000000000 </xq_2>
+		<Tq0_1> 0.310000000000 </Tq0_1>
+		<Tq0_2> 0.000000000000 </Tq0_2>
+		<M> 47.280000000000 </M>
+		<D> 0.000000000000 </D>
+	</generator>
+	<generator>
+		<extId> 2 </extId>
+		<status>1</status>
+		<name> GEN2 </name>
+		<busExtId> 2 </busExtId>
+		<Pgen> 1.630000000000 </Pgen>
+		<Qgen> 0.066500000000 </Qgen>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<model> 2 </model>
+		<xl> 0.052100000000 </xl>
+		<ra> 0.000000000000 </ra>
+		<xd> 0.895800000000 </xd>
+		<xd_1> 0.119800000000 </xd_1>
+		<xd_2> 0.000000000000 </xd_2>
+		<Td0_1> 6.000000000000 </Td0_1>
+		<Td0_2> 0.000000000000 </Td0_2>
+		<xq> 0.864500000000 </xq>
+		<xq_1> 0.196900000000 </xq_1>
+		<xq_2> 0.000000000000 </xq_2>
+		<Tq0_1> 0.535000000000 </Tq0_1>
+		<Tq0_2> 0.000000000000 </Tq0_2>
+		<M> 12.800000000000 </M>
+		<D> 0.000000000000 </D>
+	</generator>
+	<generator>
+		<extId> 3 </extId>
+		<status>1</status>
+		<name> GEN3 </name>
+		<busExtId> 3 </busExtId>
+		<Pgen> 0.850000000000 </Pgen>
+		<Qgen> -0.108600000000 </Qgen>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<model> 2 </model>
+		<xl> 0.074200000000 </xl>
+		<ra> 0.000000000000 </ra>
+		<xd> 1.312500000000 </xd>
+		<xd_1> 0.181300000000 </xd_1>
+		<xd_2> 0.000000000000 </xd_2>
+		<Td0_1> 5.890000000000 </Td0_1>
+		<Td0_2> 0.000000000000 </Td0_2>
+		<xq> 1.257800000000 </xq>
+		<xq_1> 0.250000000000 </xq_1>
+		<xq_2> 0.000000000000 </xq_2>
+		<Tq0_1> 0.600000000000 </Tq0_1>
+		<Tq0_2> 0.000000000000 </Tq0_2>
+		<M> 6.020000000000 </M>
+		<D> 0.000000000000 </D>
+	</generator>
+</generators>
+
+<loads>
+	<load>
+		<extId> 5 </extId>
+		<busExtId> 5 </busExtId>
+		<Pdemand> 1.250000000000 </Pdemand>
+		<Qdemand> 0.500000000000 </Qdemand>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<Vexpa> 2.000000000000 </Vexpa>
+		<Vexpb> 2.000000000000 </Vexpb>
+		<kpf> 0.000000000000 </kpf>
+		<kqf> 0.000000000000 </kqf>
+	</load>
+	<load>
+		<extId> 6 </extId>
+		<busExtId> 6 </busExtId>
+		<Pdemand> 0.900000000000 </Pdemand>
+		<Qdemand> 0.300000000000 </Qdemand>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<Vexpa> 2.000000000000 </Vexpa>
+		<Vexpb> 2.000000000000 </Vexpb>
+		<kpf> 0.000000000000 </kpf>
+		<kqf> 0.000000000000 </kqf>
+	</load>
+	<load>
+		<extId> 8 </extId>
+		<busExtId> 8 </busExtId>
+		<Pdemand> 1.000000000000 </Pdemand>
+		<Qdemand> 0.350000000000 </Qdemand>
+		<Vss_real> 1.000000000000 </Vss_real>
+		<Vss_imag> 0.000000000000 </Vss_imag>
+		<Vexpa> 2.000000000000 </Vexpa>
+		<Vexpb> 2.000000000000 </Vexpb>
+		<kpf> 0.000000000000 </kpf>
+		<kqf> 0.000000000000 </kqf>
+	</load>
+</loads>
+
+</powersystem>

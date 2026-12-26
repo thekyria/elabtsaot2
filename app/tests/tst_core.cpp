@@ -25,6 +25,7 @@
 #include <cmath>
 #include <complex>
 #include <memory>
+#include <array>
 #include <numbers>
 
 using namespace elabtsaot;
@@ -258,6 +259,7 @@ class TestCore : public QObject {
   void examplesLoadAndSolve_data();
   void examplesLoadAndSolve();
   void examplesStability_data();
+  void wscc9PowerFlow();
   void examplesStability();
 };
 
@@ -744,7 +746,9 @@ void TestCore::simulatorSwCriticalClearingTime_data() {
   QTest::addColumn<double>("lastStable");
   QTest::addColumn<double>("firstUnstable");
   QTest::newRow("classical") << int(GENMODEL_0p0) << 0.578125 << 0.5859375;
-  QTest::newRow("1.1") << int(GENMODEL_1p1) << 0.46875 << 0.4765625;
+  // Was 0.46875 .. 0.4765625 when stability was judged by each machine's
+  // angle from 0 rad, which counted the reference machine's own 1 rad
+  QTest::newRow("1.1") << int(GENMODEL_1p1) << 0.5859375 << 0.59375;
 }
 
 // The critical clearing time of a terminal fault, found by bisection
@@ -868,6 +872,7 @@ void TestCore::examplesLoadAndSolve_data() {
   QTest::newRow("5-bus") << "5-bus" << 5 << 4 << 3;
   QTest::newRow("18-bus") << "18-bus" << 18 << 6 << 1;
   QTest::newRow("59-bus") << "59-bus" << 59 << 11 << 1;
+  QTest::newRow("9-bus") << "9-bus" << 9 << 3 << 1;
 }
 
 // Each example project names its power system and scenarios (and no
@@ -916,6 +921,7 @@ void TestCore::examplesStability_data() {
   QTest::newRow("5-bus") << "5-bus" << "0 0 0";
   QTest::newRow("18-bus") << "18-bus" << "0";
   QTest::newRow("59-bus, fault cleared after 0.6 s") << "59-bus" << "1";
+  QTest::newRow("9-bus, fault cleared after 83 ms") << "9-bus" << "0";
 }
 
 // The software simulator finds the stability the examples describe
@@ -936,6 +942,28 @@ void TestCore::examplesStability() {
       count += gen.second ? 0 : 1;
     qInfo("%s scenario %zu: %d unstable", qPrintable(name), k, count);
     QCOMPARE(count, expected[static_cast<int>(k)].toInt());
+  }
+}
+
+// The 9-bus example is the WSCC 9-bus system: its power flow solution is
+// published (Anderson and Fouad, Power System Control and Stability), to
+// three decimals in voltage and 0.1 degree in angle
+void TestCore::wscc9PowerFlow() {
+  Powersystem pws("example", 100, 50);
+  ScenarioSet scs;
+  QVERIFY(loadExample("9-bus", pws, scs));
+  struct Solution { unsigned int bus; double V; double degrees; };
+  std::array<Solution, 9> const published{{
+      {1, 1.040, 0.0}, {2, 1.025, 9.3}, {3, 1.025, 4.7},
+      {4, 1.026, -2.2}, {5, 0.996, -4.0}, {6, 1.013, -3.7},
+      {7, 1.026, 3.7}, {8, 1.016, 0.7}, {9, 1.032, 2.0}}};
+  for (auto const& ref : published) {
+    Bus* bus = nullptr;
+    QCOMPARE(pws.getBus(ref.bus, bus), 0);
+    double const degrees = bus->theta * 180 / std::numbers::pi;
+    qInfo("bus %u: V %.4f, angle %.2f degrees", ref.bus, bus->V, degrees);
+    QVERIFY(std::abs(bus->V - ref.V) <= 5e-4);
+    QVERIFY(std::abs(degrees - ref.degrees) <= 0.05);
   }
 }
 
