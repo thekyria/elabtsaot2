@@ -25,6 +25,7 @@
 #include <cmath>
 #include <complex>
 #include <memory>
+#include <numbers>
 
 using namespace elabtsaot;
 using cplx = std::complex<double>;
@@ -683,7 +684,7 @@ void TestCore::simulatorSwConstantPowerLoad() {
   double after = voltage3(data[0].size() - 1);
   QVERIFY2(during < 0.1, qPrintable(QString::number(during)));
   QVERIFY2(after > 0.8, qPrintable(QString::number(after)));
-  for (double angle : data[1]) QVERIFY(std::abs(angle) < M_PI);
+  for (double angle : data[1]) QVERIFY(std::abs(angle) < std::numbers::pi);
 }
 
 // Bus and branch faults are supported; generator events are not

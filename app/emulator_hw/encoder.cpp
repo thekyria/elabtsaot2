@@ -16,8 +16,7 @@ using std::set;
 #include <iostream>
 using std::cout;
 using std::endl;
-#include <cmath>            // M_PI, double pow(double,double)
-#define _USE_MATH_DEFINES
+#include <numbers>
 #include <bitset>
 using std::bitset;
 #include <limits>
@@ -1955,7 +1954,7 @@ void encoder::detail::encode_TDgenerators(Slice const& sl,
   // IG2 Past output values for generators: Delta
   for (size_t  k = 0 ; k != sl.dig.pipe_TDgen.element_count_max() ; ++k ){
     temp64 = 0LL;
-    detail::form_word( sl.dig.pipe_TDgen.delta0[k]*2/M_PI, 54, 52, true, &temp64 );
+    detail::form_word( sl.dig.pipe_TDgen.delta0[k]*2/std::numbers::pi, 54, 52, true, &temp64 );
     tempLSB = static_cast<int32_t>( temp64 & mask32 );
     tempMSB = static_cast<int32_t>( (temp64 >> 32) & mask32 );
     gen_conf3.push_back( static_cast<uint32_t>(tempLSB) );

@@ -49,6 +49,9 @@ WarningsAsErrors: '*'
 # The Cypress headers in third_party/cypress-cyapi/include/ do not match.
 HeaderFilterRegex: '.*/(app/.*|cyusb/(src|include)/[^/]+)\.h$'
 CheckOptions:
+  # Only flag literals that really are a std::numbers constant, not data
+  # (such as recorded test values) that happens to lie near one.
+  modernize-use-std-numbers.DiffThreshold: '1e-9'
   cppcoreguidelines-init-variables.MathHeader: '<cmath>'
   cppcoreguidelines-special-member-functions.AllowSoleDefaultDtor: true
   cppcoreguidelines-special-member-functions.AllowMissingMoveFunctionsWhenCopyIsDeleted: true

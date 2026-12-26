@@ -21,12 +21,12 @@ using auxiliary::operator <<;
 using std::vector;
 #include <cmath>
 #include <iomanip>
+#include <numbers>
 #include <iostream>
 using std::cout;
 using std::cin;
 using std::endl;
 #include <cmath>
-#define _USE_MATH_DEFINES
 #include <cstdio>
 #include <cstdlib>
 
@@ -366,7 +366,7 @@ int Simulator_sw::do_simulate( Scenario const& sce, TDResults& res){
     time_store.push_back(t);
     for (size_t k(0); k!=genCount; ++k){
       angles_store[k].push_back(Xgen[k][0]);
-      speeds_store[k].push_back(Xgen[k][1]/(2*M_PI*baseF));
+      speeds_store[k].push_back(Xgen[k][1]/(2*std::numbers::pi*baseF));
       eq_tr_store[k].push_back(Xgen[k][2]);
       ed_tr_store[k].push_back(Xgen[k][3]);
       Pel_store[k].push_back(Pel[k]);
@@ -452,7 +452,7 @@ int Simulator_sw::do_simulate( Scenario const& sce, TDResults& res){
       time_store.push_back(t);
       for (size_t k(0); k!=genCount; ++k){
         angles_store[k].push_back(Xgen[k][0]);
-        speeds_store[k].push_back(Xgen[k][1]/(2*M_PI*baseF));
+        speeds_store[k].push_back(Xgen[k][1]/(2*std::numbers::pi*baseF));
         eq_tr_store[k].push_back(Xgen[k][2]);
         ed_tr_store[k].push_back(Xgen[k][3]);
         Pel_store[k].push_back(Pel[k]);
@@ -621,7 +621,7 @@ void Simulator_sw::_init0p0(complex Sgen, complex Vbus_, double ra, double xd_1,
   delta = std::arg(EQD_1);  // angle between the Q-axis (system frame of reference)
                             // and the q-axis (machine frame of reference)
   EQDm_1 = std::abs(EQD_1); // internal transient voltage magnitude
-  omega = 2.*M_PI*baseF;    // Synchronous speed in [rad/sec]
+  omega = 2.*std::numbers::pi*baseF;    // Synchronous speed in [rad/sec]
   Pel_ = _calculateActivePower_0p0(Vbus_, IQD);
 }
 
@@ -648,7 +648,7 @@ void Simulator_sw::_dynamics_0p0(complex Vbus_,
                                  double EQDm_1, double delta, double omega,
                                  double Pmech, double M, double D, double ra, double xd_1,
                                  double& ddelta, double& domega) const{
-  double omegaNominal = 2.0*M_PI*_pwsLocal.baseF;
+  double omegaNominal = 2.0*std::numbers::pi*_pwsLocal.baseF;
   complex IQD = _calculateCurrent_0p0(Vbus_, EQDm_1, delta, ra, xd_1);
   double Pel = _calculateActivePower_0p0(Vbus_, IQD);
   ddelta = omega - omegaNominal;
@@ -693,7 +693,7 @@ void Simulator_sw::_init1p1(complex Sgen, complex Vbus_, double ra, double xq, d
   Ed_1 = Eqd_1.imag(); // d-axis internal transient voltage
 
   // Synchronous speed in [rad/sec]
-  omega = 2.*M_PI*baseF;
+  omega = 2.*std::numbers::pi*baseF;
 
   // Initialize power
   Pel_= _calculateActivePower_1p1(Vbus_, delta, Iqd);
@@ -753,7 +753,7 @@ void Simulator_sw::_dynamics_1p1(complex Vbus_,
                    double delta, double omega, double Eq_1, double Ed_1, double Efd,
                    double Pmech, double M, double D, double ra, double xd, double xq, double xd_1, double xq_1, double Td0_1, double Tq0_1,
                    double& ddelta, double& domega, double& dEq_1, double& dEd_1) const{
-  double omegaNominal = 2.0*M_PI*_pwsLocal.baseF;
+  double omegaNominal = 2.0*std::numbers::pi*_pwsLocal.baseF;
   complex Iqd = _calculateCurrent_1p1(Vbus_, delta, Eq_1, Ed_1, ra, xd_1, xq_1);
   double Iq = Iqd.real(); // q-axis armature current
   double Id = Iqd.imag(); // d-axis armature current

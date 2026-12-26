@@ -9,10 +9,9 @@ using std::string;
 using std::vector;
 #include <sstream>
 using std::stringstream;
-#include <cmath> // for M_PI constant
+#include <cmath>
 #include <ctime> // for time(), ctime()
 #include <utility>
-#define _USE_MATH_DEFINES
 
 using UintPair = UintUintBimap::value_type; //!< Auxiliary definition for UintUintBimap
 using UintUintBimapConstIt = UintUintBimap::const_iterator; //!< Auxiliary definition for UintUintBimap

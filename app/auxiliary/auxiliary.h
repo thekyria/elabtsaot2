@@ -19,6 +19,7 @@ EPFL
 #include <cstring> // std::memcpy
 #include <iostream> // std::cout, std::endl, std::right, std::hex, std::dec
 #include <cmath> // std::floor, std::ceil
+#include <numbers> // std::numbers::pi
 #include <complex> // std::complex
 #include <ctime> // std::time
 #include <boost/mpl/if.hpp>
@@ -167,8 +168,8 @@ inline int countToFirstDecimal(double num){
   return count;
 }
 
-inline double deg2rad(double deg){ return deg*M_PI/180; } //!< Degrees to rad converter
-inline double rad2deg(double rad){ return rad*180/M_PI; } //!< Rad to degrees converter
+inline double deg2rad(double deg){ return deg*std::numbers::pi/180; } //!< Degrees to rad converter
+inline double rad2deg(double rad){ return rad*180/std::numbers::pi; } //!< Rad to degrees converter
 
 //! SHA1 message digest: 5 unsigned ints
 using SHA1Digest = std::array<unsigned int, 5>;
