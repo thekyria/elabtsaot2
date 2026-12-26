@@ -76,8 +76,8 @@ void Event::set_element_extId(unsigned int val){ _element_extId = val; }
 void Event::set_event_type(unsigned int val){ _event_type = val; }
 void Event::set_bool_arg(bool val){ _bool_arg = val; }
 void Event::set_double_arg(double val){ _double_arg = val; }
-void Event::set_double_arg_2(double val){ _double_arg_1 = val; }
-void Event::set_double_arg_1(double val){ _double_arg_2 = val; }
+void Event::set_double_arg_1(double val){ _double_arg_1 = val; }
+void Event::set_double_arg_2(double val){ _double_arg_2 = val; }
 void Event::set_uint_arg(unsigned int val){ _uint_arg = val; }
 
 // -- getters
@@ -90,6 +90,6 @@ unsigned int Event::element_extId() const{ return _element_extId; }
 unsigned int Event::event_type() const{ return _event_type; }
 bool Event::bool_arg() const{ return _bool_arg; }
 double Event::double_arg() const{ return _double_arg; }
-double Event::double_arg_2() const{ return _double_arg_1; }
-double Event::double_arg_1() const{ return _double_arg_2; }
+double Event::double_arg_1() const{ return _double_arg_1; }
+double Event::double_arg_2() const{ return _double_arg_2; }
 unsigned int Event::uint_arg() const{ return _uint_arg; }
