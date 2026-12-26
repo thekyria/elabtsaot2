@@ -2,6 +2,7 @@
 #
 #   cmake -S app -B build -DCMAKE_BUILD_TYPE=Release
 #     [-DELABTSAOT2_QT_VERSION=5] [-DQWT_PATH=...] [-DELABTSAOT2_WERROR=ON]
+#     [-DELABTSAOT2_SANITIZE=ON]
 #   cmake --build build
 #   ctest --test-dir build
 #
@@ -22,6 +23,8 @@ option(ELABTSAOT2_CYUSB
 option(ELABTSAOT2_NOSPIES "Build without spy support" OFF)
 option(BUILD_TESTING "Build the tests in tests/" ON)
 option(ELABTSAOT2_WERROR "Treat compiler warnings as errors (CI turns this on)" OFF)
+option(ELABTSAOT2_SANITIZE
+  "Build with AddressSanitizer and UndefinedBehaviorSanitizer (GCC or Clang, not MinGW)" OFF)
 set(CYUSB_PATH "${CMAKE_CURRENT_SOURCE_DIR}/../cyusb" CACHE PATH
   "Folder with include/ and lib/ of CyUSB (with ELABTSAOT2_CYUSB)")
 set(QWT_PATH "" CACHE PATH "Qwt installed from source (include/, lib/)")
@@ -328,6 +331,19 @@ target_link_libraries(elabtsaot2_core PUBLIC
 if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
   target_compile_options(elabtsaot2_core PUBLIC -Wall -Wextra
     $<$<BOOL:${ELABTSAOT2_WERROR}>:-Werror>)
+endif()
+# ASan and UBSan for the core, the application and the tests. Undefined
+# behaviour stops the program, so that a test that hits it fails.
+if(ELABTSAOT2_SANITIZE)
+  if(NOT CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang" OR MINGW OR MSVC)
+    message(FATAL_ERROR
+      "ELABTSAOT2_SANITIZE needs GCC or Clang on Linux or macOS; "
+      "MinGW's GCC has no sanitizer runtime.")
+  endif()
+  set(ELABTSAOT2_SANITIZE_FLAGS -fsanitize=address,undefined
+    -fno-sanitize-recover=undefined -fno-omit-frame-pointer)
+  target_compile_options(elabtsaot2_core PUBLIC ${ELABTSAOT2_SANITIZE_FLAGS})
+  target_link_options(elabtsaot2_core PUBLIC ${ELABTSAOT2_SANITIZE_FLAGS})
 endif()
 # Clang warns about Boost uBLAS's use of the deprecated std::iterator; this
 # header turns that warning off for uBLAS only (see the header)

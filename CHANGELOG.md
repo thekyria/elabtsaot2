@@ -30,6 +30,9 @@ and versions follow [Semantic Versioning](https://semver.org/).
 - cppcheck on `app/` in CI (it already ran on `cyusb/`).
 - A complexity check on `app/` in CI (lizard): new functions must keep a
   cyclomatic complexity of 15 or less.
+- CMake option `ELABTSAOT2_SANITIZE` to build with AddressSanitizer and
+  UndefinedBehaviorSanitizer; a CI job runs the start-up check and the tests
+  with it.
 
 ### Changed
 
@@ -57,6 +60,8 @@ and versions follow [Semantic Versioning](https://semver.org/).
   including unchecked return codes, a use of an unset generator pointer, a
   missing error check in DC power flow fitting, and a memory leak in the
   node dialog.
+- Importing a mapping or a scenario set leaked a temporary copy of it on
+  every import (found by AddressSanitizer).
 - The mapper model freed its arrays with `delete` instead of `delete[]`,
   and two string helpers leaked their buffers.
 - The raw read and write dialogs of the emulator hardware editor kept a

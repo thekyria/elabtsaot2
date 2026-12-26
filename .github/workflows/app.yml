@@ -103,6 +103,54 @@ jobs:
       - name: Run tests
         run: ctest --test-dir build --output-on-failure
 
+  linux-sanitize:
+    # AddressSanitizer (with its leak checker) and UndefinedBehaviorSanitizer.
+    # Debug, so that Boost uBLAS checks its indices too.
+    name: Linux (Ubuntu, Qt 5, ASan + UBSan)
+    runs-on: ubuntu-24.04
+    env:
+      ASAN_OPTIONS: detect_leaks=1
+      UBSAN_OPTIONS: print_stacktrace=1
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            qtbase5-dev libqt5svg5-dev libqt5opengl5-dev libqwt-qt5-dev \
+            libboost-dev liblapack-dev libblas-dev \
+            libxml2-dev pkg-config ninja-build g++-14
+
+      - name: Limit address randomization
+        # ASan cannot map its shadow memory with the kernel's highest mmap
+        # randomization; 28 bits is the usual setting it works with.
+        run: sudo sysctl vm.mmap_rnd_bits=28
+
+      - name: Configure
+        run: cmake -S app -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug -DELABTSAOT2_QT_VERSION=5 -DCMAKE_CXX_COMPILER=g++-14 -DELABTSAOT2_WERROR=ON -DELABTSAOT2_SANITIZE=ON
+
+      - name: Build
+        # -k 0: keep going after a failure, so one run shows every error
+        run: cmake --build build -- -k 0
+
+      - name: Start-up check
+        # As in the Linux job: the app should run until the timeout stops it
+        # (exit code 124). A sanitizer error makes it exit early instead.
+        # Leaks are not checked here, as the timeout kills the app.
+        run: |
+          set +e
+          QT_QPA_PLATFORM=offscreen timeout 15 build/elab-tsaot2
+          code=$?
+          set -e
+          echo "exit code $code"
+          test "$code" -eq 124
+
+      - name: Run tests
+        run: ctest --test-dir build --output-on-failure
+
   linux-qt6:
     name: Linux (Ubuntu, Qt 6)
     runs-on: ubuntu-24.04
