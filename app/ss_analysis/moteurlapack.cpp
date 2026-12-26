@@ -17,6 +17,10 @@ using namespace ublas;
 #include <algorithm>                  // for std::max
 #include <cmath>
 #include <vector>                     // for std::vector
+#include <boost/any.hpp>
+#include <boost/numeric/ublas/matrix.hpp>
+#include <boost/numeric/ublas/vector.hpp>
+#include <cstddef>
 
 // LAPACK solver for a general real system A*X = B (Fortran symbol)
 extern "C" void dgesv_( int const* n, int const* nrhs, double* a,
@@ -51,10 +55,6 @@ int gesv( ublas::matrix<double,ublas::column_major>& A,
 #include <complex>
 using std::polar;
 #include <iostream>
-#include <boost/any.hpp>
-#include <boost/numeric/ublas/matrix.hpp>
-#include <boost/numeric/ublas/vector.hpp>
-#include <cstddef>
 using std::cout;
 using std::endl;
 

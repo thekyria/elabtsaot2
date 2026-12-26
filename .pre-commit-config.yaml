@@ -6,8 +6,9 @@
 # CI (.github/workflows/pre-commit.yml) runs these on every file, except
 # gitleaks, which has its own workflow.
 
-# Cypress's CyAPI is vendored as is.
-exclude: ^third_party/
+# Cypress's CyAPI is vendored as is, and so are the results files the tests
+# compare against (app/tests/data/**/*.res).
+exclude: ^(third_party/|app/tests/data/.*\.res$)
 
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks

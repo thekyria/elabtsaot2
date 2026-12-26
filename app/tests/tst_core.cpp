@@ -15,6 +15,16 @@
 #include "auxiliary.h"
 #include "simulator_sw.h"
 #include "tdresults.h"
+#include "atom.h"
+#include "branch.h"
+#include "bus.h"
+#include "generator.h"
+#include "load.h"
+#include "pwsmappermodelelement.h"
+#include "pwsmodel.h"
+#include "pwsmodelelement.h"
+#include "ssengine.h"
+#include "tdresultsidentifier.h"
 
 #include <QBuffer>
 
@@ -269,6 +279,7 @@ class TestCore : public QObject {
   void examplesStability_data();
   void wscc9PowerFlow();
   void examplesStability();
+  void simulatorSwMatches2012();
 };
 
 void TestCore::powerFlowTwoBus_data() {
@@ -975,15 +986,77 @@ void TestCore::wscc9PowerFlow() {
   }
 }
 
+// The 59-bus case simulated by the software simulator in May 2012, from
+// tests/data/laurent59-2012/ (see its README). Today's results are compared
+// with the 2012 ones, and with today's own at 1 s and 5 s, which pins them.
+void TestCore::simulatorSwMatches2012() {
+  QString const dir = QStringLiteral(ELABTSAOT2_TESTDATA_DIR "/laurent59-2012/");
+  Powersystem pws("laurent59", 100, 50);
+  QCOMPARE(io::importPowersystem((dir + "laurent59.xml").toStdString(), &pws), 0);
+  QCOMPARE(pws.validate(), 0);
+  QCOMPARE(MoteurLapack().solvePowerFlow(pws), 0);
+  ScenarioSet scs;
+  QCOMPARE(io::importScenarioSet((dir + "laurent59_scenarios.xml").toStdString(), &scs), 0);
+  QCOMPARE(scs.scenarios.size(), size_t(1));
+  TDResults ref;
+  QCOMPARE(io::importTDResults((dir + "simu57.res").toStdString(), &ref), 0);
+
+  // Simulate the variables of the 2012 file, in its order: the time, then
+  // the angle of each of the 11 generators
+  std::vector<TDResultIdentifier> const ids = ref.identifiers();
+  QCOMPARE(ids.size(), size_t(12));
+  QCOMPARE(ids[0].variable, int(TDRESULTS_TIME));
+  TDResults res(ids);
+  Simulator_sw sim(&pws, nullptr);
+  QCOMPARE(sim.simulate(scs.scenarios[0], res), 0);
+  auto const data = res.data();
+  auto const refData = ref.data();
+  QCOMPARE(data[0].size(), refData[0].size());
+  for (size_t k = 0; k != data[0].size(); ++k)
+    QVERIFY(std::abs(data[0][k] - refData[0][k]) < 1e-9);
+
+  // Largest angle difference from 2012 up to 'until' seconds. Before the
+  // fault they agree to the file's precision; the gap grows after it,
+  // because the generators near the fault accelerate differently during it
+  // (the cause is not known; the code from before this revival shows the
+  // same gap).
+  auto worstUntil = [&](double until) {
+    double worst = 0;
+    for (size_t k = 0; k != data[0].size() && data[0][k] <= until + 1e-9; ++k)
+      for (size_t j = 1; j != ids.size(); ++j)
+        worst = std::max(worst, std::abs(data[j][k] - refData[j][k]));
+    return worst;
+  };
+  struct Window { double until; double tolerance; };
+  for (auto const w : {Window{0.0, 1e-8}, Window{0.3, 0.01}, Window{1.0, 0.12},
+                       Window{5.0, 0.35}}) {
+    double const worst = worstUntil(w.until);
+    qInfo("until %.1f s: largest difference from 2012 %.3g rad", w.until, worst);
+    QVERIFY2(worst < w.tolerance, qPrintable(QString::number(worst, 'g', 6)));
+  }
+
+  // Today's angles [rad] at 1 s and 5 s
+  struct Angles { unsigned int gen; double at1; double at5; };
+  std::array<Angles, 11> const today{{
+      {1, 0.000031213, 0.000283161},  {7, 0.328966686, 0.344917366},
+      {8, 0.444642035, 0.468042982},  {9, 0.911252903, -0.098902586},
+      {11, 0.388710837, 0.024255622}, {12, 0.406585911, 0.036879852},
+      {19, 0.392937184, 0.393595656}, {28, 0.400122034, 0.429636732},
+      {34, 0.371795672, 0.389247377}, {36, 0.239015629, 0.075447507},
+      {54, 0.402592538, 0.479948593}}};
+  size_t const k1 = sampleAt(data[0], 1.0);
+  size_t const k5 = sampleAt(data[0], 5.0);
+  QVERIFY(k1 < data[0].size() && k5 < data[0].size());
+  for (size_t j = 1; j != ids.size(); ++j) {
+    QCOMPARE(ids[j].extId, today.at(j - 1).gen);
+    QVERIFY2(std::abs(data[j][k1] - today.at(j - 1).at1) < kTol,
+             qPrintable(QStringLiteral("gen %1 at 1 s: %2").arg(ids[j].extId)
+                            .arg(data[j][k1], 0, 'g', 12)));
+    QVERIFY2(std::abs(data[j][k5] - today.at(j - 1).at5) < kTol,
+             qPrintable(QStringLiteral("gen %1 at 5 s: %2").arg(ids[j].extId)
+                            .arg(data[j][k5], 0, 'g', 12)));
+  }
+}
+
 QTEST_GUILESS_MAIN(TestCore)
 #include "tst_core.moc"
-#include "atom.h"
-#include "branch.h"
-#include "bus.h"
-#include "generator.h"
-#include "load.h"
-#include "pwsmappermodelelement.h"
-#include "pwsmodel.h"
-#include "pwsmodelelement.h"
-#include "ssengine.h"
-#include "tdresultsidentifier.h"

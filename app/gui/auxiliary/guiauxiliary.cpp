@@ -9,6 +9,10 @@ using namespace elabtsaot;
 #include <QDoubleSpinBox>
 #include <QPushButton>
 #include <QLineEdit>
+#include <QBoxLayout>
+#include <QDir>
+#include <QSpinBox>
+#include <string>
 
 using std::string;
 
@@ -58,10 +62,6 @@ int guiauxiliary::askInt(QString const& title, int& val, int const& min, int con
 }
 
 #include <QLabel>
-#include <QBoxLayout>
-#include <QDir>
-#include <QSpinBox>
-#include <string>
 
 int guiauxiliary::askString(QString const& title, std::string& v){
   // Dialog itself

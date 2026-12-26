@@ -36,6 +36,9 @@ and versions follow [Semantic Versioning](https://semver.org/).
 - `scripts/convert-v1-powersystem.py` converts power systems from the
   application's first XML format (before October 2013) to the current one.
 - cppcheck on `app/` in CI (it already ran on `cyusb/`).
+- A test against results from 2012: a 59-bus case simulated in May 2012
+  (`app/tests/data/laurent59-2012/`) is simulated again and compared with
+  them, and with today's results at 1 s and 5 s.
 - Include what you use: every source file and header in `app/` and `cyusb/`
   now includes the headers it uses directly (about 700 includes added), and
   CI fails on a missing or unused include (`scripts/check-includes.py`, with

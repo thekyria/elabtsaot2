@@ -11,6 +11,11 @@ using namespace elabtsaot;
 
 #include <QAction>
 #include <QToolBar>
+#include <QBoxLayout>
+#include <QIcon>
+#include <QObject>
+#include <QSplitter>
+#include <QWidget>
 
 #include <boost/numeric/ublas/io.hpp>
 
@@ -107,11 +112,6 @@ void PowerFlowEditor::logPowerFlowResultsSlot(){
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QPushButton>
-#include <QBoxLayout>
-#include <QIcon>
-#include <QObject>
-#include <QSplitter>
-#include <QWidget>
 
 int PowerFlowEditor::logPowerFlowDialog(bool* toConsole, QString& filename){
   auto* dialog = new QDialog();
