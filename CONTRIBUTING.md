@@ -69,6 +69,28 @@ intentional, suppress it on the line above with a comment that says why:
 // cppcheck-suppress duplicateAssignExpression
 ```
 
+### Complexity (lizard)
+
+CI fails if a function in `app/` or `cyusb/` has a cyclomatic complexity
+above 15. Functions that were already above it are listed in
+`whitelizard.txt` (for `app/`) and `cyusb/whitelizard.txt`, and not
+checked; remove a line once its function is simplified, and split a new
+complex function rather than adding it there. To run the check locally,
+with [uv](https://docs.astral.sh/uv/):
+
+```bash
+uvx lizard app -C 15 -w -W whitelizard.txt
+cd cyusb && uvx lizard src include test -C 15 -w -W whitelizard.txt
+```
+
+For an HTML report of every function (CI uploads the same report as the
+`lizard-report` artifact of each run, and `cyusb-lizard-report` for
+`cyusb/`):
+
+```bash
+uvx --with jinja2 lizard app --html > complexity.html
+```
+
 ### Sanitizers
 
 A CI job builds with AddressSanitizer and UndefinedBehaviorSanitizer and runs

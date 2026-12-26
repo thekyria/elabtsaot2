@@ -28,6 +28,8 @@ and versions follow [Semantic Versioning](https://semver.org/).
   CI builds with it on.
 - A Clang build in CI, with warnings as errors.
 - cppcheck on `app/` in CI (it already ran on `cyusb/`).
+- A complexity check on `app/` and `cyusb/` in CI (lizard): new functions must keep a
+  cyclomatic complexity of 15 or less.
 - CMake option `ELABTSAOT2_SANITIZE` to build with AddressSanitizer and
   UndefinedBehaviorSanitizer; a CI job runs the start-up check and the tests
   with it.

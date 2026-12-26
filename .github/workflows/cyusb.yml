@@ -101,6 +101,39 @@ jobs:
             --platform=win32A -Iinclude -Isrc --suppress=missingIncludeSystem \
             --error-exitcode=1 --quiet src test
 
+  lizard:
+    name: cyusb lizard (complexity)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install lizard
+        # jinja2 is for the HTML report
+        run: |
+          pipx install lizard==1.26.2
+          pipx inject lizard jinja2==3.1.6
+          lizard --version
+
+      - name: HTML report
+        # Every function, for browsing; download it from the run's artifacts
+        run: lizard src include test --html > lizard-report.html
+
+      # Fails on any function with a cyclomatic complexity above 15, except
+      # those listed in whitelizard.txt (here, in cyusb/), which already were
+      # when this check was added.
+      - name: Run lizard
+        run: lizard src include test -C 15 --warnings_only --whitelist whitelizard.txt
+
+      - uses: actions/upload-artifact@v7
+        # Also when the check fails, as that is when the report is wanted
+        if: ${{ !cancelled() }}
+        with:
+          name: cyusb-lizard-report
+          # Not affected by the working-directory default: relative to the
+          # repository root
+          path: cyusb/lizard-report.html
+          if-no-files-found: error
+
   clang-tidy:
     name: cyusb clang-tidy
     runs-on: ubuntu-latest

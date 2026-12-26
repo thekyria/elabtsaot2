@@ -1,0 +1,7 @@
+# Functions in cyusb/ that were already more complex than the lizard check in
+# CI allows (cyclomatic complexity above 15) when the check was added. They
+# are not checked; every other function is. Remove a line once its function
+# is simplified. Do not add new ones: split the function instead.
+#
+# One 'file:function' per line, with paths relative to cyusb/.
+src/cyusb_imp.cpp:CyUSB_impl::sendData
