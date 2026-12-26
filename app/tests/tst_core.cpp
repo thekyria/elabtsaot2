@@ -856,6 +856,7 @@ void TestCore::examplesStability() {
     int count = 0;
     for (auto const& gen : genStable[k])
       count += gen.second ? 0 : 1;
+    qInfo("%s scenario %zu: %d unstable", qPrintable(name), k, count);
     QCOMPARE(count, expected[static_cast<int>(k)].toInt());
   }
 }
