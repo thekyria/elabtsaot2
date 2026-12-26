@@ -508,7 +508,8 @@ jobs:
     # Every other Windows job builds the app with MinGW GCC (MSYS2); this one
     # checks that it also builds with MSVC. Qt is the official MSVC build,
     # Qwt is built from source against it, and the other libraries come from
-    # the runner's vcpkg.
+    # the runner's vcpkg. It links CyUSB too, so that the USB code is also
+    # compiled with MSVC's warnings as errors.
     name: Windows (MSVC, Qt 6)
     runs-on: windows-latest
     defaults:
@@ -603,10 +604,23 @@ jobs:
           path: C:/qwt-msvc
           key: qwt-${{ env.QWT_VERSION }}-qt6.8-msvc
 
+      - name: Build CyUSB (64-bit)
+        # The link to the emulator hardware, built with this job's MSVC as in
+        # the MSYS2 job. The folder it is copied to has the include/ and lib/
+        # layout that CYUSB_PATH expects.
+        run: |
+          cmake -S cyusb -B cyusb-build -G Ninja -DCMAKE_BUILD_TYPE=Release \
+            -DCYUSB_BUILD_TEST=OFF
+          cmake --build cyusb-build --target CyUSB
+          mkdir -p cyusb-x64/lib
+          cp cyusb-build/bin/CyUSB.dll cyusb-build/lib/CyUSB.lib cyusb-x64/lib/
+          cp -r cyusb/include cyusb-x64/include
+
       - name: Configure
         run: |
           cmake -S app -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DELABTSAOT2_QT_VERSION=6 \
             -DQWT_PATH="$QWT_DIR" -DELABTSAOT2_WERROR=ON \
+            -DELABTSAOT2_CYUSB=ON -DCYUSB_PATH="$(cygpath -m "$PWD/cyusb-x64")" \
             -DCMAKE_TOOLCHAIN_FILE="$VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake" \
             -DVCPKG_TARGET_TRIPLET="$VCPKG_TRIPLET"
 
@@ -620,16 +634,24 @@ jobs:
           {
             cygpath -w "$QWT_DIR/lib"
             cygpath -w "$VCPKG_INSTALLATION_ROOT/installed/$VCPKG_TRIPLET/bin"
+            cygpath -w "$PWD/cyusb-x64/lib"
           } >> "$GITHUB_PATH"
 
       - name: Start-up check
+        # As in the MSYS2 job: no board on the runner, so this checks that
+        # CyUSB.dll loads and its initialisation copes with no device.
         run: |
           set +e
-          QT_QPA_PLATFORM=offscreen timeout 15 build/elab-tsaot2.exe
+          QT_QPA_PLATFORM=offscreen timeout 15 build/elab-tsaot2.exe > startup.txt 2>&1
           code=$?
           set -e
+          cat startup.txt
           echo "exit code $code"
           test "$code" -eq 124
+          if ! grep -q "^USB: CyUSB" startup.txt; then
+            echo "No CyUSB initialisation message: was the app built with CyUSB?"
+            exit 1
+          fi
 
       - name: Run tests
         run: ctest --test-dir build --output-on-failure
