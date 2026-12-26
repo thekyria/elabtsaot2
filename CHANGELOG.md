@@ -68,6 +68,10 @@ and versions follow [Semantic Versioning](https://semver.org/).
   null element after logging that its lookup failed, the results bank editor
   leaked its header labels, and the XML exporter printed unsigned ids with
   `%d`.
+- Branches between two slices on the first column of the emulator grid were
+  not recognised as left-extension branches: their mapping failed, and so
+  did time-domain scenarios with an event on them. A check compared the
+  column pointer with null instead of the column with 0.
 - Typos in comments and messages.
 
 ### Removed

@@ -1219,7 +1219,6 @@ int PwsMapperModel::getElementMapping( int type,
   int map_col = el->col;
   *tab = floor( static_cast<double>(map_tab)/2.0 );
   *row = floor( static_cast<double>(map_row)/2.0 );
-  // cppcheck-suppress nullPointerRedundantCheck ; see 'col == nullptr' below
   *col = floor( static_cast<double>(map_col)/2.0 );
 
   if ( type == PWSMODELELEMENTTYPE_BR ){
@@ -1247,15 +1246,10 @@ int PwsMapperModel::getElementMapping( int type,
       if ( static_cast<size_t>(*row) == (_rows-1) ){
         // Top-row vertical intertab branches correspond to U embr pos
         *embr_pos = EMBRPOS_U;
-      // cppcheck-suppress nullPointerRedundantCheck ; see 'col == nullptr' below
       } else if ( static_cast<size_t>(*col) == (_cols-1) ){
         // Last-column vertical intertab branches correspond to R embr pos
         *embr_pos = EMBRPOS_R;
-      // FIXME: 'col' cannot be null here (it was dereferenced above), so this
-      // branch is never taken and first-column branches fall through to the
-      // checks below. '*col == 0' was probably meant, by analogy with
-      // '*row == 0'; left as is because it changes the hardware mapping.
-      } else if ( col == nullptr ){ // && fit_row != _rows
+      } else if ( *col == 0 ){ // && fit_row != _rows
         // First-column vertical intertab branches correspond to L embr pos
         *embr_pos = EMBRPOS_L;
   //      isOnLeftExtension = true;
