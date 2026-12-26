@@ -384,3 +384,110 @@ jobs:
 
       - name: Run tests
         run: ctest --test-dir build --output-on-failure
+
+  msvc:
+    # Every other Windows job builds the app with MinGW GCC (MSYS2); this one
+    # checks that it also builds with MSVC. Qt is the official MSVC build,
+    # Qwt is built from source against it, and the other libraries come from
+    # the runner's vcpkg.
+    name: Windows (MSVC, Qt 6)
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    env:
+      QWT_VERSION: 6.3.0
+      QWT_SHA256: dcb085896c28aaec5518cbc08c0ee2b4e60ada7ac929d82639f6189851a6129a
+      QWT_DIR: C:/qwt-msvc
+      VCPKG_TRIPLET: x64-windows
+      VCPKG_PORTS: >-
+        boost-any boost-bimap boost-bind boost-graph boost-mpl
+        boost-property-map boost-ptr-container boost-random boost-smart-ptr
+        boost-type-traits boost-ublas lapack libxml2
+      VCPKG_DEFAULT_BINARY_CACHE: C:/vcpkg-cache
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
+
+      - name: Set up MSVC
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Install Qt
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.8.*'
+          arch: win64_msvc2022_64
+          cache: true
+
+      - name: Cache vcpkg packages
+        uses: actions/cache@v6
+        with:
+          path: C:/vcpkg-cache
+          key: vcpkg-${{ env.VCPKG_TRIPLET }}-${{ github.run_id }}
+          restore-keys: vcpkg-${{ env.VCPKG_TRIPLET }}-
+
+      - name: Install Boost, LAPACK and libxml2 (vcpkg)
+        run: |
+          mkdir -p "$VCPKG_DEFAULT_BINARY_CACHE"
+          # shellcheck disable=SC2086 # the port list is meant to split
+          "$VCPKG_INSTALLATION_ROOT/vcpkg" install --triplet "$VCPKG_TRIPLET" $VCPKG_PORTS
+
+      - name: Cache Qwt
+        id: qwt-cache
+        uses: actions/cache@v6
+        with:
+          path: C:/qwt-msvc
+          key: qwt-${{ env.QWT_VERSION }}-qt6.8-msvc
+
+      - name: Build Qwt
+        if: steps.qwt-cache.outputs.cache-hit != 'true'
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -sSfL --retry 3 -o qwt.tar.bz2 \
+            "https://downloads.sourceforge.net/project/qwt/qwt/${QWT_VERSION}/qwt-${QWT_VERSION}.tar.bz2"
+          echo "${QWT_SHA256}  qwt.tar.bz2" | sha256sum -c -
+          tar xjf qwt.tar.bz2
+          cd "qwt-${QWT_VERSION}"
+          # Install into QWT_DIR; release only; skip the designer plugin,
+          # examples and tests
+          sed -i -E \
+            -e "s|^(\s*QWT_INSTALL_PREFIX\s*=).*|\1 ${QWT_DIR}|" \
+            -e "s|^(QWT_CONFIG\s*\+=\s*Qwt(Designer\|Examples\|Playground\|Tests))\s*$|#\1|" \
+            qwtconfig.pri
+          qmake qwt.pro "CONFIG-=debug_and_release" "CONFIG+=release"
+          nmake
+          nmake install
+
+      - name: Configure
+        run: |
+          cmake -S app -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DELABTSAOT2_QT_VERSION=6 \
+            -DQWT_PATH="$QWT_DIR" -DELABTSAOT2_WERROR=ON \
+            -DCMAKE_TOOLCHAIN_FILE="$VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake" \
+            -DVCPKG_TARGET_TRIPLET="$VCPKG_TRIPLET"
+
+      - name: Build
+        # -k 0: keep going after a failure, so one run shows every error
+        run: cmake --build build -- -k 0
+
+      - name: Find the DLLs at run time
+        # Qt's bin is already on PATH (install-qt-action)
+        run: |
+          {
+            cygpath -w "$QWT_DIR/lib"
+            cygpath -w "$VCPKG_INSTALLATION_ROOT/installed/$VCPKG_TRIPLET/bin"
+          } >> "$GITHUB_PATH"
+
+      - name: Start-up check
+        run: |
+          set +e
+          QT_QPA_PLATFORM=offscreen timeout 15 build/elab-tsaot2.exe
+          code=$?
+          set -e
+          echo "exit code $code"
+          test "$code" -eq 124
+
+      - name: Run tests
+        run: ctest --test-dir build --output-on-failure

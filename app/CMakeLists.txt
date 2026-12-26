@@ -328,6 +328,12 @@ target_link_libraries(elabtsaot2_core PUBLIC
 if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
   target_compile_options(elabtsaot2_core PUBLIC -Wall -Wextra
     $<$<BOOL:${ELABTSAOT2_WERROR}>:-Werror>)
+elseif(MSVC)
+  # /W3 is CMake's default for MSVC. /utf-8: some sources are UTF-8 (with
+  # and without a BOM). /external:W0: no warnings from the headers of the
+  # libraries (Qt, Qwt, Boost), which CMake passes as external includes.
+  target_compile_options(elabtsaot2_core PUBLIC /utf-8 /external:W0
+    $<$<BOOL:${ELABTSAOT2_WERROR}>:/WX>)
 endif()
 # Clang warns about Boost uBLAS's use of the deprecated std::iterator; this
 # header turns that warning off for uBLAS only (see the header)
