@@ -12,6 +12,7 @@ using std::stringstream;
 #include <cmath>
 #include <ctime> // for time(), ctime()
 #include <utility>
+#include <vector>
 
 using UintPair = UintUintBimap::value_type; //!< Auxiliary definition for UintUintBimap
 using UintUintBimapConstIt = UintUintBimap::const_iterator; //!< Auxiliary definition for UintUintBimap
@@ -162,22 +163,26 @@ int Powersystem::deleteBus(unsigned int busExtId, bool recursive){
   if(recursive){
     // If flag recursive is set, then the bus is deleted alongside all elements
     // (branches, loads, gens) that are connected to it
-    for(auto i = _brSet.begin(); i != _brSet.end(); ++i)
-      if (    (i->fromBusExtId == static_cast<int>(busExtId))
-           || (i->toBusExtId   == static_cast<int>(busExtId)) ){
-        deleteBranch(i->extId);
-        --i;
-      }
-    for(auto i = _genSet.begin(); i != _genSet.end(); ++i)
-      if ( i->busExtId == static_cast<int>(busExtId) ){
-        deleteGen(i->extId);
-        --i;
-      }
-    for(auto i = _loadSet.begin(); i != _loadSet.end(); ++i)
-      if (i->busExtId == static_cast<int>(busExtId)){
-        deleteLoad(i->extId);
-        --i;
-      }
+    // Collect the ids first: deleting erases from the sets being searched
+    int const bus = static_cast<int>(busExtId);
+    std::vector<unsigned int> ids;
+    for (auto const& br : _brSet)
+      if (br.fromBusExtId == bus || br.toBusExtId == bus)
+        ids.push_back(br.extId);
+    for (unsigned int id : ids)
+      deleteBranch(id);
+    ids.clear();
+    for (auto const& gen : _genSet)
+      if (gen.busExtId == bus)
+        ids.push_back(gen.extId);
+    for (unsigned int id : ids)
+      deleteGen(id);
+    ids.clear();
+    for (auto const& load : _loadSet)
+      if (load.busExtId == bus)
+        ids.push_back(load.extId);
+    for (unsigned int id : ids)
+      deleteLoad(id);
   } else{
     // If the flag is not set, and network elements (branches, loads, gens) are
     // connected to the bus to be deleted, then deleteBus fails

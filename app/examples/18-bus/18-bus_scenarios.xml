@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<scenarioSet xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+
+<id> 0 </id>
+<name> Default scenario set </name>
+<description>  </description>
+
+<scenario>
+	<extId> 190 </extId>
+	<name> Branch_6 </name>
+	<description>  </description>
+	<startTime> 0.000000000000 </startTime>
+	<stopTime> 5.000000000000 </stopTime>
+	<status> 1 </status>
+	<event>
+		<name> Fault_on </name>
+		<time> 0.000000000000 </time>
+		<description>  </description>
+		<status> 1 </status>
+		<element_type> 1 </element_type>
+		<element_extId> 6 </element_extId>
+		<event_type> 0 </event_type>
+		<bool_arg> 1 </bool_arg>
+		<double_arg> 0.500000000000 </double_arg>
+		<double_arg_1> 0.000001000000 </double_arg_1>
+		<double_arg_2> 0.000001000000 </double_arg_2>
+		<uint_arg> 0 </uint_arg>
+	</event>
+
+	<event>
+		<name> Fault_off </name>
+		<time> 0.070000000000 </time>
+		<description>  </description>
+		<status> 1 </status>
+		<element_type> 1 </element_type>
+		<element_extId> 6 </element_extId>
+		<event_type> 0 </event_type>
+		<bool_arg> 0 </bool_arg>
+		<double_arg> 0.500000000000 </double_arg>
+		<double_arg_1> 0.000001000000 </double_arg_1>
+		<double_arg_2> 0.000001000000 </double_arg_2>
+		<uint_arg> 0 </uint_arg>
+	</event>
+
+	<event>
+		<name> trip </name>
+		<time> 0.070000000000 </time>
+		<description>  </description>
+		<status> 1 </status>
+		<element_type> 1 </element_type>
+		<element_extId> 6 </element_extId>
+		<event_type> 1 </event_type>
+		<bool_arg> 1 </bool_arg>
+		<double_arg> 0.000000000000 </double_arg>
+		<double_arg_1> 0.000000000000 </double_arg_1>
+		<double_arg_2> 0.000000000000 </double_arg_2>
+		<uint_arg> 0 </uint_arg>
+	</event>
+
+</scenario>
+
+
+</scenarioSet>

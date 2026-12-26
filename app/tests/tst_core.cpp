@@ -204,6 +204,23 @@ size_t sampleAt(std::vector<double> const& time, double t) {
   return static_cast<size_t>(it - time.begin());
 }
 
+// Project file of the example 'name' in app/examples/
+std::string exampleProject(QString const& name) {
+  return QStringLiteral(ELABTSAOT2_EXAMPLES_DIR "/%1/%1.etp").arg(name)
+      .toStdString();
+}
+
+// Loads the example 'name': its power system, validated and with the power
+// flow solved, and its scenarios. Returns false if any step fails.
+bool loadExample(QString const& name, Powersystem& pws, ScenarioSet& scs) {
+  std::string pwsFile, schFile, mapFile, scsFile;
+  return io::importProject(exampleProject(name), pwsFile, schFile, mapFile,
+                           scsFile) == 0
+      && io::importPowersystem(pwsFile, &pws) == 0 && pws.validate() == 0
+      && MoteurLapack().solvePowerFlow(pws) == 0
+      && io::importScenarioSet(scsFile, &scs) == 0;
+}
+
 }  // namespace
 
 class TestCore : public QObject {
@@ -234,6 +251,11 @@ class TestCore : public QObject {
   void simulatorSwConstantPowerLoad_data();
   void simulatorSwConstantPowerLoad();
   void simulatorSwCompatibility();
+  void deleteBusRecursive();
+  void examplesLoadAndSolve_data();
+  void examplesLoadAndSolve();
+  void examplesStability_data();
+  void examplesStability();
 };
 
 void TestCore::powerFlowTwoBus_data() {
@@ -740,6 +762,103 @@ void TestCore::simulatorSwCompatibility() {
   genTrip.insertEvent(Event("trip", 0.1, EVENT_ELEMENT_TYPE_GEN, 1,
                             EVENT_EVENTTYPE_GENTRIP, true));
   QVERIFY(!sim.isEngineCompatible(genTrip));
+}
+
+// Deleting a bus with recursive set also deletes the branches and generators
+// connected to it; bus 1's branches are the first ones in the set
+void TestCore::deleteBusRecursive() {
+  Powersystem pws = threeBusSystem();
+  QCOMPARE(pws.deleteBus(1, false), 2);  // branches still connected
+  QCOMPARE(pws.deleteBus(1, true), 0);
+  QCOMPARE(static_cast<int>(pws.getBusCount()), 2);
+  QCOMPARE(static_cast<int>(pws.getBranchCount()), 1);
+  QCOMPARE(pws.getBranch(0)->extId, 3u);
+  QCOMPARE(static_cast<int>(pws.getGenCount()), 1);
+
+  Powersystem other = threeBusSystem();
+  QCOMPARE(other.deleteBus(2, true), 0);
+  QCOMPARE(static_cast<int>(other.getBranchCount()), 1);
+  QCOMPARE(other.getBranch(0)->extId, 2u);
+  QCOMPARE(static_cast<int>(other.getGenCount()), 0);
+}
+
+void TestCore::examplesLoadAndSolve_data() {
+  QTest::addColumn<QString>("name");
+  QTest::addColumn<int>("buses");
+  QTest::addColumn<int>("generators");
+  QTest::addColumn<int>("scenarios");
+  QTest::newRow("5-bus") << "5-bus" << 5 << 4 << 3;
+  QTest::newRow("18-bus") << "18-bus" << 18 << 6 << 1;
+  QTest::newRow("59-bus") << "59-bus" << 59 << 11 << 1;
+}
+
+// Each example project names its power system and scenarios (and no
+// schematic or mapping); the power system imports and validates, both
+// engines solve its power flow and agree, and the scenarios import.
+void TestCore::examplesLoadAndSolve() {
+  QFETCH(QString, name);
+  QFETCH(int, buses);
+  QFETCH(int, generators);
+  QFETCH(int, scenarios);
+  std::string pwsFile, schFile, mapFile, scsFile;
+  QCOMPARE(io::importProject(exampleProject(name), pwsFile, schFile, mapFile,
+                             scsFile), 0);
+  QVERIFY(schFile.empty());
+  QVERIFY(mapFile.empty());
+
+  Powersystem a("a", 100, 50);
+  QCOMPARE(io::importPowersystem(pwsFile, &a), 0);
+  QCOMPARE(static_cast<int>(a.getBusCount()), buses);
+  QCOMPARE(static_cast<int>(a.getGenCount()), generators);
+  QCOMPARE(a.validate(), 0);
+  Powersystem b = a;
+  QCOMPARE(MoteurLapack().solvePowerFlow(a), 0);
+  QCOMPARE(MoteurRenard().solvePowerFlow(b), 0);
+  for (size_t k = 0; k != a.getBusCount(); ++k) {
+    QVERIFY(a.getBus(k)->V > 0.8 && a.getBus(k)->V < 1.1);
+    QVERIFY(std::abs(a.getBus(k)->V - b.getBus(k)->V) < kTol);
+    QVERIFY(std::abs(a.getBus(k)->theta - b.getBus(k)->theta) < kTol);
+  }
+
+  // Loading a project in the application also builds the (empty) mapping
+  EmulatorHw emuhw;
+  QCOMPARE(emuhw.init(1), 0);
+  PwsMapperModel mmd(&a, &emuhw);
+  QCOMPARE(mmd.init(), 0);
+
+  ScenarioSet scs;
+  QCOMPARE(io::importScenarioSet(scsFile, &scs), 0);
+  QCOMPARE(static_cast<int>(scs.scenarios.size()), scenarios);
+}
+
+void TestCore::examplesStability_data() {
+  QTest::addColumn<QString>("name");
+  // Per scenario, how many generators lose synchronism
+  QTest::addColumn<QString>("unstable");
+  QTest::newRow("5-bus") << "5-bus" << "0 0 0";
+  QTest::newRow("18-bus") << "18-bus" << "0";
+  QTest::newRow("59-bus, fault cleared after 0.6 s") << "59-bus" << "1";
+}
+
+// The software simulator finds the stability the examples describe
+void TestCore::examplesStability() {
+  QFETCH(QString, name);
+  QFETCH(QString, unstable);
+  Powersystem pws("example", 100, 50);
+  ScenarioSet scs;
+  QVERIFY(loadExample(name, pws, scs));
+  Simulator_sw sim(&pws, nullptr);
+  std::vector<std::map<unsigned int, bool>> genStable;
+  QCOMPARE(sim.checkStability(scs.scenarios, genStable), 0);
+  QStringList const expected = unstable.split(' ');
+  QCOMPARE(static_cast<int>(genStable.size()), static_cast<int>(expected.size()));
+  for (size_t k = 0; k != genStable.size(); ++k) {
+    int count = 0;
+    for (auto const& gen : genStable[k])
+      count += gen.second ? 0 : 1;
+    qInfo("%s scenario %zu: %d unstable", qPrintable(name), k, count);
+    QCOMPARE(count, expected[static_cast<int>(k)].toInt());
+  }
 }
 
 QTEST_GUILESS_MAIN(TestCore)

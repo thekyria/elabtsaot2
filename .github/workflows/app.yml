@@ -402,6 +402,7 @@ jobs:
           cp build/elab-tsaot2.exe "$PKG/"
           cp cyusb-x64/lib/CyUSB.dll "$PKG/"
           cp LICENSE README.md "$PKG/"
+          cp -r app/examples "$PKG/examples"
           # Qwt is not a Qt module, so name the Qt modules it uses as well.
           # The app does not use the network: the "generic" plugin (TUIO
           # touch input) would bring in Qt6Network, and with it the tls and
