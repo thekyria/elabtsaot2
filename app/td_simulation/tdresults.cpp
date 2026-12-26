@@ -16,9 +16,8 @@ using std::string;
 #include <utility>
 using std::string;
 
-TDResults::TDResults(){
-  _sha1Digest = auxiliary::SHA1toStr(auxiliary::SHA1Digest{});
-}
+TDResults::TDResults() :
+  _sha1Digest(auxiliary::SHA1toStr(auxiliary::SHA1Digest{})) {}
 
 TDResults::TDResults( Powersystem const* pws, Scenario const* sce ){
 

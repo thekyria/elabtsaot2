@@ -41,7 +41,7 @@ in it are in scope only where this project can work around them.
 
 On every push and pull request, CI runs:
 
-- clang-tidy on `app/` and `cyusb/`, and cppcheck on `cyusb/`
+- clang-tidy and cppcheck on `app/` and `cyusb/`
 - gitleaks on the new commits, plus a weekly scan of the whole history
 - the application's tests on Linux and Windows
 

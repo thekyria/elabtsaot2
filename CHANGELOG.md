@@ -27,6 +27,7 @@ and versions follow [Semantic Versioning](https://semver.org/).
 - CMake option `ELABTSAOT2_WERROR` to treat compiler warnings as errors;
   CI builds with it on.
 - A Clang build in CI, with warnings as errors.
+- cppcheck on `app/` in CI (it already ran on `cyusb/`).
 
 ### Changed
 
@@ -63,6 +64,10 @@ and versions follow [Semantic Versioning](https://semver.org/).
   `class`/`struct` declarations, unused constants and fields, and a
   self-assignment. Boost uBLAS's use of the deprecated `std::iterator` is
   hidden from Clang for uBLAS only.
+- Bugs found by cppcheck: the schematic editor and mover dereferenced a
+  null element after logging that its lookup failed, the results bank editor
+  leaked its header labels, and the XML exporter printed unsigned ids with
+  `%d`.
 - Typos in comments and messages.
 
 ### Removed
