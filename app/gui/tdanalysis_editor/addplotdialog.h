@@ -17,7 +17,7 @@ class QLineEdit;
 
 namespace elabtsaot{
 
-class TDResultsPlotProperties;
+struct TDResultsPlotProperties;
 
 class AddPlotDialog : public QObject {
 

@@ -41,7 +41,7 @@ class RawWriteToDeviceDialog : public QObject {
 
  private:
 
-  size_t const& _deviceCount;
+  size_t _deviceCount;
   size_t& _devId;
   unsigned int& _startAddress;
   std::vector<uint32_t>& _wrdata;

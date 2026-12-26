@@ -795,7 +795,7 @@ int TDEmulator::do_simulate( Scenario const& sce, TDResults& res ){
 
   // Update available results vector
   for ( size_t k = 0; k != resultsRequested.size() ; ++k )
-    res.set_dataExists( k, resultsRequested[k] & resultsReady[k] );
+    res.set_dataExists( k, resultsRequested[k] && resultsReady[k] );
 
   cout << "TDEmulator::do_simulate(): ";
   cout << "simulation (" << numberOfRuns << " runs) completed!" << endl;
@@ -1237,7 +1237,7 @@ int TDEmulator::do_simulate( Scenario const& sce, TDResults& res ){
 
   // Update available results vector
   for ( size_t k = 0; k != resultsRequested.size() ; ++k )
-    res.set_dataExists( k, resultsRequested[k] & resultsReady[k] );
+    res.set_dataExists( k, resultsRequested[k] && resultsReady[k] );
 
   cout << "TDEmulator::do_simulate(): ";
   cout << "simulation (" << numberOfRuns << " runs) completed!" << endl;

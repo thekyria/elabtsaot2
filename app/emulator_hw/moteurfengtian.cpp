@@ -39,7 +39,7 @@ constexpr auto GPF_ADDR_BETA = 604;
 constexpr auto GPF_ADDR_START = 605;
 constexpr auto GPF_ADDR_STOP = 606;
 constexpr auto GPF_ADDR_MAXITER = 607;
-constexpr auto GPF_ADDR_NIOSSAMPLE = 608;
+[[maybe_unused]] constexpr auto GPF_ADDR_NIOSSAMPLE = 608;
 constexpr auto GPF_ADDR_TOL = 609;
 constexpr auto GPF_ADDR_ITERCOUNT = 610;
 constexpr auto GPF_ADDR_RESULTS = 611;
@@ -50,7 +50,7 @@ constexpr auto GPF_WRCODE_HIZ = 6666;
 
 constexpr auto GPF_RDCODE_CONVERGED = 9999;
 constexpr auto GPF_RDCODE_NOTCONVERGED = 6666;
-constexpr auto GPF_RDCODE_ISRESET = 3333;
+[[maybe_unused]] constexpr auto GPF_RDCODE_ISRESET = 3333;
 
 // ---------------------------------
 

@@ -54,7 +54,6 @@ class GTDAViewer : public SchematicViewer {
                          PwsSchematicModelElement const& brCd,
                          double cctMin, double cctMax );
 
-  Powersystem const* _pws;
   PwsSchematicModel const* _smd;
   int _mode{GTDAVIEWER_MODE_IDLE};
 

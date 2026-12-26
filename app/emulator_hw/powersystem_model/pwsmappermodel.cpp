@@ -22,8 +22,6 @@ using std::endl;
 using std::make_pair;
 using std::pair;
 
-constexpr auto VERBOSE_MMD = 0;
-
 PwsMapperModel::PwsMapperModel( Powersystem const* pws, EmulatorHw const* emuhw ) :
     PwsModel(pws),
     _emuhw(emuhw) {

@@ -60,7 +60,8 @@ class USBFPGAInterface{
  private:
 
   //! Status of the USB communication
-  CyUSB* _dev{nullptr};                   // handle to the USB comm device
+  // Handle to the USB comm device; used only with ELABTSAOT2_CYUSB
+  [[maybe_unused]] CyUSB* _dev{nullptr};
 };
 
 struct USBDevice{

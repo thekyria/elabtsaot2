@@ -56,7 +56,7 @@ public slots:
 
 private:
 
-  size_t const& _deviceCount;
+  size_t _deviceCount;
   size_t& _devId;
   unsigned int& _startAddress;
   size_t& _wordCount;
