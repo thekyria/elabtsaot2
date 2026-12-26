@@ -2,7 +2,7 @@
 #include "powersystemeditordialogs.h"
 using namespace elabtsaot;
 
-#include "powersystem.h"
+#include "powersystem.h" // IWYU pragma: keep
 
 #include <QDialog>
 #include <QFileDialog>

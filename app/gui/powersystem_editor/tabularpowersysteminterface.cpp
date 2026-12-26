@@ -5,7 +5,7 @@
 using namespace elabtsaot;
 
 #include "powersystem.h"
-#include "pwsmappermodelelement.h"
+#include "pwsmappermodelelement.h" // IWYU pragma: keep
 
 
 // Implementation of methods of base class

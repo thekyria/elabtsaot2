@@ -9,6 +9,7 @@ on:
       - 'cyusb/**'
       - 'third_party/cypress-cyapi/**'
       - '.clang-tidy'
+      - 'scripts/check-includes.sh'
       - '.editorconfig'
       - '.github/workflows/cyusb.yml'
   pull_request:
@@ -16,6 +17,7 @@ on:
       - 'cyusb/**'
       - 'third_party/cypress-cyapi/**'
       - '.clang-tidy'
+      - 'scripts/check-includes.sh'
       - '.editorconfig'
       - '.github/workflows/cyusb.yml'
   workflow_dispatch:
@@ -142,7 +144,7 @@ jobs:
       - name: Install clang-tidy and MinGW-w64 headers
         run: |
           sudo apt-get update
-          sudo apt-get install -y clang-tidy g++-mingw-w64-i686 g++-mingw-w64-x86-64
+          sudo apt-get install -y clang-tidy clang-tools g++-mingw-w64-i686 g++-mingw-w64-x86-64
 
       # Checks are configured in .clang-tidy at the repository root. The code is Windows-only, so
       # it is analysed against the MinGW-w64 headers for both targets.
@@ -154,6 +156,17 @@ jobs:
             # Absolute include paths: the header filter matches the path a header
             # was found at, so with -Iinclude include/cyusb.h went unchecked
             clang-tidy --quiet src/cyusb.cpp src/cyusb_imp.cpp test/main.cpp -- \
+              --target="$target" -std=c++11 -I"$PWD/include" \
+              -I"$PWD/../third_party/cypress-cyapi/include" -I"$PWD/src" -Wno-unknown-pragmas
+          done
+
+      # Unused includes, with the same compiler arguments (see scripts/check-includes.sh)
+      - name: Check for unused includes
+        if: ${{ !cancelled() }}
+        run: |
+          for target in i686-w64-mingw32 x86_64-w64-mingw32; do
+            echo "== $target"
+            ../scripts/check-includes.sh src/cyusb.cpp src/cyusb_imp.cpp test/main.cpp -- \
               --target="$target" -std=c++11 -I"$PWD/include" \
               -I"$PWD/../third_party/cypress-cyapi/include" -I"$PWD/src" -Wno-unknown-pragmas
           done

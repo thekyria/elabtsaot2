@@ -36,6 +36,10 @@ and versions follow [Semantic Versioning](https://semver.org/).
 - `scripts/convert-v1-powersystem.py` converts power systems from the
   application's first XML format (before October 2013) to the current one.
 - cppcheck on `app/` in CI (it already ran on `cyusb/`).
+- CI checks against unused code: unused includes (`scripts/check-includes.sh`,
+  with clang-include-cleaner) and unused `using` declarations (clang-tidy) in
+  `app/` and `cyusb/`, and a pre-commit hook against commented-out includes
+  and using-declarations.
 - A complexity check on `app/` and `cyusb/` in CI (lizard): new functions must keep a
   cyclomatic complexity of 15 or less.
 - CMake option `ELABTSAOT2_SANITIZE` to build with AddressSanitizer and

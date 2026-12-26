@@ -17,9 +17,9 @@ using namespace elabtsaot;
 #include <qwt_text.h>
 #include <qwt_scale_div.h>
 #include <qwt_plot_layout.h>
-#include <qwt_plot_curve.h>
-#include <qwt_series_data.h>
-#include <qwt_legend.h>
+#include <qwt_plot_curve.h> // IWYU pragma: keep
+#include <qwt_series_data.h> // IWYU pragma: keep
+#include <qwt_legend.h> // IWYU pragma: keep
 
 #include <limits>
 using std::numeric_limits;

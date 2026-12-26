@@ -26,6 +26,9 @@
 #   could delay messages there.
 # - enum-size: changes the underlying type of enums, which saved data and
 #   the hardware code may depend on.
+#
+# Also on: misc-unused-using-decls. Unused includes are found by
+# clang-include-cleaner in the same CI jobs (see scripts/check-includes.sh).
 Checks: >-
   -*,
   bugprone-*,
@@ -33,6 +36,7 @@ Checks: >-
   cppcoreguidelines-*,
   modernize-*,
   performance-*,
+  misc-unused-using-decls,
   -bugprone-easily-swappable-parameters,
   -clang-analyzer-security.insecureAPI.strcpy,
   -cppcoreguidelines-avoid-magic-numbers,
