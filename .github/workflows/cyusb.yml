@@ -118,11 +118,10 @@ jobs:
         # Every function, for browsing; download it from the run's artifacts
         run: lizard src include test --html > lizard-report.html
 
-      # Fails on any function with a cyclomatic complexity above 15, except
-      # those listed in whitelizard.txt (here, in cyusb/), which already were
-      # when this check was added.
+      # Fails on any function with a cyclomatic complexity above 15. Unlike
+      # app/, cyusb/ has no list of exceptions (whitelizard.txt).
       - name: Run lizard
-        run: lizard src include test -C 15 --warnings_only --whitelist whitelizard.txt
+        run: lizard src include test -C 15 --warnings_only
 
       - uses: actions/upload-artifact@v7
         # Also when the check fails, as that is when the report is wanted

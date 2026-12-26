@@ -84,6 +84,11 @@ class CyUSB_impl : public CyUSB {
   // Returns 0 if the connected devices match _dev, non-zero otherwise
   int CYUSBAPI _checkChange();
 
+  // Reads back the data asked for by the queued read commands of devId, and
+  // writes each command's words to its row of p_readData (readData_dim1
+  // words long)
+  void _receiveReadData(int devId, unsigned short* p_readData, unsigned short readData_dim1);
+
   vector<CCyUSBDevice*> _dev;                 // one per connected device
   vector< vector<unsigned short> > _rdComBuf; // queued read commands
   vector< vector<unsigned short> > _wrComBuf; // queued write commands

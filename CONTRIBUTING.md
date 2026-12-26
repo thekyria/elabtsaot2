@@ -72,15 +72,15 @@ intentional, suppress it on the line above with a comment that says why:
 ### Complexity (lizard)
 
 CI fails if a function in `app/` or `cyusb/` has a cyclomatic complexity
-above 15. Functions that were already above it are listed in
-`whitelizard.txt` (for `app/`) and `cyusb/whitelizard.txt`, and not
-checked; remove a line once its function is simplified, and split a new
-complex function rather than adding it there. To run the check locally,
+above 15. Functions in `app/` that were already above it are listed in
+`whitelizard.txt` and not checked; remove a line once its function is
+simplified, and split a new complex function rather than adding it there.
+`cyusb/` has no such list. To run the check locally,
 with [uv](https://docs.astral.sh/uv/):
 
 ```bash
 uvx lizard app -C 15 -w -W whitelizard.txt
-cd cyusb && uvx lizard src include test -C 15 -w -W whitelizard.txt
+cd cyusb && uvx lizard src include test -C 15 -w
 ```
 
 For an HTML report of every function (CI uploads the same report as the
