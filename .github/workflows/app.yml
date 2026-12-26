@@ -199,6 +199,35 @@ jobs:
           echo "$(wc -l < tidy-files.txt) files"
           xargs -a tidy-files.txt -P"$(nproc)" -n4 clang-tidy -p build --quiet
 
+  cppcheck:
+    name: cppcheck
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
+
+      - name: Install cppcheck
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends cppcheck
+
+      # Same checks as the cyusb/ job: fails on warning, performance and
+      # portability findings; style findings are not checked. --library=qt
+      # teaches it Qt's macros (slots, signals), which it would otherwise
+      # report as unknown and skip the file. Every app/ source folder is an
+      # include path, as the sources include each other's headers by name.
+      # Findings that are intentional are suppressed in the code with a
+      # '// cppcheck-suppress <id>' comment on the line above.
+      - name: Run cppcheck
+        run: |
+          cppcheck --version
+          mapfile -t includes < <(find app -type d -not -path 'app/resources*' -not -path 'app/cmake' -printf '-I%p\n')
+          cppcheck --enable=warning,performance,portability --std=c++20 \
+            --library=qt --inline-suppr "${includes[@]}" \
+            --suppress=missingIncludeSystem --error-exitcode=1 --quiet \
+            -j"$(nproc)" app
+
   msys2:
     name: Windows (MSYS2 UCRT64, Qt 6)
     runs-on: windows-latest

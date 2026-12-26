@@ -1249,7 +1249,7 @@ int PwsMapperModel::getElementMapping( int type,
       } else if ( static_cast<size_t>(*col) == (_cols-1) ){
         // Last-column vertical intertab branches correspond to R embr pos
         *embr_pos = EMBRPOS_R;
-      } else if ( col == nullptr ){ // && fit_row != _rows
+      } else if ( *col == 0 ){ // && fit_row != _rows
         // First-column vertical intertab branches correspond to L embr pos
         *embr_pos = EMBRPOS_L;
   //      isOnLeftExtension = true;

@@ -238,7 +238,7 @@ void invertVector(std::vector<std::vector<T_> >& vec ){
   vec = tmp;
 }
 
-inline void printVector(std::vector<std::vector<double> > vec ){
+inline void printVector(std::vector<std::vector<double> > const& vec){
   for ( size_t k = 0 ; k != vec.size() ; ++k ){
     for ( size_t m = 0 ; m != vec[k].size() ; ++m ){
       std::cout << "("<<k<<","<<m<<"):" << vec[k][m] << " ";
@@ -246,7 +246,7 @@ inline void printVector(std::vector<std::vector<double> > vec ){
     std::cout << std::endl;
   }
 }
-inline void printVector(std::vector<std::vector<std::complex<double> > > vec){
+inline void printVector(std::vector<std::vector<std::complex<double> > > const& vec){
   for ( size_t k = 0 ; k != vec.size() ; ++k ){
     for ( size_t m = 0 ; m != vec[k].size() ; ++m ){
       std::cout << "("<<k<<","<<m<<"):" << vec[k][m] << " ";
@@ -254,12 +254,12 @@ inline void printVector(std::vector<std::vector<std::complex<double> > > vec){
     std::cout << std::endl;
   }
 }
-inline void print1DVector(std::vector<double> vec){
+inline void print1DVector(std::vector<double> const& vec){
   for ( size_t k = 0 ; k != vec.size() ; ++k )
     std::cout << "("<<k<<"):" << vec[k] << " ";
   std::cout << std::endl;
 }
-inline void print1DVector(std::vector<std::complex<double> > vec){
+inline void print1DVector(std::vector<std::complex<double> > const& vec){
   for ( size_t k = 0 ; k != vec.size() ; ++k )
     std::cout << "("<<k<<"):" << vec[k] << " ";
   std::cout << std::endl;
