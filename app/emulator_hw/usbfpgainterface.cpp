@@ -17,11 +17,6 @@ using std::endl;
 #include <cmath>
 using std::ceil;
 
-//#include <boost/shared_ptr.hpp>
-//using boost::shared_ptr;
-#include <boost/bind.hpp>
-using boost::bind;
-
 //#define VERBOSE_USB
 
 USBFPGAInterface::USBFPGAInterface() {
