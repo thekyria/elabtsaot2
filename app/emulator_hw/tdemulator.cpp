@@ -1839,6 +1839,249 @@ void TDEmulator::_encodeTimeOptions(){
   return;
 }
 
+namespace {
+
+// The faults _encodeScenarioBase() can encode, as error_type:
+// error_type=0 * bus-3ph_fault-ON
+// error_type=1 * bus-3ph_fault-ON followed by bus-3ph_fault-OFF
+// error_type=2 * branch-3ph_fault-ON
+// error_type=3 * branch-3ph_fault-ON followed by a branch-3ph_fault-OFF
+// error_type=4 * branch-3ph_fault-ON followed by a branch-3ph_fault-OFF and
+//                a concurrent branch-trip-ON
+// error_type=5 * branch-short-ON
+// error_type=6 * branch-short-ON followed by a branch-short-OFF
+// error_type=7 * branch-short-ON followed by a branch-short-OFF and a
+//                concurrent branch-trip-ON
+struct FaultPattern{
+  int errorType;
+  unsigned int elementType; // of the fault, and of its OFF event if any
+  unsigned int eventType;   // of the fault, and of its OFF event if any
+  size_t offCount;          // OFF events: 0 or 1
+  bool trip;                // a second ON event: a branch trip
+};
+const std::array<FaultPattern, 8> FAULT_PATTERNS = {{
+  {0, EVENT_ELEMENT_TYPE_BUS,    EVENT_EVENTTYPE_BUSFAULT, 0, false},
+  {2, EVENT_ELEMENT_TYPE_BRANCH, EVENT_EVENTTYPE_BRFAULT,  0, false},
+  {5, EVENT_ELEMENT_TYPE_BRANCH, EVENT_EVENTTYPE_BRSHORT,  0, false},
+  {1, EVENT_ELEMENT_TYPE_BUS,    EVENT_EVENTTYPE_BUSFAULT, 1, false},
+  {3, EVENT_ELEMENT_TYPE_BRANCH, EVENT_EVENTTYPE_BRFAULT,  1, false},
+  {6, EVENT_ELEMENT_TYPE_BRANCH, EVENT_EVENTTYPE_BRSHORT,  1, false},
+  {4, EVENT_ELEMENT_TYPE_BRANCH, EVENT_EVENTTYPE_BRFAULT,  1, true},
+  {7, EVENT_ELEMENT_TYPE_BRANCH, EVENT_EVENTTYPE_BRSHORT,  1, true},
+}};
+
+bool isEvent(Event const& ev, unsigned int elementType, unsigned int eventType){
+  return ev.element_type() == elementType && ev.event_type() == eventType;
+}
+
+bool matchesFault(FaultPattern const& p,
+                  vector<Event> const& on_events,
+                  vector<Event> const& off_events){
+  if (    on_events.size() != (p.trip ? 2U : 1U)
+       || off_events.size() != p.offCount )
+    return false;
+  if ( !isEvent(on_events[0], p.elementType, p.eventType) )
+    return false;
+  if ( p.offCount == 1 && !isEvent(off_events[0], p.elementType, p.eventType) )
+    return false;
+  return !p.trip || isEvent(on_events[1], EVENT_ELEMENT_TYPE_BRANCH,
+                            EVENT_EVENTTYPE_BRTRIP);
+}
+
+// Returns the error_type of the scenario (see FaultPattern), or -1 if it is
+// none of them
+int faultErrorType(vector<Event> const& on_events,
+                   vector<Event> const& off_events){
+  for ( FaultPattern const& p : FAULT_PATTERNS )
+    if ( matchesFault(p, on_events, off_events) )
+      return p.errorType;
+  return -1;
+}
+
+// Splits the active events into ON and OFF ones. Returns 2 or 3 if there are
+// more than expected, which isEngineCompatible() should have prevented.
+int splitScenarioEvents(vector<Event> const& events,
+                        vector<Event>& on_events,
+                        vector<Event>& off_events){
+  for ( Event const& ev : events ){
+    if ( !ev.status() ) continue;
+
+    if ( ev.bool_arg() ){
+      on_events.push_back( ev );
+      if ( on_events.size() > 2 )
+        // Should never happen due to isEngineCompatible() check
+        return 2;
+    } else { // !ev.bool_arg()
+      off_events.push_back( ev );
+      if ( off_events.size() > 1 )
+        // Should never happen due to isEngineCompatible() check
+        return 3;
+    }
+  }
+  return 0;
+}
+
+enum class EmbrExtension{ None, Left, Bottom };
+
+// Whether the emulator branch at (row, col, embr_pos) is on one of the
+// extensions (left or bottom)
+EmbrExtension extensionOf(int row, int col, size_t embr_pos){
+  if ( row == 0 && col >= 1 && col <= 4 && embr_pos == EMBRPOS_D )
+    return EmbrExtension::Bottom;
+  if ( col == 0 && row <= 2 && embr_pos == EMBRPOS_L )
+    return EmbrExtension::Left;
+  return EmbrExtension::None;
+}
+
+/* The switch numbering for a normal (non-extension) node follows here-under:
+  (Real and imaginary subnetworks share the switch numbering)
+
+       U                UR
+      /|                /
+     / |            ---/
+    /  |           /  /
+   |   |-sw3      /  /
+   |   |  |      /  /
+  sw2  | gnd   sw4 /-sw5
+   |   | ---   /  /   |
+   |   |  -   /  /   gnd
+   |   |     /  /    ---
+    \  |    /  /      -
+     \ |   ----
+      \|  /
+       | /
+       |/  ------sw1------
+       | /                 \
+       O--------------------- R
+                  |
+                 sw0
+                  |
+                 gnd
+                 ---
+                  -
+
+  Switch numbering for left extensions:
+  (Real and imaginary subnetworks for the left extensions have different switch
+  numbering but only the real part is taken into account; hereunder the imag
+  numbering appears in parentheses)
+  Left extension branches are known collectively as node 24
+
+     L   ----sw9(11)---
+  up   /                \   current board
+  12 O--------------------O node 12
+               |
+            sw10(12)
+               |
+              ---
+               -
+
+     L   ----sw5(7)----
+  up   /                \   current board
+   6 O--------------------O node 6
+               |
+             sw6(8)
+               |
+              ---
+               -
+
+     L   ----sw1(3)----
+  up   /                \   current board
+   0 O--------------------O node 0
+               |
+             sw2(4)
+               |
+              ---
+               -
+
+
+  Switch numbering for bottom extensions:
+  (Real and imaginary subnetworks for the bottom extensions have different sw
+  numbering but only the real part is taken into account)
+  Bottom extension branches are known collectively as node 25
+
+      cur. board        cur. board          cur. board           cur. board
+        node 1            node 2              node 3               node 4
+          O                 O                   O                    O
+          |                 |                   |                    |
+          |\                |\                  |\                   |\
+          | \               | \                 | \                  | \
+          |  \              |  \                |  \                 |  \
+          |   |             |   |               |   |                |   |
+   sw5(7)-|  sw4(6) sw9(11)-|  sw8(10) sw13(15)-|  sw12(14) sw17(19)-| sw16(15)
+    |     |   |       |     |   |         |     |   |          |     |   |
+   ---    |  /       ---    |  /         ---    |  /          ---    |  /
+    -     | /         -     | /           -     | /            -     | /
+          |/                |/                  |/                   |/
+          |   D             |   D               |   D                |   D
+          O                 O                   O                    O
+       up board          up board            up board             up board
+        node 1            node 2              node 3               node 4
+  */
+// 3ph faults (error_type 0-4) and short-circuits (5-7) use different switches
+enum class FaultKind{ ThreePhase, Short, Unknown };
+
+FaultKind faultKind(int error_type){
+  if ( error_type >= 0 && error_type <= 4 ) return FaultKind::ThreePhase;
+  if ( error_type >= 5 && error_type <= 7 ) return FaultKind::Short;
+  return FaultKind::Unknown;
+}
+
+// Left extension switches, by row (see the diagram above)
+int leftExtensionSwitch(FaultKind kind, int row, unsigned int& switchAddress){
+  static const std::array<unsigned int, 3> FAULT = {2, 6, 10};
+  static const std::array<unsigned int, 3> SHORT = {1, 5, 9};
+  if ( kind == FaultKind::Unknown ) return 22;
+  bool const fault = kind == FaultKind::ThreePhase;
+  if ( row < 0 || row > 2 ) return fault ? 20 : 21; // Weird!
+  switchAddress = (fault ? FAULT : SHORT).at(static_cast<size_t>(row));
+  return 0;
+}
+
+// Bottom extension switches, by column 1 to 4 (see the diagram above)
+int bottomExtensionSwitch(FaultKind kind, int col, unsigned int& switchAddress){
+  static const std::array<unsigned int, 4> FAULT = {5, 9, 13, 17};
+  static const std::array<unsigned int, 4> SHORT = {4, 8, 12, 16};
+  if ( kind == FaultKind::Unknown ) return 25;
+  bool const fault = kind == FaultKind::ThreePhase;
+  if ( col < 1 || col > 4 ) return fault ? 23 : 24; // Weird!
+  switchAddress = (fault ? FAULT : SHORT).at(static_cast<size_t>(col-1));
+  return 0;
+}
+
+// Switches of a normal (non-extension) node, by embr (see the diagram above).
+// An embr other than U, UR and R leaves switchAddress as it is.
+int normalEmbrSwitch(FaultKind kind, size_t embr_pos, unsigned int& switchAddress){
+  if ( kind == FaultKind::Unknown ) return 23; // unknown error_type
+  bool const fault = kind == FaultKind::ThreePhase;
+  if ( embr_pos == EMBRPOS_U )
+    switchAddress = fault ? 3 : 2;
+  else if ( embr_pos == EMBRPOS_UR )
+    switchAddress = fault ? 5 : 4;
+  else if ( embr_pos == EMBRPOS_R )
+    switchAddress = fault ? 0 : 1;
+  return 0;
+}
+
+// Sets switchAddress, the switch that applies the fault of error_type to the
+// emulator branch at (row, col, embr_pos). Returns 0, or non-zero if there is
+// no such switch.
+int faultSwitchAddress(int error_type, EmbrExtension extension,
+                       int row, int col, size_t embr_pos,
+                       unsigned int& switchAddress){
+  FaultKind const kind = faultKind(error_type);
+  switch ( extension ){
+  case EmbrExtension::Left:
+    return leftExtensionSwitch(kind, row, switchAddress);
+  case EmbrExtension::Bottom:
+    return bottomExtensionSwitch(kind, col, switchAddress);
+  case EmbrExtension::None:
+  default:
+    return normalEmbrSwitch(kind, embr_pos, switchAddress);
+  }
+}
+
+} // namespace
+
 int TDEmulator::_encodeScenarioBase( Scenario const& sce_,
                                      size_t& sliceId,
                                      unsigned int& stopStartIter,
@@ -1853,7 +2096,6 @@ int TDEmulator::_encodeScenarioBase( Scenario const& sce_,
 
   sce.reduce();
   sce.sort_t();
-  size_t k = 0;
   int ans = 0;
   refittingPerformed = false;
 
@@ -1862,91 +2104,65 @@ int TDEmulator::_encodeScenarioBase( Scenario const& sce_,
   stopSample = static_cast<unsigned int>(ceil(sce.stopTime()/getTimeStep()));
 
   // --------------- Determine the type of the possible error ---------------
-  int error_type = 0;
-  // error_type=0 * bus-3ph_fault-ON
-  // error_type=1 * bus-3ph_fault-ON followed by bus-3ph_fault-OFF
-  // error_type=2 * branch-3ph_fault-ON
-  // error_type=3 * branch-3ph_fault-ON followed by a branch-3ph_fault-OFF
-  // error_type=4 * branch-3ph_fault-ON followed by a branch-3ph_fault-OFF and
-  //                a concurrent branch-trip-ON
-  // error_type=5 * branch-short-ON
-  // error_type=6 * branch-short-ON followed by a branch-short-OFF
-  // error_type=7 * branch-short-ON followed by a branch-short-OFF and a
-  //                concurrent branch-trip-ON
-  vector<Event> events = sce.getEventSet();
   vector<Event> on_events;  // at most 2 expected (one fault and one trip)
   vector<Event> off_events; // at most 1 expected (fault off )
-  for ( k = 0; k != events.size() ; ++k ){
-    if ( !events[k].status() ) continue;
-
-    if ( events[k].bool_arg() ){
-      on_events.push_back( events[k] );
-      if ( on_events.size() > 2 )
-        // Should never happen due to isEngineCompatible() check
-        return 2;
-    } else { // !events[k].bool_arg()
-      off_events.push_back( events[k] );
-      if ( off_events.size() > 1 )
-        // Should never happen due to isEngineCompatible() check
-        return 3;
-    }
-  }
-
-  if (    on_events.size()==1 && off_events.size()==0
-       && on_events[0].element_type()==EVENT_ELEMENT_TYPE_BUS
-       && on_events[0].event_type()==EVENT_EVENTTYPE_BUSFAULT ){
-    error_type = 0;
-  } else if (    on_events.size()==1 && off_events.size()==0
-              && on_events[0].element_type()==EVENT_ELEMENT_TYPE_BRANCH
-              && on_events[0].event_type()==EVENT_EVENTTYPE_BRFAULT ){
-    error_type = 2;
-//  } else if (    on_events.size()==1 && off_events.size()==0
-//              && on_events[0].element_type()==EVENT_ELEMENT_TYPE_BRANCH
-//              && on_events[0].event_type()==EVENT_EVENTTYPE_BRTRIP){
-//    error_type = 8;
-  } else if (    on_events.size()==1 && off_events.size()==0
-              && on_events[0].element_type()==EVENT_ELEMENT_TYPE_BRANCH
-              && on_events[0].event_type()==EVENT_EVENTTYPE_BRSHORT ){
-    error_type = 5;
-  } else if (    on_events.size()==1 && off_events.size()==1
-              && on_events[0].element_type()==EVENT_ELEMENT_TYPE_BUS
-              && on_events[0].event_type()==EVENT_EVENTTYPE_BUSFAULT
-              && off_events[0].element_type()==EVENT_ELEMENT_TYPE_BUS
-              && off_events[0].event_type()==EVENT_EVENTTYPE_BUSFAULT){
-    error_type = 1;
-  } else if (    on_events.size()==1 && off_events.size()==1
-              && on_events[0].element_type()==EVENT_ELEMENT_TYPE_BRANCH
-              && on_events[0].event_type()==EVENT_EVENTTYPE_BRFAULT
-              && off_events[0].element_type()==EVENT_ELEMENT_TYPE_BRANCH
-              && off_events[0].event_type()==EVENT_EVENTTYPE_BRFAULT){
-    error_type = 3;
-  } else if (    on_events.size()==1 && off_events.size()==1
-              && on_events[0].element_type()==EVENT_ELEMENT_TYPE_BRANCH
-              && on_events[0].event_type()==EVENT_EVENTTYPE_BRSHORT
-              && off_events[0].element_type()==EVENT_ELEMENT_TYPE_BRANCH
-              && off_events[0].event_type()==EVENT_EVENTTYPE_BRSHORT){
-    error_type = 6;
-  } else if (    on_events.size()==2 && off_events.size()==1
-              && on_events[0].element_type()==EVENT_ELEMENT_TYPE_BRANCH
-              && on_events[0].event_type()==EVENT_EVENTTYPE_BRFAULT
-              && off_events[0].element_type()==EVENT_ELEMENT_TYPE_BRANCH
-              && off_events[0].event_type()==EVENT_EVENTTYPE_BRFAULT
-              && on_events[1].element_type()==EVENT_ELEMENT_TYPE_BRANCH
-              && on_events[1].event_type()==EVENT_EVENTTYPE_BRTRIP){
-    error_type = 4;
-  } else if (    on_events.size()==2 && off_events.size()==1
-              && on_events[0].element_type()==EVENT_ELEMENT_TYPE_BRANCH
-              && on_events[0].event_type()==EVENT_EVENTTYPE_BRSHORT
-              && off_events[0].element_type()==EVENT_ELEMENT_TYPE_BRANCH
-              && off_events[0].event_type()==EVENT_EVENTTYPE_BRSHORT
-              && on_events[1].element_type()==EVENT_ELEMENT_TYPE_BRANCH
-              && on_events[1].event_type()==EVENT_EVENTTYPE_BRTRIP){
-    error_type = 7;
-  } else {
-    return 4;
-  }
+  ans = splitScenarioEvents( sce.getEventSet(), on_events, off_events );
+  if ( ans ) return ans;
+  int error_type = faultErrorType( on_events, off_events );
+  if ( error_type < 0 ) return 4;
 
   // --------------- Determine scenario time options ---------------
+  stopStartIter = _faultStopStartIter( on_events, off_events );
+
+  // Retrieve mapping of the faulted element
+  int el_type = static_cast<int>(on_events[0].element_type());
+  int el_extId = static_cast<int>(on_events[0].element_extId());
+  int tab = 0, row = 0, col = 0;
+  size_t embr_pos = 0;
+  ans = _emu->mmd()->getElementMapping( el_type, el_extId, &tab, &row, &col, &embr_pos);
+  if ( ans ) return 5;
+
+  // --------------- Refit the faulted branch, if needed ---------------
+  ans = _refitFaultedBranch( error_type, on_events[0], tab, row, col, embr_pos,
+                             refittingPerformed );
+  if ( ans ) return ans;
+
+  // --------------- Determine the switch configuration ---------------
+  switchConf = 0;
+  size_t maxrow = 0, maxcol = 0;
+  _emu->emuhw()->sliceSet[tab].ana.size(maxrow, maxcol);
+  unsigned int nodeAddress = row * maxcol + col;
+  unsigned int switchAddress = 0;
+  if ( error_type == 4 || error_type == 7 ) // fault with trip
+    switchConf |= ( 1 << 10 ); // branch tripped
+  ans = faultSwitchAddress( error_type, extensionOf(row, col, embr_pos),
+                            row, col, embr_pos, switchAddress );
+  if ( ans ) return ans;
+
+  uint32_t mask5 = (1 << 5) - 1;
+  nodeAddress &= mask5;
+  switchConf |= static_cast<uint32_t>(nodeAddress << 1);
+  uint32_t mask4 = (1 << 4) - 1;
+  switchAddress &= mask4;
+  switchConf |= static_cast<uint32_t>(switchAddress << 6);
+
+  // --- Damping ---
+  int dampIterSet = _getDampIt();
+  if ( dampIterSet >= 0 ){
+    dampIter = static_cast<unsigned int>(dampIterSet);
+  } else {
+    uint32_t mask16 = (1 << 16) - 1;
+    dampIter = stopStartIter & mask16; // damp till the beginning of the first event
+  }
+
+  // --------------- Output arguments ---------------
+  sliceId = static_cast<size_t>(tab);
+
+  return 0;
+}
+
+uint32_t TDEmulator::_faultStopStartIter( vector<Event> const& on_events,
+                                          vector<Event> const& off_events ) const{
   // Find the start and stop time
   double startTime = numeric_limits<double>::min();
   double stopTime = numeric_limits<double>::min();
@@ -1971,123 +2187,136 @@ int TDEmulator::_encodeScenarioBase( Scenario const& sce_,
     stopIterD = startIterD; // staturate stopIterD to startIterD
   auto startIter = static_cast<uint32_t>(auxiliary::round(startIterD));
   auto stopIter = static_cast<uint32_t>(auxiliary::round(stopIterD));
-  stopStartIter = startIter;
+  uint32_t stopStartIter = startIter;
   uint32_t mask16 = (1 << 16) - 1;
   stopIter &= mask16;
   stopStartIter |= ( stopIter << 16);
+  return stopStartIter;
+}
 
-  // Retrieve mapping of the faulted element
-  int el_type = static_cast<int>(on_events[0].element_type());
-  int el_extId = static_cast<int>(on_events[0].element_extId());
-  int tab = 0, row = 0, col = 0;
-  size_t embr_pos = 0;
-  ans = _emu->mmd()->getElementMapping( el_type, el_extId, &tab, &row, &col, &embr_pos);
-  if ( ans ) return 5;
-  // Determine whether the branch in question is on one of the extensions
-  // (left or bottom)
-  bool isOnLeftExtension = false;
-  bool isOnBottomExtension = false;
-  if ( row == 0 && col >= 1 && col <= 4 && embr_pos == EMBRPOS_D )
-    isOnBottomExtension = true;
-  else if ( col == 0 && row <= 2 && embr_pos == EMBRPOS_L )
-    isOnLeftExtension = true;
-
+int TDEmulator::_refitFaultedBranch( int error_type, Event const& fault,
+                                     int& tab, int& row, int& col,
+                                     size_t& embr_pos,
+                                     bool& refittingPerformed ){
+  int ans = 0;
   // --------------- Determine any branch refitting required due ---------------
   // --------------- to fault location                           ---------------
   // Refitting is required only for 3ph faults
   if ((error_type == 2 || error_type == 3 || error_type == 4) // br 3ph faults
-      && on_events[0].double_arg() != 0.5 ){            // and fault loc is not
+      && fault.double_arg() != 0.5 ){                    // and fault loc is not
     // the default one
-    if ( el_type != EVENT_ELEMENT_TYPE_BRANCH )
-      return 10; // weirdo!
-
-    // Retrieve branch to be fitted
-    Branch const* pBr = nullptr;
-    ans = _pws->getBranch( el_extId, pBr );
-    if ( ans )
-      // Branch with ext id el_extId cannot be retrieved!
-      return 11;
-
-    // Determine location of the fault in embr terms
-    double embr_loc = NAN;
-    // In embr terms the location parameter [0,1] splits the resistance of the
-    // embr between the two resistors, near and far. If the powersystem branch
-    // is mapped with the from bus mapped to the node in question (tab,row,col)
-    // then the embr location coincides with the location of the fault
-    // location. Otherwise (to bus of the powersystem branch mapped to node in
-    // question) it holds: embr_loc = 1 - fault_loc
-    double fault_loc = on_events[0].double_arg();
-    // Find out which elements are mapped to the node in question
-    vector<pair<int,unsigned int> >
-        nodeElements = _emu->mmd()->elementsMapped(tab,row,col);
-    // Retrieve from and to bus of the branch
-    Bus const* pFromBus = nullptr;
-    Bus const* pToBus = nullptr;
-    ans = _pws->getBus( pBr->fromBusExtId, pFromBus );
-    if ( ans )
-      return 10;
-    ans = _pws->getBus( pBr->toBusExtId, pToBus );
-    if ( ans )
-      return 11;
-    bool nodeFound = false;
-    for ( k = 0 ; k != nodeElements.size() ; ++k ){
-      if ( nodeElements[k].first == PWSMODELELEMENTTYPE_BUS
-           && nodeElements[k].second == pFromBus->extId ){
-        embr_loc = fault_loc;
-        nodeFound = true;
-        break;
-      }
-      if ( nodeElements[k].first == PWSMODELELEMENTTYPE_BUS
-           && nodeElements[k].second == pToBus->extId ){
-        embr_loc = 1 - fault_loc;
-        nodeFound = true;
-        break;
-      }
-    }
-    if ( !nodeFound )
-      return 12;
-
-    // Refitting proper
-    ans = _emu->embrSet(tab, row, col, embr_pos, *pBr, embr_loc);
-    if ( ans )
-      cout << "Fitting br " << el_extId << " failed with code: " << ans << endl;
+    ans = _refitBranchFault( fault, tab, row, col, embr_pos );
+    if ( ans ) return ans;
     refittingPerformed = true;
   }
 
   // --------------- Transform bus 3ph fault to branch 3ph fault ---------------
   else if ( error_type == 0 || error_type == 1 ){ // bus 3ph faults
+    ans = _refitBusFault( fault, tab, row, col, embr_pos );
+    if ( ans ) return ans;
+    refittingPerformed = true;
+  }
+  return 0;
+}
 
-    if ( el_type != EVENT_ELEMENT_TYPE_BUS )
-      return 13; // weirdo!
+int TDEmulator::_refitBranchFault( Event const& fault,
+                                   int tab, int row, int col,
+                                   size_t embr_pos ){
+  int el_type = static_cast<int>(fault.element_type());
+  int el_extId = static_cast<int>(fault.element_extId());
+  if ( el_type != EVENT_ELEMENT_TYPE_BRANCH )
+    return 10; // weirdo!
 
-    // Retrieve powersystem fault bus
-    //    Bus const* pBus;
-    //    ans = _pws->getBus( el_extId, pBus );
-    //    if ( ans )
-    //      return 14;
-    int el_intId = _pws->getBus_intId( el_extId );
-    if ( el_intId < 0 )
-      return 15;
+  // Retrieve branch to be fitted
+  Branch const* pBr = nullptr;
+  int ans = _pws->getBranch( el_extId, pBr );
+  if ( ans )
+    // Branch with ext id el_extId cannot be retrieved!
+    return 11;
 
-    // Retrieve the branch incident to the fault bus that has the largest x val
-    set<size_t> incidentBrExtIds = _pws->getBusBrMap(el_intId);
-    set<size_t>::const_iterator it;
-    double maxBrX = -1;
-    unsigned int maxBrX_brExtId = 0;
-    Branch const* pBr = nullptr;
-    for ( it = incidentBrExtIds.begin() ; it != incidentBrExtIds.end() ; ++it ){
-      unsigned int brExtId = *it;
-      ans = _pws->getBranch( brExtId, pBr );
-      if ( ans )
-        return 16;
-      if ( pBr->X > maxBrX ){
-        maxBrX = pBr->X;
-        maxBrX_brExtId = brExtId;
-      }
+  // Determine location of the fault in embr terms
+  double embr_loc = NAN;
+  // In embr terms the location parameter [0,1] splits the resistance of the
+  // embr between the two resistors, near and far. If the powersystem branch
+  // is mapped with the from bus mapped to the node in question (tab,row,col)
+  // then the embr location coincides with the location of the fault
+  // location. Otherwise (to bus of the powersystem branch mapped to node in
+  // question) it holds: embr_loc = 1 - fault_loc
+  double fault_loc = fault.double_arg();
+  // Find out which elements are mapped to the node in question
+  vector<pair<int,unsigned int> >
+      nodeElements = _emu->mmd()->elementsMapped(tab,row,col);
+  // Retrieve from and to bus of the branch
+  Bus const* pFromBus = nullptr;
+  Bus const* pToBus = nullptr;
+  ans = _pws->getBus( pBr->fromBusExtId, pFromBus );
+  if ( ans )
+    return 10;
+  ans = _pws->getBus( pBr->toBusExtId, pToBus );
+  if ( ans )
+    return 11;
+  bool nodeFound = false;
+  for ( pair<int,unsigned int> const& nodeElement : nodeElements ){
+    if ( nodeElement.first == PWSMODELELEMENTTYPE_BUS
+         && nodeElement.second == pFromBus->extId ){
+      embr_loc = fault_loc;
+      nodeFound = true;
+      break;
     }
-    ans = _pws->getBranch( maxBrX_brExtId, pBr );
+    if ( nodeElement.first == PWSMODELELEMENTTYPE_BUS
+         && nodeElement.second == pToBus->extId ){
+      embr_loc = 1 - fault_loc;
+      nodeFound = true;
+      break;
+    }
+  }
+  if ( !nodeFound )
+    return 12;
+
+  // Refitting proper
+  ans = _emu->embrSet(tab, row, col, embr_pos, *pBr, embr_loc);
+  if ( ans )
+    cout << "Fitting br " << el_extId << " failed with code: " << ans << endl;
+  return 0;
+}
+
+int TDEmulator::_refitBusFault( Event const& fault,
+                                int& tab, int& row, int& col,
+                                size_t& embr_pos ){
+  int el_type = static_cast<int>(fault.element_type());
+  int el_extId = static_cast<int>(fault.element_extId());
+  if ( el_type != EVENT_ELEMENT_TYPE_BUS )
+    return 13; // weirdo!
+
+  // Retrieve powersystem fault bus
+  //    Bus const* pBus;
+  //    ans = _pws->getBus( el_extId, pBus );
+  //    if ( ans )
+  //      return 14;
+  int el_intId = _pws->getBus_intId( el_extId );
+  if ( el_intId < 0 )
+    return 15;
+
+  // Retrieve the branch incident to the fault bus that has the largest x val
+  set<size_t> incidentBrExtIds = _pws->getBusBrMap(el_intId);
+  set<size_t>::const_iterator it;
+  double maxBrX = -1;
+  unsigned int maxBrX_brExtId = 0;
+  Branch const* pBr = nullptr;
+  int ans = 0;
+  for ( it = incidentBrExtIds.begin() ; it != incidentBrExtIds.end() ; ++it ){
+    unsigned int brExtId = *it;
+    ans = _pws->getBranch( brExtId, pBr );
     if ( ans )
-      return 17;
+      return 16;
+    if ( pBr->X > maxBrX ){
+      maxBrX = pBr->X;
+      maxBrX_brExtId = brExtId;
+    }
+  }
+  ans = _pws->getBranch( maxBrX_brExtId, pBr );
+  if ( ans )
+    return 17;
 //    // Alternatively retrieve the first incident branch to the fault bus
 //    unsigned int brExtId = *(tde_hwe->getPws()->busBrMap().at(el_intId).begin());
 //    Branch const* pBr;
@@ -2096,256 +2325,24 @@ int TDEmulator::_encodeScenarioBase( Scenario const& sce_,
 //      // Branch with ext id brExtId cannot be retrieved!
 //      return 11;
 
-    // Determine embr loc
-    double embr_loc = NAN;
-    if ( pBr->fromBusExtId == el_extId )
-      embr_loc = 0; // set fault at from end of the embr
-    else if ( pBr->toBusExtId == el_extId )
-      embr_loc = 1; // set fault at to end of the embr
-    else
-      return 18;
+  // Determine embr loc
+  double embr_loc = NAN;
+  if ( pBr->fromBusExtId == el_extId )
+    embr_loc = 0; // set fault at from end of the embr
+  else if ( pBr->toBusExtId == el_extId )
+    embr_loc = 1; // set fault at to end of the embr
+  else
+    return 18;
 
-    // Determine the mapping position of the branch
-    ans = _emu->mmd()->getElementMapping( PWSMODELELEMENTTYPE_BR, pBr->extId,
-                                   &tab, &row, &col, &embr_pos );
-    if ( ans ) return 19;
-    // Determine whether the branch in question is on one of the extensions
-    // (left or bottom)
-    isOnLeftExtension = false;
-    isOnBottomExtension = false;
-    if ( row == 0 && col >= 1 && col <= 4 && embr_pos == EMBRPOS_D )
-      isOnBottomExtension = true;
-    else if ( col == 0 && row <= 2 && embr_pos == EMBRPOS_L )
-      isOnLeftExtension = true;
+  // Determine the mapping position of the branch
+  ans = _emu->mmd()->getElementMapping( PWSMODELELEMENTTYPE_BR, pBr->extId,
+                                 &tab, &row, &col, &embr_pos );
+  if ( ans ) return 19;
 
-    // Refitting proper
-    ans = _emu->embrSet(tab, row, col, embr_pos, *pBr, embr_loc);
-    if( ans )
-      cout << "Fitting br " << el_extId << " failed with code: " << ans << endl;
-    refittingPerformed = true;
-  }
-
-  // --------------- Determine the switch configuration ---------------
-  switchConf = 0;
-  size_t maxrow = 0, maxcol = 0;
-  _emu->emuhw()->sliceSet[tab].ana.size(maxrow, maxcol);
-  unsigned int nodeAddress = row * maxcol + col;
-  unsigned int switchAddress = 0;
-  /* The switch numbering for a normal (non-extension) node follows here-under:
-    (Real and imaginary subnetworks share the switch numbering)
-
-         U                UR
-        /|                /
-       / |            ---/
-      /  |           /  /
-     |   |-sw3      /  /
-     |   |  |      /  /
-    sw2  | gnd   sw4 /-sw5
-     |   | ---   /  /   |
-     |   |  -   /  /   gnd
-     |   |     /  /    ---
-      \  |    /  /      -
-       \ |   ----
-        \|  /
-         | /
-         |/  ------sw1------
-         | /                 \
-         O--------------------- R
-                    |
-                   sw0
-                    |
-                   gnd
-                   ---
-                    -
-
-    Switch numbering for left extensions:
-    (Real and imaginary subnetworks for the left extensions have different switch
-    numbering but only the real part is taken into account; hereunder the imag
-    numbering appears in parentheses)
-    Left extension branches are known collectively as node 24
-
-       L   ----sw9(11)---
-    up   /                \   current board
-    12 O--------------------O node 12
-                 |
-              sw10(12)
-                 |
-                ---
-                 -
-
-       L   ----sw5(7)----
-    up   /                \   current board
-     6 O--------------------O node 6
-                 |
-               sw6(8)
-                 |
-                ---
-                 -
-
-       L   ----sw1(3)----
-    up   /                \   current board
-     0 O--------------------O node 0
-                 |
-               sw2(4)
-                 |
-                ---
-                 -
-
-
-    Switch numbering for bottom extensions:
-    (Real and imaginary subnetworks for the bottom extensions have different sw
-    numbering but only the real part is taken into account)
-    Bottom extension branches are known collectively as node 25
-
-        cur. board        cur. board          cur. board           cur. board
-          node 1            node 2              node 3               node 4
-            O                 O                   O                    O
-            |                 |                   |                    |
-            |\                |\                  |\                   |\
-            | \               | \                 | \                  | \
-            |  \              |  \                |  \                 |  \
-            |   |             |   |               |   |                |   |
-     sw5(7)-|  sw4(6) sw9(11)-|  sw8(10) sw13(15)-|  sw12(14) sw17(19)-| sw16(15)
-      |     |   |       |     |   |         |     |   |          |     |   |
-     ---    |  /       ---    |  /         ---    |  /          ---    |  /
-      -     | /         -     | /           -     | /            -     | /
-            |/                |/                  |/                   |/
-            |   D             |   D               |   D                |   D
-            O                 O                   O                    O
-         up board          up board            up board             up board
-          node 1            node 2              node 3               node 4
-    */
-
-  // Fault is on a left extension emulator branch
-  if ( isOnLeftExtension ){
-    switch ( error_type ){
-    case 4: // branch 3ph fault with trip
-      switchConf |= ( 1 << 10 ); // branch tripped
-      [[fallthrough]];
-    case 0: // bus 3ph fault translated to branch 3 ph fault
-    case 1: // bus 3ph fault translated to branch 3 ph fault
-    case 2: // branch 3 ph fault
-    case 3: // branch 3 ph fault
-      switch ( row ){
-      case 0: switchAddress = 2; break;
-      case 1: switchAddress = 6; break;
-      case 2: switchAddress = 10; break;
-      default: return 20; } // Weird!
-      break;
-
-    case 7: // branch short-circuit with trip
-      switchConf |= ( 1 << 10 ); // branch tripped
-      [[fallthrough]];
-    case 5: // branch short-circuit
-    case 6: // branch short-circuit
-      switch ( row ){
-      case 0: switchAddress = 1; break;
-      case 1: switchAddress = 5; break;
-      case 2: switchAddress = 9; break;
-      default: return 21; } // Weird!
-      break;
-
-    default:
-      return 22;
-    }
-  }
-
-  // Fault is on a bottom extension emulator branch
-  else if ( isOnBottomExtension ){
-    switch ( error_type ){
-    case 4: // branch 3ph fault with trip
-      switchConf |= ( 1 << 10 ); // branch tripped
-      [[fallthrough]];
-    case 0: // bus 3ph fault translated to branch 3 ph fault
-    case 1: // bus 3ph fault translated to branch 3 ph fault
-    case 2: // branch 3 ph fault
-    case 3: // branch 3 ph fault
-      switch ( col ){
-      case 1: switchAddress = 5; break;
-      case 2: switchAddress = 9; break;
-      case 3: switchAddress = 13; break;
-      case 4: switchAddress = 17; break;
-      default: return 23; } // Weird!
-      break;
-
-    case 7: // branch short-circuit with trip
-      switchConf |= ( 1 << 10 ); // branch tripped
-      [[fallthrough]];
-    case 5: // branch short-circuit
-    case 6: // branch short-circuit
-      switch ( col ){
-      case 1: switchAddress = 4; break;
-      case 2: switchAddress = 8; break;
-      case 3: switchAddress = 12; break;
-      case 4: switchAddress = 16; break;
-      default: return 24; } // Weird!
-      break;
-
-    default:
-      return 25;
-    }
-  }
-
-  // Fault is on a non-extension emulator branch
-  else {
-    switch ( error_type ){
-    case 4: // branch 3ph fault
-      switchConf |= ( 1 << 10 ); // branch tripped
-      [[fallthrough]];
-    case 0: // bus 3ph fault translated to branch 3 ph fault
-    case 1: // bus 3ph fault translated to branch 3 ph fault
-    case 2: // branch 3ph fault
-    case 3: // branch 3ph fault
-      if ( embr_pos == EMBRPOS_U )
-        switchAddress = 3;
-      else if ( embr_pos == EMBRPOS_UR )
-        switchAddress = 5;
-      else if ( embr_pos == EMBRPOS_R )
-        switchAddress = 0;
-      break;
-
-    case 7: // branch short-circuit
-      switchConf |= ( 1 << 10 ); // branch tripped
-      [[fallthrough]];
-    case 5: // branch short-circuit
-    case 6: // branch short-circuit
-      if ( embr_pos == EMBRPOS_U )
-        switchAddress = 2;
-      else if ( embr_pos == EMBRPOS_UR )
-        switchAddress = 4;
-      else if ( embr_pos == EMBRPOS_R )
-        switchAddress = 1;
-      break;
-
-    default:
-      // unknown error_type
-      return 23;
-    }
-  }
-
-  uint32_t mask5 = (1 << 5) - 1;
-  nodeAddress &= mask5;
-  switchConf |= static_cast<uint32_t>(nodeAddress << 1);
-  uint32_t mask4 = (1 << 4) - 1;
-  switchAddress &= mask4;
-  switchConf |= static_cast<uint32_t>(switchAddress << 6);
-
-  // --- Damping ---
-  int dampIterSet = _getDampIt();
-  if ( dampIterSet >= 0 ){
-    dampIter = static_cast<unsigned int>(dampIterSet);
-  } else {
-    uint32_t mask16 = (1 << 16) - 1;
-    dampIter = stopStartIter & mask16; // damp till the beginning of the first event
-  }
-
-  // --------------- Output arguments ---------------
-  sliceId = static_cast<size_t>(tab);
-//  stopStartIter
-//  dampIter
-//  switchConf
-//  stopSample
-
+  // Refitting proper
+  ans = _emu->embrSet(tab, row, col, embr_pos, *pBr, embr_loc);
+  if( ans )
+    cout << "Fitting br " << el_extId << " failed with code: " << ans << endl;
   return 0;
 }
 
