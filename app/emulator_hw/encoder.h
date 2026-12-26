@@ -18,7 +18,7 @@ EPFL
 
 namespace elabtsaot{
 
-class Slice;
+struct Slice;
 class Emulator;
 class Scenario;
 

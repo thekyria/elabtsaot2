@@ -23,7 +23,7 @@ namespace elabtsaot{
 
 class Logger;
 class Emulator;
-class TDResultIdentifier;
+struct TDResultIdentifier;
 
 class TDEmulator : public TDEngine {
 

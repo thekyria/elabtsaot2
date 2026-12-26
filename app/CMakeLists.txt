@@ -177,6 +177,7 @@ set(ELABTSAOT2_HEADERS
   auxiliary/property.h
   auxiliary/property_t.h
   auxiliary/propertyholder.h
+  auxiliary/ublascompat.h
   powersystem/powersystem.h
   powersystem/load.h
   powersystem/generator.h
@@ -328,6 +329,10 @@ if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
   target_compile_options(elabtsaot2_core PUBLIC -Wall -Wextra
     $<$<BOOL:${ELABTSAOT2_WERROR}>:-Werror>)
 endif()
+# Clang warns about Boost uBLAS's use of the deprecated std::iterator; this
+# header turns that warning off for uBLAS only (see the header)
+target_compile_options(elabtsaot2_core PUBLIC
+  "$<$<CXX_COMPILER_ID:Clang,AppleClang>:SHELL:-include \"${CMAKE_CURRENT_SOURCE_DIR}/auxiliary/ublascompat.h\">")
 target_compile_definitions(elabtsaot2_core PUBLIC
   $<$<NOT:$<CONFIG:Debug>>:BOOST_UBLAS_NDEBUG BOOST_UBLAS_CHECK_FALSE>
   $<$<BOOL:${ELABTSAOT2_NOSPIES}>:BUILD_NOSPIES>

@@ -23,7 +23,7 @@ class QwtPlot;
 namespace elabtsaot{
 
 class TDResults;
-class TDResultsPlotProperties;
+struct TDResultsPlotProperties;
 
 class TDAnalysisEditorDialogs {
 

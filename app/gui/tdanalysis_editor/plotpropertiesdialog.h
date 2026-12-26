@@ -20,7 +20,7 @@ class QDoubleSpinBox;
 
 namespace elabtsaot{
 
-class TDResultsPlotProperties;
+struct TDResultsPlotProperties;
 
 class PlotPropertiesDialog : public QObject {
 

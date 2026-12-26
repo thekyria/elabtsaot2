@@ -2288,7 +2288,7 @@ int CalibrationEditor::_gridResistorCalibration(int devId, int testid ){
       tempuint3=static_cast<uint32_t>(100);
       tempuint3=tempuint3<<16;
       tempuint2=tempuint2<<24;
-      tempuint1=tempuint1;
+      // tempuint1 stays in the low byte (no shift)
       tempuint0=tempuint0<<8;
       _confVector.append(static_cast<uint32_t>(tempuint0 | tempuint1 | tempuint2 | tempuint3));
       tempuint3=static_cast<uint32_t>(convertionrestapreal[i]);

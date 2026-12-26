@@ -26,6 +26,7 @@ and versions follow [Semantic Versioning](https://semver.org/).
   workflow that publishes the Windows package.
 - CMake option `ELABTSAOT2_WERROR` to treat compiler warnings as errors;
   CI builds with it on.
+- A Clang build in CI, with warnings as errors.
 
 ### Changed
 
@@ -55,6 +56,13 @@ and versions follow [Semantic Versioning](https://semver.org/).
   node dialog.
 - The mapper model freed its arrays with `delete` instead of `delete[]`,
   and two string helpers leaked their buffers.
+- The raw read and write dialogs of the emulator hardware editor kept a
+  reference to a constructor argument and read it after it was gone; they
+  now keep a copy of the device count.
+- Warnings from Clang: bitwise operators on booleans, mismatched
+  `class`/`struct` declarations, unused constants and fields, and a
+  self-assignment. Boost uBLAS's use of the deprecated `std::iterator` is
+  hidden from Clang for uBLAS only.
 - Typos in comments and messages.
 
 ### Removed

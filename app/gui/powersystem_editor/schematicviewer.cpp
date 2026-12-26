@@ -34,8 +34,6 @@ using std::endl;
 //#include <set>
 using std::set;
 
-constexpr auto VERBOSE = 1;
-
 constexpr auto GRID = 10;
 
 constexpr auto SCALEMIN = 0.25;

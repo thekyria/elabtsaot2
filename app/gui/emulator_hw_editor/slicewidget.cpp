@@ -13,8 +13,6 @@ using namespace elabtsaot;
 #include <vector>
 using std::vector;
 
-constexpr auto VERBOSE = 1;
-
 constexpr auto SCALEMIN = 0.25;
 
 constexpr auto SCALEMAX = 4;
