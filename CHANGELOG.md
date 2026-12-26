@@ -87,6 +87,11 @@ and versions follow [Semantic Versioning](https://semver.org/).
   not recognised as left-extension branches: their mapping failed, and so
   did time-domain scenarios with an event on them. A check compared the
   column pointer with null instead of the column with 0.
+- An event's two extra double arguments (a fault's resistance and reactance)
+  came back swapped when the event was made with its constructor: the
+  setters and getters of `double_arg_1` and `double_arg_2` used each other's
+  member. Events read from XML or edited in the scenario editor were not
+  affected.
 - Typos in comments and messages.
 
 ### Removed
