@@ -152,9 +152,13 @@ build `CyUSB.dll` from `cyusb/` with MSVC (`cmake -A x64` for a 64-bit build,
 as with MSYS2 UCRT64, or `-A Win32`; see [`cyusb/README.md`](cyusb/README.md))
 and copy `CyUSB.dll` and `CyUSB.lib` into `cyusb/lib/`. Or put them in a
 `lib/` folder next to a copy of `cyusb/include/`, and pass that folder as
-`-DCYUSB_PATH=...`. Copy `CyUSB.dll` next to the executables. The Windows package that CI builds is
-made this way and includes `CyUSB.dll`. The Cypress USB driver must be
-installed for the emulator board to be found.
+`-DCYUSB_PATH=...`. Copy `CyUSB.dll` next to the executables. The Windows
+package that CI builds is made this way and includes `CyUSB.dll`. The Cypress
+USB driver must be installed for the emulator board to be found.
+
+CI builds and packages only a 64-bit application. A 32-bit `CyUSB.dll` is
+built by the `cyusb` workflow (its Win32 artifacts), but no CI job builds a
+32-bit application that links it.
 
 ## Tests
 
