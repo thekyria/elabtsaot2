@@ -5,7 +5,8 @@
 //
 // This header was missing from the repository and was reconstructed from
 // src/cyusb_imp.cpp. The member layout and the constant values below were
-// read back from the prebuilt lib/CyUSB.dll (x86), so they match the
+// read back from the prebuilt lib/CyUSB.dll (x86) that the repository kept
+// until 2.1.0, so they match the
 // original build, except that SIZETOSENDDATA and SIZEINDATA were enlarged:
 // the original sizes (0xFFFF and 0x8000) could overflow when the command
 // buffers or the GPIF read count were near their limits.

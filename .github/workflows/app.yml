@@ -445,8 +445,8 @@ jobs:
           ref: ${{ inputs.ref }}
 
       - name: Build CyUSB (64-bit, MSVC)
-        # The link to the emulator hardware. cyusb/lib holds 32-bit DLLs, so
-        # build a 64-bit one for this 64-bit app. Its C++ interface works
+        # The link to the emulator hardware, built from cyusb/ as a 64-bit
+        # DLL for this 64-bit app. Its C++ interface works
         # from MinGW, as both compilers use the same x64 calling convention
         # and vtable layout for it.
         shell: pwsh

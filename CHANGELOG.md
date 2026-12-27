@@ -76,6 +76,10 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ### Removed
 
+- The prebuilt 32-bit `CyUSB.dll`, `CyUSBd.dll` and their `.lib`, `.exp` and
+  `.pdb` files in `cyusb/lib/`, which nothing in CI used and which could not
+  be checked against the sources. A build with `-DELABTSAOT2_CYUSB=ON` links a
+  `CyUSB.dll` built from `cyusb/`, and says how if there is none.
 - The parts of Cypress's CyAPI that the build does not use: its manual, its
   sample projects and its Borland C++ Builder library. Only the headers and
   the MSVC `CyAPI.lib` are kept in `third_party/cypress-cyapi/`, so less of
