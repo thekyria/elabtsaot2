@@ -147,12 +147,12 @@ The link to the FPGA-based emulator goes through the CyUSB wrapper in
 [`cyusb/`](cyusb/). It is off by default, and the software engines work
 without it. To enable it, build on Windows with `-DELABTSAOT2_CYUSB=ON`.
 
-The prebuilt `cyusb/lib/CyUSB.dll` is 32-bit, so it only suits a 32-bit build.
-For a 64-bit build, as with MSYS2 UCRT64, build a 64-bit `CyUSB.dll` from
-`cyusb/` with MSVC (`cmake -A x64`, see [`cyusb/README.md`](cyusb/README.md)),
-put `CyUSB.dll` and `CyUSB.lib` in a `lib/` folder next to a copy of
-`cyusb/include/`, and pass that folder as `-DCYUSB_PATH=...`. Copy
-`CyUSB.dll` next to the executables. The Windows package that CI builds is
+CyUSB is built from source, for the same architecture as the application:
+build `CyUSB.dll` from `cyusb/` with MSVC (`cmake -A x64` for a 64-bit build,
+as with MSYS2 UCRT64, or `-A Win32`; see [`cyusb/README.md`](cyusb/README.md))
+and copy `CyUSB.dll` and `CyUSB.lib` into `cyusb/lib/`. Or put them in a
+`lib/` folder next to a copy of `cyusb/include/`, and pass that folder as
+`-DCYUSB_PATH=...`. Copy `CyUSB.dll` next to the executables. The Windows package that CI builds is
 made this way and includes `CyUSB.dll`. The Cypress USB driver must be
 installed for the emulator board to be found.
 

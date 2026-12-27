@@ -53,7 +53,7 @@ target_include_directories(CyUSB
 )
 target_compile_definitions(CyUSB PRIVATE _CRT_SECURE_NO_WARNINGS)
 target_link_libraries(CyUSB PRIVATE CyAPI)
-# Same names as the prebuilt binaries in lib/: CyUSB.dll and CyUSBd.dll
+# CyUSB.dll, and CyUSBd.dll for Debug, the names elabtsaot2 links
 set_target_properties(CyUSB PROPERTIES DEBUG_POSTFIX d)
 
 if(CYUSB_BUILD_TEST)

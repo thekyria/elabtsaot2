@@ -350,16 +350,21 @@ target_compile_definitions(elabtsaot2_core PUBLIC
   $<$<NOT:$<CONFIG:Debug>>:BOOST_UBLAS_NDEBUG BOOST_UBLAS_CHECK_FALSE>
 )
 
-# CyUSB: the link to the emulator hardware. cyusb/lib/CyUSB.dll is 32-bit;
-# for a 64-bit build, point CYUSB_PATH at a 64-bit build of cyusb/ (see
-# README). Without it, the hardware calls report that no USB support was
-# built in.
+# CyUSB: the link to the emulator hardware. CYUSB_PATH/lib must hold a
+# CyUSB.lib built from cyusb/ for the same architecture (see README); by
+# default that is cyusb/lib/. Without ELABTSAOT2_CYUSB, the hardware calls
+# report that no USB support was built in.
 if(ELABTSAOT2_CYUSB)
   if(NOT WIN32)
     message(FATAL_ERROR "ELABTSAOT2_CYUSB is only supported on Windows.")
   endif()
   find_library(CYUSB_LIBRARY_RELEASE CyUSB
-    PATHS "${CYUSB_PATH}/lib" NO_DEFAULT_PATH REQUIRED)
+    PATHS "${CYUSB_PATH}/lib" NO_DEFAULT_PATH)
+  if(NOT CYUSB_LIBRARY_RELEASE)
+    message(FATAL_ERROR "ELABTSAOT2_CYUSB: no CyUSB.lib in ${CYUSB_PATH}/lib. "
+      "Build CyUSB.dll from cyusb/ with MSVC, for the same architecture, and "
+      "copy CyUSB.dll and CyUSB.lib there, or set CYUSB_PATH (see README.md).")
+  endif()
   find_library(CYUSB_LIBRARY_DEBUG CyUSBd
     PATHS "${CYUSB_PATH}/lib" NO_DEFAULT_PATH)
   if(NOT CYUSB_LIBRARY_DEBUG)

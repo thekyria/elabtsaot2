@@ -213,15 +213,15 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # lib/ holds the intended prebuilt binaries; anything that looks like
-      # build output elsewhere fails the job.
+      # CyUSB is built from source; anything that looks like build output
+      # fails the job.
       - name: Check tracked files
         run: |
-          bad=$(git ls-files | grep -v '^lib/' | grep -iE \
+          bad=$(git ls-files | grep -iE \
             '\.(obj|o|exe|dll|lib|exp|pdb|ilk|idb|pch|ipch|sdf|suo|tlog|lastbuildstate|dsk)$|(^|/)(ipch|debug|release|x86|x64)/' \
             || true)
           if [ -n "$bad" ]; then
-            echo "Build artifacts are committed outside lib/:"
+            echo "Build artifacts are committed:"
             echo "$bad"
             exit 1
           fi

@@ -57,8 +57,6 @@ CMakeUserPresets.json
 /cyusb/**/*.tlog
 /cyusb/**/*.lastbuildstate
 /cyusb/**/*.dsk
-# ... except the prebuilt CyUSB binaries, which are tracked on purpose
-!/cyusb/lib/*
 
 # Windows package assembled by CI (.github/workflows/app.yml)
 /dist/
