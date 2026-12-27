@@ -7,12 +7,27 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- A CI check for functions that nothing calls
+  (`scripts/check-unused-functions.py`): cppcheck's `unusedFunction` check
+  over `app/`, leaving out Qt slots connected by name, virtual functions and
+  the tests' slots.
+
 ### Changed
 
 - The tests are split by area into six Qt Test programs (`tst_powerflow`,
   `tst_io`, `tst_scenario`, `tst_simulator`, `tst_examples`,
   `tst_auxiliary`), which replace `tst_core`. `ctest` runs them in parallel
   with `-j` and names the area that fails.
+
+### Removed
+
+- Ten functions that nothing called, found by the new check:
+  `DAC::resolution`, `Potentiometer::set_swA`, the four
+  `Node::set_*_pot_*_swA` setters, `PwsMapperModel::display_hints`,
+  `MainWindow::con`, `TabularPowersystemEditor::collapseAll` and
+  `TabularPowersystemView::collapseView`.
 
 ## [2.1.0] - 2026-12-27
 

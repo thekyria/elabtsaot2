@@ -38,7 +38,6 @@ class TabularPowersystemEditor : public QSplitter{
   void viewClicked(int type, QModelIndex index);
   void updt();
   void expandAll();
-  void collapseAll();
 
  signals:
 
