@@ -158,7 +158,9 @@ installed for the emulator board to be found.
 
 ## Tests
 
-`app/tests/` holds Qt Test tests for the application's core: power flow with
+`app/tests/` holds Qt Test tests for the application's core, one program per
+area (`tst_powerflow`, `tst_io`, `tst_scenario`, `tst_simulator`,
+`tst_examples`, `tst_auxiliary`): power flow with
 both steady-state engines; saving and reopening a power system, schematic,
 mapping and scenario set as XML; rejecting XML files that break the schema;
 and the software time-domain simulator (steady state, a fault trajectory and

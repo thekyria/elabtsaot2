@@ -396,13 +396,17 @@ target_link_libraries(${ELABTSAOT2_TARGET} PRIVATE elabtsaot2_core)
 if(BUILD_TESTING)
   enable_testing()
   find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Test)
-  add_executable(tst_core tests/tst_core.cpp)
-  target_link_libraries(tst_core PRIVATE
-    elabtsaot2_core Qt${QT_VERSION_MAJOR}::Test)
-  # The tests load the example projects in examples/ and the reference cases
-  # in tests/data/
-  target_compile_definitions(tst_core PRIVATE
-    ELABTSAOT2_EXAMPLES_DIR="${CMAKE_CURRENT_SOURCE_DIR}/examples"
-    ELABTSAOT2_TESTDATA_DIR="${CMAKE_CURRENT_SOURCE_DIR}/tests/data")
-  add_test(NAME tst_core COMMAND tst_core)
+  # One test program per area of the core, each with the helpers they share
+  foreach(area auxiliary examples io powerflow scenario simulator)
+    add_executable(tst_${area} tests/tst_${area}.cpp tests/testsupport.cpp)
+    target_link_libraries(tst_${area} PRIVATE
+      elabtsaot2_core Qt${QT_VERSION_MAJOR}::Test)
+    target_include_directories(tst_${area} PRIVATE tests)
+    # The tests load the example projects in examples/ and the reference
+    # cases in tests/data/
+    target_compile_definitions(tst_${area} PRIVATE
+      ELABTSAOT2_EXAMPLES_DIR="${CMAKE_CURRENT_SOURCE_DIR}/examples"
+      ELABTSAOT2_TESTDATA_DIR="${CMAKE_CURRENT_SOURCE_DIR}/tests/data")
+    add_test(NAME tst_${area} COMMAND tst_${area})
+  endforeach()
 endif()

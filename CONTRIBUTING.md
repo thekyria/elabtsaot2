@@ -24,7 +24,16 @@ ctest --test-dir build --output-on-failure
 ```
 
 When you change behaviour in the application's core, add or update a test in
-`app/tests/tst_core.cpp`.
+the test program of its area, `app/tests/tst_<area>.cpp`: `powerflow`, `io`,
+`scenario`, `simulator`, `examples` or `auxiliary`. Helpers that more than
+one of them uses go in `app/tests/testsupport.{h,cpp}`. A new area is a new
+file, added to the list in `app/CMakeLists.txt`. To run one program, or one
+of its tests:
+
+```bash
+ctest --test-dir build -R tst_simulator --output-on-failure
+build/tst_simulator simulatorSwRegression
+```
 
 ## Checks
 
