@@ -17,7 +17,6 @@ using namespace elabtsaot;
 #include "branch.h"
 #include "bus.h"
 #include "tdresults.h"
-#include "auxiliary.h"
 #include "calibrationeditor.h"
 #include "pwsmodelelement.h"
 #include "tdresultsidentifier.h"
@@ -50,8 +49,6 @@ using std::ostream;
 using std::ios;
 using std::cout;
 using std::endl;
-#include <limits>
-using std::numeric_limits;
 #include <fstream>
 #include <cstdint>
 #include <cstdio>
@@ -1008,7 +1005,6 @@ int io::exportScenarioSet( string const& filename, ScenarioSet const* scs ){
   return 0;
 }
 
-/*! \todo for large results chunks it crashes */
 int io::exportTDResults( string const& filename, TDResults const* res ){
 
   // Open file
@@ -1044,20 +1040,20 @@ int io::exportTDResults( string const& filename, TDResults const* res ){
     fprintf(f, "%d $ ", res->identifiers().at(k).variable);
     fprintf(f, "%u $ ", res->identifiers().at(k).extId);
     fprintf(f, "2 $ 9\n"); // Q2.9 format for all results // TODO change!
-    fflush(f);
-    auxiliary::stayAlive();
   }
 
   // ----- Data section -----
   fprintf(f, "$$\n");
-  // Find the minimum length of the data vectors
+  // Find the minimum length of the data vectors, 0 if there are none
   // Actually all vectors should normally be of the same length
-  size_t minDataLength = numeric_limits<int>::max();
+  size_t minDataLength = 0;
+  bool anyData = false;
   for ( size_t k = 0 ; k != data.size() ; ++k ){
     if ( !dataExists.at(k) )
       continue;
-    if ( data.at(k).size() < minDataLength )
+    if ( !anyData || data.at(k).size() < minDataLength )
       minDataLength = data.at(k).size();
+    anyData = true;
   }
   // Output results to file
   for ( size_t k = 0 ; k != minDataLength ; ++k ){
@@ -1065,8 +1061,6 @@ int io::exportTDResults( string const& filename, TDResults const* res ){
       if ( !dataExists.at(m) )
         continue;
       fprintf(f, "%.9f $", data[m][k]);
-      fflush(f);
-      auxiliary::stayAlive();
     }
     fprintf(f, "\n");
   }

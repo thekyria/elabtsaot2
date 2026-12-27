@@ -35,6 +35,7 @@
 #include <cstddef>
 #include <sstream>
 #include <string>
+#include <vector>
 
 using namespace elabtsaot;
 using namespace elabtsaot::testsupport;
@@ -86,6 +87,8 @@ class TestIo : public QObject {
   void scenarioSetXmlRoundTrip();
   void exportsHandleBadAndLongPaths();
   void resultsDigest();
+  void resultsDataRoundTrip();
+  void resultsWithoutDataExport();
   void powersystemLogBranchFlows();
 };
 
@@ -384,6 +387,59 @@ void TestIo::resultsDigest() {
   QCOMPARE(io::importTDResults(again, &backAgain), 0);
   QCOMPARE(QString::fromStdString(backAgain.sha1Digest()),
            QString::fromStdString(res.sha1Digest()));
+}
+
+// Results data survives an export and an import, to the 9 decimals written
+void TestIo::resultsDataRoundTrip() {
+  Powersystem pws("", 100, 50);
+  ScenarioSet scs;
+  QVERIFY(loadExample(QStringLiteral("9-bus"), pws, scs, false));
+  TDResults res(&pws, &scs.scenarios.front());
+  std::vector<bool> const exists = res.dataExists();
+  QVERIFY(exists.size() >= 3);
+  // Three columns of 1000 rows, the others without data
+  constexpr size_t rows = 1000;
+  for (size_t k = 0; k != exists.size(); ++k) {
+    QCOMPARE(res.set_dataExists(k, k < 3), 0);
+    std::vector<double> column(k < 3 ? rows : 0);
+    for (size_t m = 0; m != column.size(); ++m)
+      column[m] = static_cast<double>(k) + static_cast<double>(m) / 7.0;
+    QCOMPARE(res.set_data(k, column), 0);
+  }
+
+  QTemporaryDir const dir;
+  QVERIFY(dir.isValid());
+  std::string const file = dir.filePath(QStringLiteral("data.res")).toStdString();
+  QCOMPARE(io::exportTDResults(file, &res), 0);
+  TDResults back;
+  QCOMPARE(io::importTDResults(file, &back), 0);
+  std::vector<std::vector<double> > const data = back.data();
+  QCOMPARE(data.size(), size_t(3));
+  for (size_t k = 0; k != data.size(); ++k) {
+    QCOMPARE(QString::fromStdString(back.names().at(k)),
+             QString::fromStdString(res.names().at(k)));
+    QCOMPARE(data[k].size(), rows);
+    for (size_t m = 0; m != rows; ++m)
+      QVERIFY(std::abs(data[k][m] - res.data().at(k).at(m)) < 1e-9);
+  }
+}
+
+// Results without any data column export as a header and an empty data
+// section (the export used to write about 2^31 empty lines)
+void TestIo::resultsWithoutDataExport() {
+  Powersystem pws("", 100, 50);
+  ScenarioSet scs;
+  QVERIFY(loadExample(QStringLiteral("9-bus"), pws, scs, false));
+  TDResults res(&pws, &scs.scenarios.front());
+  std::vector<bool> const exists = res.dataExists();
+  for (size_t k = 0; k != exists.size(); ++k)
+    QCOMPARE(res.set_dataExists(k, false), 0);
+
+  QTemporaryDir const dir;
+  QVERIFY(dir.isValid());
+  QString const file = dir.filePath(QStringLiteral("empty.res"));
+  QCOMPARE(io::exportTDResults(file.toStdString(), &res), 0);
+  QVERIFY(QFileInfo(file).size() < 1024);
 }
 
 // The log has one line per branch, with a value under each of the headers

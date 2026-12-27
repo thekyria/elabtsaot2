@@ -102,6 +102,7 @@ class TestEmulator : public QObject {
 
  private slots:
   void dacGainUsesDacCalibration();
+  void calibrateChecksSliceCount();
   void potentiometerTapFromResistance();
   void mapperHintsSkipFloatingLink_data();
   void mapperHintsSkipFloatingLink();
@@ -113,6 +114,25 @@ class TestEmulator : public QObject {
   void fittingRejectsBranchOutOfRange();
   void fittingRejectsGeneratorOutOfRange();
 };
+
+// A calibration is copied only to an emulator with as many slices
+void TestEmulator::calibrateChecksSliceCount() {
+  EmulatorHw emuhw;
+  QCOMPARE(emuhw.init(2), 0);
+  double const nominal = emuhw.sliceSet[1].ana.getAtom(0, 0)->node.real_dac_gain_corr;
+
+  EmulatorHw cal;
+  QCOMPARE(cal.init(1), 0);
+  QCOMPARE(emuhw.calibrate(cal), 1);
+
+  QCOMPARE(cal.init(2), 0);
+  Atom corrected = *cal.sliceSet[1].ana.getAtom(0, 0);
+  corrected.node.real_dac_gain_corr = nominal + 0.25;
+  // getAtom() is the only access to an atom outside the editors
+  const_cast<Atom*>(cal.sliceSet[1].ana.getAtom(0, 0))->calibrate(corrected); // NOLINT(cppcoreguidelines-pro-type-const-cast)
+  QCOMPARE(emuhw.calibrate(cal), 0);
+  QCOMPARE(emuhw.sliceSet[1].ana.getAtom(0, 0)->node.real_dac_gain_corr, nominal + 0.25);
+}
 
 // The DAC gain words hold the DAC corrections, and not those of the ADC
 void TestEmulator::dacGainUsesDacCalibration() {
