@@ -17,7 +17,6 @@ using namespace elabtsaot;
 #include "branch.h"
 #include "bus.h"
 #include "tdresults.h"
-#include "auxiliary.h"
 #include "calibrationeditor.h"
 #include "pwsmodelelement.h"
 #include "tdresultsidentifier.h"

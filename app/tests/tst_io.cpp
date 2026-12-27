@@ -35,6 +35,7 @@
 #include <cstddef>
 #include <sstream>
 #include <string>
+#include <vector>
 
 using namespace elabtsaot;
 using namespace elabtsaot::testsupport;
