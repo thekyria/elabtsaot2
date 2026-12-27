@@ -49,9 +49,9 @@ string Generator::serialize() const{
 }
 
 void Generator::updateVariables(){
-  complex<double> I = conj(complex<double>(Pgen,Qgen)/Vss);
-  complex<double> Z(ra,xd_1);
-  complex<double> E = Vss + I*Z;
+  complex<double> const I = conj(complex<double>(Pgen,Qgen)/Vss);
+  complex<double> const Z(ra,xd_1);
+  complex<double> const E = Vss + I*Z;
   _ess = abs(E);
   _deltass = arg(E);
 }

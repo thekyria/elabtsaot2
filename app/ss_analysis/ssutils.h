@@ -20,7 +20,7 @@ namespace elabtsaot::ssutils{
 template<class T, class A>
 ublas::vector<T,A> indexVector(ublas::vector<T,A> const& V,
                                ublas::vector<size_t> const& p){
-  size_t length(p.size());
+  size_t const length(p.size());
   ublas::vector<T,A> Q(length);
   for (size_t i(0); i!=length; ++i)
     Q(i)=V(p(i));
@@ -32,7 +32,7 @@ template<class T, class L, class A>
 ublas::matrix<T,L,A> indexMatrix(ublas::matrix<T,L,A> const& M,
                                  ublas::vector<size_t> const& rp,
                                  ublas::vector<size_t> const& cp){
-  size_t rowCount(rp.size()), colCount(cp.size());
+  size_t const rowCount(rp.size()), colCount(cp.size());
   ublas::matrix<T,L,A> B(rowCount,colCount); // B.clear();
   for (size_t r(0); r!=rowCount; ++r)
     for(size_t c(0); c!=colCount; ++c)

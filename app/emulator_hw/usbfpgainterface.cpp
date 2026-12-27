@@ -238,7 +238,7 @@ int USBFPGAInterface::write( [[maybe_unused]] size_t devId,
   // at once by the USB device out endpoint (endpoint[3])
   // The minus two ( - 2 ) comes from the analysis of Fabrizio regarding the
   // maximization of the effective bandwidth of the communication
-  int maxPacketSize = devices[devId].endpoints[3].maxPacketSize - 2;
+  int const maxPacketSize = devices[devId].endpoints[3].maxPacketSize - 2;
   if ( maxPacketSize < 2 ) return 14; // no usable packet size
   // Alternative way to get maxPacketSize:
 //  int maxPacketSize = 0;
@@ -246,7 +246,7 @@ int USBFPGAInterface::write( [[maybe_unused]] size_t devId,
 //  maxPacketSize -= 2;
 
   // Ceiling the quotient of the division
-  int number_of_subpackets =  static_cast<int>( ceil(
+  int const number_of_subpackets =  static_cast<int>( ceil(
                                   static_cast<double>(data.size())
                                 / static_cast<double>(maxPacketSize/2) ));
   vector<unsigned int> add( number_of_subpackets );
@@ -265,7 +265,7 @@ int USBFPGAInterface::write( [[maybe_unused]] size_t devId,
     // --------------
     // [ MSB:0 ][ LSB:1 ] 0
     // [ MSB:2 ][ LSB:3 ] 1
-    uint32_t mask16 = static_cast<uint32_t> (0xFFFF);
+    uint32_t const mask16 = static_cast<uint32_t> (0xFFFF);
     unsigned short LSB = 0;
     unsigned short MSB = 0;
     for ( size_t m = 0 ; m != dta[k].size() ; ++m ){
@@ -276,9 +276,9 @@ int USBFPGAInterface::write( [[maybe_unused]] size_t devId,
     }
 
     // Build write packet
-    unsigned short words_to_write =
+    unsigned short const words_to_write =
         static_cast<unsigned short>( 2*dta[k].size() );
-    unsigned short startAddress = static_cast<unsigned short>(2*add[k]);
+    unsigned short const startAddress = static_cast<unsigned short>(2*add[k]);
 
     int addToWrBufResult;
     int sendDataResult;
@@ -330,7 +330,7 @@ int USBFPGAInterface::read( [[maybe_unused]] size_t devId,
   // at once by the USB device in endpoint (endpoint[4])
   // The minus two ( - 2 ) comes from the analysis of Fabrizio regarding the
   // maximization of the effective bandwidth of the communication
-  int maxPacketSize = devices[devId].endpoints[4].maxPacketSize - 2;
+  int const maxPacketSize = devices[devId].endpoints[4].maxPacketSize - 2;
   if ( maxPacketSize < 1 ) return 14; // no usable packet size
   // Alternative way to get maxPacketSize:
 //  int maxPacketSize = 0;
@@ -338,7 +338,7 @@ int USBFPGAInterface::read( [[maybe_unused]] size_t devId,
 //  maxPacketSize -= 2;
 
   // Ceiling the quotient of the division
-  int number_of_subpackets =  static_cast<int>( ceil(
+  int const number_of_subpackets =  static_cast<int>( ceil(
                                   static_cast<double>( words_to_read )
                                 / static_cast<double>( maxPacketSize ) ));
   vector<unsigned int> rdcnt( number_of_subpackets );

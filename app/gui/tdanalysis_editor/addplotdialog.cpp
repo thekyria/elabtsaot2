@@ -69,7 +69,7 @@ int AddPlotDialog::exec(){
     QString::fromStdString( physics::variableToString(physics::CURRENT) ),
     physics::CURRENT );
   // Set preselected combobox values according to _plotProperties
-  int varId = variableCombo->findData( _plotProperties.variable );
+  int const varId = variableCombo->findData( _plotProperties.variable );
   variableCombo->setCurrentIndex( varId );
   variableCombo->setEnabled( _editable );
   connect( variableCombo, SIGNAL(currentIndexChanged(int)),
@@ -125,9 +125,9 @@ int AddPlotDialog::exec(){
 void AddPlotDialog::variableChangedSlot(int /*newIndex*/){
 
   bool ok = true;
-  int variable = variableCombo->itemData( variableCombo->currentIndex() ).toInt(&ok);
+  int const variable = variableCombo->itemData( variableCombo->currentIndex() ).toInt(&ok);
   if ( !ok ) return;
-  int unit = physics::defaultUnitOfVariable( variable );
+  int const unit = physics::defaultUnitOfVariable( variable );
 
   // Change and description and units label
   descVal->setText( QString::fromStdString( physics::variableToString(variable) ) );

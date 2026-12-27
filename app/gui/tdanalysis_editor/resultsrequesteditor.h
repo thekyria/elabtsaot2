@@ -56,7 +56,7 @@ class ResultsRequestEditor : public QSplitter {
   //! Shows the result of a stability check; a scenario without generator
   //! flags was not checked, and is not shown as stable
   void _showStability( std::vector<std::map<unsigned int,bool> > const& genStable );
-  int _cctDialog( double& precision, double& maxFaultTime );
+  int _cctDialog( double& precision, double& maxFaultTime ) const;
 
   ScenarioSet const* _scs;
   TDEngine* const& _tde;

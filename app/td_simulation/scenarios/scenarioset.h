@@ -25,8 +25,8 @@ class ScenarioSet {
 
   ScenarioSet();
   void reset();
-  std::string serialize();
-  void display();
+  std::string serialize() const;
+  void display() const;
 
   void createScenariosPerBranch( Powersystem const* pws,
                                  double scenarioStopTime,

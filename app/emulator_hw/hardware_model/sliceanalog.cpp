@@ -86,7 +86,7 @@ void SliceAnalog::buildG(matrix<double,column_major>& G, bool real) const{
   cout << "{DEBUG} brStatus: " << brStatus << endl;
 
   Gbr = element_prod(Gbr,brStatus); // status-updated branch conductance
-  diagonal_matrix<double,column_major> diagGbr(Gbr.size(),Gbr.data()); // diagonalized br conductance
+  diagonal_matrix<double,column_major> const diagGbr(Gbr.size(),Gbr.data()); // diagonalized br conductance
   matrix<double,column_major> Gtemp;
   axpy_prod(diagGbr,Cd,Gtemp,true); // Gtemp = diag(Gbr)*Cd
   Cd = trans(Cd); // now Cd hold transpose of Cd
@@ -1001,7 +1001,7 @@ int SliceAnalog::embrDisconnect(size_t id_ver, size_t id_hor, size_t pos){
   // Cannot modify an emulator hw branch that does not exist!
   if (!_atomSet[id_ver][id_hor].embr_exist[pos]) return 22;
 
-  int ans = 0;
+  int const ans = 0;
   // Open short-circuiting switch
   _atomSet[id_ver][id_hor].embr_real[pos].set_sw_sc(false);
   _atomSet[id_ver][id_hor].embr_imag[pos].set_sw_sc(false);

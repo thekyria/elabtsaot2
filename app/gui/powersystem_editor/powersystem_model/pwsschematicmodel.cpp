@@ -188,12 +188,12 @@ int PwsSchematicModel::planarizeSchematic( Powersystem const* pws ){
     // Get next branch
     Branch const* br = pws->getBranch(k);
     if( !br ) break;
-    int fr = pws->getBus_intId( br->fromBusExtId );
-    int to = pws->getBus_intId( br->toBusExtId );
+    int const fr = pws->getBus_intId( br->fromBusExtId );
+    int const to = pws->getBus_intId( br->toBusExtId );
     if( fr<0 || to<0 )
       return 1;
     // Add edge
-    pair<int,int> e = pair<int,int>(fr,to);
+    pair<int,int> const e = pair<int,int>(fr,to);
     edges.push_back( e );
   }
   // Count how many buses exist in the network
@@ -240,7 +240,7 @@ int PwsSchematicModel::addBusElement( Bus bus, int x, int y, bool horizontal,
 
   // Add bus to the model
   int tempMdlId = 0;
-  int ans = addBusElement(std::move(bus), overwrite, &tempMdlId );
+  int const ans = addBusElement(std::move(bus), overwrite, &tempMdlId );
   if ( ans ){
     return 1;
   }
@@ -347,7 +347,7 @@ int PwsSchematicModel::addElement( int type, unsigned int extId,
 
 int PwsSchematicModel::addBusElement( Bus bus, bool overwrite, int* mdlId ){
 
-  int ans = addElement(PWSMODELELEMENTTYPE_BUS, bus.extId, overwrite, mdlId);
+  int const ans = addElement(PWSMODELELEMENTTYPE_BUS, bus.extId, overwrite, mdlId);
   if ( ans ){
 //    cout << "Error adding bus component (" << bus.extId() << ")!" << endl;
     return 1;
@@ -360,7 +360,7 @@ int PwsSchematicModel::addBranchElement( Branch br, bool overwrite, int* mdlId )
 
   // Add branch to model
   int tempMdlId = 0;
-  int ans = addElement( PWSMODELELEMENTTYPE_BR, br.extId, overwrite, &tempMdlId );
+  int const ans = addElement( PWSMODELELEMENTTYPE_BR, br.extId, overwrite, &tempMdlId );
   if ( ans ){
 //    cout << "Error adding branch component (" << br.extId() << ")!" << endl;
     return 1;
@@ -393,7 +393,7 @@ int PwsSchematicModel::addGenElement( Generator gen, bool overwrite, int* mdlId 
 
   // Add gen to model
   int tempMdlId = 0;
-  int ans = addElement( PWSMODELELEMENTTYPE_GEN, gen.extId, overwrite, &tempMdlId );
+  int const ans = addElement( PWSMODELELEMENTTYPE_GEN, gen.extId, overwrite, &tempMdlId );
   if ( ans ){
 //    cout << "Error adding gen component (" << gen.extId() << ")!" << endl;
     return 1;
@@ -430,7 +430,7 @@ int PwsSchematicModel::addLoadElement( Load load,
 
   // Add load to model
   int tempMdlId = 0;
-  int ans = addElement( PWSMODELELEMENTTYPE_LOAD, load.extId, overwrite, &tempMdlId );
+  int const ans = addElement( PWSMODELELEMENTTYPE_LOAD, load.extId, overwrite, &tempMdlId );
   if ( ans ){
 //    cout << "Error adding load component (" << load.extId() << ")!" << endl;
     return 1;

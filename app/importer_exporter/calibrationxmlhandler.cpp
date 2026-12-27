@@ -37,12 +37,12 @@ int CalibrationXMLHandler::importfile(){
 
 int CalibrationXMLHandler::importXML(){
 
-  QDomElement root = _doc.documentElement(); //Take the root
+  QDomElement const root = _doc.documentElement(); //Take the root
   QDomNode n1,n2,n3,node, n5,realimag,test, data; //6 nodes
 
   n1 = root.firstChild(); //<Info>
-  QString checkname = "Calibration values of devices";
-  QString xmlname = n1.namedItem("Name").toElement().text().trimmed();
+  QString const checkname = "Calibration values of devices";
+  QString const xmlname = n1.namedItem("Name").toElement().text().trimmed();
   if ( xmlname != checkname)
     return 1;
   cout << "Number of devices in XML: " << n1.namedItem("Devicenumber").toElement().text().toStdString() <<endl;
@@ -53,7 +53,7 @@ int CalibrationXMLHandler::importXML(){
 
     size_t devid = 0;
     n3 = n2.namedItem("Name");
-    string name = n3.toElement().text().trimmed().toStdString();
+    string const name = n3.toElement().text().trimmed().toStdString();
 
     //Try to map the detected devices by the calibration module with the xml stored ones
     bool flagfound = false;
@@ -108,7 +108,7 @@ int CalibrationXMLHandler::importXML(){
       node = n3.namedItem("Node"); //Node
       while( !node.isNull() ) //Enumerate the nodes
       {
-        QString nodeid(node.namedItem("Id").toElement().text());
+        QString const nodeid(node.namedItem("Id").toElement().text());
         n5 = node.namedItem("Data"); //Data
         for (size_t ri = 0; ri!=static_cast<size_t>(REAL_IMAG.size()); ++ri){
           realimag = n5.namedItem(REAL_IMAG[static_cast<int>(ri)]);

@@ -110,7 +110,7 @@ void SchematicViewer::mousePressEvent(QMouseEvent* event){
   switch( _state ){
 
   case SCHVIEW_STATE_IDLE:{
-    pair<int,int> comp = _getPointedComponent( QPointF(_xclick, _yclick) );
+    pair<int,int> const comp = _getPointedComponent( QPointF(_xclick, _yclick) );
 
 //    if( _selected.indexOf(comp)>=0 ){ // Point is a selected component
 //      _state = SCHVIEW_STATE_MOVE;
@@ -144,7 +144,7 @@ void SchematicViewer::mousePressEvent(QMouseEvent* event){
 void SchematicViewer::mouseMoveEvent(QMouseEvent* event){
 
   if ( _isInvertible ){
-    QPointF temp = _inverseTransform.map( eventPosition(event) );
+    QPointF const temp = _inverseTransform.map( eventPosition(event) );
     _xmouse = static_cast<float>(temp.x());
     _ymouse = static_cast<float>(temp.y());
   } else{
@@ -171,7 +171,7 @@ void SchematicViewer::mouseMoveEvent(QMouseEvent* event){
 void SchematicViewer::mouseReleaseEvent(QMouseEvent* event){
 
   if ( _isInvertible ){
-    QPointF temp = _inverseTransform.map( eventPosition(event) );
+    QPointF const temp = _inverseTransform.map( eventPosition(event) );
     _xmouse = static_cast<float>(temp.x());
     _ymouse = static_cast<float>(temp.y());
   } else{
@@ -210,9 +210,9 @@ void SchematicViewer::wheelEvent(QWheelEvent* event){
   // the scroll direction
   QPoint const angle = event->angleDelta();
   bool const horizontal = qAbs(angle.x()) > qAbs(angle.y());
-  int numDegrees = (horizontal ? angle.x() : angle.y()) / 8;
+  int const numDegrees = (horizontal ? angle.x() : angle.y()) / 8;
   // normal mice have wheel steps of [15 degrees]
-  int numSteps = numDegrees / 15;
+  int const numSteps = numDegrees / 15;
 
   switch( _state ){
 
@@ -472,7 +472,7 @@ void SchematicViewer::snapshot(){
   zoomFit();
 
   // --- File to save result ---
-  QString filename = guiauxiliary::askFileName("png", false);
+  QString const filename = guiauxiliary::askFileName("png", false);
   if ( filename.isNull() )
     return;
 
@@ -489,11 +489,11 @@ void SchematicViewer::snapshot(){
   img.save(filename);
 }
 
-void SchematicViewer::_drawGrid(QPainter& painter){
+void SchematicViewer::_drawGrid(QPainter& painter) const{
 
   // TODO: purge from '_scale' and '_xref' ...
 
-  QTransform oldTransform = painter.transform();
+  QTransform const oldTransform = painter.transform();
   QTransform newTransform;
   newTransform.reset();
   painter.setTransform( newTransform );
@@ -513,7 +513,7 @@ void SchematicViewer::_drawGrid(QPainter& painter){
   painter.setTransform( oldTransform );
 }
 
-void SchematicViewer::_drawComponents(QPainter& painter){
+void SchematicViewer::_drawComponents(QPainter& painter) const{
 
   // Setup painter
   painter.setPen( QPen() );
@@ -550,7 +550,7 @@ void SchematicViewer::_drawComponents(QPainter& painter){
 }
 
 void SchematicViewer::_drawBus( QPainter& painter,
-                                PwsSchematicModelElement const& busCd ){
+                                PwsSchematicModelElement const& busCd ) const{
 
   // Assert that argument passed is indeed a bus
   if (busCd.type != PWSMODELELEMENTTYPE_BUS )
@@ -564,7 +564,7 @@ void SchematicViewer::_drawBus( QPainter& painter,
     return;
 
   // Store old brush of the painter for restoring later
-  QBrush oldBrush = painter.brush();
+  QBrush const oldBrush = painter.brush();
 
   // Draw component
   QBrush busBrush = QBrush();
@@ -572,8 +572,8 @@ void SchematicViewer::_drawBus( QPainter& painter,
   busBrush.setColor(QColor(0,0,0));
   painter.setBrush(busBrush);
   painter.drawRect( static_cast<int>(busCd.x1), static_cast<int>(busCd.y1), static_cast<int>(busCd.x2-busCd.x1), static_cast<int>(busCd.y2-busCd.y1) );
-  float xmax = max(busCd.x1, busCd.x2);
-  float ymid = (busCd.y1 + busCd.y2)/2;
+  float const xmax = max(busCd.x1, busCd.x2);
+  float const ymid = (busCd.y1 + busCd.y2)/2;
   painter.drawText( QPoint( static_cast<int>(xmax+15), static_cast<int>(ymid) ), pBus->name.c_str() );
 
   // Restore painter's old brush
@@ -583,7 +583,7 @@ void SchematicViewer::_drawBus( QPainter& painter,
 }
 
 void SchematicViewer::_drawBranch( QPainter& painter,
-                                   PwsSchematicModelElement const& brCd ){
+                                   PwsSchematicModelElement const& brCd ) const{
 
   // Assert that argument passed is indeed a branch
   if (brCd.type != PWSMODELELEMENTTYPE_BR )
@@ -597,8 +597,8 @@ void SchematicViewer::_drawBranch( QPainter& painter,
     return;
 
   // Draw component
-  QPoint P0( static_cast<int>(brCd.x1), static_cast<int>(brCd.y1) );
-  QPoint P1( static_cast<int>(brCd.x2), static_cast<int>(brCd.y2) );
+  QPoint const P0( static_cast<int>(brCd.x1), static_cast<int>(brCd.y1) );
+  QPoint const P1( static_cast<int>(brCd.x2), static_cast<int>(brCd.y2) );
   painter.drawLine( P0, P1 );
   painter.drawText( (P0+P1)/2 , QString::number(pBr->extId) );
 
@@ -606,7 +606,7 @@ void SchematicViewer::_drawBranch( QPainter& painter,
 }
 
 void SchematicViewer::_drawGenerator( QPainter& painter,
-                                      PwsSchematicModelElement const& genCd ){
+                                      PwsSchematicModelElement const& genCd ) const{
 
   // Assert that argument passed is indeed a generator
   if (genCd.type != PWSMODELELEMENTTYPE_GEN )
@@ -654,15 +654,15 @@ void SchematicViewer::_drawGenerator( QPainter& painter,
   }
   painter.drawLine(P0,P1);
   painter.drawEllipse( QPointF(P2) , 7.0, 7.0 );
-  float xmax = max(genCd.x1, genCd.x2);
-  float ymid = (genCd.y1 + genCd.y2) / 2;
+  float const xmax = max(genCd.x1, genCd.x2);
+  float const ymid = (genCd.y1 + genCd.y2) / 2;
   painter.drawText( QPoint(static_cast<int>(xmax + 15), static_cast<int>(ymid) ), pGen->name.c_str() );
 
   return;
 }
 
 void SchematicViewer::_drawLoad( QPainter& painter,
-                                 PwsSchematicModelElement const& loadCd ){
+                                 PwsSchematicModelElement const& loadCd ) const{
 
   // Assert that argument passed is indeed a load
   if (loadCd.type != PWSMODELELEMENTTYPE_LOAD )
@@ -717,17 +717,17 @@ void SchematicViewer::_drawLoad( QPainter& painter,
   painter.drawLine(P1,P2);
   painter.drawLine(P1,P3);
   painter.drawLine(P2,P3);
-  float xmax = max(loadCd.x1, loadCd.x2);
-  float ymid = (loadCd.y1 + loadCd.y2)/2;
+  float const xmax = max(loadCd.x1, loadCd.x2);
+  float const ymid = (loadCd.y1 + loadCd.y2)/2;
   painter.drawText( QPoint(static_cast<int>(xmax + 15), static_cast<int>(ymid)), QString("LD%1").arg(pLoad->extId) );
 
   return;
 }
 
-void SchematicViewer::_drawSelectionMarkers(QPainter& painter){
+void SchematicViewer::_drawSelectionMarkers(QPainter& painter) const{
 
   // Store old pen - so as to restore later
-  QPen oldPen = painter.pen();
+  QPen const oldPen = painter.pen();
 
   // Create new pen for the selection markers
   QPen* pen = new QPen( QColor( 0, 0, 255, 128) );
@@ -753,11 +753,11 @@ void SchematicViewer::_drawSelectionMarkers(QPainter& painter){
           continue;
 
         // Find bounding box and augment by 2
-        float top = qMin( cd->y1, cd->y2 );
-        float bot = qMax( cd->y1, cd->y2 );
-        float lef = qMin( cd->x1, cd->x2 );
-        float rig = qMax( cd->x1, cd->x2 );
-        QRect rect = QRect( QPoint(static_cast<int>(lef-2),static_cast<int>(top-2)), QPoint(static_cast<int>(rig+2),static_cast<int>(bot+2)) );
+        float const top = qMin( cd->y1, cd->y2 );
+        float const bot = qMax( cd->y1, cd->y2 );
+        float const lef = qMin( cd->x1, cd->x2 );
+        float const rig = qMax( cd->x1, cd->x2 );
+        QRect const rect = QRect( QPoint(static_cast<int>(lef-2),static_cast<int>(top-2)), QPoint(static_cast<int>(rig+2),static_cast<int>(bot+2)) );
 
         // Draw selection rectangle
         painter.drawRect( rect );
@@ -771,7 +771,7 @@ void SchematicViewer::_drawSelectionMarkers(QPainter& painter){
           continue;
 
         auto* line = new QLine(static_cast<int>(cd->x1), static_cast<int>(cd->y1), static_cast<int>(cd->x2), static_cast<int>(cd->y2));
-        int oldWidth = pen->width();
+        int const oldWidth = pen->width();
         pen->setWidth( 5 );
         painter.setPen( *pen );
         painter.drawLine( *line );
@@ -791,11 +791,11 @@ void SchematicViewer::_drawSelectionMarkers(QPainter& painter){
 }
 
 pair<int,int> SchematicViewer::_getPointedComponent(float x_t,
-                                                    float y_t){
+                                                    float y_t) const{
   return _getPointedComponent(QPointF(x_t, y_t));
 }
 
-pair<int,int> SchematicViewer::_getPointedComponent(QPointF const& p_t){
+pair<int,int> SchematicViewer::_getPointedComponent(QPointF const& p_t) const{
   pair<int,int> ans = pair<int,int>(-1,0);
 
   PwsSchematicModelElement const* cd = nullptr;
@@ -864,13 +864,13 @@ pair<int,int> SchematicViewer::_getPointedComponent(QPointF const& p_t){
 
 QVector< pair<int,int> >
 SchematicViewer::_getPointedComponents( float x1_t, float y1_t,
-                                        float x2_t, float y2_t ){
+                                        float x2_t, float y2_t ) const{
   return _getPointedComponents( QPointF(x1_t, y1_t), QPointF(x2_t, y2_t) );
 }
 
 QVector<pair<int,int> >
 SchematicViewer::_getPointedComponents(QPointF const& p1_t,
-                                       QPointF const& p2_t){
+                                       QPointF const& p2_t) const{
   QVector< pair<int,int> > ans;
 
   // Find bounding box of the selection

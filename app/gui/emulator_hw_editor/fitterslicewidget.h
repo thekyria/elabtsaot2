@@ -27,7 +27,7 @@ class FitterSliceWidget : public SliceWidget {
 
  public:
 
-  FitterSliceWidget( Slice* slc, QWidget* parent = nullptr );
+  FitterSliceWidget( Slice const* slc, QWidget* parent = nullptr );
   void paintEvent(QPaintEvent *event) override;
   void mousePressEvent(QMouseEvent* event) override;
   void toggleReal();
@@ -44,9 +44,9 @@ class FitterSliceWidget : public SliceWidget {
 
  private:
 
-  void _drawRealMark(QPainter& painter, QPoint topleft);
+  void _drawRealMark(QPainter& painter, QPoint topleft) const;
   void _drawFitterBranch(QPainter& painter, QPointF p, QPointF q,
-                         EmulatorBranch const& embr);
+                         EmulatorBranch const& embr) const;
 
   static bool _isShowingReal;
 

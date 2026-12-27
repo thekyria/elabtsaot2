@@ -38,11 +38,11 @@ class GTDAEditor : public QSplitter {
 
  private:
 
-  int _branchStabCheckDialog(double& faultTime, bool& trip);
+  int _branchStabCheckDialog(double& faultTime, bool& trip) const;
   int _cctCheckDialog( double& precision,
                        bool& trip,
                        double& maxFaultTime,
-                       double& sceStopTime );
+                       double& sceStopTime ) const;
 
   TDEngine* const& _tde;
   GTDAViewer* _gav;

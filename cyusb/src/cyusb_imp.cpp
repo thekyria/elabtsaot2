@@ -53,7 +53,7 @@ int CYUSBAPI CyUSB_impl::init(){
   // so the devices have to be reset
 
   // Reset status of CyUSB
-  for (auto& dev : _dev){
+  for (auto const& dev : _dev){
     //dev->Close();
     delete dev;
   }
@@ -67,7 +67,7 @@ int CYUSBAPI CyUSB_impl::init(){
   _toSendData.clear();
   _gpifCount.clear();
 
-  UCHAR deviceCount = _dev.at(0)->DeviceCount();
+  UCHAR const deviceCount = _dev.at(0)->DeviceCount();
   // Resize auxiliary members according to deviceCount
   _rdComBuf.resize( deviceCount );
   _wrComBuf.resize( deviceCount );
@@ -94,7 +94,7 @@ int CYUSBAPI CyUSB_impl::init(){
   return 0;
 }
 
-int CYUSBAPI CyUSB_impl::deviceCount(int* ans){
+int CYUSBAPI CyUSB_impl::deviceCount(int* ans) const{
 
   if ( _dev.size() == 0 )
     return 1;
@@ -104,7 +104,7 @@ int CYUSBAPI CyUSB_impl::deviceCount(int* ans){
   return 0;
 }
 
-int CYUSBAPI CyUSB_impl::isHighSpeed(int devId, bool* ans){
+int CYUSBAPI CyUSB_impl::isHighSpeed(int devId, bool* ans) const{
 
   if ( _dev.size() == 0 )
     return 1;
@@ -118,7 +118,7 @@ int CYUSBAPI CyUSB_impl::isHighSpeed(int devId, bool* ans){
   return 0;
 }
 
-int CYUSBAPI CyUSB_impl::USBVersion(int devId, int* ans){
+int CYUSBAPI CyUSB_impl::USBVersion(int devId, int* ans) const{
 
   if ( _dev.size() == 0 )
     return 1;
@@ -132,7 +132,7 @@ int CYUSBAPI CyUSB_impl::USBVersion(int devId, int* ans){
   return 0;
 }
 
-int CYUSBAPI CyUSB_impl::deviceClass(int devId, int* ans){
+int CYUSBAPI CyUSB_impl::deviceClass(int devId, int* ans) const{
 
   if ( _dev.size() == 0 )
     return 1;
@@ -146,7 +146,7 @@ int CYUSBAPI CyUSB_impl::deviceClass(int devId, int* ans){
   return 0;
 }
 
-int CYUSBAPI CyUSB_impl::deviceName(int devId, char* ans){
+int CYUSBAPI CyUSB_impl::deviceName(int devId, char* ans) const{
 
   if ( _dev.size() == 0 )
     return 1;
@@ -155,13 +155,13 @@ int CYUSBAPI CyUSB_impl::deviceName(int devId, char* ans){
   if ( !_dev.at(devId)->IsOpen() )
     return 3;
 
-  char* temp = (char*) _dev.at(devId)->DeviceName;
+  char const* temp = (char const*) _dev.at(devId)->DeviceName;
   strcpy(ans, temp); // safer MSVC alternative strcpy_s
 
   return 0;
 }
 
-int CYUSBAPI CyUSB_impl::deviceProtocol(int devId, int* ans){
+int CYUSBAPI CyUSB_impl::deviceProtocol(int devId, int* ans) const{
 
   if ( _dev.size() == 0 )
     return 1;
@@ -177,7 +177,7 @@ int CYUSBAPI CyUSB_impl::deviceProtocol(int devId, int* ans){
 
 //int CYUSBAPI CyUSB_impl::driverGUID(int devId, GUID* ans){return 0;}
 
-int CYUSBAPI CyUSB_impl::friendlyName(int devId, char* ans){
+int CYUSBAPI CyUSB_impl::friendlyName(int devId, char* ans) const{
 
   if ( _dev.size() == 0 )
     return 1;
@@ -186,7 +186,7 @@ int CYUSBAPI CyUSB_impl::friendlyName(int devId, char* ans){
   if ( !_dev.at(devId)->IsOpen() )
     return 3;
 
-  char* temp = (char*) _dev.at(devId)->FriendlyName;
+  char const* temp = (char const*) _dev.at(devId)->FriendlyName;
   strcpy(ans, temp); // safer MSVC alternative strcpy_s
 
   return 0;
@@ -194,7 +194,7 @@ int CYUSBAPI CyUSB_impl::friendlyName(int devId, char* ans){
 
 //int CYUSBAPI CyUSB_impl::deviceDescriptor(int devId, PUSB_DEVICE_DESCRIPTOR ans){return 0;}
 
-int CYUSBAPI CyUSB_impl::isOpen(int devId, bool* ans){
+int CYUSBAPI CyUSB_impl::isOpen(int devId, bool* ans) const{
 
   if ( _dev.size() == 0 )
     return 1;
@@ -206,7 +206,7 @@ int CYUSBAPI CyUSB_impl::isOpen(int devId, bool* ans){
   return 0;
 }
 
-int CYUSBAPI CyUSB_impl::manufacturer(int devId, wchar_t* ans){
+int CYUSBAPI CyUSB_impl::manufacturer(int devId, wchar_t* ans) const{
 
   if ( _dev.size() == 0 )
     return 1;
@@ -215,13 +215,13 @@ int CYUSBAPI CyUSB_impl::manufacturer(int devId, wchar_t* ans){
   if ( !_dev.at(devId)->IsOpen() )
     return 3;
 
-  auto* temp = (wchar_t*) _dev[devId]->Manufacturer;
+  auto const* temp = (wchar_t const*) _dev[devId]->Manufacturer;
   wcscpy(ans, temp); // copy wide-character string
 
   return 0;
 }
 
-int CYUSBAPI CyUSB_impl::maxPower(int devId, int* ans){
+int CYUSBAPI CyUSB_impl::maxPower(int devId, int* ans) const{
 
   if ( _dev.size() == 0 )
     return 1;
@@ -235,7 +235,7 @@ int CYUSBAPI CyUSB_impl::maxPower(int devId, int* ans){
   return 0;
 }
 
-int CYUSBAPI CyUSB_impl::powerState(int devId, int* ans){
+int CYUSBAPI CyUSB_impl::powerState(int devId, int* ans) const{
 
   if ( _dev.size() == 0 )
     return 1;
@@ -249,7 +249,7 @@ int CYUSBAPI CyUSB_impl::powerState(int devId, int* ans){
   return 0;
 }
 
-int CYUSBAPI CyUSB_impl::product(int devId, wchar_t* ans){
+int CYUSBAPI CyUSB_impl::product(int devId, wchar_t* ans) const{
 
   if ( _dev.size() == 0 )
     return 1;
@@ -258,13 +258,13 @@ int CYUSBAPI CyUSB_impl::product(int devId, wchar_t* ans){
   if ( !_dev.at(devId)->IsOpen() )
     return 3;
 
-  auto* temp = (wchar_t*) _dev[devId]->Product;
+  auto const* temp = (wchar_t const*) _dev[devId]->Product;
   wcscpy(ans, temp); // copy wide-character string
 
   return 0;
 }
 
-int CYUSBAPI CyUSB_impl::productId(int devId, int* ans){
+int CYUSBAPI CyUSB_impl::productId(int devId, int* ans) const{
 
   if ( _dev.size() == 0 )
     return 1;
@@ -278,7 +278,7 @@ int CYUSBAPI CyUSB_impl::productId(int devId, int* ans){
   return 0;
 }
 
-int CYUSBAPI CyUSB_impl::serialNumber(int devId, wchar_t* ans){
+int CYUSBAPI CyUSB_impl::serialNumber(int devId, wchar_t* ans) const{
 
   if ( _dev.size() == 0 )
     return 1;
@@ -287,13 +287,13 @@ int CYUSBAPI CyUSB_impl::serialNumber(int devId, wchar_t* ans){
   if ( !_dev.at(devId)->IsOpen() )
     return 3;
 
-  auto* temp = (wchar_t*) _dev[devId]->SerialNumber;
+  auto const* temp = (wchar_t const*) _dev[devId]->SerialNumber;
   wcscpy(ans, temp); // copy wide-character string
 
   return 0;
 }
 
-int CYUSBAPI CyUSB_impl::languageId(int devId, int* ans){
+int CYUSBAPI CyUSB_impl::languageId(int devId, int* ans) const{
 
   if ( _dev.size() == 0 )
     return 1;
@@ -307,7 +307,7 @@ int CYUSBAPI CyUSB_impl::languageId(int devId, int* ans){
   return 0;
 }
 
-int CYUSBAPI CyUSB_impl::USBAddress(int devId, int* ans){
+int CYUSBAPI CyUSB_impl::USBAddress(int devId, int* ans) const{
 
   if ( _dev.size() == 0 )
     return 1;
@@ -321,7 +321,7 @@ int CYUSBAPI CyUSB_impl::USBAddress(int devId, int* ans){
   return 0;
 }
 
-int CYUSBAPI CyUSB_impl::USBControlerDriver(int devId, unsigned long* ans){
+int CYUSBAPI CyUSB_impl::USBControlerDriver(int devId, unsigned long* ans) const{
 
   if ( _dev.size() == 0 )
     return 1;
@@ -335,7 +335,7 @@ int CYUSBAPI CyUSB_impl::USBControlerDriver(int devId, unsigned long* ans){
   return 0;
 }
 
-int CYUSBAPI CyUSB_impl::vendorId(int devId, int* ans){
+int CYUSBAPI CyUSB_impl::vendorId(int devId, int* ans) const{
 
   if ( _dev.size() == 0 )
     return 1;
@@ -349,7 +349,7 @@ int CYUSBAPI CyUSB_impl::vendorId(int devId, int* ans){
   return 0;
 }
 
-int CYUSBAPI CyUSB_impl::endpointCount(int devId, int* ans){
+int CYUSBAPI CyUSB_impl::endpointCount(int devId, int* ans) const{
 
   if ( _dev.size() == 0 )
     return 1;
@@ -363,7 +363,7 @@ int CYUSBAPI CyUSB_impl::endpointCount(int devId, int* ans){
   return 0;
 }
 
-int CYUSBAPI CyUSB_impl::endpoint_address(int devId, int epId, int* ans){
+int CYUSBAPI CyUSB_impl::endpoint_address(int devId, int epId, int* ans) const{
 
   if ( _dev.size() == 0 )
     return 1;
@@ -379,7 +379,7 @@ int CYUSBAPI CyUSB_impl::endpoint_address(int devId, int epId, int* ans){
   return 0;
 }
 
-int CYUSBAPI CyUSB_impl::endpoint_attributes(int devId, int epId, int* ans){
+int CYUSBAPI CyUSB_impl::endpoint_attributes(int devId, int epId, int* ans) const{
 
   if ( _dev.size() == 0 )
     return 1;
@@ -395,7 +395,7 @@ int CYUSBAPI CyUSB_impl::endpoint_attributes(int devId, int epId, int* ans){
   return 0;
 }
 
-int CYUSBAPI CyUSB_impl::endpoint_isIn(int devId, int epId, bool* ans){
+int CYUSBAPI CyUSB_impl::endpoint_isIn(int devId, int epId, bool* ans) const{
 
   if ( _dev.size() == 0 )
     return 1;
@@ -411,7 +411,7 @@ int CYUSBAPI CyUSB_impl::endpoint_isIn(int devId, int epId, bool* ans){
   return 0;
 }
 
-int CYUSBAPI CyUSB_impl::endpoint_maxPacketSize(int devId, int epId, int* ans){
+int CYUSBAPI CyUSB_impl::endpoint_maxPacketSize(int devId, int epId, int* ans) const{
 
   if ( _dev.size() == 0 )
     return 1;
@@ -427,7 +427,7 @@ int CYUSBAPI CyUSB_impl::endpoint_maxPacketSize(int devId, int epId, int* ans){
   return 0;
 }
 
-int CYUSBAPI CyUSB_impl::endpoint_lastErrorCode(int devId, int epId, unsigned long* ans){
+int CYUSBAPI CyUSB_impl::endpoint_lastErrorCode(int devId, int epId, unsigned long* ans) const{
 
   if ( _dev.size() == 0 )
     return 1;
@@ -443,7 +443,7 @@ int CYUSBAPI CyUSB_impl::endpoint_lastErrorCode(int devId, int epId, unsigned lo
   return 0;
 }
 
-int CYUSBAPI CyUSB_impl::endpoint_timeout(int devId, int epId, unsigned long* ans){
+int CYUSBAPI CyUSB_impl::endpoint_timeout(int devId, int epId, unsigned long* ans) const{
 
   if ( _dev.size() == 0 )
     return 1;
@@ -478,7 +478,7 @@ int CYUSBAPI CyUSB_impl::set_endpoint_timeout(int devId, int epId, unsigned long
 int CYUSBAPI CyUSB_impl::addWriteCommand(int devId,
                                          unsigned short word_count,
                                          unsigned short start_address,
-                                         unsigned short* p_data){
+                                         unsigned short const* p_data){
 
   if ( _dev.size() == 0 )
     return 1;
@@ -586,7 +586,7 @@ void CyUSB_impl::_receiveReadData(int devId,
                                   unsigned short readData_dim1){
 
   // Each command consists of two entries in the _rdComBuf[devId], so:
-  size_t numberOfReadCommands = _rdComBuf[devId].size()/2;
+  size_t const numberOfReadCommands = _rdComBuf[devId].size()/2;
   long inlen = 2*static_cast<long>( _gpifCount[devId] );
   // NOLINTNEXTLINE(cppcoreguidelines-pro-type-reinterpret-cast): CyAPI takes the buffer as bytes
   _inEndpoint[devId]->XferData( reinterpret_cast<UCHAR*>(_inData.data()), inlen );
@@ -594,7 +594,7 @@ void CyUSB_impl::_receiveReadData(int devId,
   // apo prin SortInData ////////////
   int CurrentPos = 0;
   for ( size_t k = 0; k < numberOfReadCommands ; ++k ){
-    int word_count = _rdComBuf[devId][2*k];
+    int const word_count = _rdComBuf[devId][2*k];
     CurrentPos += 2;
     for ( int m = 0; m < word_count ; ++m ) {
       rawAt(p_readData, (readData_dim1*k)+m) = _inData.at(CurrentPos++);
@@ -603,13 +603,13 @@ void CyUSB_impl::_receiveReadData(int devId,
   ////////////////////////////////////
 }
 
-int CYUSBAPI CyUSB_impl::_checkChange(){
+int CYUSBAPI CyUSB_impl::_checkChange() const{
 
   if ( _dev.size() == 0 )
     // No CCyUSBDevices present! At least one needed to perform update()
     return 1;
 
-  UCHAR deviceCount = _dev.at(0)->DeviceCount();
+  UCHAR const deviceCount = _dev.at(0)->DeviceCount();
   if ( _dev.size() != deviceCount )
     // Device count and instantiated CCyUSBDevice number does not match!
     return 2;

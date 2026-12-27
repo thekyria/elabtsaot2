@@ -90,7 +90,7 @@ class TestEmulator : public QObject {
 void TestEmulator::dacGainUsesDacCalibration() {
   EmulatorHw emuhw;
   QCOMPARE(emuhw.init(1), 0);
-  Slice& slice = emuhw.sliceSet[0];
+  Slice const& slice = emuhw.sliceSet[0];
   // Atoms are calibrated from a slice with the corrections
   Atom calibrated = *slice.ana.getAtom(0, 0);
   calibrated.node.real_dac_gain_corr = 1.25;
@@ -117,7 +117,7 @@ void TestEmulator::dacGainUsesDacCalibration() {
 void TestEmulator::potentiometerTapFromResistance() {
   double const rab = POTENTIOMETER_RAB, rw = POTENTIOMETER_RW;
   int const taps = 1 << POTENTIOMETER_RESOLUTION;
-  for (bool swA : {true, false}) {
+  for (bool const swA : {true, false}) {
     for (int ohm = 200; ohm < 9900; ohm += 100) {
       double const r = ohm;
       int const tap = Potentiometer::tap_from_r(r, rab, rw, swA);
@@ -141,8 +141,8 @@ void TestEmulator::mapperHintsSkipFloatingLink_data() {
 // row from the top is not connected. It is not offered to a branch from
 // either of its ends, whether the bus there is the from or the to bus.
 void TestEmulator::mapperHintsSkipFloatingLink() {
-  QFETCH(int, from);
-  QFETCH(int, to);
+  QFETCH(int const, from);
+  QFETCH(int const, to);
   Powersystem pws = oneBranchSystem(from, to);
   EmulatorHw emuhw;
   QCOMPARE(emuhw.init(2), 0);
@@ -162,7 +162,7 @@ void TestEmulator::mapperHintsSkipFloatingLink() {
     return mmd.hints().at(1).at(static_cast<size_t>(row) + 1)
         .at(static_cast<size_t>(last));
   };
-  for (bool lowerEnd : {true, false}) {
+  for (bool const lowerEnd : {true, false}) {
     QCOMPARE(hintAt(top - 2, lowerEnd), static_cast<int>(MAPHINT_INACTIVE));
     // The same link one row lower exists
     QCOMPARE(hintAt(top - 4, lowerEnd), static_cast<int>(MAPHINT_ACTIVEVALID));
@@ -171,7 +171,7 @@ void TestEmulator::mapperHintsSkipFloatingLink() {
 
 // A mapping (from a file, say) that uses the floating link is rejected
 void TestEmulator::mappingOnFloatingLinkIsInvalid() {
-  Powersystem pws = oneBranchSystem(1, 2);
+  Powersystem const pws = oneBranchSystem(1, 2);
   EmulatorHw emuhw;
   QCOMPARE(emuhw.init(2), 0);
   size_t rows = 0, cols = 0;
@@ -192,7 +192,7 @@ void TestEmulator::mappingOnFloatingLinkIsInvalid() {
 
 // Removing an element that the model does not have changes nothing
 void TestEmulator::removeElementMissingFromModel() {
-  Powersystem pws = threeBusSystem();
+  Powersystem const pws = threeBusSystem();
   EmulatorHw emuhw;
   QCOMPARE(emuhw.init(1), 0);
   PwsMapperModel mmd(&pws, &emuhw);
@@ -201,7 +201,7 @@ void TestEmulator::removeElementMissingFromModel() {
   size_t const branches = mmd.branchElements_size();
   size_t const gens = mmd.genElements_size();
   size_t const loads = mmd.loadElements_size();
-  for (int type : {PWSMODELELEMENTTYPE_BUS, PWSMODELELEMENTTYPE_BR,
+  for (int const type : {PWSMODELELEMENTTYPE_BUS, PWSMODELELEMENTTYPE_BR,
                    PWSMODELELEMENTTYPE_GEN, PWSMODELELEMENTTYPE_LOAD})
     QVERIFY(mmd.remElement(type, 9999) != 0);
   QCOMPARE(mmd.busElements_size(), buses);
@@ -223,13 +223,13 @@ void TestEmulator::fittingOfExamplesIsValid_data() {
 }
 
 void TestEmulator::fittingOfExamplesIsValid() {
-  QFETCH(QString, example);
+  QFETCH(QString const, example);
   Powersystem pws("", 100, 50);
   ScenarioSet scs;
   QVERIFY(loadExample(example, pws, scs));
   Emulator emu(&pws);
   QVERIFY(mapOnFourSlices(emu));
-  for (EmulatorOpType op : {EMU_OPTYPE_GPF, EMU_OPTYPE_DCPF, EMU_OPTYPE_TD}) {
+  for (EmulatorOpType const op : {EMU_OPTYPE_GPF, EMU_OPTYPE_DCPF, EMU_OPTYPE_TD}) {
     emu.defaultRatios(op);
     QCOMPARE(emu.autoFitting(op), 0);
     for (std::string const& error : emu.fittingErrors(op)) qWarning("%s", error.c_str());

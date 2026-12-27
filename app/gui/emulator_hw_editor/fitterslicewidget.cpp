@@ -27,7 +27,7 @@ using namespace elabtsaot;
 
 using std::vector;
 
-FitterSliceWidget::FitterSliceWidget( Slice* slc,
+FitterSliceWidget::FitterSliceWidget( Slice const* slc,
                                       QWidget* parent ):
     SliceWidget( slc, parent ){}
 
@@ -57,8 +57,8 @@ void FitterSliceWidget::paintEvent(QPaintEvent *event){
   EmulatorBranch embr;
   QPointF embrP; // starting drawing point of the emulator branch
   QPointF embrQ; // ending drawing point of the emulator branch
-  QPointF embrOffsetX = QPointF( 5, 0 );
-  QPointF embrOffsetY = QPointF( 0, -5 );
+  QPointF const embrOffsetX = QPointF( 5, 0 );
+  QPointF const embrOffsetY = QPointF( 0, -5 );
 
   for(size_t k = 0; k != _rows; ++k){
     for(size_t m = 0; m != _cols; ++m){
@@ -179,13 +179,13 @@ void FitterSliceWidget::mousePressEvent(QMouseEvent* event){
 
   // Get block relative coordinates; origin at node center, x increasing to
   // embr_R and y increasing to embr_U
-  float xrel = _xclick - static_cast<float>(xblock+1)*_step;
-  float yrel = - (_yclick - static_cast<float>(_rows-yblock)*_step);
+  float const xrel = _xclick - static_cast<float>(xblock+1)*_step;
+  float const yrel = - (_yclick - static_cast<float>(_rows-yblock)*_step);
 
   // Find out what was clicked (if anything)
-  int emulator_tab = _sliceIndex;
-  int emulator_row = yblock;
-  int emulator_col = xblock;
+  int const emulator_tab = _sliceIndex;
+  int const emulator_row = yblock;
+  int const emulator_col = xblock;
 
   /*
     emulator_elm follows the following convention for the element clicked:
@@ -198,8 +198,8 @@ void FitterSliceWidget::mousePressEvent(QMouseEvent* event){
   */
   int emulator_elm = -1;
 
-  QPointF point_rel = QPointF(xrel, yrel);
-  QPointF point_node = QPointF(0,0);
+  QPointF const point_rel = QPointF(xrel, yrel);
+  QPointF const point_node = QPointF(0,0);
 
   // ----- NODE -----
   if ( QLineF(point_rel, point_node).length() <= 5 ){
@@ -400,9 +400,9 @@ void FitterSliceWidget::mousePressEvent(QMouseEvent* event){
 
   // Sanitize emulator_elm based on atom position
   if ( emulator_elm >= 0 ){
-    int isNode = ((1<<6) & emulator_elm);           // extracting z
+    int const isNode = ((1<<6) & emulator_elm);           // extracting z
     if ( !isNode ){
-      int embrPos = (7 & emulator_elm);               // extracting xxx
+      int const embrPos = (7 & emulator_elm);               // extracting xxx
 //      int embrElm = (((7<<3) & emulator_elm) >> 3);   // extracting yyy
       switch ( embrPos ){
       case EMBRPOS_U:
@@ -461,7 +461,7 @@ void FitterSliceWidget::toggleReal(bool showReal){
 
 bool FitterSliceWidget::isShowingReal() const{ return _isShowingReal; }
 
-void FitterSliceWidget::_drawRealMark(QPainter& painter, QPoint topleft){
+void FitterSliceWidget::_drawRealMark(QPainter& painter, QPoint topleft) const{
 
   painter.save();
   painter.fillRect( QRect( topleft, QSize(55,20) ), Qt::cyan );
@@ -488,7 +488,7 @@ p                             |                             q
 */
 void FitterSliceWidget::_drawFitterBranch(QPainter& painter,
                                           QPointF p, QPointF q,
-                                          EmulatorBranch const& embr){
+                                          EmulatorBranch const& embr) const{
   // Push current painter on stack
   painter.save();
 
@@ -530,7 +530,7 @@ void FitterSliceWidget::_drawFitterBranch(QPainter& painter,
     // Error! Starting and ending point coincide
     return;
   }
-  float scale = static_cast<float>(sqrt( (q-p).x()*(q-p).x() + (q-p).y()*(q-p).y() )/120.);
+  float const scale = static_cast<float>(sqrt( (q-p).x()*(q-p).x() + (q-p).y()*(q-p).y() )/120.);
   QTransform transform = painter.transform();
   transform.translate(p.x(), p.y());
   transform.scale( scale, scale );
@@ -538,8 +538,8 @@ void FitterSliceWidget::_drawFitterBranch(QPainter& painter,
   painter.setTransform( transform );
 
   // Main part of emulator branch
-  int pot_near_r = static_cast<int>( embr.pot_near_r() );
-  int pot_far_r = static_cast<int>( embr.pot_far_r() );
+  int const pot_near_r = static_cast<int>( embr.pot_near_r() );
+  int const pot_far_r = static_cast<int>( embr.pot_far_r() );
 
   painter.drawLine( QPointF(0,0), QPointF(5,0) );
 

@@ -66,8 +66,8 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
   nodeOrigin = vector<vector<QPointF> >( _rows,vector<QPointF>( _cols,QPointF()));
   QPointF embrP; // starting drawing point of the emulator branch
   QPointF embrQ; // ending drawing point of the emulator branch
-  QPointF embrOffsetX = QPointF( 5, 0 );
-  QPointF embrOffsetY = QPointF( 0, -5 );
+  QPointF const embrOffsetX = QPointF( 5, 0 );
+  QPointF const embrOffsetY = QPointF( 0, -5 );
   int ndm_tab = 0, ndm_row = 0, ndm_col = 0; // NoDe Mapping tab/row/column index
   int brm_tab = 0, brm_row = 0, brm_col = 0; // BRanch Mapping tab/row/column index
   vector< pair<int,unsigned int> > elementsMapped;
@@ -84,7 +84,7 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
 
       label.clear();
       elementsMapped = _mmd->elementsMapped( ndm_tab, ndm_row, ndm_col);
-      for (auto& n : elementsMapped){
+      for (auto const& n : elementsMapped){
         switch ( n.first ){
 
         case PWSMODELELEMENTTYPE_BUS:{
@@ -154,7 +154,7 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
               return;
             }
             label.clear();
-            for (auto& k : elementsMapped){
+            for (auto const& k : elementsMapped){
               Branch const* pBr = nullptr;
               if (!_pws->getBranch( k.second, pBr)){
                 label.append( "BR " );
@@ -186,7 +186,7 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
             return;
           }
           label.clear();
-          for (auto& k : elementsMapped){
+          for (auto const& k : elementsMapped){
             Branch const* pBr = nullptr;
             if (!_pws->getBranch( k.second, pBr)){
               label.append( "BR " );
@@ -224,7 +224,7 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
               return;
             }
             label.clear();
-            for (auto& k : elementsMapped){
+            for (auto const& k : elementsMapped){
               Branch const* pBr = nullptr;
               if (!_pws->getBranch( k.second, pBr)){
                 label.append( "BR " );
@@ -257,7 +257,7 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
               return;
             }
             label.clear();
-            for (auto& k : elementsMapped){
+            for (auto const& k : elementsMapped){
               Branch const* pBr = nullptr;
               if (!_pws->getBranch(k.second, pBr)){
                 label.append( "BR " );
@@ -288,7 +288,7 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
             return;
           }
           label.clear();
-          for (auto& k : elementsMapped){
+          for (auto const& k : elementsMapped){
             Branch const* pBr = nullptr;
             if (!_pws->getBranch( k.second, pBr)){
               label.append( "BR " );
@@ -327,7 +327,7 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
               return;
             }
             label.clear();
-            for (auto& k : elementsMapped){
+            for (auto const& k : elementsMapped){
               Branch const *pBr = nullptr;
               if (!_pws->getBranch( k.second, pBr)){
                 label.append( "BR " );
@@ -358,7 +358,7 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
             return;
           }
           label.clear();
-          for (auto& k : elementsMapped){
+          for (auto const& k : elementsMapped){
             Branch const* pBr = nullptr;
             if (!_pws->getBranch( k.second, pBr)){
               label.append( "BR " );
@@ -405,7 +405,7 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
               return;
             }
             label.clear();
-            for (auto& k : elementsMapped){
+            for (auto const& k : elementsMapped){
               Branch const* pBr = nullptr;
               if (!_pws->getBranch( k.second, pBr)){
                 label.append( "BR " );
@@ -436,7 +436,7 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
             return;
           }
           label.clear();
-          for (auto& k : elementsMapped){
+          for (auto const& k : elementsMapped){
             Branch const* pBr = nullptr;
             if (!_pws->getBranch( k.second, pBr)){
               label.append( "BR " );
@@ -483,7 +483,7 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
               return;
             }
             label.clear();
-            for (auto& k : elementsMapped){
+            for (auto const& k : elementsMapped){
               Branch const* pBr = nullptr;
               if (!_pws->getBranch( k.second, pBr)){
                 label.append( "BR " );
@@ -514,7 +514,7 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
             return;
           }
           label.clear();
-          for (auto& k : elementsMapped){
+          for (auto const& k : elementsMapped){
             Branch const* pBr = nullptr;
             if (!_pws->getBranch( k.second, pBr)){
               label.append( "BR " );
@@ -590,17 +590,17 @@ void MapperSliceWidget::mousePressEvent(QMouseEvent *event){
 
   // Get block relative coordinates; origin at node center, x increasing to
   // EMBRPOS_R and y increasing to EMBRPOS_U
-  float xrel = _xclick - static_cast<float>(xblock+1)*_step;
-  float yrel = - (_yclick - static_cast<float>(_rows-yblock)*_step);
+  float const xrel = _xclick - static_cast<float>(xblock+1)*_step;
+  float const yrel = - (_yclick - static_cast<float>(_rows-yblock)*_step);
 
   // Find out what was clicked (if anything), in mapper coordinates (like hints)
   int mapper_tab = -1;
   int mapper_row = -1;
   int mapper_col = -1;
 
-  QPointF point_rel = QPointF(xrel, yrel);
-  QPointF point_node = QPointF(0,0);
-  QPointF point_embr_UR = QPointF(_step/2,_step/2);
+  QPointF const point_rel = QPointF(xrel, yrel);
+  QPointF const point_node = QPointF(0,0);
+  QPointF const point_embr_UR = QPointF(_step/2,_step/2);
 
   if ( QLineF(point_rel, point_node).length() <= 5 ){
     mapper_tab = 2*_sliceIndex;
@@ -724,14 +724,14 @@ void MapperSliceWidget::mousePressEvent(QMouseEvent *event){
 
 void MapperSliceWidget::_drawMapperNode(QPainter& painter, QPointF p,
                                         unsigned int row, unsigned int col, int hint,
-                                        QString const& label){
+                                        QString const& label) const{
 
   QString nodeLabel;
-  QPointF nodeLabelOffset = QPointF( 10, 15 );
+  QPointF const nodeLabelOffset = QPointF( 10, 15 );
 
   // Draw node proper
   painter.save();
-  QPen nodePen = QPen();
+  QPen const nodePen = QPen();
   QBrush nodeBrush = QBrush();
   nodeBrush.setStyle(Qt::SolidPattern);
   painter.setPen(nodePen);
@@ -777,9 +777,9 @@ void MapperSliceWidget::_drawMapperNode(QPainter& painter, QPointF p,
 void MapperSliceWidget::_drawMapperBranch(QPainter& painter,
                                           QPointF p, QPointF q,
                                           int hint,
-                                          QString const& label ){
+                                          QString const& label ) const{
 
-  QPointF labelOffset = QPointF( 10, 15 );
+  QPointF const labelOffset = QPointF( 10, 15 );
 
   // Save painter to stack
   painter.save();

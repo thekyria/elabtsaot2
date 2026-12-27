@@ -66,7 +66,7 @@ MoteurRenard::MoteurRenard(Logger* log):
 
 int MoteurRenard::do_solvePowerFlow(Powersystem const& pws, vector<complex>& V) const{
 
-  ScopedTimer t; // prints the elapsed time when it goes out of scope
+  ScopedTimer const t; // prints the elapsed time when it goes out of scope
 
   // Before entering into the power flow main routine, check that the power system
   // has been validated
@@ -83,7 +83,7 @@ int MoteurRenard::do_solvePowerFlow(Powersystem const& pws, vector<complex>& V) 
   _getOptions( flatStart, tolerance, maxIterCount );
 
   // initialize
-  size_t N = pws.getBusCount();
+  size_t const N = pws.getBusCount();
   bool converged(false);
   size_t iterCount(0);
 //  cout << "init" << endl;
@@ -184,7 +184,7 @@ int MoteurRenard::do_solvePowerFlow(Powersystem const& pws, vector<complex>& V) 
 //    cout << "J21: " << J21 << endl;
 //    cout << "J22: " << J22 << endl;
     matrix<double,column_major> J(Npv+2*Npq,Npv+2*Npq);
-    range r1(0,Npv+Npq), r2(Npv+Npq,Npv+2*Npq);
+    range const r1(0,Npv+Npq), r2(Npv+Npq,Npv+2*Npq);
     project(J, r1, r1) = J11;
     project(J, r1, r2) = J12;
     project(J, r2, r1) = J21;
@@ -195,7 +195,7 @@ int MoteurRenard::do_solvePowerFlow(Powersystem const& pws, vector<complex>& V) 
     auto* pm = new permutation_matrix<size_t>(J.size1());
     vector<double> dx = F;
     BOOST_TRY{
-      int ans = static_cast<int>(lu_factorize(J,*pm));
+      int const ans = static_cast<int>(lu_factorize(J,*pm));
       if (ans) return ans;
       lu_substitute(J,*pm,dx);
     }BOOST_CATCH(ublas::singular const& ex){

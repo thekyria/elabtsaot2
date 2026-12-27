@@ -54,7 +54,7 @@ int exportSchematic(std::string const& filename, PwsSchematicModel const* smd);
 int exportMapping(std::string const& filename, PwsMapperModel const* mmd);
 int exportScenarioSet(std::string const& filename, ScenarioSet const* scs);
 int exportTDResults(std::string const& filename, TDResults const* res); //!< Exports a set of TDResults
-int exportCalibrationValues(std::string const& filename_, CalibrationEditor* cal);
+int exportCalibrationValues(std::string const& filename_, CalibrationEditor const* cal);
 
 int validateSchema(std::string const& xsdPath, std::string const& xmlPath);
 

@@ -94,8 +94,8 @@ class Simulator_sw : public TDEngine {
                        std::vector<std::vector<complex> > const& Vbus_store,
                        std::vector<std::vector<complex> > const& Ibus_store,
                        TDResults& res) const;
-  void _parseBusFault(Event& event);
-  int _parseBrFault(Event& event);
+  void _parseBusFault(Event const& event);
+  int _parseBrFault(Event const& event);
 
   Powersystem _pwsLocal;
 

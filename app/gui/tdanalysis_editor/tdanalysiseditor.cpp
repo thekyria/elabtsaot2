@@ -115,7 +115,7 @@ TDAnalysisEditor::TDAnalysisEditor( PwsSchematicModel const* smd,
 }
 
 int TDAnalysisEditor::init(){
-  int ans = gtdaEditor->init();
+  int const ans = gtdaEditor->init();
   if ( ans ) return 1;
   return 0;
 }
@@ -150,7 +150,7 @@ void TDAnalysisEditor::setTDEngineTimeStepSlot(){
     cout << ans << endl;
     return;
   } else {
-    double trueTimeStep = _tde->getTimeStep();
+    double const trueTimeStep = _tde->getTimeStep();
     cout << "TDEngine time step set to: " << trueTimeStep << " seconds ";
     if ( mismatch != 0 )
       cout << "(mismatch of " << mismatch << " from " << timeStep << ")";
@@ -162,9 +162,9 @@ void TDAnalysisEditor::setTDEngineTimeStepSlot(){
 
 void TDAnalysisEditor::setOptionsSlot(){
   list<elabtsaot::property> propertyList = _tde->getPropertyList();
-  vector<property_type> propertyTypes = _tde->getPropertyTypes();
+  vector<property_type> const propertyTypes = _tde->getPropertyTypes();
   PropertyDialog dialog( propertyTypes, propertyList );
-  int ans = dialog.exec();
+  int const ans = dialog.exec();
   if ( ans ) return;
   _tde->updateProperties( propertyList );
 }

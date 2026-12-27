@@ -70,22 +70,22 @@ class SchematicViewer : public QFrame {
  protected:
 
   // Drawing functions
-  void _drawGrid(QPainter& painter);
+  void _drawGrid(QPainter& painter) const;
   //! \todo Perhaps a more sophisticated _drawComponents()? _drawBus(),
   //!       _drawBranch(), etc;
-  void _drawComponents(QPainter& painter);
-  void _drawBus( QPainter& painter, PwsSchematicModelElement const& busCd );
-  void _drawBranch( QPainter& painter, PwsSchematicModelElement const& brCd );
-  void _drawGenerator( QPainter& painter, PwsSchematicModelElement const& genCd );
-  void _drawLoad( QPainter& painter, PwsSchematicModelElement const& loadCd );
-  void _drawSelectionMarkers(QPainter& painter);
-  std::pair<int,int> _getPointedComponent(float x_t, float y_t);
-  std::pair<int,int> _getPointedComponent( QPointF const& p_t );
+  void _drawComponents(QPainter& painter) const;
+  void _drawBus( QPainter& painter, PwsSchematicModelElement const& busCd ) const;
+  void _drawBranch( QPainter& painter, PwsSchematicModelElement const& brCd ) const;
+  void _drawGenerator( QPainter& painter, PwsSchematicModelElement const& genCd ) const;
+  void _drawLoad( QPainter& painter, PwsSchematicModelElement const& loadCd ) const;
+  void _drawSelectionMarkers(QPainter& painter) const;
+  std::pair<int,int> _getPointedComponent(float x_t, float y_t) const;
+  std::pair<int,int> _getPointedComponent( QPointF const& p_t ) const;
   QVector< std::pair<int,int> >
   _getPointedComponents( float x1_t, float y1_t,
-                         float x2_t, float y2_t );
+                         float x2_t, float y2_t ) const;
   QVector< std::pair<int,int> >
-  _getPointedComponents( QPointF const& p1, QPointF const& p2 );
+  _getPointedComponents( QPointF const& p1, QPointF const& p2 ) const;
 
   // Variables that store editor's internal state
   int _state{SCHVIEW_STATE_IDLE};     // The internal state of the editor

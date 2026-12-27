@@ -54,7 +54,7 @@ class CommunicationEditor : public QSplitter{
 
   void _updateDevicesList();
   void _updateSlicesList();
-  int _deviceViewDialog(USBDevice const& devId);
+  int _deviceViewDialog(USBDevice const& devId) const;
 
   Emulator* _emu;
 

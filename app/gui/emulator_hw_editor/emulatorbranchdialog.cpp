@@ -88,7 +88,7 @@ int EmulatorBranchDialog::exec(){
   connect(cancelb, SIGNAL(clicked()), dialog, SLOT(reject()));
 
   // Execute dialog
-  int ans = dialog->exec();
+  int const ans = dialog->exec();
   // Dialog not executed properly
   if (!ans) return ans;
 

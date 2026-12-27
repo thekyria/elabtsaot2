@@ -56,8 +56,8 @@ void TestAuxiliary::sha1Digest_data() {
 }
 
 void TestAuxiliary::sha1Digest() {
-  QFETCH(QString, input);
-  QFETCH(QString, digest);
+  QFETCH(QString const, input);
+  QFETCH(QString const, digest);
   QCOMPARE(QString::fromStdString(auxiliary::sha1Digest(input.toStdString())),
            digest);
 }

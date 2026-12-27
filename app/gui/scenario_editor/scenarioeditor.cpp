@@ -197,7 +197,7 @@ void ScenarioEditor::updt(){
 void ScenarioEditor::addScenarioSlot(){
 
   auto* tempScenario = new Scenario( rand()%1000 );
-  int ans = _scenarioDialog( tempScenario );
+  int const ans = _scenarioDialog( tempScenario );
   if ( ans )
     return;
 
@@ -219,7 +219,7 @@ void ScenarioEditor::addEventSlot(){
 
   int sceId = -1;
   auto* tempEvent = new Event();
-  int ans = _eventDialog( tempEvent, &sceId );
+  int const ans = _eventDialog( tempEvent, &sceId );
   if ( ans )
     return;
 
@@ -243,7 +243,7 @@ void ScenarioEditor::editSelectedSlot(){
     // Item is the tree root
     return;
 
-  int id = item->parent()->indexOfChild( item );
+  int const id = item->parent()->indexOfChild( item );
   if ( item->parent() == _rootItem ){
     // Selected item is a scenario
     _scenarioDialog( &_scs->scenarios[id] );
@@ -270,14 +270,14 @@ void ScenarioEditor::deleteSelectedSlot(){
     return;
 
   int ans = 0;
-  int id = item->parent()->indexOfChild( item );
+  int const id = item->parent()->indexOfChild( item );
   if ( item->parent() == _rootItem ){
     // Selected item is a scenario
     ans = _scs->deleteScenario( id );
   } else {
     // Selected item is an event
     QTreeWidgetItem* sceItem = item->parent();
-    int sceId = sceItem->parent()->indexOfChild( sceItem );
+    int const sceId = sceItem->parent()->indexOfChild( sceItem );
     ans = _scs->scenarios[sceId].removeEvent(id);
   }
   if ( ans )
@@ -303,7 +303,7 @@ void ScenarioEditor::autoGenerateScenariosSlot(){
   auto* dialog( new AutoGenerateScenariosDialog(
     scenarioStopTime, trip, ignoreLowZBranches,
     faultLocation, faultStart, faultStop, this) );
-  int ans = dialog->exec();
+  int const ans = dialog->exec();
   if ( ans ) return;
 
   // Create scenarios according to user inputs
@@ -382,8 +382,8 @@ void ScenarioEditor::itemChanged( QTreeWidgetItem* item, int column ){
   scenariosTree->blockSignals(true);
 
   // Retrieve changed event
-  int indexofevent = item->parent()->indexOfChild(item);
-  int indexofscenario = item->parent()->parent()->indexOfChild(item->parent());
+  int const indexofevent = item->parent()->indexOfChild(item);
+  int const indexofscenario = item->parent()->parent()->indexOfChild(item->parent());
   Event* evn( _scs->scenarios[indexofscenario].getRawEvent(indexofevent) );
 
   bool ok = false;
@@ -564,7 +564,7 @@ void ScenarioEditor::itemChanged( QTreeWidgetItem* item, int column ){
   return;
 }
 
-int ScenarioEditor::_scenarioDialog( Scenario* sce ){
+int ScenarioEditor::_scenarioDialog( Scenario* sce ) const{
 
   auto* dialog = new QDialog();
   dialog->setWindowTitle("Add scenario");
@@ -624,7 +624,7 @@ int ScenarioEditor::_scenarioDialog( Scenario* sce ){
   return 0;
 }
 
-int ScenarioEditor::_eventDialog( Event* evn, int* sceId ){
+int ScenarioEditor::_eventDialog( Event* evn, int* sceId ) const{
 
   auto* dialog = new QDialog();
   dialog->setWindowTitle("Add event");

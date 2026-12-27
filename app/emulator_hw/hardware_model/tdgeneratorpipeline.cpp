@@ -70,7 +70,7 @@ int TDGeneratorPipeline::insert_element(size_t ver_pos, size_t hor_pos,
   // first in the pipeline would be stored an el. at pos (0,0), then (0,1) up
   // to (0,hor_id_max-1) then (1,0) [yielding a pseudo_id = hor_id_max] (1,1)
   // and so on
-  size_t new_pseudo_id = calculate_pseudo_id(ver_pos, hor_pos);
+  size_t const new_pseudo_id = calculate_pseudo_id(ver_pos, hor_pos);
   size_t old_pseudo_id = 0;
   // The new element should be stored at a position in the pipeline that
   // retains the sorting in increasing pseudo_ids.
@@ -135,11 +135,11 @@ int TDGeneratorPipeline::insert_element(size_t ver_pos, size_t hor_pos,
       -   -
     */
   // Current injection to the grid
-  complex<double> I  = conj ( complex<double>(el.Pgen,el.Qgen) / el.Vss );
+  complex<double> const I  = conj ( complex<double>(el.Pgen,el.Qgen) / el.Vss );
   // Current I'' flowing through the xd_1 Norton equivalent impedance to ground
-  complex<double> I_2 = el.Vss / complex<double>(el.ra, el.xd_1);
+  complex<double> const I_2 = el.Vss / complex<double>(el.ra, el.xd_1);
   // Internal Norton equivalent current I'
-  complex<double> I_1 = I + I_2;
+  complex<double> const I_1 = I + I_2;
   I0[k] = I_1;
   pMechanical[k] = el.Pgen;
   gain1[k] = 2*SSFREQUENCY/el.M;     // f / H

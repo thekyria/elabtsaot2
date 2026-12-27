@@ -11,6 +11,7 @@ on:
       - 'LICENSE'
       - 'README.md'
       - '.clang-tidy'
+      - 'scripts/check-const.py'
       - 'scripts/check-includes.py'
       - 'scripts/check-unused-functions.py'
       - 'scripts/package-sbom.py'
@@ -25,6 +26,7 @@ on:
       - 'LICENSE'
       - 'README.md'
       - '.clang-tidy'
+      - 'scripts/check-const.py'
       - 'scripts/check-includes.py'
       - 'scripts/check-unused-functions.py'
       - 'scripts/package-sbom.py'
@@ -292,6 +294,32 @@ jobs:
           echo "$(wc -l < shard-include-files.txt) of $(wc -l < include-files.txt) files"
           xargs -a shard-include-files.txt scripts/check-includes.py -p build
 
+  clang-tidy-usb:
+    # The USB code is only compiled on Windows (ELABTSAOT2_CYUSB), so the job
+    # above does not see it. Checked here against the MinGW-w64 headers, as
+    # cyusb/ is, for const correctness only: the file does not pass the other
+    # checks yet.
+    name: clang-tidy (USB code, const correctness)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
+
+      - name: Install clang-tidy and MinGW-w64 headers
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends clang-tidy g++-mingw-w64-x86-64
+          clang-tidy --version
+
+      - name: Run clang-tidy
+        # The const checks of .clang-tidy
+        run: |
+          clang-tidy --quiet app/emulator_hw/usbfpgainterface.cpp \
+            --checks='-*,misc-const-correctness,misc-misplaced-const,readability-avoid-const-params-in-decls,readability-const-return-type,readability-make-member-function-const,readability-non-const-parameter,cppcoreguidelines-pro-type-const-cast,cppcoreguidelines-pro-type-cstyle-cast' \
+            -- --target=x86_64-w64-mingw32 -std=c++20 -DELABTSAOT2_CYUSB \
+            -I"$PWD/cyusb/include" -I"$PWD/app/auxiliary" -I"$PWD/app/emulator_hw"
+
   cppcheck:
     name: cppcheck
     runs-on: ubuntu-24.04
@@ -326,6 +354,15 @@ jobs:
       # It runs over the whole program at once, on one core (about a minute).
       - name: Check for unused functions
         run: scripts/check-unused-functions.py
+
+      # References, pointers and parameters that can refer to const; the
+      # clang-tidy job checks local variables and member functions. These are
+      # style findings, so they need a run of their own (see the script).
+      - name: Check const correctness
+        if: ${{ !cancelled() }}
+        run: |
+          mapfile -t includes < <(find app -type d -not -path 'app/resources*' -not -path 'app/cmake' -printf '-I%p\n')
+          scripts/check-const.py --std=c++20 --library=qt "${includes[@]}" -j"$(nproc)" app
 
   lizard:
     name: lizard (complexity)

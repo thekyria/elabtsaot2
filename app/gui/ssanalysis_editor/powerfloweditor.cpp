@@ -78,7 +78,7 @@ void PowerFlowEditor::calculateYSlot() const{
 }
 
 void PowerFlowEditor::powerFlowPowersystemSlot() const{
-  int ans = _sse->solvePowerFlow( *_pws);
+  int const ans = _sse->solvePowerFlow( *_pws);
   if( !ans ){
     cout << "Power flow succeeded." << endl;
     // Update tabular editor to show results
@@ -141,7 +141,7 @@ int PowerFlowEditor::logPowerFlowDialog(bool* toConsole, QString& filename){
     *toConsole = false;
 
     // Get a filename for writing
-    QString tempFilename = guiauxiliary::askFileName("dat", false);
+    QString const tempFilename = guiauxiliary::askFileName("dat", false);
     if ( tempFilename.isNull() )
       return 1;
 

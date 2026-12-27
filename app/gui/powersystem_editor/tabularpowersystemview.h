@@ -41,7 +41,7 @@ class TabularPowersystemView : public QSplitter{
   void mouseDoubleClickEvent(QMouseEvent *) override;
   void updt();
   void clearSelection();
-  unsigned int getComponentExtId(QModelIndex const& index);
+  unsigned int getComponentExtId(QModelIndex const& index) const;
 
  public slots:
 

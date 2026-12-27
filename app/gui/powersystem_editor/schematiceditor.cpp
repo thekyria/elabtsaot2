@@ -56,7 +56,7 @@ void SchematicEditor::mousePressEvent(QMouseEvent* event){
   switch( _state ){
 
   case SCHEDIT_STATE_IDLE:{
-    pair<int,int> comp = _getPointedComponent( QPointF(_xclick, _yclick) );
+    pair<int,int> const comp = _getPointedComponent( QPointF(_xclick, _yclick) );
 
     if( _selected.indexOf(comp)>=0 ){ // Point is a selected component
       _state = SCHEDIT_STATE_MOVE;
@@ -78,7 +78,7 @@ void SchematicEditor::mousePressEvent(QMouseEvent* event){
     break;
 
   case SCHEDIT_STATE_PREGEN:{
-    pair<int,int> comp = _getPointedComponent( QPointF(_xclick, _yclick) );
+    pair<int,int> const comp = _getPointedComponent( QPointF(_xclick, _yclick) );
     if( comp.first == PWSMODELELEMENTTYPE_BUS ){
       // Retrieve bus object
       Bus const* pBus = nullptr;
@@ -96,7 +96,7 @@ void SchematicEditor::mousePressEvent(QMouseEvent* event){
     break;
 
   case SCHEDIT_STATE_PRELOAD:{
-    pair<int,int> comp = _getPointedComponent( QPointF(_xclick, _yclick) );
+    pair<int,int> const comp = _getPointedComponent( QPointF(_xclick, _yclick) );
     if( comp.first == PWSMODELELEMENTTYPE_BUS ){
       // Retrieve bus object
       Bus const* pBus = nullptr;
@@ -125,7 +125,7 @@ void SchematicEditor::mousePressEvent(QMouseEvent* event){
 void SchematicEditor::mouseMoveEvent(QMouseEvent* event){
 
   if ( _isInvertible ){
-    QPointF temp = _inverseTransform.map( eventPosition(event) );
+    QPointF const temp = _inverseTransform.map( eventPosition(event) );
     _xmouse = static_cast<float>(temp.x());
     _ymouse = static_cast<float>(temp.y());
   } else{
@@ -149,8 +149,8 @@ void SchematicEditor::mouseMoveEvent(QMouseEvent* event){
     set<size_t> busElMap;
     set<size_t>::iterator i;
 
-    float dx = _xmouse - _xclick;
-    float dy = _ymouse - _yclick;
+    float const dx = _xmouse - _xclick;
+    float const dy = _ymouse - _yclick;
     // Necessary! (in fragkis' notation this would be x/y-anchor)
     _xclick = _xmouse;
     _yclick = _ymouse;
@@ -249,7 +249,7 @@ void SchematicEditor::mouseMoveEvent(QMouseEvent* event){
 void SchematicEditor::mouseReleaseEvent(QMouseEvent* event){
 
   if ( _isInvertible ){
-    QPointF temp = _inverseTransform.map( eventPosition(event) );
+    QPointF const temp = _inverseTransform.map( eventPosition(event) );
     _xmouse = static_cast<float>(temp.x());
     _ymouse = static_cast<float>(temp.y());
   } else{
@@ -292,9 +292,9 @@ void SchematicEditor::wheelEvent(QWheelEvent* event){
   // the scroll direction
   QPoint const angle = event->angleDelta();
   bool const horizontal = qAbs(angle.x()) > qAbs(angle.y());
-  int numDegrees = (horizontal ? angle.x() : angle.y()) / 8;
+  int const numDegrees = (horizontal ? angle.x() : angle.y()) / 8;
   // normal mice have wheel steps of [15 degrees]
-  int numSteps = numDegrees / 15;
+  int const numSteps = numDegrees / 15;
 
   switch( _state ){
 

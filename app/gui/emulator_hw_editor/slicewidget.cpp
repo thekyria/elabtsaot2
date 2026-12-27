@@ -88,7 +88,7 @@ void SliceWidget::mousePressEvent(QMouseEvent *event){
 void SliceWidget::mouseMoveEvent(QMouseEvent *event){
 
   if ( _isInvertible ){
-    QPointF temp = _inverseTransform.map( eventPosition(event) );
+    QPointF const temp = _inverseTransform.map( eventPosition(event) );
     _xmouse = static_cast<float>(temp.x());
     _ymouse = static_cast<float>(temp.y());
   } else{
@@ -115,7 +115,7 @@ void SliceWidget::mouseMoveEvent(QMouseEvent *event){
 void SliceWidget::mouseReleaseEvent(QMouseEvent *event){
 
   if ( _isInvertible ){
-    QPointF temp = _inverseTransform.map( eventPosition(event) );
+    QPointF const temp = _inverseTransform.map( eventPosition(event) );
     _xmouse = static_cast<float>(temp.x());
     _ymouse = static_cast<float>(temp.y());
   } else{
@@ -147,9 +147,9 @@ void SliceWidget::wheelEvent(QWheelEvent* event){
   // the scroll direction
   QPoint const angle = event->angleDelta();
   bool const horizontal = qAbs(angle.x()) > qAbs(angle.y());
-  int numDegrees = (horizontal ? angle.x() : angle.y()) / 8;
+  int const numDegrees = (horizontal ? angle.x() : angle.y()) / 8;
   // normal mice have wheel steps of [15 degrees]
-  int numSteps = numDegrees / 15;
+  int const numSteps = numDegrees / 15;
 
   switch( _state ){
 
@@ -261,14 +261,14 @@ void SliceWidget::zoomFit(){
 }
 
 void SliceWidget::_drawNode( QPainter& painter, QPointF p,
-                             unsigned int row, unsigned int col ){
+                             unsigned int row, unsigned int col ) const{
 
   QString nodeLabel;
-  QPointF nodeLabelOffset = QPointF( 10, 15 );
+  QPointF const nodeLabelOffset = QPointF( 10, 15 );
 
   // Draw node proper
   painter.save();
-  QPen nodePen = QPen();
+  QPen const nodePen = QPen();
   QBrush nodeBrush = QBrush();
   nodeBrush.setStyle(Qt::SolidPattern);
   painter.setPen(nodePen);

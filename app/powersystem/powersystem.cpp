@@ -82,7 +82,7 @@ double Powersystem::getMaxXTimesTap() const{
     Branch const* branch = &k;
     double tap = branch->Xratio;
     if (tap==0.) tap=1.; // assuming that (tap==0) => denotes line
-    double tempMaxXtimesTap = branch->X*tap;
+    double const tempMaxXtimesTap = branch->X*tap;
     if ( tempMaxXtimesTap > maxXtimesTap )
       maxXtimesTap = tempMaxXtimesTap;
   }
@@ -175,37 +175,37 @@ int Powersystem::deleteBus(unsigned int busExtId, bool recursive){
     for (auto const& br : _brSet)
       if (br.fromBusExtId == bus || br.toBusExtId == bus)
         ids.push_back(br.extId);
-    for (unsigned int id : ids)
+    for (unsigned int const id : ids)
       deleteBranch(id);
     ids.clear();
     for (auto const& gen : _genSet)
       if (gen.busExtId == bus)
         ids.push_back(gen.extId);
-    for (unsigned int id : ids)
+    for (unsigned int const id : ids)
       deleteGen(id);
     ids.clear();
     for (auto const& load : _loadSet)
       if (load.busExtId == bus)
         ids.push_back(load.extId);
-    for (unsigned int id : ids)
+    for (unsigned int const id : ids)
       deleteLoad(id);
   } else{
     // If the flag is not set, and network elements (branches, loads, gens) are
     // connected to the bus to be deleted, then deleteBus fails
-    for (auto& i : _brSet)
+    for (auto const& i : _brSet)
       if (    (i.fromBusExtId == static_cast<int>(busExtId))
            || (i.toBusExtId   == static_cast<int>(busExtId)) )
         return 2;
-    for (auto& i : _genSet)
+    for (auto const& i : _genSet)
       if ( i.busExtId == static_cast<int>(busExtId) )
         return 3;
-    for (auto& i : _loadSet)
+    for (auto const& i : _loadSet)
       if ( i.busExtId == static_cast<int>(busExtId) )
         return 4;
   }
 
   // Delete busIntId'th element of the _busSet
-  size_t busIntId = _busIdBimap.left.at(busExtId);
+  size_t const busIntId = _busIdBimap.left.at(busExtId);
   _busSet.erase(_busSet.begin()+static_cast<std::ptrdiff_t>(busIntId));
 
   // Update _busIdBimap & _busXXMap's
@@ -228,7 +228,7 @@ int Powersystem::deleteBranch(unsigned int brExtId){
   }
 
   // Delete brIntId'th element of the _brSet
-  size_t brIntId = _brIdBimap.left.at(brExtId);
+  size_t const brIntId = _brIdBimap.left.at(brExtId);
   _brSet.erase(_brSet.begin()+static_cast<std::ptrdiff_t>(brIntId));
 
   // Update _brIdBimap & _busBrMap
@@ -248,7 +248,7 @@ int Powersystem::deleteGen(unsigned int genExtId){
     return 1;
 
   // Delete genIntId'th element of the vector
-  size_t genIntId = _genIdBimap.left.at(genExtId);
+  size_t const genIntId = _genIdBimap.left.at(genExtId);
   _genSet.erase(_genSet.begin()+static_cast<std::ptrdiff_t>(genIntId));
 
   // Update _genIdBimap & _busGenMap
@@ -269,7 +269,7 @@ int Powersystem::deleteLoad(unsigned int loadExtId){
   }
 
   // Delete loadIntId'th element of the vector
-  size_t loadIntId = _loadIdBimap.left.at(loadExtId);
+  size_t const loadIntId = _loadIdBimap.left.at(loadExtId);
   _loadSet.erase(_loadSet.begin()+static_cast<std::ptrdiff_t>(loadIntId));
 
   // Update _loadIdBimap & _busLoadMap
@@ -327,7 +327,7 @@ int Powersystem::validate(){
   _rebuildBrIdBimap();
 
   // ***** Islands (connected components) in the power system topology *****
-  int num = graph::countIslands( *this );
+  int const num = graph::countIslands( *this );
   // Validate that there is only one island
   if (num > 1){
     return 12;
@@ -424,7 +424,7 @@ int Powersystem::getBus(unsigned int busExtId, Bus*& pBusReturned ){
   if(_busIdBimap.left.find(busExtId) == _busIdBimap.left.end())
     // busExtId not found, cannot get a non-existent bus!
     return 1;
-  size_t busIntId = _busIdBimap.left.at( busExtId );
+  size_t const busIntId = _busIdBimap.left.at( busExtId );
   pBusReturned = &(_busSet[busIntId]);
   return 0;
 }
@@ -433,7 +433,7 @@ int Powersystem::getBus( unsigned int busExtId, Bus const*& pBusReturned ) const
   if(_busIdBimap.left.find(busExtId) == _busIdBimap.left.end())
     // busExtId not found, cannot get a non-existent bus!
     return 1;
-  size_t busIntId = _busIdBimap.left.at( busExtId );
+  size_t const busIntId = _busIdBimap.left.at( busExtId );
   pBusReturned = &(_busSet[busIntId]);
   return 0;
 }
@@ -445,7 +445,7 @@ int Powersystem::getBranch(unsigned int brExtId, Branch*& pBrReturned){
   if( _brIdBimap.left.find(brExtId) == _brIdBimap.left.end())
     // brExtId not found, cannot get a non-existent branch!
     return 1;
-  size_t brIntId = _brIdBimap.left.at( brExtId );
+  size_t const brIntId = _brIdBimap.left.at( brExtId );
   pBrReturned = &(_brSet[brIntId]);
   return 0;
 }
@@ -454,7 +454,7 @@ int Powersystem::getBranch(unsigned int brExtId, Branch const*& pBrReturned) con
   if( _brIdBimap.left.find(brExtId) == _brIdBimap.left.end())
     // brExtId not found, cannot get a non-existent branch!
     return 1;
-  size_t brIntId = _brIdBimap.left.at( brExtId );
+  size_t const brIntId = _brIdBimap.left.at( brExtId );
   pBrReturned = &(_brSet[brIntId]);
   return 0;
 }
@@ -466,7 +466,7 @@ int Powersystem::getGenerator(unsigned int genExtId, Generator*& pGenReturned){
   if( _genIdBimap.left.find(genExtId) == _genIdBimap.left.end())
     // genExtId not found, cannot get a non-existent generator!
     return 1;
-  size_t genIntId = _genIdBimap.left.at( genExtId );
+  size_t const genIntId = _genIdBimap.left.at( genExtId );
   pGenReturned = &(_genSet[genIntId]);
   return 0;
 }
@@ -475,7 +475,7 @@ int Powersystem::getGenerator( unsigned int genExtId, Generator const*& pGenRetu
   if( _genIdBimap.left.find(genExtId) == _genIdBimap.left.end())
     // genExtId not found, cannot get a non-existent generator!
     return 1;
-  size_t genIntId = _genIdBimap.left.at( genExtId );
+  size_t const genIntId = _genIdBimap.left.at( genExtId );
   pGenReturned = &(_genSet[genIntId]);
   return 0;
 }
@@ -487,7 +487,7 @@ int Powersystem::getLoad(unsigned int loadExtId, Load*& pLoadReturned){
   if( _loadIdBimap.left.find(loadExtId) == _loadIdBimap.left.end())
     // loadExtId not found, get modify a non-existent load!
     return 1;
-  size_t loadIntId = _loadIdBimap.left.at( loadExtId );
+  size_t const loadIntId = _loadIdBimap.left.at( loadExtId );
   pLoadReturned = &(_loadSet[loadIntId]);
   return 0;
 }
@@ -496,7 +496,7 @@ int Powersystem::getLoad(unsigned int loadExtId, Load const*& pLoadReturned) con
   if( _loadIdBimap.left.find(loadExtId) == _loadIdBimap.left.end())
     // loadExtId not found, get modify a non-existent load!
     return 1;
-  size_t loadIntId = _loadIdBimap.left.at( loadExtId );
+  size_t const loadIntId = _loadIdBimap.left.at( loadExtId );
   pLoadReturned = &(_loadSet[loadIntId]);
   return 0;
 }
@@ -511,28 +511,28 @@ int Powersystem::status() const{ return _status; }
 void Powersystem::_rebuildBusIdBimap(){
   // Rebuild _busIdBimap bimap; first: extId - second: intId
   _busIdBimap.clear();
-  for (auto& i : _busSet){
+  for (auto const& i : _busSet){
     _busIdBimap.insert(UintPair(i.extId,_busIdBimap.size()));
   }
 }
 void Powersystem::_rebuildBrIdBimap(){
   // Rebuild _brIdBimap bimap; first: extId - second: intId
   _brIdBimap.clear();
-  for (auto& i : _brSet){
+  for (auto const& i : _brSet){
     _brIdBimap.insert(UintPair(i.extId,_brIdBimap.size()));
   }
 }
 void Powersystem::_rebuildGenIdBimap(){
   // Rebuild _genIdBimap bimap; first: extId - second: intId
   _genIdBimap.clear();
-  for (auto& i : _genSet){
+  for (auto const& i : _genSet){
     _genIdBimap.insert(UintPair(i.extId,_genIdBimap.size()));
   }
 }
 void Powersystem::_rebuildLoadIdBimap(){
   // Rebuild _loadIdBimap bimap; first: extId - second: intId
   _loadIdBimap.clear();
-  for (auto& i : _loadSet){
+  for (auto const& i : _loadSet){
     _loadIdBimap.insert(UintPair(i.extId,_loadIdBimap.size()));
   }
 }
