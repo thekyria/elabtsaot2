@@ -12,6 +12,7 @@ on:
       - 'README.md'
       - '.clang-tidy'
       - 'scripts/check-const.py'
+      - 'scripts/check-constexpr.py'
       - 'scripts/check-includes.py'
       - 'scripts/check-unused-functions.py'
       - 'scripts/package-sbom.py'
@@ -27,6 +28,7 @@ on:
       - 'README.md'
       - '.clang-tidy'
       - 'scripts/check-const.py'
+      - 'scripts/check-constexpr.py'
       - 'scripts/check-includes.py'
       - 'scripts/check-unused-functions.py'
       - 'scripts/package-sbom.py'
@@ -257,7 +259,7 @@ jobs:
           sudo apt-get install -y --no-install-recommends \
             qtbase5-dev libqt5svg5-dev libqt5opengl5-dev libqwt-qt5-dev \
             libboost-dev liblapack-dev libblas-dev \
-            libxml2-dev pkg-config ninja-build clang-tidy clang-tools g++-14
+            libxml2-dev pkg-config ninja-build clang-tidy clang-tools python3-clang g++-14
           clang-tidy --version
 
       - name: Generate moc files
@@ -294,6 +296,12 @@ jobs:
           echo "$(wc -l < shard-include-files.txt) of $(wc -l < include-files.txt) files"
           xargs -a shard-include-files.txt scripts/check-includes.py -p build
 
+      - name: Check constexpr
+        # Fails on what could be constexpr or constinit but is not; the
+        # script says how it finds out. On the files of the step above.
+        if: ${{ !cancelled() }}
+        run: xargs -a shard-include-files.txt scripts/check-constexpr.py -p build
+
   clang-tidy-usb:
     # The USB code is only compiled on Windows (ELABTSAOT2_CYUSB), so the job
     # above does not see it. Checked here against the MinGW-w64 headers, as
@@ -309,7 +317,7 @@ jobs:
       - name: Install clang-tidy and MinGW-w64 headers
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends clang-tidy g++-mingw-w64-x86-64
+          sudo apt-get install -y --no-install-recommends clang-tidy python3-clang g++-mingw-w64-x86-64
           clang-tidy --version
 
       - name: Run clang-tidy
@@ -317,6 +325,13 @@ jobs:
         run: |
           clang-tidy --quiet app/emulator_hw/usbfpgainterface.cpp \
             --checks='-*,misc-const-correctness,misc-misplaced-const,readability-avoid-const-params-in-decls,readability-const-return-type,readability-make-member-function-const,readability-non-const-parameter,cppcoreguidelines-pro-type-const-cast,cppcoreguidelines-pro-type-cstyle-cast' \
+            -- --target=x86_64-w64-mingw32 -std=c++20 -DELABTSAOT2_CYUSB \
+            -I"$PWD/cyusb/include" -I"$PWD/app/auxiliary" -I"$PWD/app/emulator_hw"
+
+      - name: Check constexpr
+        if: ${{ !cancelled() }}
+        run: |
+          scripts/check-constexpr.py app/emulator_hw/usbfpgainterface.cpp app/emulator_hw/usbfpgainterface.h \
             -- --target=x86_64-w64-mingw32 -std=c++20 -DELABTSAOT2_CYUSB \
             -I"$PWD/cyusb/include" -I"$PWD/app/auxiliary" -I"$PWD/app/emulator_hw"
 

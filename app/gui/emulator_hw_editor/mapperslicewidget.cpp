@@ -66,8 +66,8 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
   nodeOrigin = vector<vector<QPointF> >( _rows,vector<QPointF>( _cols,QPointF()));
   QPointF embrP; // starting drawing point of the emulator branch
   QPointF embrQ; // ending drawing point of the emulator branch
-  QPointF const embrOffsetX = QPointF( 5, 0 );
-  QPointF const embrOffsetY = QPointF( 0, -5 );
+  constexpr QPointF embrOffsetX = QPointF( 5, 0 );
+  constexpr QPointF embrOffsetY = QPointF( 0, -5 );
   int ndm_tab = 0, ndm_row = 0, ndm_col = 0; // NoDe Mapping tab/row/column index
   int brm_tab = 0, brm_row = 0, brm_col = 0; // BRanch Mapping tab/row/column index
   vector< pair<int,unsigned int> > elementsMapped;
@@ -599,7 +599,7 @@ void MapperSliceWidget::mousePressEvent(QMouseEvent *event){
   int mapper_col = -1;
 
   QPointF const point_rel = QPointF(xrel, yrel);
-  QPointF const point_node = QPointF(0,0);
+  constexpr QPointF point_node = QPointF(0,0);
   QPointF const point_embr_UR = QPointF(_step/2,_step/2);
 
   if ( QLineF(point_rel, point_node).length() <= 5 ){
@@ -727,7 +727,7 @@ void MapperSliceWidget::_drawMapperNode(QPainter& painter, QPointF p,
                                         QString const& label) const{
 
   QString nodeLabel;
-  QPointF const nodeLabelOffset = QPointF( 10, 15 );
+  constexpr QPointF nodeLabelOffset = QPointF( 10, 15 );
 
   // Draw node proper
   painter.save();
@@ -779,7 +779,7 @@ void MapperSliceWidget::_drawMapperBranch(QPainter& painter,
                                           int hint,
                                           QString const& label ) const{
 
-  QPointF const labelOffset = QPointF( 10, 15 );
+  constexpr QPointF labelOffset = QPointF( 10, 15 );
 
   // Save painter to stack
   painter.save();

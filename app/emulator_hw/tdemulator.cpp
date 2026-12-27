@@ -51,12 +51,12 @@ using std::bitset;
 namespace {
 constexpr double EQ_TOLERANCE = 0.0000001;
 // True if x lies strictly within EQ_TOLERANCE of v.
-bool doubleEq(double x, double v){
+constexpr bool doubleEq(double x, double v){
   return (v - EQ_TOLERANCE) < x && x < (v + EQ_TOLERANCE);
 }
 } // namespace
 
-static const std::array<double, 8> INT_TSTEP_VALUES = { 0.000061035,
+static constexpr std::array<double, 8> INT_TSTEP_VALUES = { 0.000061035,
                                            0.000122070,
                                            0.000244140,
                                            0.000488281,
@@ -998,7 +998,7 @@ int TDEmulator::do_checkStability( vector<Scenario> const& scenarios,
   if (genInstabilityTime)
     genInstabilityTime->clear();
   vector<uint32_t> readBuffer;
-  uint32_t const mask8 = (1<<8)-1;
+  constexpr auto mask8 = auxiliary::lowBits<uint32_t>(8);
 //  uint32_t mask16 = (1<<16)-1; // TODO: use to extract time to first instabil
   for ( size_t sliceId = 0 ; sliceId != _emu->getHwSliceCount() ; ++sliceId ){
     // Read results
@@ -1414,7 +1414,7 @@ void TDEmulator::_encodeTimeOptions(){
     maxMetric = trigDelaySet;
   }
   for ( size_t k = 0 ; k != _emu->getHwSliceCount() ; ++k ){
-    uint32_t const mask15 = (1 << 15) - 1;
+    constexpr auto mask15 = auxiliary::lowBits<uint32_t>(15);
     auto temp = static_cast<uint32_t>( (NIOSSampleRate & mask15) << 15 );
     Slice const* sl = &_emu->emuhw()->sliceSet[k];
     if (    sl->dig.pipe_TDgen.element_count()   != 0   // if the slice pipelines are
@@ -1453,7 +1453,7 @@ struct FaultPattern{
   size_t offCount;          // OFF events: 0 or 1
   bool trip;                // a second ON event: a branch trip
 };
-const std::array<FaultPattern, 8> FAULT_PATTERNS = {{
+constexpr std::array<FaultPattern, 8> FAULT_PATTERNS = {{
   {0, EVENT_ELEMENT_TYPE_BUS,    EVENT_EVENTTYPE_BUSFAULT, 0, false},
   {2, EVENT_ELEMENT_TYPE_BRANCH, EVENT_EVENTTYPE_BRFAULT,  0, false},
   {5, EVENT_ELEMENT_TYPE_BRANCH, EVENT_EVENTTYPE_BRSHORT,  0, false},
@@ -1519,7 +1519,7 @@ enum class EmbrExtension{ None, Left, Bottom };
 
 // Whether the emulator branch at (row, col, embr_pos) is on one of the
 // extensions (left or bottom)
-EmbrExtension extensionOf(int row, int col, size_t embr_pos){
+constexpr EmbrExtension extensionOf(int row, int col, size_t embr_pos){
   if ( row == 0 && col >= 1 && col <= 4 && embr_pos == EMBRPOS_D )
     return EmbrExtension::Bottom;
   if ( col == 0 && row <= 2 && embr_pos == EMBRPOS_L )
@@ -1614,16 +1614,16 @@ EmbrExtension extensionOf(int row, int col, size_t embr_pos){
 // 3ph faults (error_type 0-4) and short-circuits (5-7) use different switches
 enum class FaultKind{ ThreePhase, Short, Unknown };
 
-FaultKind faultKind(int error_type){
+constexpr FaultKind faultKind(int error_type){
   if ( error_type >= 0 && error_type <= 4 ) return FaultKind::ThreePhase;
   if ( error_type >= 5 && error_type <= 7 ) return FaultKind::Short;
   return FaultKind::Unknown;
 }
 
 // Left extension switches, by row (see the diagram above)
-int leftExtensionSwitch(FaultKind kind, int row, unsigned int& switchAddress){
-  static const std::array<unsigned int, 3> FAULT = {2, 6, 10};
-  static const std::array<unsigned int, 3> SHORT = {1, 5, 9};
+constexpr int leftExtensionSwitch(FaultKind kind, int row, unsigned int& switchAddress){
+  constexpr std::array<unsigned int, 3> FAULT = {2, 6, 10};
+  constexpr std::array<unsigned int, 3> SHORT = {1, 5, 9};
   if ( kind == FaultKind::Unknown ) return 22;
   bool const fault = kind == FaultKind::ThreePhase;
   if ( row < 0 || row > 2 ) return fault ? 20 : 21; // Weird!
@@ -1632,9 +1632,9 @@ int leftExtensionSwitch(FaultKind kind, int row, unsigned int& switchAddress){
 }
 
 // Bottom extension switches, by column 1 to 4 (see the diagram above)
-int bottomExtensionSwitch(FaultKind kind, int col, unsigned int& switchAddress){
-  static const std::array<unsigned int, 4> FAULT = {5, 9, 13, 17};
-  static const std::array<unsigned int, 4> SHORT = {4, 8, 12, 16};
+constexpr int bottomExtensionSwitch(FaultKind kind, int col, unsigned int& switchAddress){
+  constexpr std::array<unsigned int, 4> FAULT = {5, 9, 13, 17};
+  constexpr std::array<unsigned int, 4> SHORT = {4, 8, 12, 16};
   if ( kind == FaultKind::Unknown ) return 25;
   bool const fault = kind == FaultKind::ThreePhase;
   if ( col < 1 || col > 4 ) return fault ? 23 : 24; // Weird!
@@ -1644,7 +1644,7 @@ int bottomExtensionSwitch(FaultKind kind, int col, unsigned int& switchAddress){
 
 // Switches of a normal (non-extension) node, by embr (see the diagram above).
 // An embr other than U, UR and R leaves switchAddress as it is.
-int normalEmbrSwitch(FaultKind kind, size_t embr_pos, unsigned int& switchAddress){
+constexpr int normalEmbrSwitch(FaultKind kind, size_t embr_pos, unsigned int& switchAddress){
   if ( kind == FaultKind::Unknown ) return 23; // unknown error_type
   bool const fault = kind == FaultKind::ThreePhase;
   if ( embr_pos == EMBRPOS_U )
@@ -1659,7 +1659,7 @@ int normalEmbrSwitch(FaultKind kind, size_t embr_pos, unsigned int& switchAddres
 // Sets switchAddress, the switch that applies the fault of error_type to the
 // emulator branch at (row, col, embr_pos). Returns 0, or non-zero if there is
 // no such switch.
-int faultSwitchAddress(int error_type, EmbrExtension extension,
+constexpr int faultSwitchAddress(int error_type, EmbrExtension extension,
                        int row, int col, size_t embr_pos,
                        unsigned int& switchAddress){
   FaultKind const kind = faultKind(error_type);
@@ -1733,10 +1733,10 @@ int TDEmulator::_encodeScenarioBase( Scenario const& sce_,
                             row, col, embr_pos, switchAddress );
   if ( ans ) return ans;
 
-  uint32_t const mask5 = (1 << 5) - 1;
+  constexpr auto mask5 = auxiliary::lowBits<uint32_t>(5);
   nodeAddress &= mask5;
   switchConf |= static_cast<uint32_t>(nodeAddress << 1);
-  uint32_t const mask4 = (1 << 4) - 1;
+  constexpr auto mask4 = auxiliary::lowBits<uint32_t>(4);
   switchAddress &= mask4;
   switchConf |= static_cast<uint32_t>(switchAddress << 6);
 
@@ -1745,7 +1745,7 @@ int TDEmulator::_encodeScenarioBase( Scenario const& sce_,
   if ( dampIterSet >= 0 ){
     dampIter = static_cast<unsigned int>(dampIterSet);
   } else {
-    uint32_t const mask16 = (1 << 16) - 1;
+    constexpr auto mask16 = auxiliary::lowBits<uint32_t>(16);
     dampIter = stopStartIter & mask16; // damp till the beginning of the first event
   }
 
@@ -1782,7 +1782,7 @@ uint32_t TDEmulator::_faultStopStartIter( vector<Event> const& on_events,
   auto startIter = static_cast<uint32_t>(auxiliary::round(startIterD));
   auto stopIter = static_cast<uint32_t>(auxiliary::round(stopIterD));
   uint32_t stopStartIter = startIter;
-  uint32_t const mask16 = (1 << 16) - 1;
+  constexpr auto mask16 = auxiliary::lowBits<uint32_t>(16);
   stopIter &= mask16;
   stopStartIter |= ( stopIter << 16);
   return stopStartIter;
@@ -2864,8 +2864,8 @@ void TDEmulator::_parseGenAngles( vector<uint32_t> const& resultsRead,
   // To convert a number from Qm.n format to floating point:
   //   - Convert the number to floating point as if it were an integer
   //   - Multiply by 2-n
-  unsigned int const bit22 = (1<<21);
-  unsigned int const signExpansion = ~( (1<<22) - 1 );
+  constexpr unsigned int bit22 = (1<<21);
+  constexpr unsigned int signExpansion = ~auxiliary::lowBits<unsigned int>(22);
   double last_res(0.0);
   double curr_res = NAN;
   double angle = NAN;
@@ -2901,8 +2901,8 @@ void TDEmulator::_parseGenSpeeds( vector<uint32_t> const& resultsRead,
   // To convert a number from Qm.n format to floating point:
   //   - Convert the number to floating point as if it were an integer
   //   - Multiply by 2-n
-  unsigned int const bit14 = (1<<13);
-  unsigned int const signExpansion = ~( (1<<14) - 1 );
+  constexpr unsigned int bit14 = (1<<13);
+  constexpr unsigned int signExpansion = ~auxiliary::lowBits<unsigned int>(14);
   for (unsigned int const k : resultsRead){
     auto temp_int32 = static_cast<int32_t>( k );
     if ( temp_int32 & bit14 ) // get sign
@@ -2923,8 +2923,8 @@ void TDEmulator::_parseGenPmec( vector<uint32_t> const& resultsRead,
   // To convert a number from Qm.n format to floating point:
   //   - Convert the number to floating point as if it were an integer
   //   - Multiply by 2-n
-  unsigned int const bit18 = (1<<17);
-  unsigned int const signExpansion = ~( (1<<18) - 1 );
+  constexpr unsigned int bit18 = (1<<17);
+  constexpr unsigned int signExpansion = ~auxiliary::lowBits<unsigned int>(18);
   for (unsigned int const k : resultsRead){
     auto temp_int32 = static_cast<int32_t>( k );
     if ( temp_int32 & bit18 ) // get sign
@@ -2946,8 +2946,8 @@ void TDEmulator::_parseVoltage( vector<uint32_t> const& resultsRead,
   // To convert a number from Qm.n format to floating point:
   //   - Convert the number to floating point as if it were an integer
   //   - Multiply by 2-n
-  unsigned int const bit16 = (1<<15);
-  unsigned int const signExpansionL = ~( (1<<16) - 1 );
+  constexpr unsigned int bit16 = (1<<15);
+  constexpr unsigned int signExpansionL = ~auxiliary::lowBits<unsigned int>(16);
   for (unsigned int const k : resultsRead){
     auto LSB = static_cast<int32_t>( k & 0x0000FFFF );
     auto MSB = static_cast<int32_t>( k & 0xFFFF0000 );
@@ -2971,8 +2971,8 @@ void TDEmulator::_parseVoltage( vector<uint32_t> const& resultsRead,
   // To convert a number from Qm.n format to floating point:
   //   - Convert the number to floating point as if it were an integer
   //   - Multiply by 2-n
-  unsigned int const bit16 = (1<<15);
-  unsigned int const signExpansionL = ~( (1<<16) - 1 );
+  constexpr unsigned int bit16 = (1<<15);
+  constexpr unsigned int signExpansionL = ~auxiliary::lowBits<unsigned int>(16);
   for (unsigned int const k : resultsRead){
     auto LSB = static_cast<int32_t>( k & 0x0000FFFF );
     auto MSB = static_cast<int32_t>( k & 0xFFFF0000 );
@@ -3000,8 +3000,8 @@ void TDEmulator::_parseCurrent( vector<uint32_t> const& resultsRead,
   // To convert a number from Qm.n format to floating point:
   //   - Convert the number to floating point as if it were an integer
   //   - Multiply by 2-n
-  unsigned int const bit16 = (1<<15);
-  unsigned int const signExpansionL = ~( (1<<16) - 1 );
+  constexpr unsigned int bit16 = (1<<15);
+  constexpr unsigned int signExpansionL = ~auxiliary::lowBits<unsigned int>(16);
   for (unsigned int const k : resultsRead){
     auto LSB = static_cast<int32_t>( k & 0x0000FFFF );
     auto MSB = static_cast<int32_t>( k & 0xFFFF0000 );
@@ -3027,8 +3027,8 @@ void TDEmulator::_parseCurrent( vector<uint32_t> const& resultsRead,
   // To convert a number from Qm.n format to floating point:
   //   - Convert the number to floating point as if it were an integer
   //   - Multiply by 2-n
-  unsigned int const bit16 = (1<<15);
-  unsigned int const signExpansionL = ~( (1<<16) - 1 );
+  constexpr unsigned int bit16 = (1<<15);
+  constexpr unsigned int signExpansionL = ~auxiliary::lowBits<unsigned int>(16);
   for (unsigned int const k : resultsRead){
     auto LSB = static_cast<int32_t>( k & 0x0000FFFF );
     auto MSB = static_cast<int32_t>( k & 0xFFFF0000 );

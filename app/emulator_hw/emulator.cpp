@@ -613,7 +613,7 @@ int Emulator::assignSliceToDevice( size_t sliceId, int devId ){
 int Emulator::autoAssignSlicesToDevices(){
 
   // The default number of slices and default names for them
-  size_t const MAX_SLICE_COUNT = 4;
+  constexpr size_t MAX_SLICE_COUNT = 4;
   std::array<string, MAX_SLICE_COUNT> const SLICE_NAMES_OLD = {
                                                     "Emulator 1",
                                                     "Emulator 2",
@@ -958,7 +958,7 @@ namespace {
 
 // Whether an emulator branch is connected and each of its two potentiometers
 // can be set to r [Ohm]
-bool isEmbrFitted(EmulatorBranch const& embr, double r){
+constexpr bool isEmbrFitted(EmulatorBranch const& embr, double r){
   // A resistance too small for the potentiometers is a short circuit
   if (embr.sw_sc() && r <= POTENTIOMETER_RW) return true;
   return embr.pot_near_sw() && embr.pot_far_sw()

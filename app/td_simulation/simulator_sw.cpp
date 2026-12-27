@@ -62,7 +62,7 @@ double faultAdmittance(double z) {
 namespace {
 constexpr double EQ_TOLERANCE = 0.0000000001;
 // True if x lies strictly within EQ_TOLERANCE of v.
-bool doubleEq(double x, double v){
+constexpr bool doubleEq(double x, double v){
   return (v - EQ_TOLERANCE) < x && x < (v + EQ_TOLERANCE);
 }
 // Below this voltage [pu] a load is modelled as a constant impedance. A
@@ -845,12 +845,12 @@ vector<vector<double> > Simulator_sw::_rungeKutta(ublas::matrix<complex,ublas::c
   //         1/2 0   0   0
   //         0   1/2 0   0
   //         0   0   1   0   ];
-  std::array<std::array<double, 4>, 4> const RKcoef_a = {{ {0  , 0  , 0, 0},
+  constexpr std::array<std::array<double, 4>, 4> RKcoef_a = {{ {0  , 0  , 0, 0},
                             {0.5, 0  , 0, 0},
                             {0  , 0.5, 0, 0},
                             {0  , 0  , 1, 0} }};
   //   b = [ 1/6 2/6 2/6 1/6 ];
-  std::array<double, 4> const RKcoef_b = { 1.0/6.0, 2.0/6.0, 2.0/6.0, 1.0/6.0 };
+  constexpr std::array<double, 4> RKcoef_b = { 1.0/6.0, 2.0/6.0, 2.0/6.0, 1.0/6.0 };
 
   // ----- Initialization of variables -----
   size_t const genCount = _pwsLocal.getGenCount();

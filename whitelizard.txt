@@ -70,4 +70,4 @@ app/td_simulation/simulator_sw.cpp:Simulator_sw::_storeTDResults
 app/td_simulation/simulator_sw.cpp:Simulator_sw::do_simulate
 app/td_simulation/tdengine.cpp:TDEngine::_findAnglesOverallStability
 app/td_simulation/tdengine.cpp:TDEngine::_findAnglesStability
-app/td_simulation/tdresultsidentifier.cpp:TDResultIdentifier::isValid
+app/td_simulation/tdresultsidentifier.h:elabtsaot::TDResultIdentifier::isValid

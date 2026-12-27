@@ -286,7 +286,7 @@ void CurvePropertiesDialog::chooseColorSlot(){
 
 void CurvePropertiesDialog::_setColor( QColor const& color ){
   _color = color;
-  int const THRESHOLD = 105;
+  constexpr int THRESHOLD = 105;
   int const BackgroundDelta =   static_cast<int>((_color.red() * 0.299)
                         + (_color.green() * 0.587)
                         + (_color.blue() * 0.114));

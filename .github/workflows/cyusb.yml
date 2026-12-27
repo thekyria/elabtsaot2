@@ -10,6 +10,7 @@ on:
       - 'third_party/cypress-cyapi/**'
       - '.clang-tidy'
       - 'scripts/check-const.py'
+      - 'scripts/check-constexpr.py'
       - 'scripts/check-includes.py'
       - '.editorconfig'
       - '.github/workflows/cyusb.yml'
@@ -19,6 +20,7 @@ on:
       - 'third_party/cypress-cyapi/**'
       - '.clang-tidy'
       - 'scripts/check-const.py'
+      - 'scripts/check-constexpr.py'
       - 'scripts/check-includes.py'
       - '.editorconfig'
       - '.github/workflows/cyusb.yml'
@@ -152,7 +154,7 @@ jobs:
       - name: Install clang-tidy and MinGW-w64 headers
         run: |
           sudo apt-get update
-          sudo apt-get install -y clang-tidy clang-tools g++-mingw-w64-i686 g++-mingw-w64-x86-64
+          sudo apt-get install -y clang-tidy clang-tools python3-clang g++-mingw-w64-i686 g++-mingw-w64-x86-64
 
       # Checks are configured in .clang-tidy at the repository root. The code is Windows-only, so
       # it is analysed against the MinGW-w64 headers for both targets.
@@ -179,6 +181,18 @@ jobs:
               include/cyusb.h src/cyusb_imp.h -- \
               -x c++ --target="$target" -std=c++11 -I"$PWD/include" \
               -I"$PWD/../third_party/cypress-cyapi/include" -I"$PWD/src" -Wno-unknown-pragmas
+          done
+
+      - name: Check constexpr
+        # What could be constexpr or constinit but is not; see the script
+        if: ${{ !cancelled() }}
+        run: |
+          for target in i686-w64-mingw32 x86_64-w64-mingw32; do
+            echo "== $target"
+            ../scripts/check-constexpr.py src/cyusb.cpp src/cyusb_imp.cpp test/main.cpp \
+              include/cyusb.h src/cyusb_imp.h -- \
+              --target="$target" -std=c++11 -I"$PWD/include" \
+              -I"$PWD/../third_party/cypress-cyapi/include" -I"$PWD/src"
           done
 
   editorconfig:

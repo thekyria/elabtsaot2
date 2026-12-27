@@ -29,6 +29,7 @@ EPFL
 #include <boost/random/uniform_real.hpp>
 #include <boost/random/variate_generator.hpp>
 #include <memory>
+#include <limits> // std::numeric_limits
 
 class QLayout;
 
@@ -127,6 +128,16 @@ inline void sleep(int microseconds) {
   std::chrono::steady_clock::time_point const stop =
       std::chrono::steady_clock::now() + std::chrono::microseconds(microseconds);
   while (std::chrono::steady_clock::now() < stop) {}
+}
+
+/*! Mask of the n lowest bits, such as lowBits<uint32_t>(12) == 0xFFF.
+  Evaluated at compile time only (consteval): a mask that does not fit T
+  does not compile. */
+template<class T>
+consteval T lowBits(unsigned int n){
+  if (n > static_cast<unsigned int>(std::numeric_limits<T>::digits))
+    throw "lowBits: more bits than the type has";
+  return static_cast<T>((1ULL << n) - 1);
 }
 
 /*! Returns a string binary representation of a decimal number

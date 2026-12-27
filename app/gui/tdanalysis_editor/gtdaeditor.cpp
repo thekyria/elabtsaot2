@@ -107,7 +107,7 @@ void GTDAEditor::clearSlot(){
 constexpr auto FAULTSTART = 0.0;
 constexpr auto FAULTLOCATION = 0.5;
 constexpr auto MAXFAULTTIME = 1.5;
-#define SCESTOPTIME (FAULTSTART+MAXFAULTTIME+0.5)
+constexpr auto SCESTOPTIME = FAULTSTART+MAXFAULTTIME+0.5;
 
 void GTDAEditor::branchStabCheckSlot(){
 

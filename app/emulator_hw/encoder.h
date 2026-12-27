@@ -48,7 +48,6 @@ class Scenario;
 */
 namespace encoder{
 
-
 //! Performs the encoding of one of the slices of the emulator hardware into a
 //! bitstream suitable for PF analysis using the method of Guillaume Lanz
 void encodeSliceGPF(Slice const& sl, std::vector<uint32_t>& sliceConf);
@@ -60,9 +59,13 @@ void encodeSliceDCPF(Slice const& sl, std::vector<uint32_t>& sliceConf);
 void encodeSliceTD(Slice const& sl, std::vector<uint32_t>& sliceConf);
 
 //! Stamps (bitwise OR) an unsigned 32 bit integer word with the confirm stamp
-void stamp_NIOS_confirm(uint32_t& word, uint32_t confirm_stamp = 0xC0000000);
+constexpr void stamp_NIOS_confirm(uint32_t& word, uint32_t confirm_stamp = 0xC0000000){
+  word |= confirm_stamp;
+}
 //! Stamps (bitwise OR) an signed 32 bit integer word with the confirm stamp
-void stamp_NIOS_confirm(int32_t& word, uint32_t confirm_stamp = 0xC0000000);
+constexpr void stamp_NIOS_confirm(int32_t& word, uint32_t confirm_stamp = 0xC0000000){
+  word |= static_cast<int32_t>(confirm_stamp);
+}
 
 namespace detail{
 
@@ -128,11 +131,41 @@ void encode_TDDACOffset(Slice const& sl, std::vector<uint32_t>& dacOffset_conf);
 
   \return integer exit code; 0 when successful
 */
-int form_word( double val,
-               size_t total_bits,
-               size_t decimal_bits,
-               bool isSigned,
-               int32_t* pword);
+constexpr int form_word( double val,
+                         size_t total_bits,
+                         size_t decimal_bits,
+                         bool isSigned,
+                         int32_t* pword ){
+
+  if ( total_bits > 32)
+    // call detail::form_word(..., int64_t* word) instead!
+    return 1;
+  if ( decimal_bits >= total_bits )
+    // invalid number of decimal bits!
+    return 2;
+  if ( val < 0 && !isSigned )
+    // invalid arguments! 'val' is negative and flag 'isSigned' set to false
+    return 3;
+
+  int32_t const limit_u = (1 << total_bits) - 1;
+  int32_t const limit_s_hi = (+1 << (total_bits-1) ) - 1;
+  int32_t const limit_s_lo = -limit_s_hi - 1;
+  int32_t const mask = limit_u;
+  auto tempword = static_cast<int32_t>( val * (1 << decimal_bits) );
+  if (isSigned){
+    if ( tempword > limit_s_hi )
+      tempword = limit_s_hi;
+    else if ( tempword < limit_s_lo )
+      tempword = limit_s_lo;
+  } else{
+    if ( tempword > limit_u )
+      tempword = limit_u;
+  }
+  tempword &= mask;
+  *pword = tempword;
+
+  return 0;
+}
 //! Creates a 64 bit fixed point arithmetic word
 /*!
   The result is written at the position pointed to by the pointer argument
@@ -151,11 +184,41 @@ int form_word( double val,
 
   \return integer exit code; 0 when successful
 */
-int form_word( double val,
-               size_t total_bits,
-               size_t decimal_bits,
-               bool isSigned,
-               int64_t* pword);
+constexpr int form_word( double val,
+                         size_t total_bits,
+                         size_t decimal_bits,
+                         bool isSigned,
+                         int64_t* pword ){
+
+  if ( total_bits > 64)
+    // invalid number of total bits!
+    return 1;
+  if ( decimal_bits >= total_bits )
+    // invalid number of decimal bits!
+    return 2;
+  if ( val < 0 && !isSigned )
+    // invalid arguments! 'val' is negative and flag 'isSigned' set to false
+    return 3;
+
+  int64_t const limit_u = (1LL << total_bits) - 1LL;
+  int64_t const limit_s_hi = (+1LL << (total_bits-1) ) - 1LL;
+  int64_t const limit_s_lo = -limit_s_hi - 1;
+  int64_t const mask = limit_u;
+  auto tempword = static_cast<int64_t>( val * static_cast<double>( 1LL << decimal_bits) );
+  if (isSigned){
+    if ( tempword > limit_s_hi )
+      tempword = limit_s_hi;
+    else if ( tempword < limit_s_lo )
+      tempword = limit_s_lo;
+  } else{
+    if ( tempword > limit_u )
+      tempword = limit_u;
+  }
+  tempword &= mask;
+  *pword = tempword;
+
+  return 0;
+}
 
 } // end of namespace encoder::detail
 

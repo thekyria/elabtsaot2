@@ -11,9 +11,6 @@ EPFL
 #ifndef PHYSICS_H
 #define PHYSICS_H
 
-#include <string>
-
-
 namespace elabtsaot::physics{
 
 enum Variable{
@@ -38,9 +35,43 @@ enum Unit{
   UNKNOWN_UNIT
 };
 
-std::string variableToString( int variable );
-int defaultUnitOfVariable( int variable );
-std::string unitToString( int unit );
+constexpr char const* variableToString( int variable ){
+  switch ( variable ){
+  case TIME: return "time";
+  case ANGLE: return "angle";
+  case ANGULAR_SPEED: return "angular speed";
+  case VOLTAGE: return "voltage";
+  case POWER: return "power";
+  case CURRENT: return "current";
+  default: return "unknown";
+  }
+}
+
+constexpr int defaultUnitOfVariable( int variable ){
+  switch ( variable ){
+  case TIME: return SECOND;
+  case ANGLE: return RAD;
+  case ANGULAR_SPEED:
+  case VOLTAGE:
+  case POWER:
+  case CURRENT: return PU;
+  default: return UNKNOWN_VARIABLE;
+  }
+}
+
+constexpr char const* unitToString( int unit ){
+  switch ( unit ){
+  case SECOND: return "second";
+  case RAD: return "rad";
+  case RAD_PER_SECOND: return "rad/second";
+  case VOLT: return "volt";
+  case WATT: return "watt";
+  case VAR: return "var";
+  case AMPERE: return "ampere";
+  case PU: return "pu";
+  default: return "unknown";
+  }
+}
 
 } // end of namespace elabtsaot::physics
 

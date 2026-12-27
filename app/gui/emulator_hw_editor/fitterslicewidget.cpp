@@ -31,7 +31,7 @@ FitterSliceWidget::FitterSliceWidget( Slice const* slc,
                                       QWidget* parent ):
     SliceWidget( slc, parent ){}
 
-bool FitterSliceWidget::_isShowingReal = true;
+constinit bool FitterSliceWidget::_isShowingReal = true;
 
 void FitterSliceWidget::paintEvent(QPaintEvent *event){
   // --- Set up painter ---
@@ -57,8 +57,8 @@ void FitterSliceWidget::paintEvent(QPaintEvent *event){
   EmulatorBranch embr;
   QPointF embrP; // starting drawing point of the emulator branch
   QPointF embrQ; // ending drawing point of the emulator branch
-  QPointF const embrOffsetX = QPointF( 5, 0 );
-  QPointF const embrOffsetY = QPointF( 0, -5 );
+  constexpr QPointF embrOffsetX = QPointF( 5, 0 );
+  constexpr QPointF embrOffsetY = QPointF( 0, -5 );
 
   for(size_t k = 0; k != _rows; ++k){
     for(size_t m = 0; m != _cols; ++m){
@@ -199,7 +199,7 @@ void FitterSliceWidget::mousePressEvent(QMouseEvent* event){
   int emulator_elm = -1;
 
   QPointF const point_rel = QPointF(xrel, yrel);
-  QPointF const point_node = QPointF(0,0);
+  constexpr QPointF point_node = QPointF(0,0);
 
   // ----- NODE -----
   if ( QLineF(point_rel, point_node).length() <= 5 ){

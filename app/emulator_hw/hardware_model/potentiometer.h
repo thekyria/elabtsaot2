@@ -13,6 +13,7 @@ EPFL
 #define POTENTIOMETER_H
 
 #include <array>
+#include <cmath>
 
 constexpr auto POTENTIOMETER_SWA = false; //!< Default status of the terminal A pin switch
 constexpr auto POTENTIOMETER_RAB = 10000; //!< Resistance from A to B terminal [Ohm]
@@ -72,13 +73,11 @@ class Potentiometer{
  public:
 
   //! Constructor - members instantiated to default values
-  Potentiometer();
+  constexpr Potentiometer();
   //! Constructor - potentiometer instantiated according to resistance argument
   explicit Potentiometer(double r);
   //! Constructor - potentiometer instantiated according to tap setting argument
-  explicit Potentiometer(unsigned int tap);
-  //! Destructor
-  virtual ~Potentiometer() = default;
+  explicit constexpr Potentiometer(unsigned int tap);
 
   // --- functions ---
   //! Outputs member values to std::cout
@@ -86,7 +85,7 @@ class Potentiometer{
   //! Potentiometer switch closed and tap setting reset to
   //! POTENTIOMETER_DEFTAPVALUE. If the 'complete' flag is set then _rab is
   //! reset back to its default value POTENTIOMETER_RAB
-  int reset(bool complete);
+  constexpr int reset(bool complete);
 
   // --- "setters" ---
   //! Sets the _rab resistor
@@ -123,25 +122,25 @@ class Potentiometer{
   */
   int set_r(double r, double* p_rMismatch = nullptr, bool force = true);
   //! Sets tap value explicitly
-  int set_tap(unsigned int tap);
+  constexpr int set_tap(unsigned int tap);
   //! Sets status of the internal switch of the potentiometer
-  void set_sw(bool status);
+  constexpr void set_sw(bool status);
 
   /*! \name Getters
     Getters of private members of the class
   */
   //@{
   // --- getters ---
-  double rab() const;              //!< getter for _rab
-  double rw() const;               //!< getter for _rw
-  double r() const;                //!< getter for _r
-  unsigned int tap() const;        //!< getter for _tap
-  unsigned int tap_max() const;    //!< getter for _tap_max
-  bool sw() const;                 //!< getter for _sw
-  bool swA() const;                //!< getter for _swA
-  double getRMin() const;          //!< returns the minimum achievable r
-  double getRMax() const;          //!< returns the maximum achievable r
-  bool isAchievable(double r) const; //!< whether set_r() can set r
+  constexpr double rab() const;              //!< getter for _rab
+  constexpr double rw() const;               //!< getter for _rw
+  constexpr double r() const;                //!< getter for _r
+  constexpr unsigned int tap() const;        //!< getter for _tap
+  constexpr unsigned int tap_max() const;    //!< getter for _tap_max
+  constexpr bool sw() const;                 //!< getter for _sw
+  constexpr bool swA() const;                //!< getter for _swA
+  constexpr double getRMin() const;          //!< returns the minimum achievable r
+  constexpr double getRMax() const;          //!< returns the maximum achievable r
+  constexpr bool isAchievable(double r) const; //!< whether set_r() can set r
   //@}
 
   //! Static calculator function; returns the equivalent resistance of two
@@ -151,7 +150,7 @@ class Potentiometer{
     \param r2 resistance of the second resistor in parallel in Ohms
     \return resistance of the parallel combination of r1 & r2
   */
-  static double parallel_r( double r1 , double r2 );
+  static constexpr double parallel_r( double r1 , double r2 );
   //! Static calculator function; returns resulting resistance of the
   //! potentiometer for the given tap setting
   /*!
@@ -162,7 +161,7 @@ class Potentiometer{
            tap_max is calculated as 2^resolution (including the last value)
     \return negative value if arguments invalid
   */
-  static double r_from_tap(unsigned int tap,
+  static constexpr double r_from_tap(unsigned int tap,
                            double rab = POTENTIOMETER_RAB,
                            double rw = POTENTIOMETER_RW,
                            bool swA = POTENTIOMETER_SWA,
@@ -205,6 +204,83 @@ class Potentiometer{
   static std::array<double, 257> const _rw_trend;
 
 };
+
+constexpr Potentiometer::Potentiometer() :
+    _rab(POTENTIOMETER_RAB), _rw(POTENTIOMETER_RW),
+    _tap_max(1U << POTENTIOMETER_RESOLUTION),
+    _sw(true), _swA(POTENTIOMETER_SWA){
+  set_tap( POTENTIOMETER_DEFTAPVALUE );
+}
+
+constexpr Potentiometer::Potentiometer(unsigned int tap) :
+    _rab(POTENTIOMETER_RAB), _rw(POTENTIOMETER_RW),
+    _tap_max(1U << POTENTIOMETER_RESOLUTION),
+    _sw(true), _swA(POTENTIOMETER_SWA){
+  set_tap( tap );
+}
+
+constexpr int Potentiometer::reset( bool complete ){
+  _sw = false;
+  if ( complete ){
+    _rab = POTENTIOMETER_RAB;
+    _rw = POTENTIOMETER_RW;
+    _swA = POTENTIOMETER_SWA;
+  }
+  return set_tap(POTENTIOMETER_DEFTAPVALUE);
+}
+
+constexpr int Potentiometer::set_tap(unsigned int tap){
+  if (tap > _tap_max){
+    // Invalid tap value!
+    return 1;
+  } else{
+    _tap = tap;
+    _r = r_from_tap( _tap, _rab, _rw, _swA );
+    return 0;
+  }
+}
+constexpr void Potentiometer::set_sw(bool status){ _sw = status; }
+constexpr double Potentiometer::rab() const{ return _rab; }
+constexpr double Potentiometer::rw() const{ return _rw; }
+constexpr double Potentiometer::r() const{ return _r; }
+constexpr unsigned int Potentiometer::tap() const{ return _tap; }
+constexpr unsigned int Potentiometer::tap_max() const{ return _tap_max; }
+constexpr bool Potentiometer::sw() const{ return _sw; }
+constexpr bool Potentiometer::swA() const{ return _swA; }
+
+constexpr double Potentiometer::getRMin() const{
+  double const rmin = _swA ? parallel_r(_rw,_rab) : _rw;
+  return rmin;
+}
+
+constexpr double Potentiometer::getRMax() const{
+  double const rmax = _swA ? _rab : _rw+_rab;
+  return rmax;
+}
+
+constexpr bool Potentiometer::isAchievable(double r) const{
+  return r > getRMin() && r < getRMax();
+}
+constexpr double Potentiometer::parallel_r(double r1, double r2){ return r1*r2/(r1+r2); }
+
+constexpr double Potentiometer::r_from_tap( unsigned int tap, double rab, double rw, bool swA, unsigned int resolution ) {
+
+  unsigned int const tap_max = 1U << resolution;
+
+  if (tap > tap_max)
+    // Invalid tap value! So return a negative value;
+    return -1.0;
+
+  double r = NAN;
+  if ( swA ){
+    r =   ( rab * static_cast<double>(tap)/static_cast<double>(tap_max) )
+        + parallel_r( rw, rab*( 1.0 - static_cast<double>(tap) /
+                                      static_cast<double>(tap_max)  ) );
+  } else{
+    r = rw + ( rab * static_cast<double>(tap)/static_cast<double>(tap_max) );
+  }
+  return r;
+}
 
 } // end of namespace elabtsaot
 

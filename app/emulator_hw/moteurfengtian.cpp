@@ -153,7 +153,7 @@ MoteurFengtian::MoteurFengtian(Emulator* emu, Logger* log) :
 
 int MoteurFengtian::resetGPF() const{
   int ans(0);
-  size_t const address(GPF_ADDR_START);
+  constexpr size_t address(GPF_ADDR_START);
   vector<uint32_t> const encoding605(1, GPF_WRCODE_RESET);
   size_t const sliceCount = _emu->getHwSliceCount();
   for (size_t sliceId_(0); sliceId_!=sliceCount; ++sliceId_){
@@ -294,7 +294,7 @@ int MoteurFengtian::_gpf(Powersystem const& pws, ublas::vector<complex>& V, bool
   encoder::detail::form_word(Ptolerance, 16, 11, false, &tempLSB);
   int32_t const tempTol = (tempMSB<<16) | (tempLSB);
   // --- max iteration
-  int32_t const mask7 = (1<<7)-1;
+  constexpr auto mask7 = auxiliary::lowBits<int32_t>(7);
   auto tempMaxIter = static_cast<int32_t>(maxIterCount);
   tempMaxIter &= mask7;
   for (size_t k(0); k!=sliceCount; ++k){
@@ -309,7 +309,7 @@ int MoteurFengtian::_gpf(Powersystem const& pws, ublas::vector<complex>& V, bool
     // if the slice pipelines are not empty then the LSB of _emu->encoding[k][381] is not left 0
     if (sl->dig.pipe_GPFPQ.element_count()!=0 || sl->dig.pipe_GPFslack.element_count()!=0)
       temp = trigDelay;
-    uint32_t const mask30 = (1<<30)-1;
+    constexpr auto mask30 = auxiliary::lowBits<uint32_t>(30);
     temp &= mask30;                      // mask for 30 bits
     encoder::stamp_NIOS_confirm(temp);   // stamp with 0b11xx..xx
     _emu->encoding[k][381] = temp;       // update encoding
@@ -444,8 +444,8 @@ int MoteurFengtian::_waitForGPFConvergence(double timeout_, bool& converged) con
 void MoteurFengtian::_parseVoltage(vector<uint32_t> const& val, vector<complex>& out) const{
   out.resize(val.size(),complex(0.0,0.0));
   // Vector val contains signed 0x0000Q2.14 format numbers
-  unsigned int const bit16 = (1<<15);
-  unsigned int const signExpansionL = ~( (1<<16) - 1 );
+  constexpr unsigned int bit16 = (1<<15);
+  constexpr unsigned int signExpansionL = ~auxiliary::lowBits<unsigned int>(16);
   for ( size_t k = 0 ; k != val.size() ; ++k ){
     auto LSB = static_cast<int32_t>( val[k]&0x0000FFFF );
     auto MSB = static_cast<int32_t>( (val[k]&0xFFFF0000)>>16 );

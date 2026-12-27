@@ -16,9 +16,15 @@ and versions follow [Semantic Versioning](https://semver.org/).
 - Const correctness checks in CI: clang-tidy for local variables, member
   functions and pointer parameters, and cppcheck (`scripts/check-const.py`)
   for references, pointers and parameters that can refer to const.
+- A CI check for what could be `constexpr` or `constinit` but is not
+  (`scripts/check-constexpr.py`), and compile-time tests of the hardware
+  model.
 
 ### Changed
 
+- Constants, lookup tables, small helpers and the hardware model's value
+  classes (`DAC`, `Potentiometer`, `Node`, `EmulatorBranch`, `Load`) are
+  `constexpr`, and mutable static variables `constinit`.
 - `app/` and `cyusb/` are const correct as far as these checks and a manual
   review can tell. In the CyUSB interface (`cyusb.h`) the functions that only
   read are now `const` and `addWriteCommand()` takes its data as pointer to

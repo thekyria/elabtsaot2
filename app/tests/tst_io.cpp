@@ -340,7 +340,7 @@ void TestIo::exportsHandleBadAndLongPaths() {
 
   // A 230-character path: longer than the 200-byte buffer the exporters
   // used to copy into, shorter than Windows' 260-character MAX_PATH
-  int const fileLength = 60;
+  constexpr int fileLength = 60;
   int const subLength = 230 - int(dir.path().size()) - fileLength - 6;
   QVERIFY(subLength > 0);
   QString const sub = QString(subLength, QChar('d'));

@@ -61,7 +61,6 @@ find_package(LibXml2 REQUIRED)
 set(ELABTSAOT2_SOURCES
   auxiliary/auxiliary.cpp
   auxiliary/graph.cpp
-  auxiliary/physics.cpp
   auxiliary/propertyholder.cpp
   powersystem/powersystem.cpp
   powersystem/load.cpp

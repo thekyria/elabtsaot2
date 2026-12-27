@@ -6,9 +6,12 @@
 #include "atom.h"
 #include "branch.h"
 #include "bus.h"
+#include "dac.h"
 #include "emulator.h"
+#include "emulatorbranch.h"
 #include "emulatorhw.h"
 #include "encoder.h"
+#include "node.h"
 #include "potentiometer.h"
 #include "powersystem.h"
 #include "pwsmappermodel.h"
@@ -39,6 +42,31 @@ struct EmulatorTestAccess {
 }  // namespace elabtsaot
 
 namespace {
+
+// The hardware model at compile time. If one of these functions could no
+// longer be evaluated by the compiler, this file would not compile.
+static_assert(DAC(DAC_DEF_TAP, DAC_DEF_RESOLUTION, DAC_DEF_OUTMIN, DAC_DEF_OUTMAX).out() == 2.5);
+static_assert(DAC(0, 12, 0, 5).tap_max() == 4095);
+static_assert(Potentiometer::parallel_r(100, 100) == 50);
+static_assert(Potentiometer::r_from_tap(0) == POTENTIOMETER_RW);
+static_assert(Potentiometer::r_from_tap(256) == POTENTIOMETER_RW + POTENTIOMETER_RAB);
+static_assert(Potentiometer::r_from_tap(257) < 0);  // no such tap
+static_assert(Potentiometer(0U).r() == POTENTIOMETER_RW);
+static_assert(Potentiometer().isAchievable(5000) && !Potentiometer().isAchievable(50));
+static_assert(Node().pot_current_tap(true) == POTENTIOMETER_DEFTAPVALUE);
+static_assert(EmulatorBranch().pot_far_tap_max() == 256);
+
+// val as a signed fixed-point word (see encoder::detail::form_word)
+consteval int32_t fixedPoint(double val, size_t totalBits, size_t decimalBits) {
+  int32_t word = 0;
+  if (encoder::detail::form_word(val, totalBits, decimalBits, true, &word) != 0)
+    throw "invalid fixed-point format";
+  return word;
+}
+static_assert(fixedPoint(1.5, 13, 10) == 1536);
+static_assert(fixedPoint(-1, 13, 10) == 0x1C00);     // two's complement
+static_assert(fixedPoint(100, 13, 10) == 0xFFF);     // saturates
+static_assert(fixedPoint(-100, 13, 10) == 0x1000);
 
 // Buses 1 and 2, with branch 1 from bus 'from' to bus 'to'
 Powersystem oneBranchSystem(int from, int to) {
@@ -101,7 +129,7 @@ void TestEmulator::dacGainUsesDacCalibration() {
   const_cast<Atom*>(slice.ana.getAtom(0, 0))->calibrate(calibrated); // NOLINT(cppcoreguidelines-pro-type-const-cast)
 
   // [Q2.10 imag] [Q2.10 real]
-  uint32_t const expected = (1536U << 12) | 1280U;
+  constexpr uint32_t expected = (1536U << 12) | 1280U;
   std::vector<uint32_t> tdGain;
   encoder::detail::encode_TDDACGain(slice, tdGain);
   QVERIFY(!tdGain.empty());
@@ -115,8 +143,8 @@ void TestEmulator::dacGainUsesDacCalibration() {
 
 // The tap for a resistance gives that resistance back, to within a tap step
 void TestEmulator::potentiometerTapFromResistance() {
-  double const rab = POTENTIOMETER_RAB, rw = POTENTIOMETER_RW;
-  int const taps = 1 << POTENTIOMETER_RESOLUTION;
+  constexpr double rab = POTENTIOMETER_RAB, rw = POTENTIOMETER_RW;
+  constexpr int taps = 1 << POTENTIOMETER_RESOLUTION;
   for (bool const swA : {true, false}) {
     for (int ohm = 200; ohm < 9900; ohm += 100) {
       double const r = ohm;

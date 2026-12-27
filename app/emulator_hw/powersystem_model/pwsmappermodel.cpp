@@ -120,7 +120,7 @@ namespace {
 // Whether the emulator link at a mapper position is left unconnected by the
 // hardware: the diagonal interslice (EMBRPOS_UR) link of the last-column atom
 // in the second row from the top; atom [2,5] of a 4x6 slice
-bool isFloatingLink( size_t tab, size_t row, size_t col, size_t rows, size_t cols ){
+constexpr bool isFloatingLink( size_t tab, size_t row, size_t col, size_t rows, size_t cols ){
   return tab%2 == 1 && row + 3 == 2*rows && col + 2 == 2*cols;
 }
 
