@@ -20,6 +20,9 @@
 #include <QLabel>
 #include <QMouseEvent>
 #include <QPointF>
+#ifdef ELABTSAOT2_CYUSB
+#include <QRegularExpression>
+#endif
 #include <QTransform>
 #include <QObject>
 #include <QString>
@@ -163,8 +166,16 @@ void TestGui::aboutShowsVersionsAndNotices() {
   if (versions == nullptr || license == nullptr || notices == nullptr)
     QFAIL("The dialog is missing a page");
   QVERIFY(versions->text().contains(versioninfo::application()));
-  // The tests are built without CyUSB
+  // With CyUSB (the Windows builds), the version the DLL reports
+  QString const cyusb = QString::fromStdString(versioninfo::cyusb());
+#ifdef ELABTSAOT2_CYUSB
+  QVERIFY2(QRegularExpression("^\\d+\\.\\d+\\.\\d+$").match(cyusb).hasMatch(),
+           qPrintable(cyusb));
+  QVERIFY(versions->text().contains("CyUSB library: " + cyusb));
+#else
+  QVERIFY(cyusb.isEmpty());
   QVERIFY(versions->text().contains("CyUSB library: not built in"));
+#endif
   QVERIFY(license->toPlainText().contains("MIT License"));
   QVERIFY(notices->toPlainText().contains("Qwt"));
   QVERIFY(notices->toPlainText().contains("CyAPI"));
