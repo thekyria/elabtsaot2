@@ -7,7 +7,7 @@ change.
 
 - `app/`: the application (C++, Qt, CMake), with its tests in `app/tests/`
 - `cyusb/`: the CyUSB wrapper DLL (C++, MSVC, CMake)
-- `third_party/cypress-cyapi/`: Cypress's CyAPI, vendored as is
+- `third_party/cypress-cyapi/`: Cypress's CyAPI headers and libraries, vendored as is
 
 ## Building and testing
 

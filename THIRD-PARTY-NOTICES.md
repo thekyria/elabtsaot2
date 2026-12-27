@@ -41,5 +41,5 @@ build of it.
 | CyAPI, by Cypress Semiconductor | [`third_party/cypress-cyapi/`](third_party/cypress-cyapi/) | `CyUSB.dll`, linked statically | Cypress's license for its EZ-USB development kit |
 
 **CyAPI**: "Copyright (c) Cypress Semiconductor, 2011. All rights reserved."
-It comes from Cypress's EZ-USB development kit, unchanged, and is used under
-Cypress's terms for it. Its license text is not in this repository.
+Its headers and MSVC libraries come from Cypress's EZ-USB development kit,
+unchanged, and are used under Cypress's terms for it. Its license text is not in this repository.

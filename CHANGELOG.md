@@ -67,6 +67,10 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ### Removed
 
+- The parts of Cypress's CyAPI that the build does not use: its manual, its
+  sample projects and its Borland C++ Builder library. Only the headers and
+  the MSVC `CyAPI.lib` are kept in `third_party/cypress-cyapi/`, so less of
+  Cypress's material is redistributed while its license text is missing.
 - Ten functions that nothing called, found by the new check:
   `DAC::resolution`, `Potentiometer::set_swA`, the four
   `Node::set_*_pot_*_swA` setters, `PwsMapperModel::display_hints`,
