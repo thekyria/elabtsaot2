@@ -9,7 +9,7 @@
 # Libraries are found in the default locations, or through
 # CMAKE_PREFIX_PATH. QWT_PATH points at a Qwt installed from source.
 cmake_minimum_required(VERSION 3.19)
-project(elab-tsaot2 VERSION 2.1.0 LANGUAGES CXX)
+project(elab-tsaot2 VERSION 2.2.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
