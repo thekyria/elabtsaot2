@@ -153,9 +153,9 @@ MoteurFengtian::MoteurFengtian(Emulator* emu, Logger* log) :
 
 int MoteurFengtian::resetGPF() const{
   int ans(0);
-  size_t address(GPF_ADDR_START);
-  vector<uint32_t> encoding605(1, GPF_WRCODE_RESET);
-  size_t sliceCount = _emu->getHwSliceCount();
+  size_t const address(GPF_ADDR_START);
+  vector<uint32_t> const encoding605(1, GPF_WRCODE_RESET);
+  size_t const sliceCount = _emu->getHwSliceCount();
   for (size_t sliceId_(0); sliceId_!=sliceCount; ++sliceId_){
     ans |= _emu->usbWrite(sliceId_, address, encoding605);
   }
@@ -165,7 +165,7 @@ int MoteurFengtian::resetGPF() const{
 
 int MoteurFengtian::do_solvePowerFlow(Powersystem const& pws, ublas::vector<complex>& V) const{
 
-  ScopedTimer t; // prints the elapsed time when it goes out of scope
+  ScopedTimer const t; // prints the elapsed time when it goes out of scope
 
   // Before entering into the power flow main routine, check that the power system
   // has been validated
@@ -197,7 +197,7 @@ int MoteurFengtian::do_solvePowerFlow(Powersystem const& pws, ublas::vector<comp
 
   // Initialize output voltages
   bool converged(false);
-  size_t busCount = pws.getBusCount();
+  size_t const busCount = pws.getBusCount();
   V.resize(busCount);
   for (size_t k(0); k!=busCount; ++k){
     Bus const* bus = pws.getBus(k);
@@ -211,7 +211,7 @@ int MoteurFengtian::do_solvePowerFlow(Powersystem const& pws, ublas::vector<comp
    ****************************************************************************/
   case MFT_METHOD_GPF:{
     cout << "MoteurFengtian using GPF" << endl;
-    int ans = _gpf(pws, V, converged, beta1, beta2, Ptolerance, Qtolerance, maxIterCount, trigDelay);
+    int const ans = _gpf(pws, V, converged, beta1, beta2, Ptolerance, Qtolerance, maxIterCount, trigDelay);
     if (ans){
       cout << "MoteurFengtian::_gpf() failed with code " << ans << endl;
       return 100+MFT_METHOD_GPF;
@@ -225,7 +225,7 @@ int MoteurFengtian::do_solvePowerFlow(Powersystem const& pws, ublas::vector<comp
 
   case MFT_METHOD_DC:{
     cout << "MoteurFengtian using DC PF" << endl;
-    int ans = _dcpf(pws, V, converged);
+    int const ans = _dcpf(pws, V, converged);
     if (ans){
       cout << "MoteurFengtian::_dcpf() failed with code " << ans << endl;
       return 100+MFT_METHOD_DC;
@@ -260,23 +260,25 @@ void MoteurFengtian::_getOptions(int& method,
   beta2        = boost::any_cast<double>(anyBeta2);
   Ptolerance   = boost::any_cast<double>(anyPtolerance);
   Qtolerance   = boost::any_cast<double>(anyQtolerance);
-  int intMaxIterCount = boost::any_cast<int>(anyMaxIterCount); // interface with boost::any has to be int
+  int const intMaxIterCount = boost::any_cast<int>(anyMaxIterCount); // interface with boost::any has to be int
   maxIterCount = static_cast<size_t>(intMaxIterCount);
   method       = boost::any_cast<int>(anyMethod);
   trigDelay    = boost::any_cast<int>(anyTrigDelay);
 }
 
+// cppcheck does not see that V(k) = ... writes to V
+// cppcheck-suppress constParameterReference
 int MoteurFengtian::_gpf(Powersystem const& pws, ublas::vector<complex>& V, bool& converged,
                          double beta1, double beta2, double Ptolerance, double Qtolerance, size_t maxIterCount, int trigDelay) const{
 
-  size_t busCount = pws.getBusCount();
+  size_t const busCount = pws.getBusCount();
 
   // Map & fit & encode pws & end calib. mode
   int ans = _emu->preconditionEmulator(EMU_OPTYPE_GPF);
   if (ans) return ans;
 
   // Get sliceDeviceMap
-  size_t sliceCount = _emu->getHwSliceCount(); // _emu->encoding.size()
+  size_t const sliceCount = _emu->getHwSliceCount(); // _emu->encoding.size()
   vector<int> devId(sliceCount);
   for(size_t k(0); k!=sliceCount; ++k)
     devId[k] = _emu->sliceDeviceMap(k);
@@ -286,13 +288,13 @@ int MoteurFengtian::_gpf(Powersystem const& pws, ublas::vector<complex>& V, bool
   int32_t tempMSB = 0, tempLSB = 0;
   encoder::detail::form_word(beta2, 11, 10, false, &tempMSB);
   encoder::detail::form_word(beta1, 11, 10, false, &tempLSB);
-  int32_t tempBeta = (tempMSB<<16) | (tempLSB);
+  int32_t const tempBeta = (tempMSB<<16) | (tempLSB);
   // --- tolerance
   encoder::detail::form_word(Qtolerance, 16, 11, false, &tempMSB);
   encoder::detail::form_word(Ptolerance, 16, 11, false, &tempLSB);
-  int32_t tempTol = (tempMSB<<16) | (tempLSB);
+  int32_t const tempTol = (tempMSB<<16) | (tempLSB);
   // --- max iteration
-  int32_t mask7 = (1<<7)-1;
+  int32_t const mask7 = (1<<7)-1;
   auto tempMaxIter = static_cast<int32_t>(maxIterCount);
   tempMaxIter &= mask7;
   for (size_t k(0); k!=sliceCount; ++k){
@@ -302,12 +304,12 @@ int MoteurFengtian::_gpf(Powersystem const& pws, ublas::vector<complex>& V, bool
   }
   // --- trigDelay
   for (size_t k(0); k!=sliceCount; ++k){
-    Slice* sl = &_emu->emuhw()->sliceSet[k];
+    Slice const* sl = &_emu->emuhw()->sliceSet[k];
     uint32_t temp = 0;
     // if the slice pipelines are not empty then the LSB of _emu->encoding[k][381] is not left 0
     if (sl->dig.pipe_GPFPQ.element_count()!=0 || sl->dig.pipe_GPFslack.element_count()!=0)
       temp = trigDelay;
-    uint32_t mask30 = (1<<30)-1;
+    uint32_t const mask30 = (1<<30)-1;
     temp &= mask30;                      // mask for 30 bits
     encoder::stamp_NIOS_confirm(temp);   // stamp with 0b11xx..xx
     _emu->encoding[k][381] = temp;       // update encoding
@@ -321,7 +323,7 @@ int MoteurFengtian::_gpf(Powersystem const& pws, ublas::vector<complex>& V, bool
   // Determine the start codes
   vector<unsigned int> _niosStartCodes(sliceCount,0); // start code for each emulator slice
   for (size_t sliceId_(0); sliceId_!=sliceCount; ++sliceId_){
-    Slice* sl = &_emu->emuhw()->sliceSet[sliceId_];
+    Slice const* sl = &_emu->emuhw()->sliceSet[sliceId_];
     if (   sl->dig.pipe_GPFPQ.element_count()   ==0
         && sl->dig.pipe_GPFslack.element_count()==0)  // if all pipelines empty
       _niosStartCodes[sliceId_] = GPF_WRCODE_HIZ; // then start code=6666 (==slice in HiZ)
@@ -382,14 +384,14 @@ int MoteurFengtian::_gpf(Powersystem const& pws, ublas::vector<complex>& V, bool
     cout << "readBuffer (parsed): " << out << endl;
 
     // Check which buses will have results on this slice
-    GPFPQPipeline* pipe = &_emu->emuhw()->sliceSet[sliceId_].dig.pipe_GPFPQ;
+    GPFPQPipeline const* pipe = &_emu->emuhw()->sliceSet[sliceId_].dig.pipe_GPFPQ;
     for (size_t k(0); k!=busMap.size(); ++k){
-      MappingPosition tempMapPos = busMap[k];
+      MappingPosition const tempMapPos = busMap[k];
       if (tempMapPos.tab == static_cast<int>(sliceId_)){
         // For these results, get index in the PQPipeline of the slice
-        int tempRow = tempMapPos.row;
-        int tempCol = tempMapPos.col;
-        int tempIndex = pipe->search_element(tempRow,tempCol);
+        int const tempRow = tempMapPos.row;
+        int const tempCol = tempMapPos.col;
+        int const tempIndex = pipe->search_element(tempRow,tempCol);
         // If found in the pipeline the respective V result is updated
         if (tempIndex >= 0)
           V(k) = out[tempIndex];
@@ -406,10 +408,10 @@ int MoteurFengtian::_gpf(Powersystem const& pws, ublas::vector<complex>& V, bool
 
 int MoteurFengtian::_waitForGPFConvergence(double timeout_, bool& converged) const{
   // If timeout negative then default to 5 seconds
-  double timeout=(timeout_>0)?timeout_:DEFAULT_TIMEOUT;
+  double const timeout=(timeout_>0)?timeout_:DEFAULT_TIMEOUT;
 
   // Retrieve device ids for slices
-  size_t sliceCount = _emu->getHwSliceCount();
+  size_t const sliceCount = _emu->getHwSliceCount();
   vector<int> devId(sliceCount);
   for(size_t k(0); k!=_emu->getHwSliceCount();++k)
     devId[k] = _emu->sliceDeviceMap(k);
@@ -421,7 +423,7 @@ int MoteurFengtian::_waitForGPFConvergence(double timeout_, bool& converged) con
 
   vector<uint32_t> readBuffer;
   while (elapsedTime<timeout){
-    int ans = _emu->usbRead(devId[0], GPF_ADDR_STOP, 1, readBuffer);
+    int const ans = _emu->usbRead(devId[0], GPF_ADDR_STOP, 1, readBuffer);
     if (ans) return 2;
     if (readBuffer[0]==GPF_RDCODE_CONVERGED){
       converged = true;
@@ -442,8 +444,8 @@ int MoteurFengtian::_waitForGPFConvergence(double timeout_, bool& converged) con
 void MoteurFengtian::_parseVoltage(vector<uint32_t> const& val, vector<complex>& out) const{
   out.resize(val.size(),complex(0.0,0.0));
   // Vector val contains signed 0x0000Q2.14 format numbers
-  unsigned int bit16 = (1<<15);
-  unsigned int signExpansionL = ~( (1<<16) - 1 );
+  unsigned int const bit16 = (1<<15);
+  unsigned int const signExpansionL = ~( (1<<16) - 1 );
   for ( size_t k = 0 ; k != val.size() ; ++k ){
     auto LSB = static_cast<int32_t>( val[k]&0x0000FFFF );
     auto MSB = static_cast<int32_t>( (val[k]&0xFFFF0000)>>16 );
@@ -452,16 +454,16 @@ void MoteurFengtian::_parseVoltage(vector<uint32_t> const& val, vector<complex>&
     if (MSB&bit16) // get sign
       MSB |= static_cast<int32_t>(signExpansionL);
 
-    double temp_real = static_cast<double>(LSB) / static_cast<double>(1<<14);
-    double temp_imag = static_cast<double>(MSB) / static_cast<double>(1<<14);
+    double const temp_real = static_cast<double>(LSB) / static_cast<double>(1<<14);
+    double const temp_imag = static_cast<double>(MSB) / static_cast<double>(1<<14);
     out[k] = complex(temp_real,temp_imag);
   }
 }
 
-int MoteurFengtian::_dcpf(Powersystem const& pws, ublas::vector<complex>& V,
+int MoteurFengtian::_dcpf(Powersystem const& pws, ublas::vector<complex> const& V,
                           bool& converged) const{
-  size_t busCount = pws.getBusCount();
-  size_t N = busCount;
+  size_t const busCount = pws.getBusCount();
+  size_t const N = busCount;
 
   ublas::vector<double> Va(busCount), Vm(busCount);
   for (size_t k(0); k!=busCount; ++k){
@@ -482,7 +484,7 @@ int MoteurFengtian::_dcpf(Powersystem const& pws, ublas::vector<complex>& V,
 
   // Get the slice-device mapping
   cout << "Getting slice-device mapping ... " << endl;
-  size_t sliceCount = _emu->getHwSliceCount();
+  size_t const sliceCount = _emu->getHwSliceCount();
   vector<int> devId(sliceCount);
   for(size_t k(0); k!=_emu->getHwSliceCount();++k)
     devId[k] = _emu->sliceDeviceMap(k);
@@ -492,7 +494,7 @@ int MoteurFengtian::_dcpf(Powersystem const& pws, ublas::vector<complex>& V,
   vector<unsigned int> _niosStartCodes(sliceCount,0); // start code for each emulator slice
   vector<bool> empty(sliceCount, true);
   for (size_t sliceId_(0); sliceId_!=sliceCount; ++sliceId_){
-    Slice* sl = &_emu->emuhw()->sliceSet[sliceId_];
+    Slice const* sl = &_emu->emuhw()->sliceSet[sliceId_];
     for (size_t k(0); k<MAX_VERATOMCOUNT; k++){
       for (size_t m(0); m!=MAX_HORATOMCOUNT; ++m){
         if (sl->dig.injectionTypes.at(k).at(m)==NODE_IINJECTION){

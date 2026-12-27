@@ -13,6 +13,9 @@ and versions follow [Semantic Versioning](https://semver.org/).
   (`scripts/check-unused-functions.py`): cppcheck's `unusedFunction` check
   over `app/`, leaving out virtual functions and the tests' slots. It also
   fails on `SIGNAL()`/`SLOT()`, which hide calls from cppcheck.
+- Const correctness checks in CI: clang-tidy for local variables, member
+  functions and pointer parameters, and cppcheck (`scripts/check-const.py`)
+  for references, pointers and parameters that can refer to const.
 
 ### Changed
 
@@ -20,6 +23,10 @@ and versions follow [Semantic Versioning](https://semver.org/).
   (`&Class::name`) instead of the `SIGNAL()`/`SLOT()` strings: the compiler
   checks every connection, where a typo used to fail only at run time with a
   warning.
+- `app/` and `cyusb/` are const correct as far as these checks and a manual
+  review can tell. In the CyUSB interface (`cyusb.h`) the functions that only
+  read are now `const` and `addWriteCommand()` takes its data as pointer to
+  const; the binary interface does not change.
 - The tests are split by area into six Qt Test programs (`tst_powerflow`,
   `tst_io`, `tst_scenario`, `tst_simulator`, `tst_examples`,
   `tst_auxiliary`), which replace `tst_core`. `ctest` runs them in parallel

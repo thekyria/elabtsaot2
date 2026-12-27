@@ -76,7 +76,7 @@ int RawReadFromDeviceDialog::exec(){
   targetLay->addWidget( targetLabel );
   targetCombo = new QComboBox();
   targetLay->addWidget( targetCombo );
-  for (auto& targetOption : _targetOptions)
+  for (auto const& targetOption : _targetOptions)
     targetCombo->addItem( QIcon(),
                           QString::fromStdString(targetOption.second),
                           QVariant(targetOption.first) );
@@ -89,7 +89,7 @@ int RawReadFromDeviceDialog::exec(){
   modeLay->addWidget( modeLabel );
   auto* modeCombo = new QComboBox();
   modeLay->addWidget( modeCombo );
-  for (auto& modeOption : _modeOptions)
+  for (auto const& modeOption : _modeOptions)
     modeCombo->addItem( QIcon(),
                         QString::fromStdString(modeOption.second),
                         QVariant(modeOption.first) );
@@ -135,12 +135,12 @@ int RawReadFromDeviceDialog::exec(){
 
 void RawReadFromDeviceDialog::fnameDialog(){
 
-  QString ext("tec");
-  QString caption = QString("Open %0 file to log encoding").arg(ext);
-  QString filter = QString(".%0 files (*.%1)").arg(ext).arg(ext);
+  QString const ext("tec");
+  QString const caption = QString("Open %0 file to log encoding").arg(ext);
+  QString const filter = QString(".%0 files (*.%1)").arg(ext).arg(ext);
 
   // Get a filename for reading
-  QString fileName = QFileDialog::getSaveFileName( nullptr, caption,
+  QString const fileName = QFileDialog::getSaveFileName( nullptr, caption,
                                                    QDir::current().path(),
                                                    filter);
   if ( !fileName.isNull() ){

@@ -84,7 +84,7 @@ void TabularMapperView::clearSelection(){
   _view->clearSelection();
 }
 
-unsigned int TabularMapperView::getComponentExtId(QModelIndex const& index){
+unsigned int TabularMapperView::getComponentExtId(QModelIndex const& index) const{
   return static_cast<unsigned int>( _model->data( _model->index( index.row(),1),
                                                   Qt::DisplayRole ).toUInt() );
 }

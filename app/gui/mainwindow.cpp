@@ -257,12 +257,12 @@ void MainWindow::showAuxiliary(){ topStack->setCurrentIndex(MWSHOW_AUX); }
 void MainWindow::loadSlot(){
 
   // Ask for project filename
-  QString filename = guiauxiliary::askFileName("etp", true);
+  QString const filename = guiauxiliary::askFileName("etp", true);
   if (filename.isEmpty()) return;
 
   // Parse project file and determine pws, map and scs filenames
   string pwsfilename, schfilename, mapfilename, scsfilename;
-  int ans = io::importProject( filename.toStdString(),
+  int const ans = io::importProject( filename.toStdString(),
                                pwsfilename,
                                schfilename,
                                mapfilename,
@@ -279,103 +279,103 @@ void MainWindow::loadSlot(){
   }
 
   // Check whether the files really exist
-  QFileInfo pwsinfo(QString::fromStdString(pwsfilename));
+  QFileInfo const pwsinfo(QString::fromStdString(pwsfilename));
   if ( pwsinfo.exists() ){
     importPowersystem( QString::fromStdString(pwsfilename) );
   }
-  QFileInfo schinfo(QString::fromStdString(schfilename));
+  QFileInfo const schinfo(QString::fromStdString(schfilename));
   if ( schinfo.exists() ){
     importSchematic( QString::fromStdString(schfilename) );
   }
-  QFileInfo mapinfo(QString::fromStdString(mapfilename));
+  QFileInfo const mapinfo(QString::fromStdString(mapfilename));
   if ( mapinfo.exists() ){
     importMapping( QString::fromStdString(mapfilename) );
   }
-  QFileInfo scsinfo(QString::fromStdString(scsfilename));
+  QFileInfo const scsinfo(QString::fromStdString(scsfilename));
   if ( scsinfo.exists() ){
     importScenarioSet( QString::fromStdString(scsfilename) );
   }
 }
 
 void MainWindow::importPowersystemSlot(){
-  QString filename = guiauxiliary::askFileName("xml", true);
+  QString const filename = guiauxiliary::askFileName("xml", true);
   if (filename.isEmpty()) return;
   return importPowersystem(filename);
 }
 
 void MainWindow::importSchematicSlot(){
-  QString filename = guiauxiliary::askFileName("xml", true);
+  QString const filename = guiauxiliary::askFileName("xml", true);
   if (filename.isEmpty()) return;
   return importSchematic(filename);
 }
 
 void MainWindow::importMappingSlot(){
-  QString filename = guiauxiliary::askFileName("xml", true);
+  QString const filename = guiauxiliary::askFileName("xml", true);
   if (filename.isEmpty()) return;
   return importMapping(filename);
 }
 
 void MainWindow::importScenarioSetSlot(){
-  QString filename = guiauxiliary::askFileName("xml", true);
+  QString const filename = guiauxiliary::askFileName("xml", true);
   if (filename.isEmpty()) return;
   return importScenarioSet(filename);
 }
 
 void MainWindow::importCalibrationSlot(){
-  QString filename = guiauxiliary::askFileName("xml", true);
+  QString const filename = guiauxiliary::askFileName("xml", true);
   if (filename.isEmpty()) return;
   return importCalibrationValues(filename);
 }
 
 void MainWindow::exportPowersystemSlot(){
-  QString filename = guiauxiliary::askFileName("xml", false);
+  QString const filename = guiauxiliary::askFileName("xml", false);
   if (filename.isEmpty()) return;
 
-  int ans = io::exportPowersystem( filename.toStdString(), _pws );
+  int const ans = io::exportPowersystem( filename.toStdString(), _pws );
   if (ans) cout << "Error exporting topology." << endl;
   else     cout << "Topology exported successfully." << endl;
 }
 
 void MainWindow::exportSchematicSlot(){
-  QString filename = guiauxiliary::askFileName("xml", false);
+  QString const filename = guiauxiliary::askFileName("xml", false);
   if (filename.isEmpty()) return;
 
-  int ans = io::exportSchematic( filename.toStdString(), _net->smd() );
+  int const ans = io::exportSchematic( filename.toStdString(), _net->smd() );
   if (ans) cout << "Error exporting schematic." << endl;
   else     cout << "Schematic exported successfully." << endl;
 }
 
 void MainWindow::exportMappingSlot(){
-  QString filename = guiauxiliary::askFileName("xml", false);
+  QString const filename = guiauxiliary::askFileName("xml", false);
   if (filename.isEmpty()) return;
 
-  int ans = io::exportMapping( filename.toStdString(), _emu->mmd() );
+  int const ans = io::exportMapping( filename.toStdString(), _emu->mmd() );
   if (ans) cout << "Error exporting mapping." << endl;
   else     cout << "Mapping exported successfully." << endl;
 }
 
 void MainWindow::exportScenarioSetSlot(){
-  QString filename = guiauxiliary::askFileName("xml", false);
+  QString const filename = guiauxiliary::askFileName("xml", false);
   if (filename.isEmpty()) return;
 
-  int ans = io::exportScenarioSet( filename.toStdString(), _scs );
+  int const ans = io::exportScenarioSet( filename.toStdString(), _scs );
   if (ans) cout << "Error exporting scenario set." << endl;
   else     cout << "Scenario set exported successfully." << endl;
 }
 
 void MainWindow::exportCalibrationSlot(){
 
-  QString filename = guiauxiliary::askFileName("xml", false);
+  QString const filename = guiauxiliary::askFileName("xml", false);
   if (filename.isEmpty()) return;
 
-  int ans = io::exportCalibrationValues(filename.toStdString(), _cal );
+  int const ans = io::exportCalibrationValues(filename.toStdString(), _cal );
   if (ans) cout << "Error exporting calibration values:" << ans << endl;
   else     cout << "Calibration values exported successfully." << endl;
 }
 
 void MainWindow::usbChangedSlot(){
   // Update calibration editor (directly bound to the emulator)
-  int ans = _cal->init();
+  int const ans = _cal->init();
   if (ans) cout << "Updating calibration editor failed with code " << ans << endl;
   else     cout << "Calibration editor successfully updated" << endl;
 }
@@ -502,7 +502,7 @@ void MainWindow::importCalibrationValues( QString const& filename ){
 
   // ----- Update backend components -----
   // Import raw calibration values into CalibrationEditor stores
-  int ans = io::importCalibrationValues(filename.toStdString(), _cal);
+  int const ans = io::importCalibrationValues(filename.toStdString(), _cal);
   if (ans){
     cout << "Importing calibration values failed with code " << ans << endl;
     return;

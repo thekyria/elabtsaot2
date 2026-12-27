@@ -18,7 +18,7 @@ ScenarioSetXMLHandler::ScenarioSetXMLHandler( ScenarioSet* scs ) :
 
 bool ScenarioSetXMLHandler::characters(QString const& ch){
 
-  QString value = ch.trimmed();
+  QString const value = ch.trimmed();
 
   if( value.length()==0 )
     return true;

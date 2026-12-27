@@ -63,9 +63,9 @@ int PropertyDialog::exec(){
     case PROPERTYT_DTYPE_INT:{
       auto* tempForm = new QSpinBox(dialog);
       tempLay->addWidget(tempForm);
-      int tempMin = boost::any_cast<int>(prop_type.minValue);
-      int tempMax = boost::any_cast<int>(prop_type.maxValue);
-      int tempVal = boost::any_cast<int>(propVal);
+      int const tempMin = boost::any_cast<int>(prop_type.minValue);
+      int const tempMax = boost::any_cast<int>(prop_type.maxValue);
+      int const tempVal = boost::any_cast<int>(propVal);
       tempForm->setMinimum( tempMin );
       tempForm->setMaximum( tempMax );
       tempForm->setValue( tempVal );
@@ -78,7 +78,7 @@ int PropertyDialog::exec(){
       auto tempMin = boost::any_cast<double>(prop_type.minValue);
       auto tempMax = boost::any_cast<double>(prop_type.maxValue);
       auto tempVal = boost::any_cast<double>(propVal);
-      int tempDecimals = auxiliary::countToFirstDecimal(tempMin);
+      int const tempDecimals = auxiliary::countToFirstDecimal(tempMin);
 //      std::cout << "DEBUG: tempMin = " << tempMin << std::endl;
 //      std::cout << "DEBUG: tempDecimals = " << tempDecimals << std::endl;
       tempForm->setDecimals( tempDecimals );
@@ -92,7 +92,7 @@ int PropertyDialog::exec(){
     case PROPERTYT_DTYPE_BOOL:{
       auto* tempForm = new QCheckBox(dialog);
       tempLay->addWidget(tempForm);
-      bool tempVal = boost::any_cast<bool>(propVal);
+      bool const tempVal = boost::any_cast<bool>(propVal);
       tempForm->setChecked( tempVal );
       _formWidgets.push_back( tempForm );
       break;}

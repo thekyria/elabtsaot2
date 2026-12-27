@@ -47,7 +47,7 @@ int DAC::set_out(double out, double* p_mismatch, bool force){
   }
 
   // Out value asked for is above the maximum DAC achievable value
-  double out_max = _out_min + (_out_max-_out_min) * static_cast<double>(_tap_max) / static_cast<double>(_tap_max+1);
+  double const out_max = _out_min + (_out_max-_out_min) * static_cast<double>(_tap_max) / static_cast<double>(_tap_max+1);
   if (out>out_max){
     if (force){
       set_tap(_tap_max);
@@ -58,9 +58,9 @@ int DAC::set_out(double out, double* p_mismatch, bool force){
   }
 
   // Out value asked for is within the limits of the DAC
-  double tapd = (out - _out_min) / (_out_max - _out_min) * static_cast<double>(_tap_max+1) ;
+  double const tapd = (out - _out_min) / (_out_max - _out_min) * static_cast<double>(_tap_max+1) ;
   auto tap = static_cast<unsigned int>(auxiliary::round(tapd));
-  int ans = set_tap(tap);
+  int const ans = set_tap(tap);
   if (ans) return 1;
   if (p_mismatch) *p_mismatch = _out - out;
 

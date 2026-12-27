@@ -37,12 +37,12 @@ int gesv( ublas::matrix<double,ublas::column_major>& A,
           ublas::vector<double>& b ){
   if ( A.size1() != A.size2() || b.size() != A.size1() )
     return -1;
-  int n = static_cast<int>( A.size1() );
+  int const n = static_cast<int>( A.size1() );
   if ( n == 0 )
     return 0;
-  int nrhs = 1;
-  int lda = std::max( 1, n );
-  int ldb = std::max( 1, n );
+  int const nrhs = 1;
+  int const lda = std::max( 1, n );
+  int const ldb = std::max( 1, n );
   int info = 0;
   std::vector<int> ipiv( n );
   dgesv_( &n, &nrhs, &A.data()[0], &lda, &ipiv[0], &b.data()[0], &ldb,
@@ -112,7 +112,7 @@ MoteurLapack::MoteurLapack(Logger* log):
 
 int MoteurLapack::do_solvePowerFlow(Powersystem const& pws, vector<complex>& V) const{
 
-  ScopedTimer t; // prints the elapsed time when it goes out of scope
+  ScopedTimer const t; // prints the elapsed time when it goes out of scope
 
   // Before entering into the power flow main routine, check that the power system
   // has been validated
@@ -131,7 +131,7 @@ int MoteurLapack::do_solvePowerFlow(Powersystem const& pws, vector<complex>& V) 
 
   bool converged(false);
   // initialize voltage and power vectors
-  size_t N = pws.getBusCount();
+  size_t const N = pws.getBusCount();
   V.resize(N); // V.clear();
   vector<complex> Sset(N);
   vector<double> Va(N), Vm(N);
@@ -220,7 +220,7 @@ int MoteurLapack::do_solvePowerFlow(Powersystem const& pws, vector<complex>& V) 
         }
       } // TODO: compact this into one loop with range checks!
       matrix<double,column_major> J(Npv+2*Npq,Npv+2*Npq);
-      range r1(0,Npv+Npq), r2(Npv+Npq,Npv+2*Npq);
+      range const r1(0,Npv+Npq), r2(Npv+Npq,Npv+2*Npq);
       project(J, r1, r1) = J11;
       project(J, r1, r2) = J12;
       project(J, r2, r1) = J21;
@@ -228,7 +228,7 @@ int MoteurLapack::do_solvePowerFlow(Powersystem const& pws, vector<complex>& V) 
 
       // Compute update step
       vector<double> dx = -F;
-      int ans = gesv(J,dx);
+      int const ans = gesv(J,dx);
       if (ans) return 1000+ans;
 
       // Update voltage
@@ -268,7 +268,7 @@ int MoteurLapack::do_solvePowerFlow(Powersystem const& pws, vector<complex>& V) 
   // TODO! if more slacks, only the first considered
   case MLP_METHOD_DC:{
     // Active power injected to bus by gens and loads
-    vector<double> Pset = real(Sset);
+    vector<double> const Pset = real(Sset);
     // Active power lost to shunt conductance
     vector<double> Pshunt(N);
     for (size_t k(0); k!=N; ++k){
@@ -277,7 +277,7 @@ int MoteurLapack::do_solvePowerFlow(Powersystem const& pws, vector<complex>& V) 
     }
     // Active power due to phase shifters
     vector<double> Pshift(N);
-    size_t Nbr(pws.getBranchCount());
+    size_t const Nbr(pws.getBranchCount());
     vector<double> branchB(Nbr);
     ssutils::buildBranchB(pws,branchB);
     vector<double> Pshiftf(Nbr);
@@ -289,14 +289,14 @@ int MoteurLapack::do_solvePowerFlow(Powersystem const& pws, vector<complex>& V) 
     ssutils::buildCd(pws,Cd);
     axpy_prod(trans(Cd),Pshiftf,Pshift,true);
     // Adjust bus power injections for phase shifters and shunt conductances
-    vector<double> P = Pset - Pshift - Pshunt;
+    vector<double> const P = Pset - Pshift - Pshunt;
 
     // Simplified admittance matrix
     matrix<double,column_major> B(N,N);
     ssutils::buildB(pws,B);
 
     // Reorder matrices and vectors (index them)
-    size_t Npvpq(pv.size()+pq.size());
+    size_t const Npvpq(pv.size()+pq.size());
     vector<size_t> pvpq(Npvpq);
     std::copy(pv.begin(), pv.end(), pvpq.begin());
     std::copy(pq.begin(), pq.end(), pvpq.begin()+static_cast<std::ptrdiff_t>(pv.size()));
@@ -306,12 +306,12 @@ int MoteurLapack::do_solvePowerFlow(Powersystem const& pws, vector<complex>& V) 
     // Compute slack bus correction
     vector<double> Bsl( column(B,sl[0]) );
     Bsl = ssutils::indexVector(Bsl,pvpq);
-    vector<double> Psl( Bsl*Va(sl[0]));
+    vector<double> const Psl( Bsl*Va(sl[0]));
     Pp -= Psl;
 
     // Compute intermediate angle result
     vector<double> Vap(Pp);
-    int ans = gesv(Bp,Vap);
+    int const ans = gesv(Bp,Vap);
     if (ans) return 1000+ans;
 
     // Update voltage angles

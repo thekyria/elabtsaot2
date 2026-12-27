@@ -87,7 +87,7 @@ T_ getRandom(T_ min, T_ max) {
   >::type distro_type;
 
   boost::mt19937 seed( static_cast<unsigned int>(std::time(nullptr)) );
-  distro_type dist(min,max);
+  distro_type const dist(min,max);
   boost::variate_generator<boost::mt19937&, distro_type > random(seed,dist);
   return random();
 }
@@ -103,7 +103,7 @@ std::string to_string(T_ const& t) {
 
 template<class E, class T, class VE>
 std::basic_ostream<E,T>& operator<<(std::basic_ostream<E,T>& os, std::vector<VE> const& v) {
-  size_t size = v.size();
+  size_t const size = v.size();
   std::basic_ostringstream<E, T, std::allocator<E> > s;
   s.flags (os.flags());
   s.imbue (os.getloc());

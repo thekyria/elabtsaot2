@@ -140,7 +140,7 @@ class Emulator {
 
   // Getters
   EmulatorHw* emuhw();
-  Powersystem const* pws();
+  Powersystem const* pws() const;
   PwsMapperModel* mmd();
   std::vector<USBDevice> getUSBDevices() const;
   size_t getUSBDevicesCount() const;
@@ -161,7 +161,7 @@ class Emulator {
   // ---------- Functions ----------
   // Calibration
   int _precalibrateSlice(size_t sliceId, bool toDefaultVoltage);
-  std::vector<bool> _isAtCalibrationMode();
+  std::vector<bool> _isAtCalibrationMode() const;
   int _endCalibrationMode( size_t devId );
   // Fitting
   int _fitBranches(EmulatorOpType opType, std::vector<std::string>* outputMsg = nullptr);
@@ -176,7 +176,7 @@ class Emulator {
   //! Series resistance [Ohm] of a node that injects current in a TD simulation
   double _seriesR(Slice const& sl) const;
   // Encoding functions
-  int _verifyEncoding();
+  int _verifyEncoding() const;
 
   // ---------- Variables ----------
   EmulatorHw* _emuhw;

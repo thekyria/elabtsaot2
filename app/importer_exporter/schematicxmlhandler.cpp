@@ -17,7 +17,7 @@ SchematicXMLHandler::SchematicXMLHandler( PwsSchematicModel* smd ) :
 
 bool SchematicXMLHandler::characters(QString const& ch){
 
-  QString val = ch.trimmed();
+  QString const val = ch.trimmed();
   if ( val.length() == 0 )
     return true;
 
@@ -70,7 +70,7 @@ bool SchematicXMLHandler::endElement(QString const& qName){
 
   if ( qName == "element" ){
     int mdlId = 0;
-    int ans = _smd->addElement( _el->type, _el->extId, true, &mdlId );
+    int const ans = _smd->addElement( _el->type, _el->extId, true, &mdlId );
     if ( ans )
       cout << "Failed adding element of type " << _el->type
            << " and external id " << _el->extId;

@@ -56,10 +56,11 @@ word that must stay as it is, such as a name in a file format, add it to
 
 ### clang-tidy
 
-`.clang-tidy` holds the settings: bugprone, the clang static analyzer and
-the C++ Core Guidelines, minus the checks listed there with their reasons.
-CI treats every finding as an error. The CMake build writes the compile
-database (`compile_commands.json`) that clang-tidy reads:
+`.clang-tidy` holds the settings: bugprone, the clang static analyzer, the
+C++ Core Guidelines and const correctness (below), minus the checks listed
+there with their reasons. CI treats every finding as an error. The CMake
+build writes the compile database (`compile_commands.json`) that clang-tidy
+reads:
 
 ```bash
 cmake -S app -B build
@@ -128,6 +129,31 @@ hide the call from cppcheck and fail only at run time.
 cppcheck matches functions by name, not by class, so a dead function is not
 reported while another function of the same name is used, or has the name
 of a virtual function.
+
+### Const correctness
+
+What is not modified is `const`: local variables, references and pointers to
+things that are only read, and member functions that change neither their
+object nor what it owns. The const goes on the right, as in the rest of the
+code (`Bus const& bus`). CI fails on what these find:
+
+- clang-tidy (see above): local variables, member functions, pointer
+  parameters, and casts that drop const.
+- `scripts/check-const.py`, which runs cppcheck: references, pointers and
+  parameters that can refer to const.
+
+```bash
+scripts/check-const.py --std=c++20 --library=qt \
+  $(find app -type d -not -path 'app/resources*' -printf '-I%p ') app
+```
+
+clang-tidy can add most of the missing ones itself: add
+`--checks='-*,misc-const-correctness' --fix` to its command. The tools do not
+see everything: a member function that only calls through a pointer member,
+or an unmodified argument passed on to a function that takes a non-const
+reference, is up to you and the reviewer. A slot or other command that
+changes a widget or the emulator through a pointer stays non-const, even
+though it would compile as const.
 
 ### Complexity (lizard)
 

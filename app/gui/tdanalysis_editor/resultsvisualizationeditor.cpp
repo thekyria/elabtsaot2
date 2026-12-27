@@ -48,7 +48,7 @@ using std::vector;
 using std::cout;
 using std::endl;
 
-ResultsVisualizationEditor::ResultsVisualizationEditor( TDResultsBank* trb,
+ResultsVisualizationEditor::ResultsVisualizationEditor( TDResultsBank const* trb,
                                                         QWidget* parent ) :
     QSplitter( Qt::Vertical, parent ), _trb(trb) {
 
@@ -192,7 +192,7 @@ void ResultsVisualizationEditor::addPlotSlot(){
   QString name;
   TDResultsPlotProperties tdrpp;
   AddPlotDialog dialog( name, tdrpp, true );
-  int ans = dialog.exec();
+  int const ans = dialog.exec();
   if ( !ans )
     // Dialog executed properly; so, add plot
     _addPlot ( name, tdrpp );
@@ -223,7 +223,7 @@ void ResultsVisualizationEditor::deletePlotSlot(){
 
   // Dialog to select plot for deletion
   int plotId = 0;
-  int ans = TDAnalysisEditorDialogs::selectPlotDialog( _plots, &plotId );
+  int const ans = TDAnalysisEditorDialogs::selectPlotDialog( _plots, &plotId );
   if ( ans )
     return;
 
@@ -257,7 +257,7 @@ void ResultsVisualizationEditor::addCurveToNewPlotSlot(){
     return;
 
   // Find time series in the TDResults object
-  int timePos = res.getTimePosition();
+  int const timePos = res.getTimePosition();
   if ( timePos < 0 )
     // There is no time series in the results!
     return;
@@ -276,8 +276,8 @@ void ResultsVisualizationEditor::addCurveToNewPlotSlot(){
 
   // Add curve proper
   std::vector<std::vector<double> > const resData = res.data();
-  QVector<double> xs( resData.at(timePos).begin(), resData.at(timePos).end() );
-  QVector<double> ys( resData.at(pos).begin(), resData.at(pos).end() );
+  QVector<double> const xs( resData.at(timePos).begin(), resData.at(timePos).end() );
+  QVector<double> const ys( resData.at(pos).begin(), resData.at(pos).end() );
   auto* curve = new QwtPlotCurve();
   curve->setTitle( QString::fromStdString(res.names().at(pos)) );
   QPen curvePen;
@@ -311,7 +311,7 @@ void ResultsVisualizationEditor::addCurveToExistingPlotSlot(){
     return;
 
   // Find time series in the TDResults object
-  int timePos = res.getTimePosition();
+  int const timePos = res.getTimePosition();
   if ( timePos < 0 )
     // There is no time series in the results!
     return;
@@ -331,8 +331,8 @@ void ResultsVisualizationEditor::addCurveToExistingPlotSlot(){
 
   // Add curve proper
   std::vector<std::vector<double> > const resData = res.data();
-  QVector<double> xs( resData.at(timePos).begin(), resData.at(timePos).end() );
-  QVector<double> ys( resData.at(pos).begin(), resData.at(pos).end() );
+  QVector<double> const xs( resData.at(timePos).begin(), resData.at(timePos).end() );
+  QVector<double> const ys( resData.at(pos).begin(), resData.at(pos).end() );
   auto* curve = new QwtPlotCurve();
   curve->setTitle( QString::fromStdString(res.names().at(pos)) );
   QPen curvePen;
@@ -352,7 +352,7 @@ void ResultsVisualizationEditor::curvePropertiesSlot(){
   QString curveName;
   QPen curvePen;
   CurvePropertiesDialog dialog( _plots, &plotId, &curveId, &curveName, &curvePen, this );
-  int ans = dialog.exec();
+  int const ans = dialog.exec();
   if ( ans )
     return;
 
@@ -370,7 +370,7 @@ void ResultsVisualizationEditor::deleteCurveFromPlotSlot(){
 
   int plotId = 0, curveId = 0;
   DeleteCurveDialog dialog( _plots, &plotId, &curveId, this );
-  int ans = dialog.exec();
+  int const ans = dialog.exec();
   if ( ans )
     return;
 
@@ -385,7 +385,7 @@ void ResultsVisualizationEditor::deleteCurvesFromPlotSlot(){
 
   // Dialog to select plot to delete all curves from
   int plotId = 0;
-  int ans = TDAnalysisEditorDialogs::selectPlotDialog( _plots, &plotId );
+  int const ans = TDAnalysisEditorDialogs::selectPlotDialog( _plots, &plotId );
   if ( ans )
     return;
 
@@ -399,17 +399,17 @@ void ResultsVisualizationEditor::snapshotSlot(){
 
   // Dialog to select plot for snapshot
   int plotId = 0;
-  int ans = TDAnalysisEditorDialogs::selectPlotDialog( _plots, &plotId );
+  int const ans = TDAnalysisEditorDialogs::selectPlotDialog( _plots, &plotId );
   if ( ans )
     return;
 
   // Dialog to select file to write the snapshot to
-  QString filename = guiauxiliary::askFileName("png", false);
+  QString const filename = guiauxiliary::askFileName("png", false);
   if ( filename.isNull() )
     return;
 
-  QSizeF size( 300 , 100 );
-  int resolution = 300;
+  QSizeF const size( 300 , 100 );
+  int const resolution = 300;
   QwtPlotRenderer screenshot;
   screenshot.renderDocument( _plots.at(plotId), filename, size, resolution );
   cout << "Plot saved in file: " << filename.toStdString() << endl;
@@ -426,10 +426,10 @@ QwtPlot* ResultsVisualizationEditor::_addPlot( QString const& name,
   _plots.push_back( newPlot );
   _plotPropertiesMap[newPlot] = tdrpp;
 
-  QFont axFont("Times", 10);
+  QFont const axFont("Times", 10);
   QwtText xText("Time [sec]");
   xText.setFont(axFont);
-  QwtText yText(
+  QwtText const yText(
     QString::fromStdString(physics::variableToString(tdrpp.variable))
     + QString(" [") + QString::fromStdString( tdrpp.units ) + QString("]") );
   newPlot->setTitle( QwtText(name) );

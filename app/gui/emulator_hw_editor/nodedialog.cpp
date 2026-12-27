@@ -31,7 +31,7 @@ int NodeDialog::exec(){
   dialog.setLayout(mainLay);
 
   // ----- Image -----
-  QImage img(":/images/node_model.png");
+  QImage const img(":/images/node_model.png");
   auto* labelImg = new QLabel();
   labelImg->setPixmap( QPixmap::fromImage(img) );
   mainLay->addWidget( labelImg );
@@ -183,13 +183,13 @@ int NodeDialog::exec(){
 void NodeDialog::currentPotSlot( int val ){
 
   // save old tap val for restoring later
-  int oldTap = static_cast<int>(_a->node.pot_current_tap(_real));
+  int const oldTap = static_cast<int>(_a->node.pot_current_tap(_real));
 
   // change tap val in order to get resistor val of the pot
   if ( _a->node.set_pot_current_tap(val,_real) )
     // problem changing tap val!
     return;
-  double resVal = _a->node.pot_current_r(_real);
+  double const resVal = _a->node.pot_current_r(_real);
   pot_current_r->setValue( resVal );
 
   // restore old tap val - actual tap val will be updated only if the dialog is
@@ -202,13 +202,13 @@ void NodeDialog::currentPotSlot( int val ){
 void NodeDialog::groundPotSlot( int val ){
 
   // save old tap val for restoring later
-  int oldTap = static_cast<int>(_a->node.pot_resistance_tap(_real));
+  int const oldTap = static_cast<int>(_a->node.pot_resistance_tap(_real));
 
   // change tap val in order to get resistor val of the pot
   if ( _a->node.set_pot_resistance_tap(val,_real) )
     // problem changing tap val!
     return;
-  double resVal = _a->node.pot_resistance_r(_real);
+  double const resVal = _a->node.pot_resistance_r(_real);
   pot_resistance_r->setValue( resVal );
 
   // restore old tap val - actual tap val will be updated only if the dialog is

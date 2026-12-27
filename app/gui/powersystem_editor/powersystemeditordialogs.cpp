@@ -110,7 +110,7 @@ int pwsEditorDialogs::branchDialog(Branch *branch){
   QVBoxLayout layoutMain;
   dialog.setLayout(&layoutMain);
   // image
-  QImage img(":/images/branch_model.png");
+  QImage const img(":/images/branch_model.png");
   QLabel labelImg;
   labelImg.setPixmap( QPixmap::fromImage(img) );
   layoutMain.addWidget( &labelImg );

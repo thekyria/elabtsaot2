@@ -128,7 +128,7 @@ void MapperEditor::updt(){
 
 void MapperEditor::resetMappingSlot(){
 
-  int ans = _emu->resetMapping();
+  int const ans = _emu->resetMapping();
   if ( ans )
     cout << "Reset mapping failed with exit code " << ans << endl;
   else
@@ -141,7 +141,7 @@ void MapperEditor::resetMappingSlot(){
 
 void MapperEditor::autoMappingSlot(){
 
-  int ans = _emu->autoMapping();
+  int const ans = _emu->autoMapping();
   if ( ans )
     cout << "Automatic mapping failed with exit code " << ans << endl;
   else
@@ -154,7 +154,7 @@ void MapperEditor::autoMappingSlot(){
 
 void MapperEditor::validateMappingSlot(){
 
-  int ans = _emu->validateMapping();
+  int const ans = _emu->validateMapping();
   if ( ans )
     cout << "Validation of current mapping failed with exit code "<<ans << endl;
   else
@@ -167,7 +167,7 @@ void MapperEditor::validateMappingSlot(){
 
 void MapperEditor::unmapComponentSlot(){
 
-  for (auto& k : _selected)
+  for (auto const& k : _selected)
     _emu->unmapComponent( k.first, k.second );
 
   updt();
@@ -192,9 +192,9 @@ void MapperEditor::mappingPositionClickedSlot( int mapper_tab,
                                                int mapper_col ){
 
   if ( _selected.size() == 1 ){
-    int type = _selected.at(0).first;
-    unsigned int extId = _selected.at(0).second;
-    int ans = _emu->mapComponent( type, extId,
+    int const type = _selected.at(0).first;
+    unsigned int const extId = _selected.at(0).second;
+    int const ans = _emu->mapComponent( type, extId,
                                   mapper_tab, mapper_row, mapper_col );
     if ( ans ){
       cout << "Mapping of component: " << _selected.at(0).first << ","

@@ -43,18 +43,18 @@ class GTDAViewer : public SchematicViewer {
 
  private:
 
-  void _drawBrStabCheck( QPainter& painter );
+  void _drawBrStabCheck( QPainter& painter ) const;
   void _drawBrStabCheckSelectionMarkers( QPainter& painter );
   void _drawBrStabMarker( QPainter& painter,
                           PwsSchematicModelElement const& brCd,
-                          bool isStable );
+                          bool isStable ) const;
   void _drawGenStabMarker( QPainter& painter,
                            PwsSchematicModelElement const& genCd,
-                           bool isStable );
-  void _drawCCTCheck( QPainter& painter );
+                           bool isStable ) const;
+  void _drawCCTCheck( QPainter& painter ) const;
   void _drawCCTBrMarker( QPainter& painter,
                          PwsSchematicModelElement const& brCd,
-                         double cctMin, double cctMax );
+                         double cctMin, double cctMax ) const;
 
   PwsSchematicModel const* _smd;
   int _mode{GTDAVIEWER_MODE_IDLE};

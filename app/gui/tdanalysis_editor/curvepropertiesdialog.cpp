@@ -51,7 +51,7 @@ int CurvePropertiesDialog::exec(){
   layoutPlot->addWidget(labelPlot);
   _formPlot = new QComboBox();
   layoutPlot->addWidget(_formPlot);
-  for (auto& p : _plots)
+  for (auto const& p : _plots)
     _formPlot->addItem( p->title().text() );
   connect(_formPlot, qOverload<int>(&QComboBox::currentIndexChanged),
           this, &CurvePropertiesDialog::plotSelectedSlot);
@@ -277,7 +277,7 @@ void CurvePropertiesDialog::curveSelectedSlot(int curveId){
 }
 
 void CurvePropertiesDialog::chooseColorSlot(){
-  QColor newColor = QColorDialog::getColor( _color );
+  QColor const newColor = QColorDialog::getColor( _color );
   if ( !newColor.isValid() )
     return;
   _setColor( newColor );
@@ -287,7 +287,7 @@ void CurvePropertiesDialog::chooseColorSlot(){
 void CurvePropertiesDialog::_setColor( QColor const& color ){
   _color = color;
   int const THRESHOLD = 105;
-  int BackgroundDelta =   static_cast<int>((_color.red() * 0.299)
+  int const BackgroundDelta =   static_cast<int>((_color.red() * 0.299)
                         + (_color.green() * 0.587)
                         + (_color.blue() * 0.114));
   auto textColor = QColor((255- BackgroundDelta < THRESHOLD) ? Qt::black : Qt::white);

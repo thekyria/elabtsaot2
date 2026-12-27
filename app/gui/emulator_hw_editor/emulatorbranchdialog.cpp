@@ -88,7 +88,7 @@ int EmulatorBranchDialog::exec(){
   connect(cancelb, &QPushButton::clicked, dialog, &QDialog::reject);
 
   // Execute dialog
-  int ans = dialog->exec();
+  int const ans = dialog->exec();
   // Dialog not executed properly
   if (!ans) return ans;
 

@@ -35,7 +35,7 @@ class ResultsVisualizationEditor : public QSplitter{
 
  public:
 
-  ResultsVisualizationEditor( TDResultsBank* trb,
+  ResultsVisualizationEditor( TDResultsBank const* trb,
                               QWidget* parent = nullptr );
 
  public slots:
@@ -59,7 +59,7 @@ class ResultsVisualizationEditor : public QSplitter{
 
   QwtPlot* _addPlot( QString const& name, TDResultsPlotProperties const& tdrpp);
 
-  TDResultsBank* _trb;
+  TDResultsBank const* _trb;
   std::vector<QwtPlot*> _plots;
   std::map<QwtPlot*, TDResultsPlotProperties> _plotPropertiesMap;
 

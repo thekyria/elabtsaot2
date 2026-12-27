@@ -156,7 +156,7 @@ void ResultsRequestEditor::TDRunSlot(){
       continue;
     if ( !_tde->isEngineCompatible( _scs->scenarios[k] ) )
       continue;
-    string title( "TD results for " + _scs->scenarios[k].name() );
+    string const title( "TD results for " + _scs->scenarios[k].name() );
     auto* tempRes = new TDResults( _tde->getPws(), &_scs->scenarios[k] );
     tempRes->set_title( title );
     res.push_back( tempRes );
@@ -216,8 +216,8 @@ void ResultsRequestEditor::checkStabilitySlot(){
   vector<map<unsigned int,bool> > genStable( _scs->scenarios.size() );
   vector<map<unsigned int,double> > genInstabilityTime( _scs->scenarios.size() );
   PrecisionTimer timer; timer.Start();
-  int ans = _tde->checkStability( _scs->scenarios, genStable, &genInstabilityTime );
-  double elapsedTime = timer.Stop();
+  int const ans = _tde->checkStability( _scs->scenarios, genStable, &genInstabilityTime );
+  double const elapsedTime = timer.Stop();
   if ( ans ){
     cout << "Stability check failed with code " << ans << endl;
     // Do not leave the results of an earlier check on display
@@ -231,7 +231,7 @@ void ResultsRequestEditor::checkStabilitySlot(){
 
     cout << "Scenario: " << _scs->scenarios[k].name() << endl;
 //    cout << "Detailed generator angle stability results" << endl;
-    for (auto& genEntry : genStable[k]){
+    for (auto const& genEntry : genStable[k]){
         cout << "Generator extId" << genEntry.first << ": ";
         cout << "is stable " << genEntry.second << " ";
 //        cout << "instab time " << genInstabilityTime[k][genEntry->first];
@@ -307,7 +307,7 @@ void ResultsRequestEditor::CCTTestSlot(){
   vector<double> cctMin, cctMax;
   PrecisionTimer timer; timer.Start();
   ans = _tde->checkCCT(scenarios, precision, cctMin, cctMax);
-  double elapsedTime = timer.Stop();
+  double const elapsedTime = timer.Stop();
   if ( ans ){
     cout << "CCT check failed with code " << ans << endl;
     return;
@@ -315,7 +315,7 @@ void ResultsRequestEditor::CCTTestSlot(){
 
   // ----- Output detailed stability results to console -----
   for ( size_t k = 0 ; k != scenarios.size() ; ++k ){
-    Scenario* tempSce = &scenarios[k];
+    Scenario const* tempSce = &scenarios[k];
     if ( !tempSce->status() ) continue; // Skip for inactive scenarios
     // Show CCT results
     cout << "Scenario: " << tempSce->name() << endl;
@@ -416,7 +416,7 @@ void ResultsRequestEditor::_addScenarioItem( Scenario const& sce ){
   return;
 }
 
-int ResultsRequestEditor::_cctDialog( double& precision, double& maxFaultTime ){
+int ResultsRequestEditor::_cctDialog( double& precision, double& maxFaultTime ) const{
 
   // Create dialog
   auto* dialog = new QDialog();

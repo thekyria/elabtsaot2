@@ -109,7 +109,7 @@ void ResultsBankEditor::updt(){
   for ( it = _trb->getResultsDBBegin() ; it != _trb->getResultsDBEnd() ; ++it ){
 
     // Retrieve results at current position of the iterator
-    TDResults res = it->second;
+    TDResults const res = it->second;
 
     // Results title
     QTableWidgetItem* titleItem = nullptr;
@@ -152,12 +152,12 @@ void ResultsBankEditor::resetResultsDBSlot(){
 }
 
 void ResultsBankEditor::renameResultsSlot(){
-  int row = _resultsDBTable->currentRow();
+  int const row = _resultsDBTable->currentRow();
   if ( row < 0 )
     return;
 
   QTableWidgetItem* titleItem = _resultsDBTable->item( _resultsDBTable->currentRow(), 0 );
-  string oldTitle = titleItem->text().toStdString();
+  string const oldTitle = titleItem->text().toStdString();
   string newTitle(oldTitle);
   int ans = guiauxiliary::askString("Rename results",newTitle);
   if (ans) return;
@@ -174,13 +174,13 @@ void ResultsBankEditor::renameResultsSlot(){
 
 void ResultsBankEditor::deleteSelectedResultsSlot(){
 
-  int row = _resultsDBTable->currentRow();
+  int const row = _resultsDBTable->currentRow();
   if ( row < 0 )
     return;
 
   QTableWidgetItem* titleItem = _resultsDBTable->item( _resultsDBTable->currentRow(), 0 );
-  string title = titleItem->text().toStdString();
-  int ans = _trb->deleteResults( title );
+  string const title = titleItem->text().toStdString();
+  int const ans = _trb->deleteResults( title );
   if ( !ans )
     cout << "TDResults in resultsDB deleted successfully!" << endl;
   else
@@ -193,12 +193,12 @@ void ResultsBankEditor::deleteSelectedResultsSlot(){
 
 void ResultsBankEditor::showResultsDetailsSlot(){
 
-  int row = _resultsDBTable->currentRow();
+  int const row = _resultsDBTable->currentRow();
   if ( row < 0 )
     return;
 
   QTableWidgetItem* titleItem = _resultsDBTable->item( _resultsDBTable->currentRow(), 0 );
-  string title = titleItem->text().toStdString();
+  string const title = titleItem->text().toStdString();
   TDResults res;
   int ans = _trb->getResults( title, &res );
   if ( ans ){
@@ -220,7 +220,7 @@ void ResultsBankEditor::showResultsDetailsSlot(){
 
 void ResultsBankEditor::importResultsSlot(){
 
-  QString filename = guiauxiliary::askFileName("res", true);
+  QString const filename = guiauxiliary::askFileName("res", true);
   if( filename.isEmpty() )
     return;
 
@@ -244,17 +244,17 @@ void ResultsBankEditor::importResultsSlot(){
 
 void ResultsBankEditor::exportResultsSlot(){
 
-  int row = _resultsDBTable->currentRow();
+  int const row = _resultsDBTable->currentRow();
   if ( row < 0 )
     return;
 
-  QString filename = guiauxiliary::askFileName("res", false);
+  QString const filename = guiauxiliary::askFileName("res", false);
   if ( filename.isNull() )
     return;
 
   QTableWidgetItem*
       titleItem = _resultsDBTable->item( _resultsDBTable->currentRow(), 0 );
-  string title = titleItem->text().toStdString();
+  string const title = titleItem->text().toStdString();
   TDResults res;
   int ans = _trb->getResults( title, &res );
   if ( ans ){

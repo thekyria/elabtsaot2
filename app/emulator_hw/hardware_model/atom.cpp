@@ -34,7 +34,7 @@ int Atom::reset( bool complete ){
 
 size_t Atom::getEmbrCount() const{
   size_t ans=0;
-  for (bool k : embr_exist)
+  for (bool const k : embr_exist)
     if (k)
       ++ans;
   return ans;

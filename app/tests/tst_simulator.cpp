@@ -142,15 +142,15 @@ void TestSimulator::simulatorSwSteadyState_data() {
 
 // With no event the generators start, and stay, in equilibrium
 void TestSimulator::simulatorSwSteadyState() {
-  QFETCH(int, model);
-  Powersystem pws = dynamicThreeBusSystem(model);
+  QFETCH(int const, model);
+  Powersystem const pws = dynamicThreeBusSystem(model);
   QCOMPARE(pws.status(), static_cast<int>(PWSSTATUS_PF));
   Scenario sce;
   sce.set_stopTime(1.0);
   auto data = simulate(pws, sce);
   QCOMPARE(data.size(), size_t(11));
   QCOMPARE(data[0].size(), size_t(101));
-  for (size_t g : {1, 3}) {
+  for (size_t const g : {1, 3}) {
     for (size_t k = 0; k != data[0].size(); ++k) {
       QVERIFY(std::abs(data[g][k] - data[g][0]) < 1e-9);
       QVERIFY(std::abs(data[g + 1][k]) < 1e-9);
@@ -182,14 +182,14 @@ void TestSimulator::simulatorSwRegression_data() {
 // values come from this code, not from an outside source: the test catches
 // changes in the results, it does not prove them right.
 void TestSimulator::simulatorSwRegression() {
-  QFETCH(int, model);
-  QFETCH(double, time);
-  QFETCH(double, angle);
-  QFETCH(double, speed);
-  Powersystem pws = dynamicThreeBusSystem(model);
+  QFETCH(int const, model);
+  QFETCH(double const, time);
+  QFETCH(double const, angle);
+  QFETCH(double const, speed);
+  Powersystem const pws = dynamicThreeBusSystem(model);
   auto data = simulate(pws, terminalFault(0.1, 0.3, 2.0));
   QCOMPARE(data.size(), size_t(11));
-  size_t k = sampleAt(data[0], time);
+  size_t const k = sampleAt(data[0], time);
   QVERIFY(k < data[0].size());
   QVERIFY2(std::abs(data[1][k] - angle) < kTol,
            qPrintable(QString::number(data[1][k], 'g', 12)));
@@ -209,10 +209,10 @@ void TestSimulator::simulatorSwCriticalClearingTime_data() {
 
 // The critical clearing time of a terminal fault, found by bisection
 void TestSimulator::simulatorSwCriticalClearingTime() {
-  QFETCH(int, model);
-  QFETCH(double, lastStable);
-  QFETCH(double, firstUnstable);
-  Powersystem pws = dynamicThreeBusSystem(model);
+  QFETCH(int const, model);
+  QFETCH(double const, lastStable);
+  QFETCH(double const, firstUnstable);
+  Powersystem const pws = dynamicThreeBusSystem(model);
   Simulator_sw sim(&pws, nullptr);
   std::vector<double> cctMin, cctMax;
   QCOMPARE(sim.checkCCT({terminalFault(0, 1.0, 2.0)}, 0.01, cctMin, cctMax), 0);
@@ -231,24 +231,24 @@ void TestSimulator::simulatorSwConstantPowerLoad_data() {
 // With the 1.1 model the voltage comes back only partly within 2 s: without a
 // voltage regulator the field flux, depressed by the fault, recovers slowly.
 void TestSimulator::simulatorSwConstantPowerLoad() {
-  QFETCH(int, model);
-  Powersystem pws = dynamicThreeBusSystem(model, 0);
+  QFETCH(int const, model);
+  Powersystem const pws = dynamicThreeBusSystem(model, 0);
   auto data = simulate(pws, terminalFault(0.1, 0.2, 2.0));
   QCOMPARE(data.size(), size_t(11));
   auto voltage3 = [&data](size_t k) {
     return std::hypot(data[9][k], data[10][k]);
   };
-  double during = voltage3(sampleAt(data[0], 0.15));
-  double after = voltage3(data[0].size() - 1);
+  double const during = voltage3(sampleAt(data[0], 0.15));
+  double const after = voltage3(data[0].size() - 1);
   QVERIFY2(during < 0.1, qPrintable(QString::number(during)));
   QVERIFY2(after > 0.8, qPrintable(QString::number(after)));
-  for (double angle : data[1]) QVERIFY(std::abs(angle) < std::numbers::pi);
+  for (double const angle : data[1]) QVERIFY(std::abs(angle) < std::numbers::pi);
 }
 
 // Bus and branch faults are supported; generator events are not
 void TestSimulator::simulatorSwCompatibility() {
-  Powersystem pws = dynamicThreeBusSystem(GENMODEL_0p0);
-  Simulator_sw sim(&pws, nullptr);
+  Powersystem const pws = dynamicThreeBusSystem(GENMODEL_0p0);
+  Simulator_sw const sim(&pws, nullptr);
   QVERIFY(sim.isEngineCompatible(terminalFault(0.1, 0.2, 1.0)));
   Scenario busFault;
   busFault.insertEvent(Event("bus fault", 0.1, EVENT_ELEMENT_TYPE_BUS, 2,
@@ -263,7 +263,7 @@ void TestSimulator::simulatorSwCompatibility() {
 // A scenario that cannot be simulated gets no stability flags, and does not
 // keep the others from being checked
 void TestSimulator::stabilityCheckLeavesFailedScenarioEmpty() {
-  Powersystem pws = dynamicThreeBusSystem(GENMODEL_0p0);
+  Powersystem const pws = dynamicThreeBusSystem(GENMODEL_0p0);
   Simulator_sw sim(&pws, nullptr);
   Scenario missingBranch;
   missingBranch.insertEvent(Event("fault on", 0.1, EVENT_ELEMENT_TYPE_BRANCH,
@@ -289,8 +289,8 @@ void TestSimulator::simulatorSwZeroFaultImpedance_data() {
 // 1e-6 pu (a solid fault), not with infinite admittances: the results are
 // the same and finite
 void TestSimulator::simulatorSwZeroFaultImpedance() {
-  QFETCH(bool, busFault);
-  QFETCH(double, location);
+  QFETCH(bool const, busFault);
+  QFETCH(double const, location);
   Powersystem pws = dynamicThreeBusSystem(GENMODEL_0p0);
   auto fault = [&](double z) {
     Scenario sce;

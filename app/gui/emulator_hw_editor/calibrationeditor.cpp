@@ -452,7 +452,7 @@ CalibrationEditor::CalibrationEditor(Emulator* emu, Logger* log, QWidget* parent
 
 
   plot = new QwtPlot();
-  QFont axFont("Times", 10);
+  QFont const axFont("Times", 10);
   QwtText axText;
   axText.setFont(axFont);
   plot->setTitle( QwtText( "Debug Plot" ) );
@@ -602,14 +602,14 @@ int CalibrationEditor::init(){
 
 void CalibrationEditor::updt(){
   for (size_t i(0); i<_cal_emuhw->sliceSet.size(); ++i){
-    int devId = _emu->sliceDeviceMap(i);
+    int const devId = _emu->sliceDeviceMap(i);
     if (devId<0) continue;
     References_Real->at(devId)->setValue(static_cast<int>(_emu->emuhw()->sliceSet[i].ana.real_voltage_ref.tap()));
     References_Imag->at(devId)->setValue(static_cast<int>(_emu->emuhw()->sliceSet[i].ana.imag_voltage_ref.tap()));
   }
 }
 
-int CalibrationEditor::exportFile(QString const& filename){
+int CalibrationEditor::exportFile(QString const& filename) const{
   return io::exportCalibrationValues(filename.toStdString(), this);
 }
 
@@ -631,7 +631,7 @@ void CalibrationEditor::hardReset(){
 
 void CalibrationEditor::startCalibrationSlot(){
 
-  int ans = _emu->validateSliceDeviceAssignement();
+  int const ans = _emu->validateSliceDeviceAssignement();
   if ( ans )
     cout << "Cannot validate Slice <-> Devices assignment, try to assign all slices to devices first" << endl;
   else{
@@ -644,7 +644,7 @@ void CalibrationEditor::startCalibrationSlot(){
     potTestErrorAct->setEnabled(true);
     vector<uint32_t> tempvector;
     for ( size_t i = 0 ; i < _cal_emuhw->sliceSet.size() ; ++i ){
-      int devId = _emu->sliceDeviceMap(i);
+      int const devId = _emu->sliceDeviceMap(i);
       cout<<endl<<endl<<"Calibration of device "<<devId<<endl;
       //Resetting before test
       tempvector.clear();
@@ -655,7 +655,7 @@ void CalibrationEditor::startCalibrationSlot(){
       }
       if (chk0->isChecked()){
         cout<<"Running ADC calibration..."<<endl;
-        int ans = _adcCalibration(devId);
+        int const ans = _adcCalibration(devId);
         if (ans==1){
           cout<<"Emulator board "<<_emu->getUSBDevices().at(devId).deviceName<<" failed to respond, please do a hardware reset"<<endl;
           _softReset();
@@ -666,7 +666,7 @@ void CalibrationEditor::startCalibrationSlot(){
       _log->notifyProgress(5);
       if (chk1->isChecked()){
         cout<<"Running DAC calibration..."<<endl;
-        int ans = _dacCalibration(devId);
+        int const ans = _dacCalibration(devId);
         if (ans==1){
           cout<<"Emulator board "<<_emu->getUSBDevices().at(devId).deviceName<<" failed to respond, please do a hardware reset"<<endl;
           _softReset();
@@ -702,7 +702,7 @@ void CalibrationEditor::startCalibrationSlot(){
 
       if (chk3->isChecked()){
         cout<<"Running Internal resistor calibration..."<<endl;
-        int ans =_gridResistorCalibration(devId,0);
+        int const ans =_gridResistorCalibration(devId,0);
         if (ans==1){
           cout<<"Emulator board "<<_emu->getUSBDevices().at(devId).deviceName<<" failed to respond, please do a hardware reset"<<endl;
           _softReset();
@@ -715,7 +715,7 @@ void CalibrationEditor::startCalibrationSlot(){
 
       if (chk4->isChecked()){
         cout<<"Running P0Chip1-2 resistor calibration..."<<endl;
-        int ans =_gridResistorCalibration(devId,1);
+        int const ans =_gridResistorCalibration(devId,1);
         if (ans==1){
           cout<<"Emulator board "<<_emu->getUSBDevices().at(devId).deviceName<<" failed to respond, please do a hardware reset"<<endl;
           _softReset();
@@ -728,7 +728,7 @@ void CalibrationEditor::startCalibrationSlot(){
 
       if (chk5->isChecked()){
         cout<<"Running P1Chip1-2 resistor calibration..."<<endl;
-        int ans =_gridResistorCalibration(devId,2);
+        int const ans =_gridResistorCalibration(devId,2);
         if (ans==1){
           cout<<"Emulator board "<<_emu->getUSBDevices().at(devId).deviceName<<" failed to respond, please do a hardware reset"<<endl;
           _softReset();
@@ -741,7 +741,7 @@ void CalibrationEditor::startCalibrationSlot(){
 
       if (chk6->isChecked()){
         cout<<"Running P2Chip1-2 resistor calibration..."<<endl;
-        int ans = _gridResistorCalibration(devId,3);
+        int const ans = _gridResistorCalibration(devId,3);
         if (ans==1){
           cout<<"Emulator board "<<_emu->getUSBDevices().at(devId).deviceName<<" failed to respond, please do a hardware reset"<<endl;
           _softReset();
@@ -754,7 +754,7 @@ void CalibrationEditor::startCalibrationSlot(){
 
       if (chk7->isChecked()){
         cout<<"Running P3Chip1-2 resistor calibration..."<<endl;
-        int ans =_gridResistorCalibration(devId,4);
+        int const ans =_gridResistorCalibration(devId,4);
         if (ans==1){
           cout<<"Emulator board "<<_emu->getUSBDevices().at(devId).deviceName<<" failed to respond, please do a hardware reset"<<endl;
           _softReset();
@@ -767,7 +767,7 @@ void CalibrationEditor::startCalibrationSlot(){
 
       if (chk8->isChecked()){
         cout<<"Running P0P2Chip3 resistor calibration..."<<endl;
-        int ans =_gridResistorCalibration(devId,5);
+        int const ans =_gridResistorCalibration(devId,5);
         if (ans==1){
           cout<<"Emulator board "<<_emu->getUSBDevices().at(devId).deviceName<<" failed to respond, please do a hardware reset"<<endl;
           _softReset();
@@ -780,7 +780,7 @@ void CalibrationEditor::startCalibrationSlot(){
 
       if (chk9->isChecked()){
         cout<<"Running P1P3Chip3 resistor calibration..."<<endl;
-        int ans =_gridResistorCalibration(devId,6);
+        int const ans =_gridResistorCalibration(devId,6);
         if (ans==1){
           cout<<"Emulator board "<<_emu->getUSBDevices().at(devId).deviceName<<" failed to respond, please do a hardware reset"<<endl;
           _softReset();
@@ -793,7 +793,7 @@ void CalibrationEditor::startCalibrationSlot(){
 
       if (chk10->isChecked()){
         cout<<"Running P1P3EXT resistor calibration..."<<endl;
-        int ans =_gridResistorCalibration(devId,8);
+        int const ans =_gridResistorCalibration(devId,8);
         if (ans==1){
           cout<<"Emulator board "<<_emu->getUSBDevices().at(devId).deviceName<<" failed to respond, please do a hardware reset"<<endl;
           _softReset();
@@ -806,7 +806,7 @@ void CalibrationEditor::startCalibrationSlot(){
 
       if (chk11->isChecked()){
         cout<<"Running P0P2EXT resistor calibration..."<<endl;
-        int ans =_gridResistorCalibration(devId,7);
+        int const ans =_gridResistorCalibration(devId,7);
         if (ans==1){
           cout<<"Emulator board "<<_emu->getUSBDevices().at(devId).deviceName<<" failed to respond, please do a hardware reset"<<endl;
           _softReset();
@@ -843,7 +843,7 @@ void CalibrationEditor::calibrationSetterSlot(){
   cout << "Parsing raw calibration results (sliceId) ... ";
   for (size_t sliceindex(0); sliceindex<_cal_emuhw->sliceSet.size() ; ++sliceindex){
     cout << sliceindex << " ";
-    int ans = _parseRawResults(sliceindex);
+    int const ans = _parseRawResults(sliceindex);
     if (ans){
       cout << endl;
       cout << "Parsing raw calibration results for sliceId" << sliceindex << " ";
@@ -865,7 +865,7 @@ void CalibrationEditor::calibrationSetterSlot(){
 }
 
 void CalibrationEditor::endCalibrationModeSlot(){
-  int ans = _emu->endCalibrationMode();
+  int const ans = _emu->endCalibrationMode();
   if (ans)
     cout << "Ending the emulator calibration mode failed with code " << ans << endl;
   else
@@ -1069,13 +1069,13 @@ void CalibrationEditor::checkCellSlot(){
     cout<<endl<<"Cell check of device "<<devId<<endl;
     //Reinitialize
     QVector <QVector<QString> > calibrationnamedata = _master_store.at(static_cast<int>(devId))->nameData;
-    QVector <QVector<double> > calibrationoffsetdata = _master_store.at(static_cast<int>(devId))->offsetData;
-    QVector <QVector<double> > calibrationgaindata = _master_store.at(static_cast<int>(devId))->gainData;
-    QVector <QVector<int> > calibrationid = _master_store.at(static_cast<int>(devId))->id;
+    QVector <QVector<double> > const calibrationoffsetdata = _master_store.at(static_cast<int>(devId))->offsetData;
+    QVector <QVector<double> > const calibrationgaindata = _master_store.at(static_cast<int>(devId))->gainData;
+    QVector <QVector<int> > const calibrationid = _master_store.at(static_cast<int>(devId))->id;
     QVector <QVector<double> > calibrationrab = _master_store.at(static_cast<int>(devId))->rab;
-    QVector <QVector<double> > calibrationrw = _master_store.at(static_cast<int>(devId))->rw;
-    QVector <QVector <QVector<double> > > rawresults = _master_store.at(static_cast<int>(devId))->rawResults;
-    QVector <QVector <QVector<double> > > lsqresults = _master_store.at(static_cast<int>(devId))->lsqResults;
+    QVector <QVector<double> > const calibrationrw = _master_store.at(static_cast<int>(devId))->rw;
+    QVector <QVector <QVector<double> > > const rawresults = _master_store.at(static_cast<int>(devId))->rawResults;
+    QVector <QVector <QVector<double> > > const lsqresults = _master_store.at(static_cast<int>(devId))->lsqResults;
 
     if (calibrationnamedata.size()==0){
       cout<<"None test was run"<<endl;
@@ -1114,11 +1114,11 @@ void CalibrationEditor::checkCellSlot(){
 
     }
     cout<<"Fully functioning real cells: "<<endl;
-    for (int realfunctionalcell : realfunctionalcells)
+    for (int const realfunctionalcell : realfunctionalcells)
       cout<<"  "<<realfunctionalcell+1;
     cout<<endl<<endl;
     cout<<"Fully functioning imag cells: "<<endl;
-    for (int imagfunctionalcell : imagfunctionalcells)
+    for (int const imagfunctionalcell : imagfunctionalcells)
       cout<<"  "<<imagfunctionalcell+1;
     cout<<endl<<endl;
     //Failed tests
@@ -1145,84 +1145,84 @@ void CalibrationEditor::checkCellSlot(){
     }
 
     cout<<"Cells failing Conversion resistor real test: "<<endl;
-    for (int i : realfailedcells[0])
+    for (int const i : realfailedcells[0])
       cout<<"  "<<i+1;
     cout<<endl;
 
     cout<<"Cells failing Conversion resistor imag test: "<<endl;
-    for (int i : imagfailedcells[0])
+    for (int const i : imagfailedcells[0])
       cout<<"  "<<i+1;
     cout<<endl<<endl;
 
     cout<<"Cells failing Internal resistor real test: "<<endl;
-    for (int i : realfailedcells[1])
+    for (int const i : realfailedcells[1])
       cout<<"  "<<i+1;
     cout<<endl;
 
     cout<<"Cells failing Internal resistor imag test: "<<endl;
-    for (int i : imagfailedcells[1])
+    for (int const i : imagfailedcells[1])
       cout<<"  "<<i+1;
     cout<<endl<<endl;
 
     cout<<"Cells failing P0Chip1-2 resistor real test: "<<endl;
-    for (int i : realfailedcells[2])
+    for (int const i : realfailedcells[2])
       cout<<"  "<<i+1;
     cout<<endl;
 
     cout<<"Cells failing P0Chip1-2 resistor imag test: "<<endl;
-    for (int i : imagfailedcells[2])
+    for (int const i : imagfailedcells[2])
       cout<<"  "<<i+1;
     cout<<endl<<endl;
 
 
 
     cout<<"Cells failing P1Chip1-2 resistor real test: "<<endl;
-    for (int i : realfailedcells[3])
+    for (int const i : realfailedcells[3])
       cout<<"  "<<i+1;
     cout<<endl;
 
     cout<<"Cells failing P1Chip1-2 resistor imag test: "<<endl;
-    for (int i : imagfailedcells[3])
+    for (int const i : imagfailedcells[3])
       cout<<"  "<<i+1;
     cout<<endl<<endl;
 
     cout<<"Cells failing P2Chip1-2 resistor real test: "<<endl;
-    for (int i : realfailedcells[4])
+    for (int const i : realfailedcells[4])
       cout<<"  "<<i+1;
     cout<<endl;
 
     cout<<"Cells failing P2Chip1-2 resistor imag test: "<<endl;
-    for (int i : imagfailedcells[4])
+    for (int const i : imagfailedcells[4])
       cout<<"  "<<i+1;
     cout<<endl<<endl;
 
     cout<<"Cells failing P3Chip1-2 resistor real test: "<<endl;
-    for (int i : realfailedcells[5])
+    for (int const i : realfailedcells[5])
       cout<<"  "<<i+1;
     cout<<endl;
 
     cout<<"Cells failing P3Chip1-2 resistor imag test: "<<endl;
-    for (int i : imagfailedcells[5])
+    for (int const i : imagfailedcells[5])
       cout<<"  "<<i+1;
     cout<<endl<<endl;
 
     cout<<"Cells failing P0P2Chip3 resistor real test: "<<endl;
-    for (int i : realfailedcells[6])
+    for (int const i : realfailedcells[6])
       cout<<"  "<<i+1;
     cout<<endl;
 
     cout<<"Cells failing P0P2Chip3 resistor imag test: "<<endl;
-    for (int i : imagfailedcells[6])
+    for (int const i : imagfailedcells[6])
       cout<<"  "<<i+1;
     cout<<endl<<endl;
 
     cout<<"Cells failing P1P3Chip3 resistor real test: "<<endl;
-    for (int i : realfailedcells[7])
+    for (int const i : realfailedcells[7])
       cout<<"  "<<i+1;
     cout<<endl;
 
     cout<<"Cells failing P1P3Chip3 resistor imag test: "<<endl;
-    for (int i : imagfailedcells[7])
+    for (int const i : imagfailedcells[7])
       cout<<"  "<<i+1;
     cout<<endl<<endl;
   }
@@ -1327,12 +1327,12 @@ void CalibrationEditor::potTestErrorSlot(){
   }
 }
 
-void CalibrationEditor::calibrationExportSlot(){
+void CalibrationEditor::calibrationExportSlot() const{
   // Define the file name
   QDir currentdir;
   currentdir.cdUp();
-  QString filename = QDir::toNativeSeparators(currentdir.path()).append("\\calibrationfile.xml");
-  int ans = exportFile(filename);
+  QString const filename = QDir::toNativeSeparators(currentdir.path()).append("\\calibrationfile.xml");
+  int const ans = exportFile(filename);
   if (!ans)
     cout << "Exported successfully" << endl;
   else
@@ -1343,8 +1343,8 @@ void CalibrationEditor::calibrationImportSlot(){
   // Define the file name
   QDir currentdir;
   currentdir.cdUp();
-  QString filename = QDir::toNativeSeparators(currentdir.path()).append("\\calibrationfile.xml");
-  int ans = importFile(filename);
+  QString const filename = QDir::toNativeSeparators(currentdir.path()).append("\\calibrationfile.xml");
+  int const ans = importFile(filename);
 
   if (!ans){
     cout << endl;
@@ -1446,7 +1446,7 @@ int CalibrationEditor::_adcCalibration(int devId){
   }
   //Take groups of 15 uint32_t values(24 nodes) and convert them to double
   QVector<uint32_t> tempnodedata;
-  QVector<uint32_t> tempnodesdata(data.begin(), data.end());
+  QVector<uint32_t> const tempnodesdata(data.begin(), data.end());
   for (int i=0;i<24;++i){
     tempnodedata.clear();
     tempnodedata=tempnodesdata.mid(1+i*16,15); //16 because we always have one empty line
@@ -1588,7 +1588,7 @@ int CalibrationEditor::_dacCalibration(int devId){
   }
   //Take groups of 15 uint32_t values(24 nodes) and convert them to double
   QVector<uint32_t> tempnodedata;
-  QVector<uint32_t> tempnodesdata(data.begin(), data.end());
+  QVector<uint32_t> const tempnodesdata(data.begin(), data.end());
   for (int i=0;i<24;++i){
     tempnodedata.clear();
     tempnodedata=tempnodesdata.mid(1+i*16,15);
@@ -1851,7 +1851,7 @@ int CalibrationEditor::_conversionResistorCalibration(int devId){
     _p1Res.append(QVector<double>(3));
   }
   QVector<uint32_t> tempnodedata;
-  QVector<uint32_t> tempnodesdata(data.begin(), data.end());
+  QVector<uint32_t> const tempnodesdata(data.begin(), data.end());
   double alpha = NAN;
   double beta = NAN;
   //Initialize the decoding vectors
@@ -2616,7 +2616,7 @@ int CalibrationEditor::_gridResistorCalibration(int devId, int testid ){
     P2res.append(QVector<double>(3));
   }
   QVector<uint32_t> tempnodedata;
-  QVector<uint32_t> tempnodesdata(data.begin(), data.end());
+  QVector<uint32_t> const tempnodesdata(data.begin(), data.end());
   double alpha = NAN;
   double beta = NAN;
   //Initialize the decoding vectors
@@ -2882,7 +2882,7 @@ int CalibrationEditor::_gridResistorCalibration(int devId, int testid ){
 }
 
 
-void CalibrationEditor::_displayCurve(){
+void CalibrationEditor::_displayCurve() const{
   QDialog predialog;
   predialog.setWindowTitle("Real or Imaginary values");
   QVBoxLayout predoptions;
@@ -2918,7 +2918,7 @@ void CalibrationEditor::_displayCurve(){
     QVector <QVector<QString> > calibrationnamedata = _master_store.at(dev->value())->nameData;
     QVector <QVector<double> > calibrationoffsetdata = _master_store.at(dev->value())->offsetData;
     QVector <QVector<double> > calibrationgaindata = _master_store.at(dev->value())->gainData;
-    QVector <QVector<int> > calibrationid = _master_store.at(dev->value())->id;
+    QVector <QVector<int> > const calibrationid = _master_store.at(dev->value())->id;
     QVector <QVector<double> > calibrationrab = _master_store.at(dev->value())->rab;
     QVector <QVector<double> > calibrationrw = _master_store.at(dev->value())->rw;
     QVector <QVector <QVector<double> > > rawresults = _master_store.at(dev->value())->rawResults;
@@ -3132,7 +3132,7 @@ void CalibrationEditor::_displayCurve(){
 
 int CalibrationEditor::_parseRawResults( size_t sliceindex ){
 
-  int devId = _emu->sliceDeviceMap(sliceindex);
+  int const devId = _emu->sliceDeviceMap(sliceindex);
   if (devId<0) return 2;
 
   // Reinitialize with the correct for the selected device corresponding to the selected slice
@@ -3153,7 +3153,7 @@ int CalibrationEditor::_parseRawResults( size_t sliceindex ){
   Atom *at = nullptr;
   size_t ver = 0, hor = 0;
   sl->ana.size(ver,hor);
-  bool updateTap(false);
+  bool const updateTap(false);
   for (size_t v = 0 ; v != ver ; ++v){
     for (size_t h = 0 ; h != hor ; ++h){
       at = &sl->ana._atomSet[v][h];
@@ -3264,7 +3264,7 @@ int CalibrationEditor::_parseRawResults( size_t sliceindex ){
 }
 
 
-void CalibrationEditor::_displayCalibrationData(QVector<bool> const& dialogoptions, int devId){
+void CalibrationEditor::_displayCalibrationData(QVector<bool> const& dialogoptions, int devId) const{
   cout<<endl<<endl;
   //Reinitialize with the correct for the selected device
   QVector <QVector<QString> > calibrationnamedata = _master_store.at(devId)->nameData;
@@ -3407,9 +3407,9 @@ void CalibrationEditor::_displayCalibrationData(QVector<bool> const& dialogoptio
 void CalibrationEditor::_leastSquares(QVector<double> const& data,
                                       QVector<double> const& xdata,
                                       double *alpha,
-                                      double *beta){
+                                      double *beta) const{
   //Calculate the least square
-  int n = data.size();
+  int const n = data.size();
   double bot = NAN;
   int i = 0;
   double top = NAN;
@@ -3440,14 +3440,14 @@ void CalibrationEditor::_resultsHandling(QVector<uint32_t> const& nodedata,
                                          int node,
                                          QVector<QVector<double> > *decodedresultsreal,
                                          QVector<QVector<double> > *decodedresultsimag,
-                                         int numofSamples){
+                                         int numofSamples) const{
   //We add 2.5V because the results are in pu -2 +2
 
   //Takes 20 uint values and converts them to double
   //Results handling
   //Vector a contains signed 0x0000Q2.14 format numbers
-  unsigned int bit16 = (1<<15);
-  unsigned int signExpansionL = ~( (1<<16) - 1 );
+  unsigned int const bit16 = (1<<15);
+  unsigned int const signExpansionL = ~( (1<<16) - 1 );
   int32_t LSB = 0;
   int32_t MSB = 0;
   double temp_double = NAN;
@@ -3468,7 +3468,7 @@ void CalibrationEditor::_resultsHandling(QVector<uint32_t> const& nodedata,
 }
 
 void CalibrationEditor::_offsetGainHandling( QVector<uint32_t>*encodedinput,
-                                             int gainoroffset ){
+                                             int gainoroffset ) const{
   /* This function accepts the pointer of the vector and fills it with gain or offeset values for the 24 nodes,
     according to what is the option in gainoroffset. Different calibration steps require different calculation
     of offsets which are handled here.

@@ -59,7 +59,7 @@ class TestGui : public QObject {
 
 // Only a scenario that was checked is shown as stable
 void TestGui::stabilityShownPerScenario() {
-  Powersystem pws = threeBusSystem();
+  Powersystem const pws = threeBusSystem();
   ScenarioSet scs;
   scs.scenarios.resize(3);
   FakeEngine fake(&pws);

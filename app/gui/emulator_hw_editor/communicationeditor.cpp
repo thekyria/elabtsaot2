@@ -123,7 +123,7 @@ CommunicationEditor::CommunicationEditor( Emulator* emu, QWidget* parent ) :
 
 void CommunicationEditor::devicesUpdateSlot(){
 
-  int ans = _emu->initializeUSB();
+  int const ans = _emu->initializeUSB();
   if ( ans ){
     cout << "Updating the usb communication failed with code " << ans << endl;
   } else {
@@ -137,7 +137,7 @@ void CommunicationEditor::devicesUpdateSlot(){
 
 void CommunicationEditor::devicesViewSlot(){
   if ( devicesList->currentRow() >= 0 ){
-    USBDevice dev = _emu->getUSBDevices().at( devicesList->currentRow() );
+    USBDevice const dev = _emu->getUSBDevices().at( devicesList->currentRow() );
     _deviceViewDialog( dev );
   }
 }
@@ -162,13 +162,13 @@ void CommunicationEditor::slicesSetSlot(){
 }
 
 void CommunicationEditor::slicesAssignSlot(){
-  int sliceId = slicesList->currentRow();
+  int const sliceId = slicesList->currentRow();
   if ( sliceId < 0 )
     // No slice selected; nothing to do
     return;
 
   int devId(-1);
-  int deviceCount = static_cast<int>(_emu->getUSBDevices().size());
+  int const deviceCount = static_cast<int>(_emu->getUSBDevices().size());
   int ans = guiauxiliary::askInt("Assign slice to device",devId,-1,deviceCount-1);
   if (ans) return;
 
@@ -185,7 +185,7 @@ void CommunicationEditor::slicesAssignSlot(){
 
 void CommunicationEditor::slicesClearAssignSlot(){
   // Update _emu->sliceDeviceMap
-  int ans = _emu->clearSliceDeviceMap();
+  int const ans = _emu->clearSliceDeviceMap();
   if ( ans )
     cout << "Clear slice<->device mapping failed with code " << ans << endl;
   else
@@ -196,7 +196,7 @@ void CommunicationEditor::slicesValidateSlot(){
   // validateSliceDeviceAssignement() validates the assignment and precalibrates
   // the voltage references of the slices based on hardcoded values from premade
   // tests
-  int ans = _emu->validateSliceDeviceAssignement();
+  int const ans = _emu->validateSliceDeviceAssignement();
   if ( ans )
     cout << "Slice <-> Devices assignment validation failed with code: "
          << ans << endl;
@@ -211,7 +211,7 @@ void CommunicationEditor::slicesValidateSlot(){
 void CommunicationEditor::updateDevicesAndSlicesSlot(){
   devicesUpdateSlot();
 
-  int ans = _emu->setSliceCount(_emu->getUSBDevicesCount(),EMU_OPTYPE_TD);
+  int const ans = _emu->setSliceCount(_emu->getUSBDevicesCount(),EMU_OPTYPE_TD);
   if ( ans ){
     cout << "Updating the slice count failed with code " << ans << endl;
     return;
@@ -224,7 +224,7 @@ void CommunicationEditor::updateDevicesAndSlicesSlot(){
 }
 
 void CommunicationEditor::autoAssignSlicesToDevicesSlot(){
-  int ans = _emu->autoAssignSlicesToDevices();
+  int const ans = _emu->autoAssignSlicesToDevices();
   if (ans)
     cout << "Auto-assignment of slices to devices failed with code " << ans << endl;
   else
@@ -239,7 +239,7 @@ void CommunicationEditor::_updateDevicesList(){
   devicesList->clear();
   vector<USBDevice> devices = _emu->getUSBDevices();
   for ( size_t k = 0 ; k != devices.size() ; ++k ){
-    QString itemLabel = QString("%1: %2 <%3> at USB address %4")
+    QString const itemLabel = QString("%1: %2 <%3> at USB address %4")
           .arg(k)
           .arg(QString::fromStdString(devices[k].deviceName))
           .arg(QString::fromStdWString(devices[k].product))
@@ -252,13 +252,13 @@ void CommunicationEditor::_updateSlicesList(){
   map<size_t,int> sliceDeviceMap = _emu->sliceDeviceMap();
   slicesList->clear();
   for ( size_t k = 0; k != _emu->getHwSliceCount(); ++k ){
-    int deviceId = sliceDeviceMap.find(k)->second;
-    QString txt = QString("Slice %1 mapped to device %2").arg(k).arg(deviceId);
+    int const deviceId = sliceDeviceMap.find(k)->second;
+    QString const txt = QString("Slice %1 mapped to device %2").arg(k).arg(deviceId);
     new QListWidgetItem( txt, slicesList );
   }
 }
 
-int CommunicationEditor::_deviceViewDialog( USBDevice const& dev ){
+int CommunicationEditor::_deviceViewDialog( USBDevice const& dev ) const{
 
   auto* dialog = new QDialog();
   dialog->setWindowTitle( "View device dialog" );
@@ -510,7 +510,7 @@ int CommunicationEditor::_deviceViewDialog( USBDevice const& dev ){
     // Find out whether timeout values have been changed
     for ( size_t k = 0; k != dev.endpoints.size(); ++k ){
       bool ok = false;
-      int newTimeoutVal = epTable->item( static_cast<int>(k), 6)->text().toInt(&ok);
+      int const newTimeoutVal = epTable->item( static_cast<int>(k), 6)->text().toInt(&ok);
       if ( !ok || (newTimeoutVal < 0) ){
         cout << "Timeout value for endpoint " << k;
         cout << " set to invalid value!" << endl;

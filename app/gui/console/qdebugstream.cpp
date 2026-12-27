@@ -39,7 +39,7 @@ std::streamsize QDebugStream::xsputn(char const* p, std::streamsize n) {
   while (pos != std::string::npos) {
     pos = m_string.find('\n');
     if (pos != std::string::npos) {
-      std::string tmp(m_string.begin(), m_string.begin() + static_cast<std::ptrdiff_t>(pos));
+      std::string const tmp(m_string.begin(), m_string.begin() + static_cast<std::ptrdiff_t>(pos));
       log_window->append(tmp.c_str());
       m_string.erase(m_string.begin(), m_string.begin() + static_cast<std::ptrdiff_t>(pos) + 1);
     }

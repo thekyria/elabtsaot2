@@ -45,7 +45,7 @@ class CalibrationEditor : public QSplitter{
 
   int init();
   void updt();
-  int exportFile(QString const& filename);
+  int exportFile(QString const& filename) const;
   int importFile(QString const& filename);
 
   Emulator const* emu() const;
@@ -62,7 +62,7 @@ class CalibrationEditor : public QSplitter{
   void checkCellSlot();
   void potTestSlot();
   void potTestErrorSlot();
-  void calibrationExportSlot();
+  void calibrationExportSlot() const;
   void calibrationImportSlot();
 
  public:
@@ -78,16 +78,16 @@ class CalibrationEditor : public QSplitter{
   int _gridResistorCalibration(int devId,int testid);
 
   // --- Other essential functions-------------
-  void _displayCurve();
+  void _displayCurve() const;
   int _parseRawResults(size_t sliceindex);
-  void _displayCalibrationData(QVector<bool> const& dialogoptions,int devId);
+  void _displayCalibrationData(QVector<bool> const& dialogoptions,int devId) const;
   void _leastSquares(QVector<double> const& data,
                      QVector<double> const& xdata,
-                     double* alpha, double* beta);
+                     double* alpha, double* beta) const;
   void _resultsHandling(QVector<uint32_t> const& nodedata, int node,
                         QVector<QVector<double> > *decodedresultsreal,
-                        QVector<QVector<double> > *decodedresultsimag ,int numofSamples);
-  void _offsetGainHandling(QVector<uint32_t>* encodedinput, int gainoroffset);
+                        QVector<QVector<double> > *decodedresultsimag ,int numofSamples) const;
+  void _offsetGainHandling(QVector<uint32_t>* encodedinput, int gainoroffset) const;
   void _softReset();
 
   // ------------------------- Variables -------------------------

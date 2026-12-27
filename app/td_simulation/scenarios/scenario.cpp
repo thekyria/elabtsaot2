@@ -78,7 +78,7 @@ void Scenario::reduce(){
 }
 
 void Scenario::sort_t(){
-  size_t n = _eventSet.size();
+  size_t const n = _eventSet.size();
   for ( size_t k = 0; k < n ; ++k )
    // back through the area bringing smallest remaining element to position k
     for ( size_t m = n-1 ; m > k ; --m ){

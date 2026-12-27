@@ -53,10 +53,10 @@ void TestExamples::examplesLoadAndSolve_data() {
 // schematic or mapping); the power system imports and validates, both
 // engines solve its power flow and agree, and the scenarios import.
 void TestExamples::examplesLoadAndSolve() {
-  QFETCH(QString, name);
-  QFETCH(int, buses);
-  QFETCH(int, generators);
-  QFETCH(int, scenarios);
+  QFETCH(QString const, name);
+  QFETCH(int const, buses);
+  QFETCH(int const, generators);
+  QFETCH(int const, scenarios);
   std::string pwsFile, schFile, mapFile, scsFile;
   QCOMPARE(io::importProject(exampleProject(name), pwsFile, schFile, mapFile,
                              scsFile), 0);
@@ -100,8 +100,8 @@ void TestExamples::examplesStability_data() {
 
 // The software simulator finds the stability the examples describe
 void TestExamples::examplesStability() {
-  QFETCH(QString, name);
-  QFETCH(QString, unstable);
+  QFETCH(QString const, name);
+  QFETCH(QString const, unstable);
   Powersystem pws("example", 100, 50);
   ScenarioSet scs;
   QVERIFY(loadExample(name, pws, scs));
@@ -132,7 +132,7 @@ void TestExamples::wscc9PowerFlow() {
       {4, 1.026, -2.2}, {5, 0.996, -4.0}, {6, 1.013, -3.7},
       {7, 1.026, 3.7}, {8, 1.016, 0.7}, {9, 1.032, 2.0}}};
   for (auto const& ref : published) {
-    Bus* bus = nullptr;
+    Bus const* bus = nullptr;
     QCOMPARE(pws.getBus(ref.bus, bus), 0);
     double const degrees = bus->theta * 180 / std::numbers::pi;
     qInfo("bus %u: V %.4f, angle %.2f degrees", ref.bus, bus->V, degrees);

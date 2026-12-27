@@ -54,7 +54,7 @@ int guiauxiliary::askInt(QString const& title, int& val, int const& min, int con
   buttonsLay.addWidget(&cancelBut);
   dialog.connect(&cancelBut, &QPushButton::clicked, &dialog, &QDialog::reject);
 
-  bool ans = dialog.exec();
+  bool const ans = dialog.exec();
   if (!ans) // Dialog cancelled or not executed correctly
     return 1;
   val = intForm.value();

@@ -132,7 +132,7 @@ int TDAnalysisEditorDialogs::selectPlotDialog( vector<QwtPlot*> const& plots,
   // Populate comboBox only with plot names of plots compatible with the
   // requested curve tdrpp
   for ( size_t k = 0 ; k != plots.size() ; ++k ){
-    TDResultsPlotProperties plotTdrpp = plotPropertiesMap.at(plots.at(k));
+    TDResultsPlotProperties const& plotTdrpp = plotPropertiesMap.at(plots.at(k));
     if ( plotTdrpp.variable == curveTdrpp.variable )
       formName.addItem( plots[k]->title().text(), static_cast<int>(k) );
   }

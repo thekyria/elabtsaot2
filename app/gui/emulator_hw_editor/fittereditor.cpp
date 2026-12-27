@@ -128,14 +128,14 @@ int FitterEditor::init(){ return fee->init(); }
 void FitterEditor::updt(){ return fee->updt(); }
 
 void FitterEditor::resetFittingTDSlot(){
-  int ans = _emu->reset(false,EMU_OPTYPE_TD);
+  int const ans = _emu->reset(false,EMU_OPTYPE_TD);
   if (ans) cout << "Reset the emulator (GPF/TD) failed with code: " << ans << endl;
   else     cout << "Resetting the emulator (GPF/TD) succeeded" << endl;
   fee->updt();
 }
 
 void FitterEditor::resetFittingDCPFSlot(){
-  int ans = _emu->reset(false,EMU_OPTYPE_DCPF);
+  int const ans = _emu->reset(false,EMU_OPTYPE_DCPF);
   if (ans) cout << "Reset the emulator (DCPF) failed with code: " << ans << endl;
   else     cout << "Resetting the emulator (DCPF) succeeded" << endl;
   fee->updt();
@@ -143,7 +143,7 @@ void FitterEditor::resetFittingDCPFSlot(){
 
 void FitterEditor::autoFittingGPFSlot(){
   vector<string> outputMsg;
-  int ans = _emu->autoFitting(EMU_OPTYPE_GPF, &outputMsg);
+  int const ans = _emu->autoFitting(EMU_OPTYPE_GPF, &outputMsg);
   if ( ans ){
     cout << "Auto-fitting (GPF) failed with code " << ans << endl;
   } else {
@@ -157,7 +157,7 @@ void FitterEditor::autoFittingGPFSlot(){
 
 void FitterEditor::autoFittingDCPFSlot(){
   vector<string> outputMsg;
-  int ans = _emu->autoFitting(EMU_OPTYPE_DCPF, &outputMsg);
+  int const ans = _emu->autoFitting(EMU_OPTYPE_DCPF, &outputMsg);
   if ( ans ){
     cout << "Auto-fitting (DCPF) failed with code " << ans << endl;
   } else {
@@ -172,7 +172,7 @@ void FitterEditor::autoFittingDCPFSlot(){
 
 void FitterEditor::autoFittingTDSlot(){
   vector<string> outputMsg;
-  int ans = _emu->autoFitting(EMU_OPTYPE_TD, &outputMsg);
+  int const ans = _emu->autoFitting(EMU_OPTYPE_TD, &outputMsg);
   if ( ans ){
     cout << "Auto-fitting (TD) failed with code " << ans << endl;
   } else {
@@ -185,19 +185,19 @@ void FitterEditor::autoFittingTDSlot(){
 }
 
 void FitterEditor::validateFittingGPFSlot(){
-  int ans = _emu->validateFitting(EMU_OPTYPE_GPF);
+  int const ans = _emu->validateFitting(EMU_OPTYPE_GPF);
   if (ans) cout << "Validate fitting (GPF) failed with code " << ans << endl;
   else cout << "Validate fitting (GPF) succeeded!" << endl;
 }
 
 void FitterEditor::validateFittingDCPFSlot(){
-  int ans = _emu->validateFitting(EMU_OPTYPE_DCPF);
+  int const ans = _emu->validateFitting(EMU_OPTYPE_DCPF);
   if (ans) cout << "Validate fitting (DCPF) failed with code " << ans << endl;
   else cout << "Validate fitting (DCPF) succeeded!" << endl;
 }
 
 void FitterEditor::validateFittingTDSlot(){
-  int ans = _emu->validateFitting(EMU_OPTYPE_TD);
+  int const ans = _emu->validateFitting(EMU_OPTYPE_TD);
   if (ans) cout << "Validate fitting (TD) failed with code " << ans << endl;
   else cout << "Validate fitting (TD) succeeded!" << endl;
 }
@@ -216,10 +216,10 @@ void FitterEditor::fittingPositionClickedSlot(int emulator_tab,
           4: short circt sw; 5: mid gnd sw
     xxx - embr pos according to EmbrPosition 0: EMBRPOS_ U; 1: UR ...; 7: UL
   */
-  int isNode = (1<<6) & emulator_elm;           // extracting z
-  int embrPos = 7 & emulator_elm;               // extracting xxx
+  int const isNode = (1<<6) & emulator_elm;           // extracting z
+  int const embrPos = 7 & emulator_elm;               // extracting xxx
 //  int embrElm = ((7<<3) & emulator_elm) >> 3;   // extracting yyy (used by the disabled code below)
-  bool real = fee->isShowingReal();
+  bool const real = fee->isShowingReal();
   Atom* atom = &_emuhw->sliceSet[emulator_tab].ana._atomSet[emulator_row][emulator_col];
 
   if (isNode){

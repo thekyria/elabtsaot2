@@ -37,7 +37,7 @@ int DeleteCurveDialog::exec(){
   layoutPlot->addWidget(labelPlot);
   _formPlot = new QComboBox(&dialog);
   layoutPlot->addWidget(_formPlot);
-  for (auto& p : _plots)
+  for (auto const& p : _plots)
     _formPlot->addItem( p->title().text() );
   connect(_formPlot, qOverload<int>(&QComboBox::currentIndexChanged),
           this, &DeleteCurveDialog::plotSelectedSlot);
