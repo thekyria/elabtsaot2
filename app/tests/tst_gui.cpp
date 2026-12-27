@@ -126,17 +126,17 @@ void TestGui::panFollowsMouseZoomedOut() {
 
   QKeyEvent altDown(QEvent::KeyPress, Qt::Key_Alt, Qt::AltModifier);
   QApplication::sendEvent(schematic, &altDown);
-  QMouseEvent press(QEvent::MouseButtonPress, start, Qt::LeftButton, Qt::LeftButton, Qt::AltModifier);
+  QMouseEvent press(QEvent::MouseButtonPress, start, start, Qt::LeftButton, Qt::LeftButton, Qt::AltModifier);
   QApplication::sendEvent(schematic, &press);
   QPointF const moved(140, 120);
   for (int k = 0; k != 20; ++k) {
     QPointF const at = (k % 2 == 0) ? moved : moved + QPointF(1, 1);
-    QMouseEvent move(QEvent::MouseMove, at, Qt::NoButton, Qt::LeftButton, Qt::AltModifier);
+    QMouseEvent move(QEvent::MouseMove, at, at, Qt::NoButton, Qt::LeftButton, Qt::AltModifier);
     QApplication::sendEvent(schematic, &move);
   }
-  QMouseEvent last(QEvent::MouseMove, moved, Qt::NoButton, Qt::LeftButton, Qt::AltModifier);
+  QMouseEvent last(QEvent::MouseMove, moved, moved, Qt::NoButton, Qt::LeftButton, Qt::AltModifier);
   QApplication::sendEvent(schematic, &last);
-  QMouseEvent release(QEvent::MouseButtonRelease, moved, Qt::LeftButton, Qt::NoButton, Qt::AltModifier);
+  QMouseEvent release(QEvent::MouseButtonRelease, moved, moved, Qt::LeftButton, Qt::NoButton, Qt::AltModifier);
   QApplication::sendEvent(schematic, &release);
   QKeyEvent altUp(QEvent::KeyRelease, Qt::Key_Alt, Qt::NoModifier);
   QApplication::sendEvent(schematic, &altUp);
