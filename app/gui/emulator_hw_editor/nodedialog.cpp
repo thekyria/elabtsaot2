@@ -71,8 +71,8 @@ int NodeDialog::exec(){
   pot_current_tap->setRange( 0, 256 );
   pot_current_tap->setValue( static_cast<int>(_a->node.pot_current_tap(_real)) );
   currentTapLay->addWidget( pot_current_tap );
-  connect( pot_current_tap, SIGNAL(valueChanged(int)),
-           this, SLOT(currentPotSlot(int)) );
+  connect(pot_current_tap, qOverload<int>(&QSpinBox::valueChanged),
+          this, &NodeDialog::currentPotSlot);
 
   auto* currentResLay = new QHBoxLayout();
   currentLay->addLayout( currentResLay );
@@ -112,8 +112,8 @@ int NodeDialog::exec(){
   pot_resistance_tap->setRange( 0, 256 );
   pot_resistance_tap->setValue( static_cast<int>(_a->node.pot_resistance_tap(_real)) );
   groundTapLay->addWidget( pot_resistance_tap );
-  connect( pot_resistance_tap, SIGNAL(valueChanged(int)),
-           this, SLOT(groundPotSlot(int)) );
+  connect(pot_resistance_tap, qOverload<int>(&QSpinBox::valueChanged),
+          this, &NodeDialog::groundPotSlot);
 
   auto* groundResLay = new QHBoxLayout();
   groundLay->addLayout( groundResLay );
@@ -147,11 +147,11 @@ int NodeDialog::exec(){
 
   auto* ok = new QPushButton("Ok");
   buttonsLay->addWidget( ok );
-  connect( ok, SIGNAL(clicked()), &dialog, SLOT(accept()) );
+  connect(ok, &QPushButton::clicked, &dialog, &QDialog::accept);
 
   auto* cancel = new QPushButton("Cancel");
   buttonsLay->addWidget( cancel );
-  connect( cancel, SIGNAL(clicked()), &dialog, SLOT(reject()));
+  connect(cancel, &QPushButton::clicked, &dialog, &QDialog::reject);
 
   if (dialog.exec()){
     // Dialog executed properly

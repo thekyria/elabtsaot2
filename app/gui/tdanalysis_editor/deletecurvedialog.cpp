@@ -39,8 +39,8 @@ int DeleteCurveDialog::exec(){
   layoutPlot->addWidget(_formPlot);
   for (auto& p : _plots)
     _formPlot->addItem( p->title().text() );
-  connect( _formPlot, SIGNAL(currentIndexChanged(int)),
-           this, SLOT(plotSelectedSlot(int)) );
+  connect(_formPlot, qOverload<int>(&QComboBox::currentIndexChanged),
+          this, &DeleteCurveDialog::plotSelectedSlot);
 
   // Curves box
   auto* layoutCurve = new QHBoxLayout();
@@ -55,10 +55,10 @@ int DeleteCurveDialog::exec(){
   layoutMain->addLayout( layoutButtons );
   auto *ok =  new QPushButton("Ok", &dialog);
   layoutButtons->addWidget( ok );
-  connect( ok, SIGNAL(clicked()), &dialog, SLOT(accept()) );
+  connect(ok, &QPushButton::clicked, &dialog, &QDialog::accept);
   auto *cancel = new QPushButton("Cancel", &dialog);
   layoutButtons->addWidget( cancel );
-  connect( cancel, SIGNAL(clicked()), &dialog, SLOT(reject()) );
+  connect(cancel, &QPushButton::clicked, &dialog, &QDialog::reject);
 
   // Initialization
   plotSelectedSlot( _formPlot->currentIndex() );

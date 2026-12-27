@@ -31,8 +31,8 @@ FitterEditor::FitterEditor( Emulator* emu, QWidget* parent ) :
   // fee does not exist, so create it
   fee = new FitterEmulatorEditor( _emuhw, this );
   this->addWidget( fee );
-  connect( fee, SIGNAL(fittingPositionClicked(int,int,int,int)),
-           this, SLOT(fittingPositionClickedSlot(int,int,int,int)) );
+  connect(fee, &FitterEmulatorEditor::fittingPositionClicked,
+          this, &FitterEditor::fittingPositionClickedSlot);
 
   // -- Fitter emulator toolbar --
   auto* fitToolbar = new QToolBar("Fitter editor toolbar", this);
@@ -43,8 +43,8 @@ FitterEditor::FitterEditor( Emulator* emu, QWidget* parent ) :
   auto* updtAct = new QAction( QIcon(":/images/update.png"),
                                   "Update fitter editor view", fitToolbar );
   fitToolbar->addAction( updtAct );
-  connect( updtAct, SIGNAL(triggered()),
-           this, SLOT(updt()) );
+  connect(updtAct, &QAction::triggered,
+          this, &FitterEditor::updt);
 
   fitToolbar->addSeparator(); // -- Separator
 
@@ -52,49 +52,49 @@ FitterEditor::FitterEditor( Emulator* emu, QWidget* parent ) :
   auto* resetFittingTDAct = new QAction( QIcon(":/images/reset.png"),
                                             "Reset fitting (GPF/TD)", fitToolbar );
   fitToolbar->addAction(resetFittingTDAct);
-  connect( resetFittingTDAct, SIGNAL(triggered()), this, SLOT(resetFittingTDSlot()) );
+  connect(resetFittingTDAct, &QAction::triggered, this, &FitterEditor::resetFittingTDSlot);
 
   // Reset fitting (DCPF) act
   auto* resetFittingDCPFAct = new QAction( QIcon(":/images/reset.png"),
                                               "Reset fitting (DCPF)", fitToolbar );
   fitToolbar->addAction(resetFittingDCPFAct);
-  connect( resetFittingDCPFAct, SIGNAL(triggered()), this, SLOT(resetFittingDCPFSlot()) );
+  connect(resetFittingDCPFAct, &QAction::triggered, this, &FitterEditor::resetFittingDCPFSlot);
 
   // Auto fitting (GPF) act
   auto* autoFittingGPFAct = new QAction( QIcon(":/images/execute.png"),
                                             "Auto fitting (GPF)", fitToolbar );
   fitToolbar->addAction(autoFittingGPFAct);
-  connect(autoFittingGPFAct, SIGNAL(triggered()), this, SLOT(autoFittingGPFSlot()));
+  connect(autoFittingGPFAct, &QAction::triggered, this, &FitterEditor::autoFittingGPFSlot);
 
   // Auto fitting (DCPF) act
   auto* autoFittingDCPFAct = new QAction( QIcon(":/images/execute.png"),
                                              "Auto fitting (DCPF)", fitToolbar );
   fitToolbar->addAction(autoFittingDCPFAct);
-  connect(autoFittingDCPFAct, SIGNAL(triggered()), this, SLOT(autoFittingDCPFSlot()));
+  connect(autoFittingDCPFAct, &QAction::triggered, this, &FitterEditor::autoFittingDCPFSlot);
 
   // Auto fitting (TD) act
   auto* autoFittingTDAct = new QAction( QIcon(":/images/execute.png"),
                                            "Auto fitting (TD)", fitToolbar );
   fitToolbar->addAction(autoFittingTDAct);
-  connect(autoFittingTDAct, SIGNAL(triggered()), this, SLOT(autoFittingTDSlot()));
+  connect(autoFittingTDAct, &QAction::triggered, this, &FitterEditor::autoFittingTDSlot);
 
   // Validate fitting (GPF) act
   auto* validateFittingGPFAct = new QAction( QIcon(":/images/validate.png"),
                                                "Validate fitting (GPF)", fitToolbar );
   fitToolbar->addAction(validateFittingGPFAct);
-  connect(validateFittingGPFAct, SIGNAL(triggered()), this, SLOT(validateFittingGPFSlot()));
+  connect(validateFittingGPFAct, &QAction::triggered, this, &FitterEditor::validateFittingGPFSlot);
 
   // Validate fitting (DCPF) act
   auto* validateFittingDCPFAct = new QAction( QIcon(":/images/validate.png"),
                                                  "Validate fitting (DCPF)", fitToolbar );
   fitToolbar->addAction(validateFittingDCPFAct);
-  connect(validateFittingDCPFAct, SIGNAL(triggered()), this, SLOT(validateFittingDCPFSlot()));
+  connect(validateFittingDCPFAct, &QAction::triggered, this, &FitterEditor::validateFittingDCPFSlot);
 
   // Validate fitting (TD) act
   auto* validateFittingTDAct = new QAction( QIcon(":/images/validate.png"),
                                                "Validate fitting (TD)", fitToolbar );
   fitToolbar->addAction(validateFittingTDAct);
-  connect( validateFittingTDAct, SIGNAL(triggered()), this, SLOT(validateFittingTDSlot()) );
+  connect(validateFittingTDAct, &QAction::triggered, this, &FitterEditor::validateFittingTDSlot);
 
   fitToolbar->addSeparator(); // -- Separator
 
@@ -102,25 +102,25 @@ FitterEditor::FitterEditor( Emulator* emu, QWidget* parent ) :
   auto* toggleRealAct = new QAction( QIcon(":/images/reim.png"),
                                         "Toggle Re/Im", fitToolbar );
   fitToolbar->addAction(toggleRealAct);
-  connect( toggleRealAct, SIGNAL(triggered()), fee, SLOT(toggleReal()) );
+  connect(toggleRealAct, &QAction::triggered, fee, &FitterEmulatorEditor::toggleReal);
 
   // Zoom in act (button)
   auto* zoomInAct = new QAction( QIcon(":/images/zoom-in.png"),
                                     "Zoom in", fitToolbar );
   fitToolbar->addAction(zoomInAct);
-  connect( zoomInAct, SIGNAL(triggered()), fee, SLOT(zoomIn()) );
+  connect(zoomInAct, &QAction::triggered, fee, &FitterEmulatorEditor::zoomIn);
 
   // Zoom out act (button)
   auto* zoomOutAct = new QAction( QIcon(":/images/zoom-out.png"),
                                      "Zoom out", fitToolbar );
   fitToolbar->addAction(zoomOutAct);
-  connect( zoomOutAct, SIGNAL(triggered()), fee, SLOT(zoomOut()) );
+  connect(zoomOutAct, &QAction::triggered, fee, &FitterEmulatorEditor::zoomOut);
 
   // Zoom fit act (button)
   auto* zoomFitAct = new QAction( QIcon(":/images/zoom-fit.png"),
                                      "Zoom fit", fitToolbar );
   fitToolbar->addAction(zoomFitAct);
-  connect( zoomFitAct, SIGNAL(triggered()), fee, SLOT(zoomFit()) );
+  connect(zoomFitAct, &QAction::triggered, fee, &FitterEmulatorEditor::zoomFit);
 }
 
 int FitterEditor::init(){ return fee->init(); }

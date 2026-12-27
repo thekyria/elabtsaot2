@@ -51,10 +51,10 @@ int TDAnalysisEditorDialogs::setTDEngineTimeStepDialog( double* timeStep ){
   layout->addLayout(&okcancel);
   auto* okb = new QPushButton("OK");
   okcancel.addWidget(okb);
-  dialog.connect(okb, SIGNAL(clicked()), &dialog, SLOT(accept()));
+  dialog.connect(okb, &QPushButton::clicked, &dialog, &QDialog::accept);
   auto* cancelb = new QPushButton("Cancel");
   okcancel.addWidget(cancelb);
-  dialog.connect(cancelb, SIGNAL(clicked()), &dialog, SLOT(reject()));
+  dialog.connect(cancelb, &QPushButton::clicked, &dialog, &QDialog::reject);
 
   if (dialog.exec()) {
   // Dialog executed properly
@@ -89,10 +89,10 @@ int TDAnalysisEditorDialogs::selectPlotDialog( vector<QwtPlot*> const& plots,
   layoutMain.addLayout( &layoutButtons );
   QPushButton ok("Ok");
   layoutButtons.addWidget( &ok );
-  dialog.connect(&ok, SIGNAL(clicked()), &dialog, SLOT(accept()));
+  dialog.connect(&ok, &QPushButton::clicked, &dialog, &QDialog::accept);
   QPushButton cancel("Cancel");
   layoutButtons.addWidget( &cancel );
-  dialog.connect(&cancel, SIGNAL(clicked()), &dialog, SLOT(reject()));
+  dialog.connect(&cancel, &QPushButton::clicked, &dialog, &QDialog::reject);
 
   if( dialog.exec() ){
     // Dialog executed properly
@@ -142,10 +142,10 @@ int TDAnalysisEditorDialogs::selectPlotDialog( vector<QwtPlot*> const& plots,
   layoutMain.addLayout( &layoutButtons );
   QPushButton ok("Ok");
   layoutButtons.addWidget( &ok );
-  dialog.connect(&ok, SIGNAL(clicked()), &dialog, SLOT(accept()));
+  dialog.connect(&ok, &QPushButton::clicked, &dialog, &QDialog::accept);
   QPushButton cancel("Cancel");
   layoutButtons.addWidget( &cancel );
-  dialog.connect(&cancel, SIGNAL(clicked()), &dialog, SLOT(reject()));
+  dialog.connect(&cancel, &QPushButton::clicked, &dialog, &QDialog::reject);
 
   if( dialog.exec() ){
     // Dialog executed properly

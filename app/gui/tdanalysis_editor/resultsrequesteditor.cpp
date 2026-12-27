@@ -95,36 +95,36 @@ ResultsRequestEditor::ResultsRequestEditor( ScenarioSet const* scs,
   auto* updatescenariosAct = new QAction( QIcon(":/images/update.png"),
                                              "Load Scenarios to be run",this);
   resultsRequestEditorToolbar->addAction(updatescenariosAct);
-  connect( updatescenariosAct, SIGNAL(triggered()),
-           this, SLOT(updateScenariosSlot()) );
+  connect(updatescenariosAct, &QAction::triggered,
+          this, &ResultsRequestEditor::updateScenariosSlot);
 
   resultsRequestEditorToolbar->addSeparator(); // -----
 
   auto* TDRunAct = new QAction( QIcon(":/images/fulltd.png"),
                                    "Full TD run", this);
   resultsRequestEditorToolbar->addAction( TDRunAct );
-  connect( TDRunAct, SIGNAL(triggered()),
-           this, SLOT(TDRunSlot()) );
+  connect(TDRunAct, &QAction::triggered,
+          this, &ResultsRequestEditor::TDRunSlot);
 
   resultsRequestEditorToolbar->addSeparator(); // -----
 
   auto* checkStabilityAct = new QAction( QIcon(":/images/stability.png"),
                                            "Stability test",this);
   resultsRequestEditorToolbar->addAction(checkStabilityAct);
-  connect( checkStabilityAct, SIGNAL(triggered()),
-           this, SLOT(checkStabilitySlot()) );
+  connect(checkStabilityAct, &QAction::triggered,
+          this, &ResultsRequestEditor::checkStabilitySlot);
 
   auto* ccttestAct = new QAction( QIcon(":/images/ccttest.png"),
                                      "CCT test",this);
   resultsRequestEditorToolbar->addAction(ccttestAct);
-  connect( ccttestAct, SIGNAL(triggered()),
-           this, SLOT(CCTTestSlot()) );
+  connect(ccttestAct, &QAction::triggered,
+          this, &ResultsRequestEditor::CCTTestSlot);
 
   auto* tsatestAct = new QAction( QIcon(":/images/tsatest.png"),
                                      "TSA test",this);
   resultsRequestEditorToolbar->addAction(tsatestAct);
-  connect( tsatestAct, SIGNAL(triggered()),
-           this, SLOT(TSATestSlot()) );
+  connect(tsatestAct, &QAction::triggered,
+          this, &ResultsRequestEditor::TSATestSlot);
 }
 
 void ResultsRequestEditor::updateScenariosSlot(){
@@ -437,10 +437,10 @@ int ResultsRequestEditor::_cctDialog( double& precision, double& maxFaultTime ){
   layoutMain->addLayout( layoutButtons );
   auto *ok =  new QPushButton("Ok");
   layoutButtons->addWidget( ok );
-  connect( ok, SIGNAL(clicked()), dialog, SLOT(accept()));
+  connect(ok, &QPushButton::clicked, dialog, &QDialog::accept);
   auto *cancel = new QPushButton("Cancel");
   layoutButtons->addWidget( cancel );
-  connect( cancel, SIGNAL(clicked()), dialog, SLOT(reject()));
+  connect(cancel, &QPushButton::clicked, dialog, &QDialog::reject);
 
   // Execute dialog
   if ( dialog->exec() ){

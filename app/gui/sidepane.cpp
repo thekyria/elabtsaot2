@@ -26,8 +26,8 @@ SidePane::SidePane(QWidget *parent) :
   addWidget(buttonSplash);
   buttonSplash->setFixedWidth(100);
   buttonSplash->setFixedHeight(40);
-  connect( buttonSplash, SIGNAL(clicked()),
-           this, SIGNAL(buttonSplash_clicked()) );
+  connect(buttonSplash, &QPushButton::clicked,
+          this, &SidePane::buttonSplash_clicked);
 
   // Powersystem editor button
   buttonPowersystem = new QPushButton( QIcon(":/images/schematic.png"),
@@ -35,8 +35,8 @@ SidePane::SidePane(QWidget *parent) :
   addWidget(buttonPowersystem);
   buttonPowersystem->setFixedWidth(100);
   buttonPowersystem->setFixedHeight(40);
-  connect( buttonPowersystem, SIGNAL(clicked()),
-           this, SIGNAL(buttonPowersystem_clicked()) );
+  connect(buttonPowersystem, &QPushButton::clicked,
+          this, &SidePane::buttonPowersystem_clicked);
 
   // SSAnalysis editor button
   buttonSSAnalysis = new QPushButton( QIcon(),
@@ -44,8 +44,8 @@ SidePane::SidePane(QWidget *parent) :
   addWidget(buttonSSAnalysis);
   buttonSSAnalysis->setFixedWidth(100);
   buttonSSAnalysis->setFixedHeight(40);
-  connect( buttonSSAnalysis, SIGNAL(clicked()),
-           this, SIGNAL(buttonSSAnalysis_clicked()) );
+  connect(buttonSSAnalysis, &QPushButton::clicked,
+          this, &SidePane::buttonSSAnalysis_clicked);
 
   // Scenarios button
   buttonScenarios = new QPushButton( QIcon(":/images/lightning.png"),
@@ -53,8 +53,8 @@ SidePane::SidePane(QWidget *parent) :
   addWidget(buttonScenarios);
   buttonScenarios->setFixedWidth(100);
   buttonScenarios->setFixedHeight(40);
-  connect( buttonScenarios, SIGNAL(clicked()),
-           this, SIGNAL(buttonScenarios_clicked()) );
+  connect(buttonScenarios, &QPushButton::clicked,
+          this, &SidePane::buttonScenarios_clicked);
 
   // TDAnalysis button
   buttonTDAnalysis = new QPushButton( QIcon(":/images/analysis.png"),
@@ -62,8 +62,8 @@ SidePane::SidePane(QWidget *parent) :
   addWidget(buttonTDAnalysis);
   buttonTDAnalysis->setFixedWidth(100);
   buttonTDAnalysis->setFixedHeight(40);
-  connect( buttonTDAnalysis, SIGNAL(clicked()),
-           this, SIGNAL(buttonTDAnalysis_clicked()) );
+  connect(buttonTDAnalysis, &QPushButton::clicked,
+          this, &SidePane::buttonTDAnalysis_clicked);
 
   // Spacer frame
   auto *frm1 = new QFrame( this ); // Used as spacer
@@ -76,8 +76,8 @@ SidePane::SidePane(QWidget *parent) :
   addWidget( buttonCommunication );
   buttonCommunication->setFixedWidth(100);
   buttonCommunication->setFixedHeight(40);
-  connect( buttonCommunication, SIGNAL(clicked()),
-           this, SIGNAL(buttonCommunication_clicked()) );
+  connect(buttonCommunication, &QPushButton::clicked,
+          this, &SidePane::buttonCommunication_clicked);
 
   // Calibration button
   buttonCalibration = new QPushButton( QIcon(":/images/Calib.png"),
@@ -85,8 +85,8 @@ SidePane::SidePane(QWidget *parent) :
   addWidget(buttonCalibration);
   buttonCalibration->setFixedWidth(100);
   buttonCalibration->setFixedHeight(40);
-  connect( buttonCalibration, SIGNAL(clicked()),
-           this, SIGNAL(buttonCalibration_clicked()) );
+  connect(buttonCalibration, &QPushButton::clicked,
+          this, &SidePane::buttonCalibration_clicked);
 
   // Mapper button
   buttonMapper = new QPushButton( QIcon(":/images/placer.png"),
@@ -94,8 +94,8 @@ SidePane::SidePane(QWidget *parent) :
   addWidget(buttonMapper);
   buttonMapper->setFixedWidth(100);
   buttonMapper->setFixedHeight(40);
-  connect( buttonMapper, SIGNAL(clicked()),
-           this, SIGNAL(buttonMapper_clicked()) );
+  connect(buttonMapper, &QPushButton::clicked,
+          this, &SidePane::buttonMapper_clicked);
 
   // Fitter button
   buttonFitter = new QPushButton( QIcon(":/images/fitter.png"),
@@ -103,8 +103,8 @@ SidePane::SidePane(QWidget *parent) :
   addWidget(buttonFitter);
   buttonFitter->setFixedWidth(100);
   buttonFitter->setFixedHeight(40);
-  connect( buttonFitter, SIGNAL(clicked()),
-           this, SIGNAL(buttonFitter_clicked()) );
+  connect(buttonFitter, &QPushButton::clicked,
+          this, &SidePane::buttonFitter_clicked);
 
   // Auxiliary button
   buttonAuxiliary = new QPushButton( QIcon(":/images/event.png"),
@@ -112,8 +112,8 @@ SidePane::SidePane(QWidget *parent) :
   addWidget(buttonAuxiliary);
   buttonAuxiliary->setFixedWidth(100);
   buttonAuxiliary->setFixedHeight(40);
-  connect( buttonAuxiliary, SIGNAL(clicked()),
-           this, SIGNAL(buttonAuxiliary_clicked()) );
+  connect(buttonAuxiliary, &QPushButton::clicked,
+          this, &SidePane::buttonAuxiliary_clicked);
 
   // Show Hw button
   buttonShowHw = new QPushButton( this );
@@ -122,8 +122,8 @@ SidePane::SidePane(QWidget *parent) :
   buttonShowHw->setFlat( true );
   buttonShowHw->setFixedWidth(100);
   buttonShowHw->setFixedHeight(15);
-  connect( buttonShowHw, SIGNAL(clicked()),
-           this, SLOT(showHwSlot()) );
+  connect(buttonShowHw, &QPushButton::clicked,
+          this, &SidePane::showHwSlot);
   auto* showHwLabel = new QLabel( "Show hardware specific views", this );
   addWidget( showHwLabel );
   showHwLabel->setWordWrap( true );

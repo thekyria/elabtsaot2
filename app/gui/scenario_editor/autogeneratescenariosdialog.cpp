@@ -47,8 +47,8 @@ int AutoGenerateScenariosDialog::exec(){
   sceStopForm->setDecimals( 3 );
   sceStopForm->setRange( 0.001,100.000 );
   sceStopForm->setValue( 4.000 );
-  connect( sceStopForm, SIGNAL(valueChanged(double)),
-           this, SLOT(sceStopChanged(double)) );
+  connect(sceStopForm, qOverload<double>(&QDoubleSpinBox::valueChanged),
+          this, &AutoGenerateScenariosDialog::sceStopChanged);
 
   // Trip
   auto* tripLay( new QHBoxLayout() );
@@ -76,8 +76,8 @@ int AutoGenerateScenariosDialog::exec(){
   auto* faultLocationRandomCheck( new QCheckBox("Random", dialog) );
   faultLocationLay->addWidget( faultLocationRandomCheck );
   faultLocationRandomCheck->setChecked(false);
-  connect( faultLocationRandomCheck, SIGNAL(clicked(bool)),
-           this, SLOT(randomFaultLocationChecked(bool)));
+  connect(faultLocationRandomCheck, &QCheckBox::clicked,
+          this, &AutoGenerateScenariosDialog::randomFaultLocationChecked);
   faultLocationForm = new QDoubleSpinBox(dialog);
   faultLocationLay->addWidget( faultLocationForm );
   faultLocationForm->setDecimals( 3 );
@@ -92,8 +92,8 @@ int AutoGenerateScenariosDialog::exec(){
   auto* faultStartRandomCheck( new QCheckBox("Random", dialog) );
   faultStartLay->addWidget( faultStartRandomCheck );
   faultStartRandomCheck->setChecked(false);
-  connect( faultStartRandomCheck, SIGNAL(clicked(bool)),
-           this, SLOT(randomFaultStartChecked(bool)));
+  connect(faultStartRandomCheck, &QCheckBox::clicked,
+          this, &AutoGenerateScenariosDialog::randomFaultStartChecked);
   faultStartForm = new QDoubleSpinBox(dialog);
   faultStartLay->addWidget( faultStartForm );
   faultStartForm->setDecimals( 3 );
@@ -108,25 +108,25 @@ int AutoGenerateScenariosDialog::exec(){
   auto* faultStopRandomCheck( new QCheckBox("Random", dialog) );
   faultStopLay->addWidget( faultStopRandomCheck );
   faultStopRandomCheck->setChecked(false);
-  connect( faultStopRandomCheck, SIGNAL(clicked(bool)),
-           this, SLOT(randomFaultStopChecked(bool)));
+  connect(faultStopRandomCheck, &QCheckBox::clicked,
+          this, &AutoGenerateScenariosDialog::randomFaultStopChecked);
   faultStopForm = new QDoubleSpinBox(dialog);
   faultStopLay->addWidget( faultStopForm );
   faultStopForm->setDecimals( 3 );
   faultStopForm->setRange( 0.001,4.000 );
   faultStopForm->setValue( FAULTSTOP );
-  connect( faultStopForm, SIGNAL(valueChanged(double)),
-           this, SLOT(faultStopChanged(double)) );
+  connect(faultStopForm, qOverload<double>(&QDoubleSpinBox::valueChanged),
+          this, &AutoGenerateScenariosDialog::faultStopChanged);
 
   // Ok & Cancel buttons
   auto* buttonLay = new QHBoxLayout();
   mainLay->addLayout( buttonLay );
   auto* okb = new QPushButton("OK");
   buttonLay->addWidget( okb );
-  dialog->connect( okb, SIGNAL(clicked()), dialog, SLOT(accept()) );
+  dialog->connect(okb, &QPushButton::clicked, dialog, &QDialog::accept);
   auto* cancelb = new QPushButton("Cancel");
   buttonLay->addWidget( cancelb );
-  dialog->connect( cancelb, SIGNAL(clicked()), dialog, SLOT(reject()) );
+  dialog->connect(cancelb, &QPushButton::clicked, dialog, &QDialog::reject);
 
   // Execute dialog
   if ( dialog->exec() ){

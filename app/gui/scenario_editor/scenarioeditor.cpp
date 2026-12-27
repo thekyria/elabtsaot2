@@ -90,8 +90,8 @@ ScenarioEditor::ScenarioEditor( ScenarioSet* scs, Powersystem const* pws,
   _rootItem->setIcon(0,QIcon(":/images/lightning.png"));
   scenariosTree->expandAll();
 
-  connect( scenariosTree, SIGNAL(itemChanged(QTreeWidgetItem*,int)),
-           this, SLOT(itemChanged(QTreeWidgetItem*,int)) );
+  connect(scenariosTree, &QTreeWidget::itemChanged,
+          this, &ScenarioEditor::itemChanged);
 
   // ----- Scenario Editor Toolbar -----
   auto* sceToolbar = new QToolBar("Scenario editor toolbar",this);
@@ -103,36 +103,36 @@ ScenarioEditor::ScenarioEditor( ScenarioSet* scs, Powersystem const* pws,
   auto* addScenarioAct = new QAction( QIcon(":/images/scenario.png"),
                                          "Add Scenario", this );
   sceToolbar->addAction(addScenarioAct);
-  connect( addScenarioAct, SIGNAL(triggered()),
-           this, SLOT(addScenarioSlot()) );
+  connect(addScenarioAct, &QAction::triggered,
+          this, &ScenarioEditor::addScenarioSlot);
 
   // Add event
   auto* addEventAct = new QAction( QIcon(":/images/event.png"),
                                       "Add Event", this );
   sceToolbar->addAction(addEventAct);
-  connect( addEventAct, SIGNAL(triggered()),
-           this, SLOT(addEventSlot()) );
+  connect(addEventAct, &QAction::triggered,
+          this, &ScenarioEditor::addEventSlot);
 
   // Edit selected
   auto* editSelectedAct = new QAction( QIcon(":/images/event_edit.png"),
                                           "Edit selected", this);
   sceToolbar->addAction(editSelectedAct);
-  connect( editSelectedAct, SIGNAL(triggered()),
-           this, SLOT(editSelectedSlot()) );
+  connect(editSelectedAct, &QAction::triggered,
+          this, &ScenarioEditor::editSelectedSlot);
 
   // Delete selected
   auto* deleteSelectedAct = new QAction( QIcon(":/images/delete.png"),
                                             "Delete selected", this );
   sceToolbar->addAction(deleteSelectedAct);
-  connect( deleteSelectedAct, SIGNAL(triggered()),
-           this, SLOT(deleteSelectedSlot()) );
+  connect(deleteSelectedAct, &QAction::triggered,
+          this, &ScenarioEditor::deleteSelectedSlot);
 
   // Delete all
   auto* deleteAllAct = new QAction( QIcon(":/images/delete.png"),
                                        "Delete all", this );
   sceToolbar->addAction(deleteAllAct);
-  connect( deleteAllAct, SIGNAL(triggered()),
-           this, SLOT(deleteAllSlot()) );
+  connect(deleteAllAct, &QAction::triggered,
+          this, &ScenarioEditor::deleteAllSlot);
 
   sceToolbar->addSeparator(); // ----------
 
@@ -140,8 +140,8 @@ ScenarioEditor::ScenarioEditor( ScenarioSet* scs, Powersystem const* pws,
   auto* autoGenerateScenariosAct = new QAction( QIcon(":/images/.png"),
                                               "Auto generate scenarios", this );
   sceToolbar->addAction( autoGenerateScenariosAct );
-  connect( autoGenerateScenariosAct, SIGNAL(triggered()),
-           this, SLOT(autoGenerateScenariosSlot()) );
+  connect(autoGenerateScenariosAct, &QAction::triggered,
+          this, &ScenarioEditor::autoGenerateScenariosSlot);
 
   sceToolbar->addSeparator(); // ----------
 
@@ -149,29 +149,29 @@ ScenarioEditor::ScenarioEditor( ScenarioSet* scs, Powersystem const* pws,
   auto* checkPwsCompatibilitySlotAct = new QAction ( QIcon(":/images/pwscomp.png"),
                                                     "Check power system compatibility",this);
   sceToolbar->addAction(checkPwsCompatibilitySlotAct);
-  connect( checkPwsCompatibilitySlotAct, SIGNAL(triggered()),
-           this, SLOT(checkPwsCompatibilitySlot()) );
+  connect(checkPwsCompatibilitySlotAct, &QAction::triggered,
+          this, &ScenarioEditor::checkPwsCompatibilitySlot);
 
   // Check CCT compatibility
   auto* checkCCTCompatibilitySlotAct = new QAction ( QIcon(":/images/cct_checks.png"),
                                                     "Check CCT compatibility",this);
   sceToolbar->addAction(checkCCTCompatibilitySlotAct);
-  connect( checkCCTCompatibilitySlotAct, SIGNAL(triggered()),
-           this, SLOT(checkCCTCompatibilitySlot()) );
+  connect(checkCCTCompatibilitySlotAct, &QAction::triggered,
+          this, &ScenarioEditor::checkCCTCompatibilitySlot);
 
   // Check TSA compatibility
   auto* checkTSACompatibilitySlotAct = new QAction ( QIcon(":/images/tsa_checks.png"),
                                                     "Check TSA compatibility",this);
   sceToolbar->addAction(checkTSACompatibilitySlotAct);
-  connect( checkTSACompatibilitySlotAct, SIGNAL(triggered()),
-           this, SLOT(checkTSACompatibilitySlot()) );
+  connect(checkTSACompatibilitySlotAct, &QAction::triggered,
+          this, &ScenarioEditor::checkTSACompatibilitySlot);
 
   // Sort events of scenarios
   auto* sortScenarioEventsSlotAct = new QAction ( QIcon(":/images/sort.png"),
                                                  "Sort Events of scenarios",this);
   sceToolbar->addAction(sortScenarioEventsSlotAct);
-  connect( sortScenarioEventsSlotAct, SIGNAL(triggered()),
-           this, SLOT(sortScenarioEventsSlot()) );
+  connect(sortScenarioEventsSlotAct, &QAction::triggered,
+          this, &ScenarioEditor::sortScenarioEventsSlot);
 }
 
 void ScenarioEditor::updt(){
@@ -599,10 +599,10 @@ int ScenarioEditor::_scenarioDialog( Scenario* sce ){
   mainLay->addLayout( buttonLay );
   QPushButton ok("Ok");
   buttonLay->addWidget(&ok);
-  dialog->connect(&ok, SIGNAL(clicked()), dialog, SLOT(accept()));
+  dialog->connect(&ok, &QPushButton::clicked, dialog, &QDialog::accept);
   QPushButton cancel("Cancel");
   buttonLay->addWidget(&cancel);
-  dialog->connect(&cancel, SIGNAL(clicked()), dialog, SLOT(reject()));
+  dialog->connect(&cancel, &QPushButton::clicked, dialog, &QDialog::reject);
 
   if( dialog->exec() ){
     // Dialog executed properly
@@ -717,10 +717,10 @@ int ScenarioEditor::_eventDialog( Event* evn, int* sceId ){
   mainLay->addLayout( buttonLay );
   QPushButton ok("Ok");
   buttonLay->addWidget(&ok);
-  dialog->connect(&ok, SIGNAL(clicked()), dialog, SLOT(accept()));
+  dialog->connect(&ok, &QPushButton::clicked, dialog, &QDialog::accept);
   QPushButton cancel("Cancel");
   buttonLay->addWidget(&cancel);
-  dialog->connect(&cancel, SIGNAL(clicked()), dialog, SLOT(reject()));
+  dialog->connect(&cancel, &QPushButton::clicked, dialog, &QDialog::reject);
 
   if( dialog->exec() ){
     // Dialog executed properly

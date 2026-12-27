@@ -57,8 +57,8 @@ TabularMapperView::TabularMapperView(int type,
   _view->setSelectionMode(QAbstractItemView::SingleSelection);
   _view->setShowGrid(false);
   _view->resizeColumnsToContents();
-  connect( _view, SIGNAL(pressed(QModelIndex)),
-           this, SLOT(viewClickedSlot(QModelIndex)) );
+  connect(_view, &QTableView::pressed,
+          this, &TabularMapperView::viewClickedSlot);
 
   // Tidy up widgets
   addWidget( text );

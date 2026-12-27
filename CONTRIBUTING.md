@@ -108,14 +108,26 @@ scripts/check-unused-functions.py
 
 It runs cppcheck's `unusedFunction` check over the application and its
 tests, so a function only the tests call counts as used. It leaves out what
-cppcheck cannot see being called: Qt slots and signals connected by name
-(`SIGNAL()`, `SLOT()`, `&Class::name`), virtual functions and overrides, and
-the tests' slots. It takes about a minute, as cppcheck checks this only over
+cppcheck cannot see being called: virtual functions and overrides, and the
+tests' slots. It takes about a minute, as cppcheck checks this only over
 the whole program at once. Remove what it reports; a function unused on
 purpose is kept with a `// cppcheck-suppress unusedFunction` comment, saying
-why, on the line above it. The check matches slots by name, so a dead
-function with the same name as a connected slot or a virtual function is
-not reported.
+why, on the line above it.
+
+Connect signals and slots with member-function pointers, which the compiler
+checks and cppcheck sees as uses:
+
+```cpp
+connect(button, &QPushButton::clicked, this, &MainWindow::loadSlot);
+connect(spinBox, qOverload<int>(&QSpinBox::valueChanged), this, &Editor::tapSlot);
+```
+
+The check fails on the string-based `SIGNAL()` and `SLOT()` macros, which
+hide the call from cppcheck and fail only at run time.
+
+cppcheck matches functions by name, not by class, so a dead function is not
+reported while another function of the same name is used, or has the name
+of a virtual function.
 
 ### Complexity (lizard)
 

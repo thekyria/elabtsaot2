@@ -6,13 +6,15 @@ Usage: scripts/check-unused-functions.py
 Runs cppcheck's unusedFunction check over app/ (the application and its
 tests, so a function only the tests call counts as used), then drops what
 cppcheck cannot see being called:
-- Qt slots and signals that the code connects by name, with SIGNAL()/SLOT()
-  or &Class::name;
 - virtual functions and overrides, called through a base class;
 - the tests' private slots, which QTest calls.
 It prints the functions left and fails if there are any. A function that is
 unused on purpose is kept with a '// cppcheck-suppress unusedFunction'
 comment on the line above it.
+
+Signals and slots are connected with member-function pointers
+(&Class::name), which cppcheck sees as uses. The string-based SIGNAL() and
+SLOT() macros hide the call from it, so this also fails on any use of them.
 
 cppcheck checks unused functions only over the whole program at once, so
 this runs on one core and takes about a minute.
@@ -40,12 +42,21 @@ def sources():
     return out
 
 
-def called_by_name(texts):
-    """Names Qt or the language call without cppcheck seeing it."""
+def string_connects(texts):
+    """Lines of code (not comments) that use SIGNAL() or SLOT()."""
+    out = []
+    for path, text in texts.items():
+        for number, line in enumerate(text.splitlines(), 1):
+            code = line.split('//', 1)[0]
+            if re.search(r'\b(?:SIGNAL|SLOT)\s*\(', code):
+                out.append('%s:%d' % (path, number))
+    return out
+
+
+def virtual_names(texts):
+    """Names of virtual functions and overrides, called through a base class."""
     names = set()
     for text in texts.values():
-        names.update(re.findall(r'\b(?:SLOT|SIGNAL)\(\s*(\w+)', text))
-        names.update(re.findall(r'&\w+::(\w+)', text))
         names.update(re.findall(r'\b(\w+)\s*\([^;{)]*\)[^;{]*\boverride\b', text))
         names.update(re.findall(r'\bvirtual\b[^;{(]*?\b(\w+)\s*\(', text))
     return names
@@ -66,6 +77,11 @@ def test_slots(texts):
 
 def main():
     texts = sources()
+    strings = string_connects(texts)
+    for where in strings:
+        print('%s: connect with &Class::name, not SIGNAL() or SLOT()' % where)
+    if strings:
+        sys.exit('check-unused-functions: %d string-based connect(s)' % len(strings))
     includes = sorted({'-I' + os.path.dirname(p) for p in texts})
     cmd = ['cppcheck', '--enable=unusedFunction', '--std=c++20', '--library=qt',
            '--inline-suppr', '--quiet', '--suppress=missingIncludeSystem',
@@ -81,15 +97,14 @@ def main():
     if result.returncode != 0:
         sys.exit('check-unused-functions: cppcheck failed (exit code %d)' % result.returncode)
 
-    by_name = called_by_name(texts)
+    virtual = virtual_names(texts)
     slots = test_slots(texts)
     left = [(f, n, name) for f, n, name in findings
-            if name not in by_name and name not in slots.get(f, set())]
+            if name not in virtual and name not in slots.get(f, set())]
     for f, n, name in sorted(left):
         print("%s:%d: '%s' is never called" % (f, n, name))
-    print('check-unused-functions: %d reported by cppcheck, %d called by Qt or '
-          'through a base class, %d unused' % (len(findings), len(findings) - len(left),
-                                               len(left)))
+    print('check-unused-functions: %d reported by cppcheck, %d virtual or test '
+          'slots, %d unused' % (len(findings), len(findings) - len(left), len(left)))
     sys.exit(1 if left else 0)
 
 

@@ -79,37 +79,35 @@ MainWindow::MainWindow(Powersystem*& pws,
 
 
   _sip = new SidePane(this);
-  connect( _sip, SIGNAL(buttonSplash_clicked()),
-           this, SLOT(showSplash()) );
-  connect( _sip, SIGNAL(buttonPowersystem_clicked()),
-           this, SLOT(showPowersystem()) );
-  connect( _sip, SIGNAL(buttonSSAnalysis_clicked()),
-           this, SLOT(showSSAnalysis()) );
-  connect( _sip, SIGNAL(buttonScenarios_clicked()),
-           this, SLOT(showScenarios()) );
-  connect( _sip, SIGNAL(buttonTDAnalysis_clicked()),
-           this, SLOT(showTDAnalysis()) );
-  connect( _sip, SIGNAL(buttonCommunication_clicked()),
-           this, SLOT(showCommunication()) );
-  connect( _sip, SIGNAL(buttonCalibration_clicked()),
-           this, SLOT(showCalibration()) );
-  connect( _sip, SIGNAL(buttonMapper_clicked()),
-           this, SLOT(showMapper()) );
-  connect( _sip, SIGNAL(buttonFitter_clicked()),
-           this, SLOT(showFitter()) );
-  connect( _sip, SIGNAL(buttonAuxiliary_clicked()),
-           this, SLOT(showAuxiliary()) );
+  connect(_sip, &SidePane::buttonSplash_clicked,
+          this, &MainWindow::showSplash);
+  connect(_sip, &SidePane::buttonPowersystem_clicked,
+          this, &MainWindow::showPowersystem);
+  connect(_sip, &SidePane::buttonSSAnalysis_clicked,
+          this, &MainWindow::showSSAnalysis);
+  connect(_sip, &SidePane::buttonScenarios_clicked,
+          this, &MainWindow::showScenarios);
+  connect(_sip, &SidePane::buttonTDAnalysis_clicked,
+          this, &MainWindow::showTDAnalysis);
+  connect(_sip, &SidePane::buttonCommunication_clicked,
+          this, &MainWindow::showCommunication);
+  connect(_sip, &SidePane::buttonCalibration_clicked,
+          this, &MainWindow::showCalibration);
+  connect(_sip, &SidePane::buttonMapper_clicked,
+          this, &MainWindow::showMapper);
+  connect(_sip, &SidePane::buttonFitter_clicked,
+          this, &MainWindow::showFitter);
+  connect(_sip, &SidePane::buttonAuxiliary_clicked,
+          this, &MainWindow::showAuxiliary);
   _net = new PowersystemEditor( _pws, _emu->mmd(), this );
   _net->init();
   _ssAnl = new SSAnalysisEditor( _pws, sse, sse_mrn, sse_mlp, sse_fen, this );
   _sce = new ScenarioEditor( _scs, _pws, this );
   _tdAnl = new TDAnalysisEditor( _net->smd(), _scs, tde, tde_hwe, tde_swe, trb, this );
-//  connect( _anl, SIGNAL(mmdChanged()), this, SLOT(mmdChangedSlot()) );
-//  connect( _anl, SIGNAL(emuChanged(bool)), this, SLOT(emuChangedSlot(bool)) );
   // Hardware related editors
   _com = new CommunicationEditor( _emu, this );
-  connect( _com, SIGNAL(usbChanged()), this, SLOT(usbChangedSlot()) );
-  connect( _com, SIGNAL(emuChanged(bool)), this, SLOT(emuChangedSlot(bool)) );
+  connect(_com, &CommunicationEditor::usbChanged, this, &MainWindow::usbChangedSlot);
+  connect(_com, &CommunicationEditor::emuChanged, this, &MainWindow::emuChangedSlot);
   _cal = new CalibrationEditor( _emu, _con );
   _map = new MapperEditor( _emu, this );
   _fit = new FitterEditor( _emu, this );
@@ -120,66 +118,66 @@ MainWindow::MainWindow(Powersystem*& pws,
   // File menu
   QMenu* fileMenu = menuBar()->addMenu("File");
   auto* loadAct = new QAction( "Load", this);
-  connect( loadAct, SIGNAL(triggered()), this, SLOT(loadSlot()) );
+  connect(loadAct, &QAction::triggered, this, &MainWindow::loadSlot);
   fileMenu->addAction( loadAct );
 
   auto* exitAct = new QAction( "Exit", this);
-  connect( exitAct, SIGNAL(triggered()), this, SLOT(close()));
+  connect(exitAct, &QAction::triggered, this, &MainWindow::close);
   fileMenu->addAction( exitAct );
 
   // Project menu
   QMenu* projectMenu = menuBar()->addMenu("Project");
   auto* importPowersystemAct  = new QAction( "Import Powersystem", this );
   projectMenu->addAction( importPowersystemAct );
-  connect( importPowersystemAct, SIGNAL(triggered()),
-           this, SLOT(importPowersystemSlot()) );
+  connect(importPowersystemAct, &QAction::triggered,
+          this, &MainWindow::importPowersystemSlot);
 
   auto* importSchematicAct = new QAction( "Import Schematic", this );
   projectMenu->addAction( importSchematicAct );
-  connect( importSchematicAct, SIGNAL(triggered()),
-           this, SLOT(importSchematicSlot()) );
+  connect(importSchematicAct, &QAction::triggered,
+          this, &MainWindow::importSchematicSlot);
 
   auto* importMappingAct = new QAction( "Import Mapping", this );
   projectMenu->addAction( importMappingAct );
-  connect( importMappingAct, SIGNAL(triggered()),
-           this, SLOT(importMappingSlot()) );
+  connect(importMappingAct, &QAction::triggered,
+          this, &MainWindow::importMappingSlot);
 
   auto* importScenarioSetAct = new QAction( "Import Scenario Set", this );
   projectMenu->addAction( importScenarioSetAct );
-  connect( importScenarioSetAct, SIGNAL(triggered()),
-           this, SLOT(importScenarioSetSlot()) );
+  connect(importScenarioSetAct, &QAction::triggered,
+          this, &MainWindow::importScenarioSetSlot);
 
   auto* importCalibrationValuesAct = new QAction( "Import Calibration Values", this );
   projectMenu->addAction( importCalibrationValuesAct );
-  connect( importCalibrationValuesAct, SIGNAL(triggered()),
-           this, SLOT(importCalibrationSlot()) );
+  connect(importCalibrationValuesAct, &QAction::triggered,
+          this, &MainWindow::importCalibrationSlot);
 
   projectMenu->addSeparator();
 
   auto* exportPowersystemAct  = new QAction( "Export Powersystem", this );
   projectMenu->addAction( exportPowersystemAct );
-  connect( exportPowersystemAct, SIGNAL(triggered()),
-           this, SLOT(exportPowersystemSlot()) );
+  connect(exportPowersystemAct, &QAction::triggered,
+          this, &MainWindow::exportPowersystemSlot);
 
   auto* exportSchematicAct = new QAction( "Export Schematic", this );
   projectMenu->addAction( exportSchematicAct );
-  connect( exportSchematicAct, SIGNAL(triggered()),
-           this, SLOT(exportSchematicSlot()) );
+  connect(exportSchematicAct, &QAction::triggered,
+          this, &MainWindow::exportSchematicSlot);
 
   auto* exportMappingAct = new QAction( "Export Mapping", this );
   projectMenu->addAction( exportMappingAct );
-  connect( exportMappingAct, SIGNAL(triggered()),
-           this, SLOT(exportMappingSlot()) );
+  connect(exportMappingAct, &QAction::triggered,
+          this, &MainWindow::exportMappingSlot);
 
   auto* exportScenarioSetAct = new QAction( "Export Scenario Set", this );
   projectMenu->addAction( exportScenarioSetAct );
-  connect( exportScenarioSetAct, SIGNAL(triggered()),
-           this, SLOT(exportScenarioSetSlot()) );
+  connect(exportScenarioSetAct, &QAction::triggered,
+          this, &MainWindow::exportScenarioSetSlot);
 
   auto* exportCalibrationValuesAct = new QAction( "Export Calibration Values", this );
   projectMenu->addAction( exportCalibrationValuesAct );
-  connect( exportCalibrationValuesAct, SIGNAL(triggered()),
-           this, SLOT(exportCalibrationSlot()) );
+  connect(exportCalibrationValuesAct, &QAction::triggered,
+          this, &MainWindow::exportCalibrationSlot);
 
   // Help menu
   QMenu* helpMenu = menuBar()->addMenu("Help");
@@ -407,11 +405,6 @@ void MainWindow::emuChangedSlot(bool complete){
 //    _cal->init();
     _fit->updt();
   }
-}
-
-void MainWindow::mmdChangedSlot(){
-  _map->updt();
-  return;
 }
 
 void MainWindow::importPowersystem( QString const& filename ){

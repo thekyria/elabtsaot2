@@ -131,10 +131,10 @@ int ResultsRequestDetailsDialog::exec(){
     layoutMain->addLayout( selectLay );
   auto* selectBut = new QPushButton("Select all");
   selectLay->addWidget( selectBut );
-  connect( selectBut, SIGNAL(clicked()), this, SLOT(selectAll()) );
+  connect(selectBut, &QPushButton::clicked, this, &ResultsRequestDetailsDialog::selectAll);
   auto* deselectBut = new QPushButton("Deselect all");
   selectLay->addWidget( deselectBut );
-  connect( deselectBut, SIGNAL(clicked()), this, SLOT(deselectAll()) );
+  connect(deselectBut, &QPushButton::clicked, this, &ResultsRequestDetailsDialog::deselectAll);
 
   // Description
   auto* footerBox = new QGroupBox( "Footer", dialog );
@@ -151,10 +151,10 @@ int ResultsRequestDetailsDialog::exec(){
   layoutMain->addLayout( layoutButtons );
   auto* ok = new QPushButton("Ok");
   layoutButtons->addWidget( ok );
-  dialog->connect( ok, SIGNAL(clicked()), dialog, SLOT(accept()));
+  dialog->connect(ok, &QPushButton::clicked, dialog, &QDialog::accept);
   auto* cancel = new QPushButton("Cancel");
   layoutButtons->addWidget( cancel );
-  dialog->connect( cancel, SIGNAL(clicked()), dialog, SLOT(reject()));
+  dialog->connect(cancel, &QPushButton::clicked, dialog, &QDialog::reject);
 
   if( dialog->exec() ){
     // Dialog executed properly

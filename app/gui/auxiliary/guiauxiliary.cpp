@@ -49,10 +49,10 @@ int guiauxiliary::askInt(QString const& title, int& val, int const& min, int con
   mainLay.addLayout(&buttonsLay);
   QPushButton okBut("Ok");
   buttonsLay.addWidget(&okBut);
-  dialog.connect(&okBut, SIGNAL(clicked()), &dialog, SLOT(accept()));
+  dialog.connect(&okBut, &QPushButton::clicked, &dialog, &QDialog::accept);
   QPushButton cancelBut("Cancel");
   buttonsLay.addWidget(&cancelBut);
-  dialog.connect(&cancelBut, SIGNAL(clicked()), &dialog, SLOT(reject()));
+  dialog.connect(&cancelBut, &QPushButton::clicked, &dialog, &QDialog::reject);
 
   bool ans = dialog.exec();
   if (!ans) // Dialog cancelled or not executed correctly
@@ -83,10 +83,10 @@ int guiauxiliary::askString(QString const& title, std::string& v){
   mainLay->addLayout(buttonLay);
   auto* okb = new QPushButton("OK");
   buttonLay->addWidget(okb);
-  dialog->connect(okb, SIGNAL(clicked()), dialog, SLOT(accept()));
+  dialog->connect(okb, &QPushButton::clicked, dialog, &QDialog::accept);
   auto* cancelb = new QPushButton("Cancel");
   buttonLay->addWidget(cancelb);
-  dialog->connect(cancelb, SIGNAL(clicked()), dialog, SLOT(reject()));
+  dialog->connect(cancelb, &QPushButton::clicked, dialog, &QDialog::reject);
 
   // Execute dialog
   if ( dialog->exec() ){

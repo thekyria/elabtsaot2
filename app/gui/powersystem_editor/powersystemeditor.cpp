@@ -47,8 +47,8 @@ PowersystemEditor::PowersystemEditor( Powersystem* pws,
   auto* resetSchematicAct = new QAction( QIcon(":/images/reset.png"),
                                             "Reset schematic", ntwToolbar );
   ntwToolbar->addAction( resetSchematicAct );
-  connect( resetSchematicAct, SIGNAL( triggered() ),
-           this, SLOT( resetSchematicSlot()) );
+  connect(resetSchematicAct, &QAction::triggered,
+          this, &PowersystemEditor::resetSchematicSlot);
 
   // -- Separator
   ntwToolbar->addSeparator();
@@ -57,57 +57,57 @@ PowersystemEditor::PowersystemEditor( Powersystem* pws,
   auto* clearPowersystemAct = new QAction( QIcon(":/images/clearall.png"),
                                               "Clear power system", ntwToolbar);
   ntwToolbar->addAction( clearPowersystemAct );
-  connect( clearPowersystemAct, SIGNAL( triggered() ),
-           this, SLOT( clearPowersystem() ) );
+  connect(clearPowersystemAct, &QAction::triggered,
+          this, &PowersystemEditor::clearPowersystem);
 
   // Remove selected elements act (button)
   auto* removeElementAct = new QAction( QIcon(":/images/delete.png"),
                                         "Remove selected elements", ntwToolbar );
   ntwToolbar->addAction( removeElementAct );
-  connect( removeElementAct, SIGNAL( triggered() ),
-           this, SLOT( removeSelectedElements() ) );
+  connect(removeElementAct, &QAction::triggered,
+          this, &PowersystemEditor::removeSelectedElements);
 
   // Edit selected element act (button)
   auto* editElementAct = new QAction( QIcon(":/images/edit.png"),
                                          "Edit element", ntwToolbar );
   ntwToolbar->addAction( editElementAct );
-  connect( editElementAct, SIGNAL( triggered() ),
-           this, SLOT( editElement() ) );
+  connect(editElementAct, &QAction::triggered,
+          this, &PowersystemEditor::editElement);
 
   // Add bus act (button)
   auto* addBusAct = new QAction ( QIcon(":/images/bus.png"),
                                      "Add bus", ntwToolbar);
   ntwToolbar->addAction( addBusAct );
-  connect( addBusAct, SIGNAL( triggered()),
-           this, SLOT( addBusSlot() ) );
+  connect(addBusAct, &QAction::triggered,
+          this, &PowersystemEditor::addBusSlot);
 
   // Add branch act (button)
   auto* addBranchAct = new QAction ( QIcon(":/images/branch.png"),
                                         "Add branch", ntwToolbar);
   ntwToolbar->addAction( addBranchAct );
-  connect( addBranchAct, SIGNAL( triggered()),
-           this, SLOT( addBranchSlot() ) );
+  connect(addBranchAct, &QAction::triggered,
+          this, &PowersystemEditor::addBranchSlot);
 
   // Add generator act (button)
   auto* addGeneratorAct = new QAction ( QIcon(":/images/generator.png"),
                                            "Add generator", ntwToolbar);
   ntwToolbar->addAction( addGeneratorAct );
-  connect( addGeneratorAct, SIGNAL( triggered()),
-           this, SLOT( addGeneratorSlot() ) );
+  connect(addGeneratorAct, &QAction::triggered,
+          this, &PowersystemEditor::addGeneratorSlot);
 
   // Add load act (button)
   auto* addLoadAct = new QAction ( QIcon(":/images/load.png"),
                                       "Add load", ntwToolbar);
   ntwToolbar->addAction( addLoadAct );
-  connect( addLoadAct, SIGNAL( triggered()),
-           this, SLOT( addLoadSlot() ) );
+  connect(addLoadAct, &QAction::triggered,
+          this, &PowersystemEditor::addLoadSlot);
 
   // Validate powersystem button (action)
   auto* validateAct = new QAction( QIcon(":/images/validate.png"),
                                       "Validate powersystem", ntwToolbar );
   ntwToolbar->addAction( validateAct );
-  connect( validateAct, SIGNAL( triggered() ),
-           this, SLOT(validatePowersystem()) );
+  connect(validateAct, &QAction::triggered,
+          this, &PowersystemEditor::validatePowersystem);
 
   // -- Separator
   ntwToolbar->addSeparator();
@@ -116,35 +116,35 @@ PowersystemEditor::PowersystemEditor( Powersystem* pws,
   auto* zoomInAct = new QAction( QIcon(":/images/zoom-in.png"),
                                     "Zoom in", ntwToolbar );
   ntwToolbar->addAction( zoomInAct );
-  connect( zoomInAct, SIGNAL( triggered() ),
-           _sch, SLOT(zoomIn()) );
+  connect(zoomInAct, &QAction::triggered,
+          _sch, &SchematicEditor::zoomIn);
 
   // Zoom out button (action)
   auto* zoomOutAct = new QAction( QIcon(":/images/zoom-out.png"),
                                      "Zoom out", ntwToolbar );
   ntwToolbar->addAction( zoomOutAct );
-  connect( zoomOutAct, SIGNAL( triggered() ),
-           _sch, SLOT(zoomOut()) );
+  connect(zoomOutAct, &QAction::triggered,
+          _sch, &SchematicEditor::zoomOut);
 
   // Zoom fit button (action)
   auto* zoomFitAct = new QAction( QIcon(":/images/zoom-fit.png"),
                                      "Zoom fit", ntwToolbar );
   ntwToolbar->addAction( zoomFitAct );
-  connect( zoomFitAct, SIGNAL( triggered() ),
-           _sch, SLOT(zoomFit()) );
+  connect(zoomFitAct, &QAction::triggered,
+          _sch, &SchematicEditor::zoomFit);
 
   // Take snapshot view (action)
   auto* takeSnapshotAct = new QAction( QIcon(":/images/snapshot.png"),
                                           "Take snapshot", ntwToolbar );
   ntwToolbar->addAction( takeSnapshotAct );
-  connect( takeSnapshotAct, SIGNAL( triggered() ),
-           _sch, SLOT(snapshot()) );
+  connect(takeSnapshotAct, &QAction::triggered,
+          _sch, &SchematicEditor::snapshot);
 
   // ----- Schematic editor -----
   addWidget(_sch);
 
-  connect( _tbl, SIGNAL(componentSelected(int,uint)),
-           _sch, SLOT(componentSelectedSlot(int,uint)) );
+  connect(_tbl, &TabularPowersystemEditor::componentSelected,
+          _sch, &SchematicEditor::componentSelectedSlot);
 }
 
 PowersystemEditor::~PowersystemEditor(){ delete _smd; }

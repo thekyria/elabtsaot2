@@ -72,8 +72,8 @@ int AddPlotDialog::exec(){
   int varId = variableCombo->findData( _plotProperties.variable );
   variableCombo->setCurrentIndex( varId );
   variableCombo->setEnabled( _editable );
-  connect( variableCombo, SIGNAL(currentIndexChanged(int)),
-           this, SLOT(variableChangedSlot(int)) );
+  connect(variableCombo, qOverload<int>(&QComboBox::currentIndexChanged),
+          this, &AddPlotDialog::variableChangedSlot);
 
   // Description
   QHBoxLayout descLay;
@@ -95,10 +95,10 @@ int AddPlotDialog::exec(){
   layoutMain.addLayout( &layoutButtons );
   QPushButton ok("Ok");
   layoutButtons.addWidget( &ok );
-  dialog.connect(&ok, SIGNAL(clicked()), &dialog, SLOT(accept()));
+  dialog.connect(&ok, &QPushButton::clicked, &dialog, &QDialog::accept);
   QPushButton cancel("Cancel");
   layoutButtons.addWidget( &cancel );
-  dialog.connect(&cancel, SIGNAL(clicked()), &dialog, SLOT(reject()));
+  dialog.connect(&cancel, &QPushButton::clicked, &dialog, &QDialog::reject);
 
   // In order to update the entries of the widgets
   this->variableChangedSlot( variableCombo->currentIndex() );

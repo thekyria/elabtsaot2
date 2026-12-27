@@ -53,8 +53,8 @@ int CurvePropertiesDialog::exec(){
   layoutPlot->addWidget(_formPlot);
   for (auto& p : _plots)
     _formPlot->addItem( p->title().text() );
-  connect( _formPlot, SIGNAL(currentIndexChanged(int)),
-           this, SLOT(plotSelectedSlot(int)) );
+  connect(_formPlot, qOverload<int>(&QComboBox::currentIndexChanged),
+          this, &CurvePropertiesDialog::plotSelectedSlot);
 
   // Curves box
   auto* layoutCurve = new QHBoxLayout();
@@ -63,8 +63,8 @@ int CurvePropertiesDialog::exec(){
   layoutCurve->addWidget(labelCurve);
   _formCurve = new QComboBox();
   layoutCurve->addWidget(_formCurve);
-  connect( _formCurve, SIGNAL(currentIndexChanged(int)),
-           this, SLOT(curveSelectedSlot(int)) );
+  connect(_formCurve, qOverload<int>(&QComboBox::currentIndexChanged),
+          this, &CurvePropertiesDialog::curveSelectedSlot);
 
   // Curve name box
   auto *layoutName = new QHBoxLayout();
@@ -82,8 +82,8 @@ int CurvePropertiesDialog::exec(){
   _colorButton = new QPushButton(QIcon(), "Choose color");
   layoutColor->addWidget( _colorButton );
   _setColor( _color );
-  connect( _colorButton, SIGNAL(clicked()),
-           this, SLOT(chooseColorSlot()) );
+  connect(_colorButton, &QPushButton::clicked,
+          this, &CurvePropertiesDialog::chooseColorSlot);
 //  _formColor = new QComboBox();
 //  layoutColor->addWidget(_formColor);
 //  _formColor->addItem("Black");
@@ -123,10 +123,10 @@ int CurvePropertiesDialog::exec(){
   layoutMain->addLayout( layoutButtons );
   auto *ok =  new QPushButton("Ok");
   layoutButtons->addWidget( ok );
-  connect(ok, SIGNAL(clicked()), dialog, SLOT(accept()));
+  connect(ok, &QPushButton::clicked, dialog, &QDialog::accept);
   auto *cancel = new QPushButton("Cancel");
   layoutButtons->addWidget( cancel );
-  connect(cancel, SIGNAL(clicked()), dialog, SLOT(reject()));
+  connect(cancel, &QPushButton::clicked, dialog, &QDialog::reject);
 
   // Initialization
   plotSelectedSlot( _formPlot->currentIndex() );

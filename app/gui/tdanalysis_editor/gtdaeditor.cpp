@@ -54,37 +54,37 @@ GTDAEditor::GTDAEditor( PwsSchematicModel const* smd, TDEngine* const& tde,
   auto* clearGTDAEditorAct( new QAction( QIcon(),
                                           "Clear editor", gtdaEditorToolbar ) );
   gtdaEditorToolbar->addAction( clearGTDAEditorAct );
-  connect( clearGTDAEditorAct, SIGNAL(triggered()),
-           this, SLOT(clearSlot()) );
+  connect(clearGTDAEditorAct, &QAction::triggered,
+          this, &GTDAEditor::clearSlot);
 
   auto* branchStabCheckAct = new QAction( QIcon(),
                                    "Branch stability check", gtdaEditorToolbar);
   gtdaEditorToolbar->addAction( branchStabCheckAct );
-  connect( branchStabCheckAct, SIGNAL(triggered()),
-           this, SLOT(branchStabCheckSlot()) );
+  connect(branchStabCheckAct, &QAction::triggered,
+          this, &GTDAEditor::branchStabCheckSlot);
 
   auto* cctCheckAct = new QAction( QIcon(),
                                       "CCT check", gtdaEditorToolbar );
   gtdaEditorToolbar->addAction( cctCheckAct );
-  connect( cctCheckAct, SIGNAL(triggered()),
-           this, SLOT(cctCheckSlot()) );
+  connect(cctCheckAct, &QAction::triggered,
+          this, &GTDAEditor::cctCheckSlot);
 
   gtdaEditorToolbar->addSeparator(); // -----
 
   auto* zoomInAct = new QAction( QIcon(":/images/zoom-in.png"),
                                     "Zoom in", gtdaEditorToolbar );
   gtdaEditorToolbar->addAction( zoomInAct );
-  connect(zoomInAct, SIGNAL(triggered()), _gav, SLOT(zoomIn()));
+  connect(zoomInAct, &QAction::triggered, _gav, &GTDAViewer::zoomIn);
 
   auto* zoomOutAct = new QAction( QIcon(":/images/zoom-out.png"),
                                      "Zoom out", gtdaEditorToolbar );
   gtdaEditorToolbar->addAction( zoomOutAct );
-  connect(zoomOutAct, SIGNAL(triggered()), _gav, SLOT(zoomOut()));
+  connect(zoomOutAct, &QAction::triggered, _gav, &GTDAViewer::zoomOut);
 
   auto* zoomFitAct = new QAction( QIcon(":/images/zoom-fit.png"),
                                      "Zoom fit", gtdaEditorToolbar );
   gtdaEditorToolbar->addAction( zoomFitAct );
-  connect(zoomFitAct, SIGNAL(triggered()), _gav, SLOT(zoomFit()));
+  connect(zoomFitAct, &QAction::triggered, _gav, &GTDAViewer::zoomFit);
 
   gtdaEditorToolbar->addSeparator(); // -----
 
@@ -311,10 +311,10 @@ int GTDAEditor::_branchStabCheckDialog(double& faultTime, bool& trip){
   mainLay->addLayout( layoutButtons );
   auto *ok =  new QPushButton("Ok");
   layoutButtons->addWidget( ok );
-  connect( ok, SIGNAL(clicked()), dialog, SLOT(accept()));
+  connect(ok, &QPushButton::clicked, dialog, &QDialog::accept);
   auto *cancel = new QPushButton("Cancel");
   layoutButtons->addWidget( cancel );
-  connect( cancel, SIGNAL(clicked()), dialog, SLOT(reject()));
+  connect(cancel, &QPushButton::clicked, dialog, &QDialog::reject);
 
   // Execute dialog
   if ( dialog->exec() ){
@@ -381,10 +381,10 @@ int GTDAEditor::_cctCheckDialog( double& precision,
   mainLay->addLayout( layoutButtons );
   auto *ok =  new QPushButton("Ok");
   layoutButtons->addWidget( ok );
-  connect( ok, SIGNAL(clicked()), dialog, SLOT(accept()));
+  connect(ok, &QPushButton::clicked, dialog, &QDialog::accept);
   auto *cancel = new QPushButton("Cancel");
   layoutButtons->addWidget( cancel );
-  connect( cancel, SIGNAL(clicked()), dialog, SLOT(reject()));
+  connect(cancel, &QPushButton::clicked, dialog, &QDialog::reject);
 
   // Execute dialog
   if ( dialog->exec() ){

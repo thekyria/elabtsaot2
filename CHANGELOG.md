@@ -16,6 +16,11 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- Signals and slots are connected with member-function pointers
+  (`&Class::name`) instead of the `SIGNAL()`/`SLOT()` strings: the compiler
+  checks every connection, where a typo used to fail only at run time with a
+  warning. The unused-function check now fails on `SIGNAL()`/`SLOT()`, and no
+  longer needs to treat every connected name as used.
 - The tests are split by area into six Qt Test programs (`tst_powerflow`,
   `tst_io`, `tst_scenario`, `tst_simulator`, `tst_examples`,
   `tst_auxiliary`), which replace `tst_core`. `ctest` runs them in parallel
@@ -28,6 +33,7 @@ and versions follow [Semantic Versioning](https://semver.org/).
   `Node::set_*_pot_*_swA` setters, `PwsMapperModel::display_hints`,
   `MainWindow::con`, `TabularPowersystemEditor::collapseAll` and
   `TabularPowersystemView::collapseView`.
+- `MainWindow::mmdChangedSlot`, which only a commented-out connect named.
 
 ## [2.1.0] - 2026-12-27
 
