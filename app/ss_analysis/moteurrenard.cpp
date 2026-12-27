@@ -178,7 +178,7 @@ int MoteurRenard::do_solvePowerFlow(Powersystem const& pws, vector<complex>& V) 
         J21(    k,Npv+m) = imag(dSdVa(pq[k],pq[m])); // Npq, Npq
         J22(    k,    m) = imag(dSdVm(pq[k],pq[m])); // Npq, Npq
       }
-    } // TODO: compact this into one loop with range checks!
+    }
 //    cout << "J11: " << J11 << endl;
 //    cout << "J12: " << J12 << endl;
 //    cout << "J21: " << J21 << endl;

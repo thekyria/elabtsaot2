@@ -70,7 +70,7 @@ TabularMapperView::TabularMapperView(int type,
   // _view and enable selection by rows
   if ( !editable ){
     _view->setEditTriggers( QAbstractItemView::NoEditTriggers );
-    _view->setSelectionBehavior( QAbstractItemView::SelectRows ); //TODO test!
+    _view->setSelectionBehavior( QAbstractItemView::SelectRows );
   }
 
   _view->show();

@@ -79,8 +79,9 @@ void SchematicViewer::paintEvent(QPaintEvent* event){
   _translationTransform.translate( _xref , _yref);
   _scalingTransform.reset();
   _scalingTransform.scale( _scale , _scale );
-  // Final transformation: [translation] followed by a [scaling]
-  _finalTransform = _scalingTransform * _translationTransform;
+  // Final transformation: [translation] followed by a [scaling]; QTransform
+  // a * b applies a first
+  _finalTransform = _translationTransform * _scalingTransform;
   painter.setTransform(_finalTransform);
   // Calculate inverse transform for mouse tracking reasons
   _inverseTransform = _finalTransform.inverted( &_isInvertible );
@@ -448,6 +449,10 @@ void SchematicViewer::zoomFit(){
       maxy = cd->y2;
   }
 
+  // Nothing to fit
+  if( minx > maxx || miny > maxy )
+    return;
+
   // Add some padding around bounding rectangle
   minx -= 30; maxx += 30;
   miny -= 30; maxy += 30;
@@ -460,7 +465,7 @@ void SchematicViewer::zoomFit(){
   if( _scale > SCALEMAX )
     _scale = SCALEMAX;
   if( _scale < SCALEMIN )
-    _scale = SCALEMAX;
+    _scale = SCALEMIN;
 
   // Update view
   repaint();

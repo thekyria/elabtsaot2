@@ -999,7 +999,6 @@ int TDEmulator::do_checkStability( vector<Scenario> const& scenarios,
     genInstabilityTime->clear();
   vector<uint32_t> readBuffer;
   constexpr auto mask8 = auxiliary::lowBits<uint32_t>(8);
-//  uint32_t mask16 = (1<<16)-1; // TODO: use to extract time to first instabil
   for ( size_t sliceId = 0 ; sliceId != _emu->getHwSliceCount() ; ++sliceId ){
     // Read results
     int const devId = _emu->sliceDeviceMap(sliceId);

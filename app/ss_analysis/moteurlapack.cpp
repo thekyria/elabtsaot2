@@ -161,6 +161,9 @@ int MoteurLapack::do_solvePowerFlow(Powersystem const& pws, vector<complex>& V) 
       sl.push_back(k);
     }
   }
+  // Every method needs at least one bus with a set voltage angle
+  if (sl.empty())
+    return 3;
 
   switch(method){
   /*****************************************************************************
@@ -218,7 +221,7 @@ int MoteurLapack::do_solvePowerFlow(Powersystem const& pws, vector<complex>& V) 
           J21(    k,Npv+m) = imag(dSdVa(pq[k],pq[m])); // Npq, Npq
           J22(    k,    m) = imag(dSdVm(pq[k],pq[m])); // Npq, Npq
         }
-      } // TODO: compact this into one loop with range checks!
+      }
       matrix<double,column_major> J(Npv+2*Npq,Npv+2*Npq);
       range const r1(0,Npv+Npq), r2(Npv+Npq,Npv+2*Npq);
       project(J, r1, r1) = J11;
@@ -265,7 +268,6 @@ int MoteurLapack::do_solvePowerFlow(Powersystem const& pws, vector<complex>& V) 
   /*****************************************************************************
    * DC POWERFLOW METHOD
    ****************************************************************************/
-  // TODO! if more slacks, only the first considered
   case MLP_METHOD_DC:{
     // Active power injected to bus by gens and loads
     vector<double> const Pset = real(Sset);
@@ -303,11 +305,13 @@ int MoteurLapack::do_solvePowerFlow(Powersystem const& pws, vector<complex>& V) 
     matrix<double,column_major> Bp( ssutils::indexMatrix(B,pvpq,pvpq) );
     vector<double> Pp(ssutils::indexVector(P,pvpq));
 
-    // Compute slack bus correction
-    vector<double> Bsl( column(B,sl[0]) );
-    Bsl = ssutils::indexVector(Bsl,pvpq);
-    vector<double> const Psl( Bsl*Va(sl[0]));
-    Pp -= Psl;
+    // Compute slack bus correction: every slack bus has a set angle
+    for (size_t const s : sl){
+      vector<double> Bsl( column(B,s) );
+      Bsl = ssutils::indexVector(Bsl,pvpq);
+      vector<double> const Psl( Bsl*Va(s) );
+      Pp -= Psl;
+    }
 
     // Compute intermediate angle result
     vector<double> Vap(Pp);

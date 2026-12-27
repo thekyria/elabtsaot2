@@ -28,11 +28,9 @@ struct TDResultsPlotProperties{
       units(physics::variableToString(
         physics::defaultUnitOfVariable(variable_))){}
 
-//  std::string name;        // Name of the plot
   int variable;       // physics::variable; the variable plotted in different
                       // curves in the plot
   std::string units;       // Units for different curves in the plot
-//  std::set<std::string> units;  // Units for different curves in the plot // TODO
 
 };
 

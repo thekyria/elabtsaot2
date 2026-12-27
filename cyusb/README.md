@@ -40,9 +40,9 @@ top-level README.
 `cyusb/` or `third_party/cypress-cyapi/` changes:
 
 - MSVC builds for Win32 and x64, Release and Debug, with warnings as errors.
-  The built DLLs are attached to each run as artifacts; the Win32 Release one
-  can replace `lib/CyUSB.dll`. `cyusb_test` is built but not run, since it
-  needs hardware.
+  The built DLLs and `.lib` files are attached to each run as artifacts; the
+  Win32 Release ones suit a 32-bit elabtsaot2 build (copy them into `lib/`).
+  `cyusb_test` is built but not run, since it needs hardware.
 - A MinGW compile check (compile only; MinGW can't link `CyAPI.lib`).
 - cppcheck and clang-tidy (configured in the repository's top-level
   [`.clang-tidy`](../.clang-tidy), shared with `app/`).

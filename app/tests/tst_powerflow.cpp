@@ -10,6 +10,7 @@
 #include "moteurlapack.h"
 #include "moteurrenard.h"
 #include "powersystem.h"
+#include "property.h"
 #include "ssengine.h"
 #include "ssutils.h"
 
@@ -57,6 +58,11 @@ Powersystem twoBusSystem() {
   return pws;
 }
 
+// MoteurLapack's property keys (an enum private to moteurlapack.cpp)
+constexpr int kLapackFlatStart = 0;
+constexpr int kLapackMethod = 3;
+constexpr int kLapackMethodDc = 1;
+
 }  // namespace
 
 class TestPowerFlow : public QObject {
@@ -71,6 +77,8 @@ class TestPowerFlow : public QObject {
   void branchFlowsAddUpToBusPower();
   void branchFlowOfTransformerAndOfflineBranch();
   void deleteBusRecursive();
+  void dcPowerFlowTwoSlacks();
+  void powerFlowNeedsSlack();
 };
 
 void TestPowerFlow::powerFlowTwoBus_data() {
@@ -212,6 +220,46 @@ void TestPowerFlow::deleteBusRecursive() {
   QCOMPARE(static_cast<int>(other.getBranchCount()), 1);
   QCOMPARE(other.getBranch(0)->extId, 2u);
   QCOMPARE(static_cast<int>(other.getGenCount()), 0);
+}
+
+// DC power flow with two slack buses at different angles: the PQ bus
+// between two equal lines, with no injection, sits at their mean angle.
+// Only the first slack used to count.
+void TestPowerFlow::dcPowerFlowTwoSlacks() {
+  Powersystem pws("two slacks", 100, 50);
+  Bus const a = makeBus(1, BUSTYPE_SLACK, 0, 0, 1.0);
+  Bus b = makeBus(3, BUSTYPE_SLACK, 0, 0, 1.0);
+  b.theta = 0.1;
+  pws.addBus(a);
+  pws.addBus(makeBus(2, BUSTYPE_PQ, 0, 0, 1.0));
+  pws.addBus(b);
+  pws.addBranch(makeBranch(1, 1, 2, 0, 0.1, 0));
+  pws.addBranch(makeBranch(2, 2, 3, 0, 0.1, 0));
+  QCOMPARE(pws.validate(), 0);
+
+  MoteurLapack engine;
+  QCOMPARE(engine.updateProperty(elabtsaot::property(kLapackFlatStart, false)), 0);
+  QCOMPARE(engine.updateProperty(elabtsaot::property(kLapackMethod, kLapackMethodDc)), 0);
+  QCOMPARE(engine.solvePowerFlow(pws), 0);
+  double const theta = pws.getBus(size_t(1))->theta;
+  QVERIFY2(std::abs(theta - 0.05) < kTol,
+           qPrintable(QString("PQ bus angle %1, expected 0.05").arg(theta)));
+  QVERIFY(std::abs(pws.getBus(size_t(2))->theta - 0.1) < kTol);
+}
+
+// A system with no slack bus is refused, by both methods, rather than read
+// out of bounds (DC) or left to a singular matrix (Newton-Raphson)
+void TestPowerFlow::powerFlowNeedsSlack() {
+  for (int const method : {0, kLapackMethodDc}) {
+    Powersystem pws("no slack", 100, 50);
+    pws.addBus(makeBus(1, BUSTYPE_PQ, 0.5, 0, 1.0));
+    pws.addBus(makeBus(2, BUSTYPE_PQ, -0.5, 0, 1.0));
+    pws.addBranch(makeBranch(1, 1, 2, 0.01, 0.1, 0));
+    QCOMPARE(pws.validate(), 0);
+    MoteurLapack engine;
+    QCOMPARE(engine.updateProperty(elabtsaot::property(kLapackMethod, method)), 0);
+    QCOMPARE(engine.solvePowerFlow(pws), 3);
+  }
 }
 
 QTEST_GUILESS_MAIN(TestPowerFlow)
