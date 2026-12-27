@@ -730,9 +730,9 @@ void SchematicViewer::_drawSelectionMarkers(QPainter& painter) const{
   QPen const oldPen = painter.pen();
 
   // Create new pen for the selection markers
-  QPen* pen = new QPen( QColor( 0, 0, 255, 128) );
-  pen->setStyle( Qt::DashLine );
-  painter.setPen( *pen );
+  QPen pen( QColor( 0, 0, 255, 128) );
+  pen.setStyle( Qt::DashLine );
+  painter.setPen( pen );
 
   if( _state == SCHVIEW_STATE_SELECT ){
     // Draw selection rectangle, if applicable
@@ -771,20 +771,19 @@ void SchematicViewer::_drawSelectionMarkers(QPainter& painter) const{
           continue;
 
         auto* line = new QLine(static_cast<int>(cd->x1), static_cast<int>(cd->y1), static_cast<int>(cd->x2), static_cast<int>(cd->y2));
-        int const oldWidth = pen->width();
-        pen->setWidth( 5 );
-        painter.setPen( *pen );
+        int const oldWidth = pen.width();
+        pen.setWidth( 5 );
+        painter.setPen( pen );
         painter.drawLine( *line );
         delete line;
         // restore old pen width
-        pen->setWidth( oldWidth );
-        painter.setPen( *pen );
+        pen.setWidth( oldWidth );
+        painter.setPen( pen );
       }
     }
   }
 
   // Restore old pen
-  delete pen;
   painter.setPen( oldPen );
 
   return;

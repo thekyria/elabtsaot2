@@ -103,6 +103,8 @@ class TestEmulator : public QObject {
  private slots:
   void dacGainUsesDacCalibration();
   void calibrateChecksSliceCount();
+  void dacSetOut_data();
+  void dacSetOut();
   void potentiometerTapFromResistance();
   void mapperHintsSkipFloatingLink_data();
   void mapperHintsSkipFloatingLink();
@@ -114,6 +116,49 @@ class TestEmulator : public QObject {
   void fittingRejectsBranchOutOfRange();
   void fittingRejectsGeneratorOutOfRange();
 };
+
+void TestEmulator::dacSetOut_data() {
+  QTest::addColumn<double>("out");
+  QTest::addColumn<bool>("force");
+  QTest::addColumn<int>("result");
+  QTest::addColumn<unsigned int>("tap");
+  QTest::addColumn<bool>("isSet");
+
+  QTest::newRow("within range") << 7.0 << false << 0 << 12U << true;
+  QTest::newRow("within range, force") << 7.0 << true << 0 << 12U << true;
+  QTest::newRow("highest output") << 8.5 << false << 0 << 15U << true;
+  QTest::newRow("below minimum") << 0.0 << false << 1 << 4U << false;
+  QTest::newRow("below minimum, force") << 0.0 << true << 0 << 0U << true;
+  // Up to the nominal maximum of 9 V, which is one step above the top tap
+  QTest::newRow("above top tap") << 9.0 << false << 2 << 4U << false;
+  QTest::newRow("above top tap, force") << 9.0 << true << 0 << 15U << true;
+  QTest::newRow("above maximum") << 20.0 << false << 2 << 4U << false;
+  QTest::newRow("above maximum, force") << 20.0 << true << 0 << 15U << true;
+}
+
+// Without 'force', an output out of range is refused and changes nothing.
+// With it, the DAC goes to the nearest tap, which counts as success.
+void TestEmulator::dacSetOut() {
+  QFETCH(double const, out);
+  QFETCH(bool const, force);
+  QFETCH(int const, result);
+  QFETCH(unsigned int const, tap);
+  QFETCH(bool const, isSet);
+
+  // 16 taps of 0.5 V from 1 V, at tap 4
+  constexpr double untouched = -100;
+  DAC dac(4, 4, 1, 9);
+  double mismatch = untouched;
+  QCOMPARE(dac.set_out(out, &mismatch, force), result);
+  QCOMPARE(dac.tap(), tap);
+  QCOMPARE(dac.out(), 1 + 0.5 * tap);
+  QCOMPARE(mismatch, isSet ? dac.out() - out : untouched);
+
+  // The mismatch is optional
+  DAC other(4, 4, 1, 9);
+  QCOMPARE(other.set_out(out, nullptr, force), result);
+  QCOMPARE(other.tap(), tap);
+}
 
 // A calibration is copied only to an emulator with as many slices
 void TestEmulator::calibrateChecksSliceCount() {

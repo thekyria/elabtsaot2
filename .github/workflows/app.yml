@@ -2,8 +2,12 @@ name: App
 
 # The ELAB-TSAOT2 application in app/. It also builds when cyusb/ or the
 # Cypress CyAPI change, since the Windows package builds and ships CyUSB.dll.
+#
+# A pull request runs it once per commit: pushes run it only on master. For a
+# branch without a pull request, start it by hand (workflow_dispatch).
 on:
   push:
+    branches: [master]
     paths:
       - 'app/**'
       - 'cyusb/**'
@@ -47,6 +51,15 @@ on:
 
 permissions:
   contents: read
+
+# A new commit on a pull request cancels the run for the previous one. Every
+# other run is in a group of its own (its run id), so it is never cancelled
+# and never waits. That includes the Release workflow's call of this one,
+# where github is the caller's context: this group is then also distinct from
+# the caller's own, which would deadlock.
+concurrency:
+  group: app-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || format('run-{0}', github.run_id) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   linux:

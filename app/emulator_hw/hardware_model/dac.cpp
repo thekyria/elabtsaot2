@@ -40,6 +40,7 @@ int DAC::set_out(double out, double* p_mismatch, bool force){
     if (force){
       set_tap(_tap_max);
       if (p_mismatch) *p_mismatch = _out - out;
+      return 0;
     } else {
       return 2;
     }

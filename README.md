@@ -110,8 +110,8 @@ cmake --build build
 ```
 
 These are the steps the Windows job in [CI](.github/workflows/app.yml) runs
-on every push that touches the application; it builds the application, checks
-that it starts, runs the tests and packages it.
+on every pull request that touches the application, and on `master`; it builds
+the application, checks that it starts, runs the tests and packages it.
 
 For Qt 5, install `qt5-base`, `qt5-svg` and `qwt-qt5` instead and add
 `-DELABTSAOT2_QT_VERSION=5`. CI builds and tests with both Qt 5 and Qt 6, on

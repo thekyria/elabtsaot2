@@ -37,8 +37,12 @@ build/tst_simulator simulatorSwRegression
 
 ## Checks
 
-CI runs these on every push and pull request; running them first saves a
-round trip.
+CI runs these on every pull request, and on `master` after a merge; running
+them first saves a round trip. The App and cyusb workflows (`app.yml`,
+`cyusb.yml`) run only when something they build or check with changes. A new
+commit on a pull request cancels the App, cyusb and pre-commit runs for the
+previous one. Nothing runs on a branch without a pull request; to run a
+workflow there, start it by hand (Actions > the workflow > Run workflow).
 
 ### pre-commit
 
