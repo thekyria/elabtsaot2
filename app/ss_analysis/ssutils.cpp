@@ -76,7 +76,7 @@ void ssutils::buildY(Powersystem const& pws, matrix<complex,column_major>& Y){
     Y(k,k) += complex(pws.getBus(k)->Gsh, pws.getBus(k)->Bsh);
 }
 
-// TODO: Sub-optimal implementation for clarity sake
+// Written for clarity rather than speed
 void ssutils::buildB(Powersystem const& pws, matrix<double,column_major>& B){
   size_t const N = pws.getBusCount();
   // Branch susceptance vector

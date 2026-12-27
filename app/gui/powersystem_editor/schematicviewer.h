@@ -62,7 +62,6 @@ class SchematicViewer : public QFrame {
   void componentSelectedSlot(int type, unsigned int extId);
   void zoomIn();
   //! Zooms out the viewer
-  /*! \todo for large zoomout and alt+move (pan) goes crazy and crashes */
   void zoomOut();
   void zoomFit();
   void snapshot();
@@ -71,8 +70,6 @@ class SchematicViewer : public QFrame {
 
   // Drawing functions
   void _drawGrid(QPainter& painter) const;
-  //! \todo Perhaps a more sophisticated _drawComponents()? _drawBus(),
-  //!       _drawBranch(), etc;
   void _drawComponents(QPainter& painter) const;
   void _drawBus( QPainter& painter, PwsSchematicModelElement const& busCd ) const;
   void _drawBranch( QPainter& painter, PwsSchematicModelElement const& brCd ) const;

@@ -520,11 +520,6 @@ int pwsEditorDialogs::loadDialog(Load *load){
     load->extId = formExtId.value();
     load->busExtId = formBus.value();
     load->setType( type );
-//    // TODO: Dependent variables on load type
-//    load->set_k_p_f( formPParamKPF.value() );
-//    load->set_v_exp_a( formPParamVExp.value() );
-//    load->set_k_q_f( formQParamKQF.value() );
-//    load->set_v_exp_b( formQParamVExp.value() );
 
     return 0;
 

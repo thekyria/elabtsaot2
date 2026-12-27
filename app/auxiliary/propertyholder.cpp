@@ -43,12 +43,6 @@ int PropertyHolder::updateProperty( property const& property_ ){
   if ( it == _properties.end() )
     return 1;
 
-//  // TODO: validate input argument
-//  property_type prop_type = it->first;
-//  if (    property_.value < prop_type.minValue
-//       || property_.value > prop_type.minValue  )
-//    return 2; // val not respecting limits
-
   // register new value and return
   it->second = property_.value;
   return 0;

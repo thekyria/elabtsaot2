@@ -55,8 +55,9 @@ void MapperSliceWidget::paintEvent(QPaintEvent *event){
   _translationTransform.translate( _xref , _yref);
   _scalingTransform.reset();
   _scalingTransform.scale( _scale , _scale );
-  // Final transformation: [translation] followed by a [scaling]
-  _finalTransform = _scalingTransform * _translationTransform;
+  // Final transformation: [translation] followed by a [scaling]; QTransform
+  // a * b applies a first
+  _finalTransform = _translationTransform * _scalingTransform;
   painter.setTransform(_finalTransform);
   // Calculate inverse transform for mouse tracking reasons
   _inverseTransform = _finalTransform.inverted( &_isInvertible );

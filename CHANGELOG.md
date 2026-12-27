@@ -49,6 +49,18 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- Panning a zoomed-out view (Alt + drag) ran away: the schematic, mapper,
+  fitter and results viewers scaled before translating, so each mouse move
+  multiplied the offset by 1 - 1/zoom (-3 at the zoom-out limit) until the
+  coordinates overflowed. This was the old "large zoom-out and pan crashes"
+  note. They now translate first, which is what their zoom-fit and grid
+  code already assumed.
+- Zoom to fit in the schematic set a too-small zoom to the maximum instead
+  of the minimum, and divided by zero on an empty schematic.
+- The DC power flow used only the first slack bus's angle; with several, it
+  now counts all of them. A system with no slack bus fails with code 3 in
+  both power flow methods, instead of a singular matrix (Newton-Raphson) or
+  an out-of-bounds read (DC).
 - Exporting results that have no data column wrote about two billion empty
   lines and seemed to hang. It now writes the header and an empty data
   section.

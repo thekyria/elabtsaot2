@@ -13,11 +13,17 @@
 
 #include <QtTest> // IWYU pragma: keep
 #include <QApplication>
+#include <QEvent>
+#include <QKeyEvent>
+#include <QMouseEvent>
+#include <QPointF>
+#include <QTransform>
 #include <QObject>
 #include <QString>
 #include <QTreeWidget>
 #include <QTreeWidgetItem>
 
+#include <cmath>
 #include <map>
 #include <vector>
 
@@ -55,6 +61,7 @@ class TestGui : public QObject {
  private slots:
   void stabilityShownPerScenario();
   void editElementNeedsSelection();
+  void panFollowsMouseZoomedOut();
 };
 
 // Only a scenario that was checked is shown as stable
@@ -99,6 +106,47 @@ void TestGui::editElementNeedsSelection() {
   QTRY_VERIFY(schematic->hasFocus());
   QVERIFY(schematic->selected().isEmpty());
   editor.editElement();
+}
+
+// Panning (Alt + drag) keeps the point under the mouse, also zoomed out.
+// The viewer used to scale before translating, which made each mouse move
+// multiply the offset by (1 - 1/scale): -3 at the 0.25 zoom-out limit.
+void TestGui::panFollowsMouseZoomedOut() {
+  Powersystem pws = threeBusSystem();
+  PowersystemEditor editor(&pws, nullptr, nullptr);
+  editor.show();
+  auto* schematic = editor.findChild<SchematicEditor*>();
+  QVERIFY(schematic != nullptr);
+  for (int k = 0; k != 40; ++k) schematic->zoomOut();
+  // Once painted at the 0.25 zoom-out limit, the inverse scales by 4
+  QTRY_VERIFY(std::abs(schematic->inverseTransform().m11() - 4.0) < 1e-9);
+  QVERIFY(schematic->isInvertible());
+  QPointF const start(100, 100);
+  QPointF const model = schematic->inverseTransform().map(start);
+
+  QKeyEvent altDown(QEvent::KeyPress, Qt::Key_Alt, Qt::AltModifier);
+  QApplication::sendEvent(schematic, &altDown);
+  QMouseEvent press(QEvent::MouseButtonPress, start, Qt::LeftButton, Qt::LeftButton, Qt::AltModifier);
+  QApplication::sendEvent(schematic, &press);
+  QPointF const moved(140, 120);
+  for (int k = 0; k != 20; ++k) {
+    QPointF const at = (k % 2 == 0) ? moved : moved + QPointF(1, 1);
+    QMouseEvent move(QEvent::MouseMove, at, Qt::NoButton, Qt::LeftButton, Qt::AltModifier);
+    QApplication::sendEvent(schematic, &move);
+  }
+  QMouseEvent last(QEvent::MouseMove, moved, Qt::NoButton, Qt::LeftButton, Qt::AltModifier);
+  QApplication::sendEvent(schematic, &last);
+  QMouseEvent release(QEvent::MouseButtonRelease, moved, Qt::LeftButton, Qt::NoButton, Qt::AltModifier);
+  QApplication::sendEvent(schematic, &release);
+  QKeyEvent altUp(QEvent::KeyRelease, Qt::Key_Alt, Qt::NoModifier);
+  QApplication::sendEvent(schematic, &altUp);
+  schematic->repaint();
+
+  // The model point that was under the mouse at the press is under it now
+  QPointF const now = schematic->inverseTransform().map(moved);
+  QVERIFY2(std::abs(now.x() - model.x()) < 1e-3 && std::abs(now.y() - model.y()) < 1e-3,
+           qPrintable(QStringLiteral("model point (%1, %2), now under the mouse (%3, %4)")
+                          .arg(model.x()).arg(model.y()).arg(now.x()).arg(now.y())));
 }
 
 QTEST_MAIN(TestGui)
