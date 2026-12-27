@@ -36,8 +36,8 @@ top-level README.
 
 ## CI
 
-`.github/workflows/cyusb.yml` runs on pushes and pull requests that touch
-`cyusb/` or `third_party/cypress-cyapi/`:
+`.github/workflows/cyusb.yml` runs on pull requests, and on `master`, when
+`cyusb/` or `third_party/cypress-cyapi/` changes:
 
 - MSVC builds for Win32 and x64, Release and Debug, with warnings as errors.
   The built DLLs are attached to each run as artifacts; the Win32 Release one

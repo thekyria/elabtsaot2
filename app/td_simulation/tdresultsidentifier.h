@@ -49,7 +49,6 @@ struct TDResultIdentifier{
   static constexpr bool isValid( int elementType, int variable,
                                  char const** name = nullptr, int* unit = nullptr);
   static constexpr int variableType( int variable ); // returns physics::variable
-  static constexpr char const* variableToString( int variable );
   static std::string defaultName( TDResultIdentifier tdri );
   static constexpr char const* defaultName( int elementType, int variable );
   static constexpr char const* defaultUnits( TDResultIdentifier tdri );
@@ -323,39 +322,6 @@ constexpr int TDResultIdentifier::variableType( int variable ){
     return physics::CURRENT;
   default:
     return physics::UNKNOWN_VARIABLE;
-  }
-}
-
-constexpr char const* TDResultIdentifier::variableToString( int variable ){
-  switch ( variable ){
-  case TDRESULTS_TIME:
-    return "time";
-  case TDRESULTS_ANGLE:
-    return "angle";
-  case TDRESULTS_SPEED:
-    return "speed";
-  case TDRESULTS_ACTIVE_POWER:
-    return "active power";
-  case TDRESULTS_REACTIVE_POWER:
-    return "reactive power";
-  case TDRESULTS_MECHANICAL_POWER:
-    return "mechanical power";
-  case TDRESULTS_ACCELERATING_POWER:
-    return "accelerating power";
-  case TDRESULTS_VOLTAGE_REAL:
-    return "voltage real";
-  case TDRESULTS_VOLTAGE_IMAG:
-    return "voltage imag";
-  case TDRESULTS_VOLTAGE_Q_TR:
-    return "q-axis transient voltage";
-  case TDRESULTS_VOLTAGE_D_TR:
-    return "d-axis transient voltage";
-  case TDRESULTS_CURRENT_REAL:
-    return "current real";
-  case TDRESULTS_CURRENT_IMAG:
-    return "current imag";
-  default:
-    return "unknown variable type";
   }
 }
 

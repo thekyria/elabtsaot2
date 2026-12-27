@@ -5,6 +5,7 @@ name: cyusb
 # workflow changes.
 on:
   push:
+    branches: [master]
     paths:
       - 'cyusb/**'
       - 'third_party/cypress-cyapi/**'
@@ -29,9 +30,11 @@ on:
 permissions:
   contents: read
 
+# A new commit on a pull request cancels the run for the previous one. Every
+# other run is in a group of its own, so it is never cancelled.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  group: cyusb-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || format('run-{0}', github.run_id) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 defaults:
   run:

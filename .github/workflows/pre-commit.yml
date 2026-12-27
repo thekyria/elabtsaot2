@@ -3,11 +3,18 @@ name: pre-commit
 # Runs the hooks in .pre-commit-config.yaml on every file.
 on:
   push:
+    branches: [master]
   pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
+
+# A new commit on a pull request cancels the run for the previous one. Every
+# other run is in a group of its own, so it is never cancelled.
+concurrency:
+  group: pre-commit-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || format('run-{0}', github.run_id) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   pre-commit:

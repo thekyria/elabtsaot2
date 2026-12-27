@@ -166,10 +166,10 @@ void GTDAViewer::_drawBrStabMarker( QPainter& painter,
 
   // Change painter options according to isStable flag
   painter.save();
-  QPen* pen = new QPen( isStable ? QColor(0,255,0, 128) : QColor(255,0,0, 128) );
-  pen->setWidth( 5 );
-//  pen->setStyle( Qt::DashLine );
-  painter.setPen( *pen );
+  QPen pen( isStable ? QColor(0,255,0, 128) : QColor(255,0,0, 128) );
+  pen.setWidth( 5 );
+//  pen.setStyle( Qt::DashLine );
+  painter.setPen( pen );
 
   // Draw component
   QPoint const P0( static_cast<int>(brCd.x1), static_cast<int>(brCd.y1) );
@@ -238,16 +238,16 @@ void GTDAViewer::_drawCCTBrMarker( QPainter& painter,
   QPointF const Pmin( (P0+P1)/2 + QPointF(15,0) );
   QString const CCTMinLabel = QString::asprintf("%3.0f ms",cctMin*1000.0);
 //  QString CCTMinLabel = QString("%0 ms").arg(cctMin*1000.0);
-  QPen const* penMin = new QPen( QColor(0,255,0, 128) );
-  painter.setPen( *penMin );
+  QPen const penMin( QColor(0,255,0, 128) );
+  painter.setPen( penMin );
   painter.drawText( Pmin, CCTMinLabel);
 
   // Draw CCT max marker
   QPointF const Pmax( Pmin + QPointF(0,15) );
   QString const CCTMaxLabel = QString::asprintf("%3.0f ms",cctMax*1000.0);
 //  QString CCTMaxLabel = QString("%0 ms").arg(cctMax*1000.0);
-  QPen const* penMax = new QPen( QColor(255,0,0, 128) );
-  painter.setPen( *penMax );
+  QPen const penMax( QColor(255,0,0, 128) );
+  painter.setPen( penMax );
   painter.drawText( Pmax, CCTMaxLabel );
 
   // Restore painter options

@@ -39,7 +39,7 @@ in it are in scope only where this project can work around them.
 
 ## Security Measures
 
-On every push and pull request, CI runs:
+On pull requests and on `master`, CI runs:
 
 - clang-tidy, cppcheck and a complexity check (lizard) on `app/` and
   `cyusb/`
