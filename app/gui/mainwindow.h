@@ -96,7 +96,6 @@ class MainWindow : public QMainWindow{
 
   void usbChangedSlot();
   void emuChangedSlot(bool complete);
-  void mmdChangedSlot();
 
  private:
 

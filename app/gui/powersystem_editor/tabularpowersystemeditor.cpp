@@ -23,17 +23,17 @@ TabularPowersystemEditor::TabularPowersystemEditor( Powersystem* pws,
                                           editable, this)){
 
   addWidget( _busView );
-  connect( _busView, SIGNAL(viewClicked(int,QModelIndex)),
-           this, SLOT(viewClicked(int,QModelIndex)) );
+  connect(_busView, &TabularPowersystemView::viewClicked,
+          this, &TabularPowersystemEditor::viewClicked);
   addWidget( _branchView );
-  connect( _branchView, SIGNAL(viewClicked(int,QModelIndex)),
-           this, SLOT(viewClicked(int,QModelIndex)) );
+  connect(_branchView, &TabularPowersystemView::viewClicked,
+          this, &TabularPowersystemEditor::viewClicked);
   addWidget( _genView );
-  connect( _genView, SIGNAL(viewClicked(int,QModelIndex)),
-           this, SLOT(viewClicked(int,QModelIndex)) );
+  connect(_genView, &TabularPowersystemView::viewClicked,
+          this, &TabularPowersystemEditor::viewClicked);
   addWidget( _loadView );
-  connect( _loadView, SIGNAL(viewClicked(int,QModelIndex)),
-           this, SLOT(viewClicked(int,QModelIndex)) );
+  connect(_loadView, &TabularPowersystemView::viewClicked,
+          this, &TabularPowersystemEditor::viewClicked);
 }
 
 void TabularPowersystemEditor::viewClicked(int type, QModelIndex index){

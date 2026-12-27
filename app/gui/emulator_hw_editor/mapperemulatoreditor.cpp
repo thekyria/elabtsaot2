@@ -40,8 +40,8 @@ int MapperEmulatorEditor::init(){
     MapperSliceWidget* sliceCore = nullptr;
     sliceCore = new MapperSliceWidget( &_emuhw->sliceSet[k], _pws, _mmd,
                                        static_cast<int>(_emuhw->sliceSet.size()), this );
-    connect( sliceCore, SIGNAL(mappingPositionClicked(int,int,int)),
-             this, SIGNAL(mappingPositionClicked(int,int,int)) );
+    connect(sliceCore, &MapperSliceWidget::mappingPositionClicked,
+            this, &MapperEmulatorEditor::mappingPositionClicked);
     _slices.push_back( sliceCore );
     tab->addWidget( sliceCore );
   }

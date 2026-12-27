@@ -112,14 +112,14 @@ AuxiliaryEditor::AuxiliaryEditor(Emulator* emu, TDEmulator* tde_hwe, MoteurFengt
   globalParamsLay->addRow(buildGSlicesLabel,buildGSlicesBut);
 
   // ----------------- Connect signals -----------------
-  connect( ratioZForm, SIGNAL(valueChanged(double)), this, SLOT(ratioZSlot(double)) );
-  connect( ratioVForm, SIGNAL(valueChanged(double)), this, SLOT(ratioVSlot(double)) );
-  connect( maxIpuForm, SIGNAL(valueChanged(double)), this, SLOT(maxIpuSlot(double)) );
-  connect( autoRatioZBut, SIGNAL(clicked()), this, SLOT(autoRatioZTDSlot()) );
-  connect( defaultRatiosTDBut, SIGNAL(clicked()), this, SLOT(defaultRatiosTDSlot()) );
-  connect( defaultRatiosDCPFBut, SIGNAL(clicked()), this, SLOT(defaultRatiosDCPFSlot()) );
-  connect( getMaxRBut, SIGNAL(clicked()), this, SLOT(getMinMaxResistorSlot()) );
-  connect( buildGSlicesBut, SIGNAL(clicked()), this, SLOT(buildGSlicesSlot()) );
+  connect(ratioZForm, qOverload<double>(&QDoubleSpinBox::valueChanged), this, &AuxiliaryEditor::ratioZSlot);
+  connect(ratioVForm, qOverload<double>(&QDoubleSpinBox::valueChanged), this, &AuxiliaryEditor::ratioVSlot);
+  connect(maxIpuForm, qOverload<double>(&QDoubleSpinBox::valueChanged), this, &AuxiliaryEditor::maxIpuSlot);
+  connect(autoRatioZBut, &QPushButton::clicked, this, &AuxiliaryEditor::autoRatioZTDSlot);
+  connect(defaultRatiosTDBut, &QPushButton::clicked, this, &AuxiliaryEditor::defaultRatiosTDSlot);
+  connect(defaultRatiosDCPFBut, &QPushButton::clicked, this, &AuxiliaryEditor::defaultRatiosDCPFSlot);
+  connect(getMaxRBut, &QPushButton::clicked, this, &AuxiliaryEditor::getMinMaxResistorSlot);
+  connect(buildGSlicesBut, &QPushButton::clicked, this, &AuxiliaryEditor::buildGSlicesSlot);
 
   // ---------------------------------------------------------------------------
   // ----- Raw usb operations group box -----
@@ -138,8 +138,8 @@ AuxiliaryEditor::AuxiliaryEditor(Emulator* emu, TDEmulator* tde_hwe, MoteurFengt
   rawUsbLay->addRow(rawWriteLabel,rawWriteBut);
 
   // ----------------- Connect signals -----------------
-  connect(rawReadBut, SIGNAL(clicked()), this, SLOT(rawReadFromDeviceSlot()));
-  connect(rawWriteBut, SIGNAL(clicked()), this, SLOT(rawWriteToDeviceSlot()));
+  connect(rawReadBut, &QPushButton::clicked, this, &AuxiliaryEditor::rawReadFromDeviceSlot);
+  connect(rawWriteBut, &QPushButton::clicked, this, &AuxiliaryEditor::rawWriteToDeviceSlot);
 
 
   // ---------------------------------------------------------------------------
@@ -179,12 +179,12 @@ AuxiliaryEditor::AuxiliaryEditor(Emulator* emu, TDEmulator* tde_hwe, MoteurFengt
   encodingLay->addRow(importEncodingLabel,importEncodingBut);
 
   // ----------------- Connect signals -----------------
-  connect(encodePowersystemGPFBut, SIGNAL(clicked()), this, SLOT(encodePowersystemGPFSlot()));
-  connect(encodePowersystemDCPFBut, SIGNAL(clicked()), this, SLOT(encodePowersystemDCPFSlot()));
-  connect(encodePowersystemTDBut, SIGNAL(clicked()), this, SLOT(encodePowersystemTDSlot()));
-  connect(writeEncodingBut, SIGNAL(clicked()), this, SLOT(writeEncodingSlot()));
-  connect(logEncodingBut, SIGNAL(clicked()), this, SLOT(logPowersystemEncodingSlot()));
-  connect(importEncodingBut, SIGNAL(clicked()), this, SLOT(importEncodingSlot()));
+  connect(encodePowersystemGPFBut, &QPushButton::clicked, this, &AuxiliaryEditor::encodePowersystemGPFSlot);
+  connect(encodePowersystemDCPFBut, &QPushButton::clicked, this, &AuxiliaryEditor::encodePowersystemDCPFSlot);
+  connect(encodePowersystemTDBut, &QPushButton::clicked, this, &AuxiliaryEditor::encodePowersystemTDSlot);
+  connect(writeEncodingBut, &QPushButton::clicked, this, &AuxiliaryEditor::writeEncodingSlot);
+  connect(logEncodingBut, &QPushButton::clicked, this, &AuxiliaryEditor::logPowersystemEncodingSlot);
+  connect(importEncodingBut, &QPushButton::clicked, this, &AuxiliaryEditor::importEncodingSlot);
 
   // ---------------------------------------------------------------------------
   // ----- GPF group box -----
@@ -198,7 +198,7 @@ AuxiliaryEditor::AuxiliaryEditor(Emulator* emu, TDEmulator* tde_hwe, MoteurFengt
   gpfLay->addRow(resetGPFLabel,resetGPFBut);
 
   // ----------------- Connect signals -----------------
-  connect(resetGPFBut, SIGNAL(clicked()), this, SLOT(resetGPFSlot()));
+  connect(resetGPFBut, &QPushButton::clicked, this, &AuxiliaryEditor::resetGPFSlot);
 
   // ---------------------------------------------------------------------------
   // ----- Toolbar -----
@@ -212,54 +212,54 @@ AuxiliaryEditor::AuxiliaryEditor(Emulator* emu, TDEmulator* tde_hwe, MoteurFengt
                                               "Hard reset pressed",
                                               auxiliaryEditorToolbar );
   auxiliaryEditorToolbar->addAction( hardResetPressedAct );
-  connect( hardResetPressedAct, SIGNAL(triggered()),
-           this, SLOT(hardResetPressedSlot()) );
+  connect(hardResetPressedAct, &QAction::triggered,
+          this, &AuxiliaryEditor::hardResetPressedSlot);
 
   // End calibration mode button
   auto* endCalibrationAct = new QAction( QIcon(":/images/event.png"),
                                             "End calibration mode",
                                             auxiliaryEditorToolbar );
   auxiliaryEditorToolbar->addAction( endCalibrationAct );
-  connect( endCalibrationAct, SIGNAL(triggered()),
-           this, SLOT(endCalibrationSlot()) );
+  connect(endCalibrationAct, &QAction::triggered,
+          this, &AuxiliaryEditor::endCalibrationSlot);
 
   // Reset emulation
   auto* resetEmulationAct = new QAction( QIcon(":/images/event.png"),
                                             "Reset emulation",
                                             auxiliaryEditorToolbar );
   auxiliaryEditorToolbar->addAction( resetEmulationAct );
-  connect( resetEmulationAct, SIGNAL(triggered()),
-           this, SLOT(resetEmulationSlot()) );
+  connect(resetEmulationAct, &QAction::triggered,
+          this, &AuxiliaryEditor::resetEmulationSlot);
 
   // Validate slice device assignment
   auto* validateSliceAssignementAct = new QAction( QIcon(":/images/event.png"),
                                           "Validate slice device assignment",
                                           auxiliaryEditorToolbar );
   auxiliaryEditorToolbar->addAction( validateSliceAssignementAct );
-  connect ( validateSliceAssignementAct, SIGNAL( triggered()),
-            this, SLOT(validateSliceAssignementSlot()) );
+  connect(validateSliceAssignementAct, &QAction::triggered,
+          this, &AuxiliaryEditor::validateSliceAssignementSlot);
 
   // Validate mapping
   auto* validateMappingAct = new QAction( QIcon(":/images/event.png"),
                                              "Validate mapping",
                                              auxiliaryEditorToolbar );
   auxiliaryEditorToolbar->addAction( validateMappingAct );
-  connect( validateMappingAct, SIGNAL(triggered()),
-           this, SLOT( validateMappingSlot() ));
+  connect(validateMappingAct, &QAction::triggered,
+          this, &AuxiliaryEditor::validateMappingSlot);
 
   // Validate fitting (PF)
   auto* validateFittingPFAct = new QAction(QIcon(":/images/event.png"),
                                               "Validate fitting",
                                               auxiliaryEditorToolbar);
   auxiliaryEditorToolbar->addAction(validateFittingPFAct);
-  connect(validateFittingPFAct, SIGNAL(triggered()), this, SLOT(validateFittingPFSlot()));
+  connect(validateFittingPFAct, &QAction::triggered, this, &AuxiliaryEditor::validateFittingPFSlot);
 
   // Validate fitting (TD)
   auto* validateFittingTDAct = new QAction(QIcon(":/images/event.png"),
                                               "Validate fitting",
                                               auxiliaryEditorToolbar);
   auxiliaryEditorToolbar->addAction(validateFittingTDAct);
-  connect(validateFittingTDAct, SIGNAL(triggered()), this, SLOT(validateFittingTDSlot()));
+  connect(validateFittingTDAct, &QAction::triggered, this, &AuxiliaryEditor::validateFittingTDSlot);
 
   auxiliaryEditorToolbar->addSeparator(); // -----
 
@@ -268,16 +268,16 @@ AuxiliaryEditor::AuxiliaryEditor(Emulator* emu, TDEmulator* tde_hwe, MoteurFengt
                                                 "Get Emulator state",
                                                 auxiliaryEditorToolbar);
   auxiliaryEditorToolbar->addAction( getEmulatorHwStateAct );
-  connect( getEmulatorHwStateAct, SIGNAL(triggered()),
-           this, SLOT(getEmulatorHwStateSlot()) );
+  connect(getEmulatorHwStateAct, &QAction::triggered,
+          this, &AuxiliaryEditor::getEmulatorHwStateSlot);
 
   // Get Emulator calibration state
   auto* getEmulatorHwCalStateAct = new QAction( QIcon(":/images/event.png"),
                                           "Get Emulator calibration state",
                                           auxiliaryEditorToolbar);
   auxiliaryEditorToolbar->addAction( getEmulatorHwCalStateAct );
-  connect( getEmulatorHwCalStateAct, SIGNAL(triggered()),
-           this, SLOT(getEmulatorHwCalStateSlot()) );
+  connect(getEmulatorHwCalStateAct, &QAction::triggered,
+          this, &AuxiliaryEditor::getEmulatorHwCalStateSlot);
 }
 
 

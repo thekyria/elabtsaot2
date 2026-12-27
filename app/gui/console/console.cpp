@@ -53,7 +53,7 @@ Console::Console(QWidget *parent) :
   auto* inputlayout = new QHBoxLayout;
   auto* inlabel = new QLabel(" >> ");
   inBox = new QLineEdit;
-  connect(inBox,SIGNAL(returnPressed()),this,SLOT(interpretCommand()));
+  connect(inBox, &QLineEdit::returnPressed, this, &Console::interpretCommand);
   inputlayout->addWidget(inlabel);
   inputlayout->addWidget(inBox);
   main->addLayout(inputlayout);
@@ -71,7 +71,7 @@ Console::Console(QWidget *parent) :
 
   // Re-direct standard output to widget
   _redirector = new QDebugStream(std::cout, outBox);
-  connect( outBox, SIGNAL(textChanged()), this, SLOT(scrollDown()) );
+  connect(outBox, &QTextEdit::textChanged, this, &Console::scrollDown);
 
 }
 

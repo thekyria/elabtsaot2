@@ -106,10 +106,10 @@ int PropertyDialog::exec(){
   mainLay->addLayout( buttonLay );
   auto* okb = new QPushButton("OK");
   buttonLay->addWidget( okb );
-  dialog->connect( okb, SIGNAL(clicked()), dialog, SLOT(accept()) );
+  dialog->connect(okb, &QPushButton::clicked, dialog, &QDialog::accept);
   auto* cancelb = new QPushButton("Cancel");
   buttonLay->addWidget( cancelb );
-  dialog->connect( cancelb, SIGNAL(clicked()), dialog, SLOT(reject()) );
+  dialog->connect(cancelb, &QPushButton::clicked, dialog, &QDialog::reject);
 
   // Execute dialog
   if ( dialog->exec() ){

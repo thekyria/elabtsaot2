@@ -42,25 +42,25 @@ PowerFlowEditor::PowerFlowEditor( Powersystem*& pws,
   // Update view act
   auto* updtAct = new QAction( QIcon(":/images/update.png"), "Update view", pfToolbar );
   pfToolbar->addAction( updtAct );
-  connect( updtAct, SIGNAL(triggered()), this, SLOT(updt()) );
+  connect(updtAct, &QAction::triggered, this, &PowerFlowEditor::updt);
 
   pfToolbar->addSeparator(); // -- Separator
 
   auto* resetStateAct = new QAction(QIcon(),"Reset PWS state", pfToolbar);
   pfToolbar->addAction(resetStateAct);
-  connect(resetStateAct,SIGNAL(triggered()), this, SLOT(resetPowersystemState()));
+  connect(resetStateAct, &QAction::triggered, this, &PowerFlowEditor::resetPowersystemState);
 
   auto* calculateYAct = new QAction( QIcon(), "Calculate Y", pfToolbar );
   pfToolbar->addAction( calculateYAct );
-  connect( calculateYAct, SIGNAL(triggered()), this, SLOT(calculateYSlot()) );
+  connect(calculateYAct, &QAction::triggered, this, &PowerFlowEditor::calculateYSlot);
 
   auto* solvePowerFlowAct = new QAction( QIcon(), "Solve power flow", pfToolbar );
   pfToolbar->addAction( solvePowerFlowAct );
-  connect( solvePowerFlowAct, SIGNAL(triggered()), this, SLOT(powerFlowPowersystemSlot()) );
+  connect(solvePowerFlowAct, &QAction::triggered, this, &PowerFlowEditor::powerFlowPowersystemSlot);
 
   auto* logPowerFlowAct = new QAction( QIcon(), "Log power flow results", pfToolbar );
   pfToolbar->addAction( logPowerFlowAct );
-  connect( logPowerFlowAct, SIGNAL(triggered()), this, SLOT(logPowerFlowResultsSlot()) );
+  connect(logPowerFlowAct, &QAction::triggered, this, &PowerFlowEditor::logPowerFlowResultsSlot);
 
 }
 
@@ -129,11 +129,11 @@ int PowerFlowEditor::logPowerFlowDialog(bool* toConsole, QString& filename){
   // Console button
   auto* consoleButton = new QPushButton("Console");
   layButtons->addWidget( consoleButton );
-  dialog->connect( consoleButton , SIGNAL(clicked()), dialog, SLOT(reject()) );
+  dialog->connect(consoleButton, &QPushButton::clicked, dialog, &QDialog::reject);
   // File button
   auto* fileButton = new QPushButton("File");
   layButtons->addWidget( fileButton );
-  dialog->connect( fileButton, SIGNAL(clicked()), dialog, SLOT(accept()) );
+  dialog->connect(fileButton, &QPushButton::clicked, dialog, &QDialog::accept);
 
   // Execute dialog and check resulting argument
   if ( dialog->exec() ){

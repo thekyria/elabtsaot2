@@ -63,8 +63,8 @@ FitterSliceTab::FitterSliceTab(Slice* slc, QWidget* parent) :
   // Core fitter slice widget
   _sliceCore = new FitterSliceWidget( _slc, this );
   addWidget(_sliceCore);
-  connect( _sliceCore, SIGNAL(fittingPositionClicked(int,int,int,int)),
-           this, SIGNAL(fittingPositionClicked(int,int,int,int)) );
+  connect(_sliceCore, &FitterSliceWidget::fittingPositionClicked,
+          this, &FitterSliceTab::fittingPositionClicked);
 
   // Update view
   updt();
@@ -410,10 +410,10 @@ void FitterSliceTab::_init_globalParamsBox(){
   globalParamsLay->addRow(imagVrefTapLabel, imagVrefTapForm);
 
   // ----------------- Connect signals -----------------
-  connect(gotGainForm, SIGNAL(valueChanged(double)),   this, SLOT(gotGainSlot(double)));
-  connect(gotOffsetForm, SIGNAL(valueChanged(double)), this, SLOT(gotOffsetSlot(double)));
-  connect(realVrefTapForm, SIGNAL(valueChanged(int)),  this, SLOT(realVrefTapSlot(int)));
-  connect(imagVrefTapForm, SIGNAL(valueChanged(int)),  this, SLOT(imagVrefTapSlot(int)));
+  connect(gotGainForm, qOverload<double>(&QDoubleSpinBox::valueChanged), this, &FitterSliceTab::gotGainSlot);
+  connect(gotOffsetForm, qOverload<double>(&QDoubleSpinBox::valueChanged), this, &FitterSliceTab::gotOffsetSlot);
+  connect(realVrefTapForm, qOverload<int>(&QSpinBox::valueChanged), this, &FitterSliceTab::realVrefTapSlot);
+  connect(imagVrefTapForm, qOverload<int>(&QSpinBox::valueChanged), this, &FitterSliceTab::imagVrefTapSlot);
 }
 
 void FitterSliceTab::_init_pipeBox(){
@@ -488,10 +488,10 @@ void FitterSliceTab::_init_pipeBox(){
   ploadPipeTable->resizeRowsToContents();
 
   // ----------------- Connect signals -----------------
-  connect(genPipeTable, SIGNAL(cellChanged(int,int)),   this, SLOT(genPipeSlot(int,int)));
-  connect(zloadPipeTable, SIGNAL(cellChanged(int,int)), this, SLOT(zloadPipeSlot(int,int)));
-  connect(iloadPipeTable, SIGNAL(cellChanged(int,int)), this, SLOT(iloadPipeSlot(int,int)));
-  connect(ploadPipeTable, SIGNAL(cellChanged(int,int)), this, SLOT(ploadPipeSlot(int,int)));
+  connect(genPipeTable, &QTableWidget::cellChanged, this, &FitterSliceTab::genPipeSlot);
+  connect(zloadPipeTable, &QTableWidget::cellChanged, this, &FitterSliceTab::zloadPipeSlot);
+  connect(iloadPipeTable, &QTableWidget::cellChanged, this, &FitterSliceTab::iloadPipeSlot);
+  connect(ploadPipeTable, &QTableWidget::cellChanged, this, &FitterSliceTab::ploadPipeSlot);
 
   return;
 }

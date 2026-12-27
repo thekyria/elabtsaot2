@@ -88,68 +88,68 @@ CalibrationEditor::CalibrationEditor(Emulator* emu, Logger* log, QWidget* parent
   auto *startCalibrationAct = new QAction( QIcon(":/images/startcal.png"),
                                               "Start calibration", this );
   calibrationEditorToolbar->addAction(startCalibrationAct);
-  connect( startCalibrationAct, SIGNAL(triggered()),
-           this, SLOT(startCalibrationSlot()));
+  connect(startCalibrationAct, &QAction::triggered,
+          this, &CalibrationEditor::startCalibrationSlot);
 
   auto *calibrationSetterAct = new QAction( QIcon(":/images/setter.png"),
                                                "Set calibration values to emulator", this );
   calibrationEditorToolbar->addAction(calibrationSetterAct);
-  connect( calibrationSetterAct, SIGNAL(triggered()),
-           this, SLOT(calibrationSetterSlot()) );
+  connect(calibrationSetterAct, &QAction::triggered,
+          this, &CalibrationEditor::calibrationSetterSlot);
 
   auto* endCalibrationModeAct = new QAction( QIcon(":/images/end.png"),
                                                 "End calibration mode", this );
   calibrationEditorToolbar->addAction( endCalibrationModeAct );
-  connect( endCalibrationModeAct, SIGNAL(triggered()),
-           this, SLOT(endCalibrationModeSlot()) );
+  connect(endCalibrationModeAct, &QAction::triggered,
+          this, &CalibrationEditor::endCalibrationModeSlot);
 
   auto *resetCalibrationAct = new QAction( QIcon(":/images/reset.png"),
                                               "Reset calibration", this );
   calibrationEditorToolbar->addAction(resetCalibrationAct);
-  connect( resetCalibrationAct, SIGNAL(triggered()), this, SLOT(hardReset()) );
+  connect(resetCalibrationAct, &QAction::triggered, this, &CalibrationEditor::hardReset);
 
   calibrationEditorToolbar->addSeparator(); // -----
 
   displayCurvesAct = new QAction( QIcon(":/images/calcurv.png"),
                                   "Display curve", this );
   calibrationEditorToolbar->addAction(displayCurvesAct);
-  connect( displayCurvesAct, SIGNAL(triggered()),
-           this, SLOT(displayCurvesSlot()) );
+  connect(displayCurvesAct, &QAction::triggered,
+          this, &CalibrationEditor::displayCurvesSlot);
   displayCurvesAct->setEnabled(false);
 
   displayCalibrationDataAct = new QAction( QIcon(":/images/list.png"),
                                            "Display all the calibration data", this );
   calibrationEditorToolbar->addAction(displayCalibrationDataAct);
-  connect( displayCalibrationDataAct, SIGNAL(triggered()),
-           this, SLOT(displayCalibrationDataSlot()) );
+  connect(displayCalibrationDataAct, &QAction::triggered,
+          this, &CalibrationEditor::displayCalibrationDataSlot);
   displayCalibrationDataAct->setEnabled(false);
 
   setOptionsAct = new QAction( QIcon(":/images/debugconf.png"),
                                "Set calibration debug options", this );
   calibrationEditorToolbar->addAction(setOptionsAct);
-  connect( setOptionsAct, SIGNAL(triggered()),
-           this, SLOT(setOptionsSlot()) );
+  connect(setOptionsAct, &QAction::triggered,
+          this, &CalibrationEditor::setOptionsSlot);
   setOptionsAct->setEnabled(false);
 
   checkCellsAct = new QAction (QIcon(":/images/checkcells.png"),
                                "Check working cells",this);
   calibrationEditorToolbar->addAction(checkCellsAct);
-  connect( checkCellsAct, SIGNAL(triggered()),
-           this, SLOT(checkCellSlot()) );
+  connect(checkCellsAct, &QAction::triggered,
+          this, &CalibrationEditor::checkCellSlot);
   checkCellsAct->setEnabled(false);
 
   potTestAct = new QAction (QIcon(":/images/pottest.png"),
                             "Check the min and max achieved values from potentiometers",this);
   calibrationEditorToolbar->addAction(potTestAct);
-  connect( potTestAct, SIGNAL(triggered()),
-           this, SLOT(potTestSlot()) );
+  connect(potTestAct, &QAction::triggered,
+          this, &CalibrationEditor::potTestSlot);
   potTestAct->setEnabled(false);
 
   potTestErrorAct = new QAction (QIcon(":/images/pottesterror.png"),
                                  "Check the relative error of potensiomenters",this);
   calibrationEditorToolbar->addAction(potTestErrorAct);
-  connect( potTestErrorAct, SIGNAL(triggered()),
-           this, SLOT(potTestErrorSlot()) );
+  connect(potTestErrorAct, &QAction::triggered,
+          this, &CalibrationEditor::potTestErrorSlot);
   potTestErrorAct->setEnabled(false);
 
   calibrationEditorToolbar->addSeparator(); // -----
@@ -157,14 +157,14 @@ CalibrationEditor::CalibrationEditor(Emulator* emu, Logger* log, QWidget* parent
   auto *calibrationExportAct = new QAction (QIcon(":/images/export.png"),
                                                "Export calibration values",this);
   calibrationEditorToolbar->addAction(calibrationExportAct);
-  connect( calibrationExportAct, SIGNAL(triggered()),
-           this, SLOT(calibrationExportSlot()) );
+  connect(calibrationExportAct, &QAction::triggered,
+          this, &CalibrationEditor::calibrationExportSlot);
 
   auto *calibrationImportAct = new QAction (QIcon(":/images/import.png"),
                                                "Import calibration values",this);
   calibrationEditorToolbar->addAction(calibrationImportAct);
-  connect( calibrationImportAct, SIGNAL(triggered()),
-           this, SLOT(calibrationImportSlot()) );
+  connect(calibrationImportAct, &QAction::triggered,
+          this, &CalibrationEditor::calibrationImportSlot);
 
 
   auto *mainlayout = new QHBoxLayout;
@@ -215,15 +215,15 @@ CalibrationEditor::CalibrationEditor(Emulator* emu, Logger* log, QWidget* parent
   chk1->setChecked(true);
   chk2->setChecked(true);
   chk3->setChecked(true);
-  connect(chkall,SIGNAL(toggled(bool)),chk3,SLOT(setChecked(bool)));
-  connect(chkall,SIGNAL(toggled(bool)),chk4,SLOT(setChecked(bool)));
-  connect(chkall,SIGNAL(toggled(bool)),chk5,SLOT(setChecked(bool)));
-  connect(chkall,SIGNAL(toggled(bool)),chk6,SLOT(setChecked(bool)));
-  connect(chkall,SIGNAL(toggled(bool)),chk7,SLOT(setChecked(bool)));
-  connect(chkall,SIGNAL(toggled(bool)),chk8,SLOT(setChecked(bool)));
-  connect(chkall,SIGNAL(toggled(bool)),chk9,SLOT(setChecked(bool)));
-  connect(chkall,SIGNAL(toggled(bool)),chk10,SLOT(setChecked(bool)));
-  connect(chkall,SIGNAL(toggled(bool)),chk11,SLOT(setChecked(bool)));
+  connect(chkall, &QCheckBox::toggled, chk3, &QCheckBox::setChecked);
+  connect(chkall, &QCheckBox::toggled, chk4, &QCheckBox::setChecked);
+  connect(chkall, &QCheckBox::toggled, chk5, &QCheckBox::setChecked);
+  connect(chkall, &QCheckBox::toggled, chk6, &QCheckBox::setChecked);
+  connect(chkall, &QCheckBox::toggled, chk7, &QCheckBox::setChecked);
+  connect(chkall, &QCheckBox::toggled, chk8, &QCheckBox::setChecked);
+  connect(chkall, &QCheckBox::toggled, chk9, &QCheckBox::setChecked);
+  connect(chkall, &QCheckBox::toggled, chk10, &QCheckBox::setChecked);
+  connect(chkall, &QCheckBox::toggled, chk11, &QCheckBox::setChecked);
 
   chkall->setChecked(true);
 
@@ -446,9 +446,9 @@ CalibrationEditor::CalibrationEditor(Emulator* emu, Logger* log, QWidget* parent
 
   init();
 
-  connect(autocheckopt,SIGNAL(toggled(bool)),num_of_values_combobox,SLOT(setDisabled(bool)));
-  connect(autocheckopt,SIGNAL(toggled(bool)),first_value_combobox,SLOT(setDisabled(bool)));
-  connect(autocheckopt,SIGNAL(toggled(bool)),second_value_combobox,SLOT(setDisabled(bool)));
+  connect(autocheckopt, &QCheckBox::toggled, num_of_values_combobox, &QSpinBox::setDisabled);
+  connect(autocheckopt, &QCheckBox::toggled, first_value_combobox, &QSpinBox::setDisabled);
+  connect(autocheckopt, &QCheckBox::toggled, second_value_combobox, &QSpinBox::setDisabled);
 
 
   plot = new QwtPlot();
@@ -927,8 +927,8 @@ void CalibrationEditor::displayCalibrationDataSlot(){
   QHBoxLayout layoutButtons;
   QPushButton ok("Ok");
   QPushButton cancel("Cancel");
-  predialog.connect(&ok, SIGNAL(clicked()), &predialog, SLOT(accept()));
-  predialog.connect(&cancel, SIGNAL(clicked()), &predialog, SLOT(reject()));
+  predialog.connect(&ok, &QPushButton::clicked, &predialog, &QDialog::accept);
+  predialog.connect(&cancel, &QPushButton::clicked, &predialog, &QDialog::reject);
   layoutButtons.addWidget( &ok );
   layoutButtons.addWidget( &cancel );
   predialogl.addWidget(&realimagbox);
@@ -990,8 +990,8 @@ void CalibrationEditor::setOptionsSlot(){
   QHBoxLayout layoutButtons;
   QPushButton ok("Ok");
   QPushButton cancel("Cancel");
-  dialog.connect(&ok, SIGNAL(clicked()), &dialog, SLOT(accept()));
-  dialog.connect(&cancel, SIGNAL(clicked()), &dialog, SLOT(reject()));
+  dialog.connect(&ok, &QPushButton::clicked, &dialog, &QDialog::accept);
+  dialog.connect(&cancel, &QPushButton::clicked, &dialog, &QDialog::reject);
   layoutButtons.addWidget( &ok );
   layoutButtons.addWidget( &cancel );
   dialoglayout.addWidget(&voltagelabel,0,0,0,2);
@@ -2906,8 +2906,8 @@ void CalibrationEditor::_displayCurve() const{
   QHBoxLayout layoutButtons;
   QPushButton ok("Ok");
   QPushButton cancel("Cancel");
-  predialog.connect(&ok, SIGNAL(clicked()), &predialog, SLOT(accept()));
-  predialog.connect(&cancel, SIGNAL(clicked()), &predialog, SLOT(reject()));
+  predialog.connect(&ok, &QPushButton::clicked, &predialog, &QDialog::accept);
+  predialog.connect(&cancel, &QPushButton::clicked, &predialog, &QDialog::reject);
   layoutButtons.addWidget( &ok );
   layoutButtons.addWidget( &cancel );
   predoptions.addLayout( &layoutButtons );
@@ -2953,8 +2953,8 @@ void CalibrationEditor::_displayCurve() const{
     layoutMain.addLayout(&curvlayout);
     QPushButton ok("Ok");
     QPushButton cancel("Cancel");
-    dialog.connect(&ok, SIGNAL(clicked()), &dialog, SLOT(accept()));
-    dialog.connect(&cancel, SIGNAL(clicked()), &dialog, SLOT(reject()));
+    dialog.connect(&ok, &QPushButton::clicked, &dialog, &QDialog::accept);
+    dialog.connect(&cancel, &QPushButton::clicked, &dialog, &QDialog::reject);
     layoutButtons.addWidget( &ok );
     layoutButtons.addWidget( &cancel );
     layoutMain.addLayout( &layoutButtons );

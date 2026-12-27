@@ -54,14 +54,14 @@ CommunicationEditor::CommunicationEditor( Emulator* emu, QWidget* parent ) :
   auto* devicesUpdateBut = new QPushButton( QIcon(":/images/update.png"),
                                                    "Update list", devicesBox);
   devicesLay->addWidget( devicesUpdateBut, 0, 1);
-  connect( devicesUpdateBut, SIGNAL(clicked()),
-           this, SLOT(devicesUpdateSlot()) );
+  connect(devicesUpdateBut, &QPushButton::clicked,
+          this, &CommunicationEditor::devicesUpdateSlot);
 
   auto* devicesViewBut = new QPushButton( QIcon(),
                                                  "View device", devicesBox);
   devicesLay->addWidget( devicesViewBut, 1, 1);
-  connect( devicesViewBut, SIGNAL(clicked()),
-           this, SLOT(devicesViewSlot()) );
+  connect(devicesViewBut, &QPushButton::clicked,
+          this, &CommunicationEditor::devicesViewSlot);
 
   // ---------------------------------------------------------------------------
 
@@ -77,26 +77,26 @@ CommunicationEditor::CommunicationEditor( Emulator* emu, QWidget* parent ) :
   auto* slicesSetBut = new QPushButton( QIcon(),
                                             "Set number of slices", slicesBox );
   slicesLay->addWidget( slicesSetBut, 0,1 );
-  connect( slicesSetBut, SIGNAL(clicked()),
-           this, SLOT(slicesSetSlot()) );
+  connect(slicesSetBut, &QPushButton::clicked,
+          this, &CommunicationEditor::slicesSetSlot);
 
   auto* slicesAssignBut = new QPushButton( QIcon(),
                                          "Assign slices to devices", slicesBox);
   slicesLay->addWidget( slicesAssignBut, 1,1 );
-  connect( slicesAssignBut, SIGNAL(clicked()),
-           this, SLOT(slicesAssignSlot()) );
+  connect(slicesAssignBut, &QPushButton::clicked,
+          this, &CommunicationEditor::slicesAssignSlot);
 
   auto* slicesClearAssignBut = new QPushButton( QIcon(),
                                                "Clear assignment", slicesBox );
   slicesLay->addWidget( slicesClearAssignBut, 2,1 );
-  connect( slicesClearAssignBut, SIGNAL(clicked()),
-           this, SLOT(slicesClearAssignSlot()) );
+  connect(slicesClearAssignBut, &QPushButton::clicked,
+          this, &CommunicationEditor::slicesClearAssignSlot);
 
   auto* slicesValidateBut = new QPushButton( QIcon() ,
                                             "Validate assignment", slicesBox );
   slicesLay->addWidget( slicesValidateBut, 3,1 );
-  connect( slicesValidateBut, SIGNAL(clicked()),
-           this, SLOT(slicesValidateSlot()) );
+  connect(slicesValidateBut, &QPushButton::clicked,
+          this, &CommunicationEditor::slicesValidateSlot);
 
   this->addWidget( new QFrame() ); // Space frame
 
@@ -109,15 +109,15 @@ CommunicationEditor::CommunicationEditor( Emulator* emu, QWidget* parent ) :
   auto* updateDevicesAndSlicesAct = new QAction( QIcon(":/images/update.png"),
                        "Update devices and slices", communicationEditorToolbar);
   communicationEditorToolbar->addAction( updateDevicesAndSlicesAct );
-  connect( updateDevicesAndSlicesAct, SIGNAL(triggered()),
-           this, SLOT(updateDevicesAndSlicesSlot()) );
+  connect(updateDevicesAndSlicesAct, &QAction::triggered,
+          this, &CommunicationEditor::updateDevicesAndSlicesSlot);
 
   // Auto-assign slices to devices button
   auto* autoAssignSlicesToDevicesAct = new QAction( QIcon(":/images/execute.png"),
                    "Auto assign slices to devices", communicationEditorToolbar);
   communicationEditorToolbar->addAction( autoAssignSlicesToDevicesAct );
-  connect( autoAssignSlicesToDevicesAct, SIGNAL(triggered()),
-           this, SLOT(autoAssignSlicesToDevicesSlot()) );
+  connect(autoAssignSlicesToDevicesAct, &QAction::triggered,
+          this, &CommunicationEditor::autoAssignSlicesToDevicesSlot);
 
 }
 
@@ -498,11 +498,11 @@ int CommunicationEditor::_deviceViewDialog( USBDevice const& dev ) const{
   // Ok button
   auto* ok = new QPushButton("Ok");
   layButtons->addWidget( ok );
-  dialog->connect( ok , SIGNAL(clicked()), dialog, SLOT(accept()) );
+  dialog->connect(ok, &QPushButton::clicked, dialog, &QDialog::accept);
   // Cancel button
   auto* cancel = new QPushButton("Cancel");
   layButtons->addWidget( cancel );
-  dialog->connect( cancel, SIGNAL(clicked()), dialog, SLOT(reject()) );
+  dialog->connect(cancel, &QPushButton::clicked, dialog, &QDialog::reject);
 
   // Execute dialog
   if ( dialog->exec() ){

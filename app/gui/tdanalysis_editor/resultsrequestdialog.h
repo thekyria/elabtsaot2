@@ -20,7 +20,7 @@ namespace elabtsaot{
 
 class TDResults;
 
-class ResultsRequestDialog : QObject {
+class ResultsRequestDialog : public QObject {
 
   Q_OBJECT
 

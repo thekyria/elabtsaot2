@@ -28,8 +28,8 @@ int FitterEmulatorEditor::init(){
   // Create slice tabs back
   for ( size_t k = 0 ; k != _emuhw->sliceSet.size() ; ++k ){
     auto* tab = new FitterSliceTab( &_emuhw->sliceSet[k], this );
-    connect( tab, SIGNAL(fittingPositionClicked(int,int,int,int)),
-             this, SIGNAL(fittingPositionClicked(int,int,int,int)) );
+    connect(tab, &FitterSliceTab::fittingPositionClicked,
+            this, &FitterEmulatorEditor::fittingPositionClicked);
     _sliceTabs.push_back( tab );
     // and add them to the QTabWidget (this)
     this->addTab( tab, QString("Slice %0").arg(k) );
