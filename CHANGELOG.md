@@ -39,6 +39,15 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- Exporting results that have no data column wrote about two billion empty
+  lines and seemed to hang. It now writes the header and an empty data
+  section.
+- Exporting results no longer flushes the file and processes window events
+  after every value, which made large exports slow and let the results be
+  changed while they were being written.
+- Calibration results are copied to the emulator only if they have the same
+  slices, each with the same atoms; before, a calibration with fewer slices
+  was read past its end.
 - The DAC gain sent to the emulator used the ADC gain correction for its real
   part. Results from the emulator can change slightly.
 - A scenario whose stability could not be checked was shown as "STABLE". It is
