@@ -11,16 +11,15 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 - A CI check for functions that nothing calls
   (`scripts/check-unused-functions.py`): cppcheck's `unusedFunction` check
-  over `app/`, leaving out Qt slots connected by name, virtual functions and
-  the tests' slots.
+  over `app/`, leaving out virtual functions and the tests' slots. It also
+  fails on `SIGNAL()`/`SLOT()`, which hide calls from cppcheck.
 
 ### Changed
 
 - Signals and slots are connected with member-function pointers
   (`&Class::name`) instead of the `SIGNAL()`/`SLOT()` strings: the compiler
   checks every connection, where a typo used to fail only at run time with a
-  warning. The unused-function check now fails on `SIGNAL()`/`SLOT()`, and no
-  longer needs to treat every connected name as used.
+  warning.
 - The tests are split by area into six Qt Test programs (`tst_powerflow`,
   `tst_io`, `tst_scenario`, `tst_simulator`, `tst_examples`,
   `tst_auxiliary`), which replace `tst_core`. `ctest` runs them in parallel
