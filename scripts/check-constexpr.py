@@ -400,7 +400,8 @@ def resource_args():
     version = cindex.conf.lib.clang_getClangVersion
     version.restype = cindex._CXString  # pylint: disable=protected-access
     text = version()
-    text = text if isinstance(text, str) else cindex.conf.lib.clang_getCString(text)
+    if not isinstance(text, str):
+        text = str(cindex.conf.lib.clang_getCString(text))
     major = re.search(r'version (\d+)', text)[1]
     path = f'/usr/lib/llvm-{major}/lib/clang/{major}'
     return ['-resource-dir', path] if os.path.isdir(path) else []
