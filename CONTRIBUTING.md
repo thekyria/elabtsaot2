@@ -25,10 +25,10 @@ ctest --test-dir build --output-on-failure
 
 When you change behaviour in the application's core, add or update a test in
 the test program of its area, `app/tests/tst_<area>.cpp`: `powerflow`, `io`,
-`scenario`, `simulator`, `examples` or `auxiliary`. Helpers that more than
-one of them uses go in `app/tests/testsupport.{h,cpp}`. A new area is a new
-file, added to the list in `app/CMakeLists.txt`. To run one program, or one
-of its tests:
+`scenario`, `simulator`, `emulator`, `gui`, `examples` or `auxiliary`.
+Helpers that more than one of them uses go in
+`app/tests/testsupport.{h,cpp}`. A new area is a new file, added to the list
+in `app/CMakeLists.txt`. To run one program, or one of its tests:
 
 ```bash
 ctest --test-dir build -R tst_simulator --output-on-failure
@@ -98,6 +98,25 @@ intentional, suppress it on the line above with a comment that says why:
 // The resistance is split evenly between the near and far ends
 // cppcheck-suppress duplicateAssignExpression
 ```
+
+### Unused functions
+
+The same job fails on functions in `app/` that nothing calls:
+
+```bash
+scripts/check-unused-functions.py
+```
+
+It runs cppcheck's `unusedFunction` check over the application and its
+tests, so a function only the tests call counts as used. It leaves out what
+cppcheck cannot see being called: Qt slots and signals connected by name
+(`SIGNAL()`, `SLOT()`, `&Class::name`), virtual functions and overrides, and
+the tests' slots. It takes about a minute, as cppcheck checks this only over
+the whole program at once. Remove what it reports; a function unused on
+purpose is kept with a `// cppcheck-suppress unusedFunction` comment, saying
+why, on the line above it. The check matches slots by name, so a dead
+function with the same name as a connected slot or a virtual function is
+not reported.
 
 ### Const correctness
 

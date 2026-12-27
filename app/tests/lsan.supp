@@ -1,4 +1,5 @@
-# LeakSanitizer suppressions for the application start-up check in CI.
+# LeakSanitizer suppressions for the application start-up check in CI, and
+# for tst_gui (set in app/CMakeLists.txt).
 #
 # Qt 5's offscreen platform plugin (QT_QPA_PLATFORM=offscreen) does not free
 # its screen, cursor and related objects when the application exits.

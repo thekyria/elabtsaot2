@@ -74,6 +74,10 @@ class Node{
   bool real_pot_resistance_sw() const;          //!< getter for _real_pot_resistance._sw
   bool real_pot_resistance_swA() const;         //!< getter for _real_pot_resistance._swA
   double real_pot_resistance_getRMax() const;
+  //! Whether both (real and imag) current potentiometers can be set to r
+  bool isCurrentRAchievable(double r) const;
+  //! Whether both (real and imag) resistance to GND potentiometers can be set to r
+  bool isResistanceRAchievable(double r) const;
 
   double imag_pot_current_rab() const;          //!< getter for _imag_pot_current._rab
   double imag_pot_current_rw() const;           //!< getter for _imag_pot_current._rw
@@ -124,26 +128,22 @@ class Node{
   int set_real_pot_current_r(double val); //!< setter for _real_pot_current._r
   int set_real_pot_current_tap(unsigned int val); //!< setter for _real_pot_current._tap
   void set_real_pot_current_sw(bool val); //!< setter for _real_pot_current._sw
-  int set_real_pot_current_swA(bool val, bool updateTap); //!< setter for _real_pot_current._swA
   int set_real_pot_resistance_rab(double val, bool updateTap); //!< setter for _real_pot_resistance._rab
   int set_real_pot_resistance_rw(double val, bool updateTap); //!< setter for _real_pot_resistance._rw
   int set_real_pot_resistance_r(double val); //!< setter for _real_pot_resistance._r
   int set_real_pot_resistance_tap(unsigned int val); //!< setter for _real_pot_resistance._tap
   void set_real_pot_resistance_sw(bool val); //!< setter for _real_pot_resistance._sw
-  int set_real_pot_resistance_swA(bool val, bool updateTap); //!< setter for _real_pot_resistance._swA
 
   int set_imag_pot_current_rab(double val, bool updateTap); //!< setter for _imag_pot_current._rab
   int set_imag_pot_current_rw(double val, bool updateTap); //!< setter for _imag_pot_current._rw
   int set_imag_pot_current_r(double val); //!< setter for _imag_pot_current._r
   int set_imag_pot_current_tap(unsigned int val); //!< setter for _imag_pot_current._tap
   void set_imag_pot_current_sw(bool val); //!< setter for _imag_pot_current._sw
-  int set_imag_pot_current_swA(bool val, bool updateTap); //!< setter for _imag_pot_current._swA
   int set_imag_pot_resistance_rab(double val, bool updateTap); //!< setter for _imag_pot_resistance._rab
   int set_imag_pot_resistance_rw(double val, bool updateTap); //!< setter for _imag_pot_resistance._rw
   int set_imag_pot_resistance_r(double val); //!< setter for _imag_pot_resistance._r
   int set_imag_pot_resistance_tap(unsigned int val); //!< setter for _imag_pot_resistance._tap
   void set_imag_pot_resistance_sw(bool val); //!< setter for _imag_pot_resistance._sw
-  int set_imag_pot_resistance_swA(bool val, bool updateTap); //!< setter for _imag_pot_resistance._swA
 
   inline int set_pot_current_tap(unsigned int val, bool real){
     return real ? set_real_pot_current_tap(val) : set_imag_pot_current_tap(val);

@@ -126,8 +126,6 @@ class Potentiometer{
   int set_tap(unsigned int tap);
   //! Sets status of the internal switch of the potentiometer
   void set_sw(bool status);
-  //! Sets status of the terminal A pin switch of the potentiometer
-  int set_swA(bool status, bool updateTap);
 
   /*! \name Getters
     Getters of private members of the class
@@ -143,6 +141,7 @@ class Potentiometer{
   bool swA() const;                //!< getter for _swA
   double getRMin() const;          //!< returns the minimum achievable r
   double getRMax() const;          //!< returns the maximum achievable r
+  bool isAchievable(double r) const; //!< whether set_r() can set r
   //@}
 
   //! Static calculator function; returns the equivalent resistance of two

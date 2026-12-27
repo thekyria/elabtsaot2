@@ -115,6 +115,17 @@ int PwsMapperModel::copy(PwsMapperModel& other){
   return 0;
 }
 
+namespace {
+
+// Whether the emulator link at a mapper position is left unconnected by the
+// hardware: the diagonal interslice (EMBRPOS_UR) link of the last-column atom
+// in the second row from the top; atom [2,5] of a 4x6 slice
+bool isFloatingLink( size_t tab, size_t row, size_t col, size_t rows, size_t cols ){
+  return tab%2 == 1 && row + 3 == 2*rows && col + 2 == 2*cols;
+}
+
+} // end of anonymous namespace
+
 int PwsMapperModel::validate(){
 
   size_t k = 0; // counter
@@ -355,6 +366,10 @@ int PwsMapperModel::validate(){
               && cdBusT->row == cdBr->row+1
               && cdBusT->col == cdBr->col ) )
       return 49;
+      if ( isFloatingLink( static_cast<size_t>(cdBr->tab),
+                           static_cast<size_t>(cdBr->row),
+                           static_cast<size_t>(cdBr->col), rows, cols ) )
+        return 51;
 
     } else if ( !onTab & !onRow & !onCol ){
       // Intertab branch
@@ -1320,29 +1335,6 @@ vector<vector<vector<int> > > PwsMapperModel::hints() const{
   return _hints;
 }
 
-void PwsMapperModel::display_hints() const{
-
-  if ( _tabs == 0 || _rows == 0 || _cols == 0 ){
-    // The emulator has invalid structure!
-    cout << "PwsMapperModel::display_hints(): The emulator has invalid structure!";
-    cout << endl;
-    return;
-  }
-
-  for ( size_t k = 0 ; k != 2*_tabs - 1 ; ++k ){
-    cout << "Slice " << static_cast<double>(k)/2.0 << endl;
-    for ( size_t m = 0 ; m != 2*_rows - 1 ; ++m ){
-      for (size_t n = 0 ; n != 2*_cols - 1 ; ++n ){
-        cout << _hints[k][m][n] << " ";
-      }
-      cout << endl;
-    }
-    cout << endl;
-  }
-
-  return;
-}
-
 void PwsMapperModel::_hintBus( int mdlId ){
 
   // Retrieve bus component element
@@ -1655,10 +1647,12 @@ void PwsMapperModel::_hintBranch( int mdlId ){
       for ( size_t k = 0 ; k != 2*_cols-1 ; ++k ){
         if ( i%2 || j%2 || k%2 ){
           // 'odd' mapping positions are available to branches
-          if ( elementsMapped(static_cast<int>(i),static_cast<int>(j),static_cast<int>(k)).size() == 0 )
+          if ( !isFloatingLink(i, j, k, _rows, _cols)
+               && elementsMapped(static_cast<int>(i),static_cast<int>(j),static_cast<int>(k)).size() == 0 )
             _hints[i][j][k] = MAPHINT_ACTIVEVALID;
           else
-            // unless they are already occupied (by another branch)
+            // unless the hardware leaves the link there unconnected, or they
+            // are already occupied (by another branch)
             _hints[i][j][k] = MAPHINT_INACTIVE;
         } else {
           // 'even' mapping positions are available only to node elements:
@@ -1726,8 +1720,6 @@ void PwsMapperModel::_hintBranch( int mdlId ){
          && cdBusF->row+1 <= 2*static_cast<int>(_rows)-2
          && cdBusF->tab+1 <= 2*static_cast<int>(_tabs)-2 )
       _mask[cdBusF->tab+1][cdBusF->row+1][cdBusF->col] = MAPHINT_ACTIVEVALID;
-    // TODO Check what is going on on atom [2,5] with the diag interslice link
-    // e.g. if (     cdBusF->col == 2*_cols-2 && cdBusF->row+1 <= 2*_rows-4
 
     _andMask();
   }
@@ -1787,8 +1779,6 @@ void PwsMapperModel::_hintBranch( int mdlId ){
          && cdBusT->row+1 <= 2*static_cast<int>(_rows)-2
          && cdBusT->tab+1 <= 2*static_cast<int>(_tabs)-2 )
       _mask[cdBusT->tab+1][cdBusT->row+1][cdBusT->col] = MAPHINT_ACTIVEVALID;
-    // TODO Check what is going on on atom [2,5] with the diag interslice link
-    // e.g. if (     cdBusT->col == 2*_cols-2 && cdBusT->row+1 <= 2*_rows-4
 
     _andMask();
   }
@@ -1852,8 +1842,6 @@ void PwsMapperModel::_hintBranch( int mdlId ){
            && cdBus->row+1 <= 2*static_cast<int>(_rows)-2
            && cdBus->tab+1 <= 2*static_cast<int>(_tabs)-2 )
         _mask[cdBus->tab+1][cdBus->row+1][cdBus->col] = MAPHINT_INACTIVE;
-      // TODO Check what is going on on atom [2,5] with the diag interslice link
-      // e.g. if (     cdBus->col == 2*_cols-2 && cdBus->row+1 <= 2*_rows-4
 
       _andMask();
     }
@@ -1943,7 +1931,6 @@ void PwsMapperModel::_hintLoad( int mdlId ){
   }
 }
 
-// TODO: rewrite with &&
 void PwsMapperModel::_andMask(){
 
   for( size_t i = 0 ; i != 2*_tabs-1 ; ++i ){

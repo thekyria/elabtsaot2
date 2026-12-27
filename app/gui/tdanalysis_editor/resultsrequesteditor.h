@@ -13,6 +13,10 @@ EPFL
 
 #include <QSplitter>
 #include <QWidget>
+
+#include <map>
+#include <vector>
+
 class QTreeWidget;
 class QTreeWidgetItem;
 
@@ -49,6 +53,9 @@ class ResultsRequestEditor : public QSplitter {
  private:
 
   void _addScenarioItem( Scenario const& sce );
+  //! Shows the result of a stability check; a scenario without generator
+  //! flags was not checked, and is not shown as stable
+  void _showStability( std::vector<std::map<unsigned int,bool> > const& genStable );
   int _cctDialog( double& precision, double& maxFaultTime ) const;
 
   ScenarioSet const* _scs;

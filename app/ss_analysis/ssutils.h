@@ -2,6 +2,7 @@
 #ifndef SSUTILS_H
 #define SSUTILS_H
 
+#include "branch.h"
 #include "powersystem.h"
 
 #include <boost/numeric/ublas/matrix.hpp>
@@ -38,6 +39,20 @@ ublas::matrix<T,L,A> indexMatrix(ublas::matrix<T,L,A> const& M,
       B(r,c)=M(rp(r),cp(c));
   return B;
 }
+
+//! Two-port admittance parameters of a branch [pu], from end first
+struct BranchTwoPort{
+  complex y11, y12, y21, y22;
+};
+BranchTwoPort branchTwoPort(Branch const& branch);
+
+//! Power and current that enter a branch at each of its ends [pu]
+struct BranchFlow{
+  complex Sfrom, Sto;
+  complex Ifrom, Ito;
+};
+//! Flows of a branch for the voltages at its ends; zero if it is off-line
+BranchFlow calculateBranchFlow(Branch const& branch, complex Vfrom, complex Vto);
 
 void buildY(Powersystem const& pws, ublas::matrix<complex,ublas::column_major>& Y);
 void buildB(Powersystem const& pws, ublas::matrix<double,ublas::column_major>& B);

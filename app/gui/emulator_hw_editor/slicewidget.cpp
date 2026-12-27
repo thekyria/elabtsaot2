@@ -140,9 +140,7 @@ void SliceWidget::mouseReleaseEvent(QMouseEvent *event){
   QFrame::mouseReleaseEvent(event);
 }
 
-void SliceWidget::mouseDoubleClickEvent(QMouseEvent* /*event*/){
-  // TODO!
-}
+void SliceWidget::mouseDoubleClickEvent(QMouseEvent* /*event*/){}
 
 void SliceWidget::wheelEvent(QWheelEvent* event){
   // angleDelta() is in [eighths of a degree]; the larger component gives

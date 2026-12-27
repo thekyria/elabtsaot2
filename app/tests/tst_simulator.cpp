@@ -23,6 +23,7 @@
 #include <array>
 #include <cmath>
 #include <cstddef>
+#include <map>
 #include <numbers>
 #include <vector>
 
@@ -127,6 +128,7 @@ class TestSimulator : public QObject {
   void simulatorSwConstantPowerLoad_data();
   void simulatorSwConstantPowerLoad();
   void simulatorSwCompatibility();
+  void stabilityCheckLeavesFailedScenarioEmpty();
   void simulatorSwZeroFaultImpedance_data();
   void simulatorSwZeroFaultImpedance();
   void simulatorSwMatches2012();
@@ -256,6 +258,22 @@ void TestSimulator::simulatorSwCompatibility() {
   genTrip.insertEvent(Event("trip", 0.1, EVENT_ELEMENT_TYPE_GEN, 1,
                             EVENT_EVENTTYPE_GENTRIP, true));
   QVERIFY(!sim.isEngineCompatible(genTrip));
+}
+
+// A scenario that cannot be simulated gets no stability flags, and does not
+// keep the others from being checked
+void TestSimulator::stabilityCheckLeavesFailedScenarioEmpty() {
+  Powersystem const pws = dynamicThreeBusSystem(GENMODEL_0p0);
+  Simulator_sw sim(&pws, nullptr);
+  Scenario missingBranch;
+  missingBranch.insertEvent(Event("fault on", 0.1, EVENT_ELEMENT_TYPE_BRANCH,
+                                  9999, EVENT_EVENTTYPE_BRFAULT, true));
+  std::vector<std::map<unsigned int, bool>> genStable;
+  QCOMPARE(sim.checkStability({missingBranch, terminalFault(0.1, 0.15, 0.5)},
+                              genStable), 0);
+  QCOMPARE(genStable.size(), size_t(2));
+  QVERIFY(genStable[0].empty());
+  QCOMPARE(genStable[1].size(), pws.getGenCount());
 }
 
 void TestSimulator::simulatorSwZeroFaultImpedance_data() {

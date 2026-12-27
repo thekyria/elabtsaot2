@@ -19,6 +19,38 @@ using namespace ublas;
 
 using std::polar;
 
+ssutils::BranchTwoPort ssutils::branchTwoPort(Branch const& branch){
+  complex const ys = 1.0/(complex(branch.R,branch.X));  // series admittance
+  complex const yp_from = complex(branch.Gfrom, branch.Bfrom); // from end shunt admittance
+  complex const yp_to = complex(branch.Gto, branch.Bto); // to end shunt admittance
+
+  double tap = branch.Xratio;              // Xformer tap ratio magnitude
+  double th = branch.Xshift;               // Xformer phase shift angle
+  if (tap==0.){
+    tap = 1.;                      // assuming that (tap==0) => denotes line
+    th  = 0.;
+  }
+
+  BranchTwoPort y;
+  y.y11 = (ys + yp_from) / complex(tap*tap , 0.0);
+  y.y12 = -ys / (complex(tap,0.0) * exp(complex(0.0,-th)));
+  y.y21 = -ys / (complex(tap,0.0) * exp(complex(0.0,th)));
+  y.y22 = ys + yp_to;
+  return y;
+}
+
+ssutils::BranchFlow ssutils::calculateBranchFlow(Branch const& branch,
+                                                 complex Vfrom, complex Vto){
+  BranchFlow flow;
+  if (!branch.status) return flow;
+  BranchTwoPort const y = branchTwoPort(branch);
+  flow.Ifrom = y.y11*Vfrom + y.y12*Vto;
+  flow.Ito   = y.y21*Vfrom + y.y22*Vto;
+  flow.Sfrom = Vfrom * std::conj(flow.Ifrom);
+  flow.Sto   = Vto   * std::conj(flow.Ito);
+  return flow;
+}
+
 void ssutils::buildY(Powersystem const& pws, matrix<complex,column_major>& Y){
   size_t const N = pws.getBusCount();
   Y.resize(N,N);
@@ -31,32 +63,12 @@ void ssutils::buildY(Powersystem const& pws, matrix<complex,column_major>& Y){
     size_t const f = pws.getBus_intId(branch->fromBusExtId);  // from bus internal index
     size_t const t = pws.getBus_intId(branch->toBusExtId);  // to bus internal index
 
-    complex const ys = 1.0/(complex(branch->R,branch->X));  // series admittance
-    complex const yp_from = complex(branch->Gfrom, branch->Bfrom); // from end shunt admittance
-    complex const yp_to = complex(branch->Gto, branch->Bto); // to end shunt admittance
-
-    double tap = branch->Xratio;              // Xformer tap ratio magnitude
-    double th = branch->Xshift;               // Xformer phase shift angle
-    if (tap==0.){
-      tap = 1.;                      // assuming that (tap==0) => denotes line
-      th  = 0.;
-    }
-
-    // Determine y-parameters
-    // two-port y11-parameter
-    complex const y11 = (ys + yp_from) / complex(tap*tap , 0.0);
-    // two-port y12-parameter
-    complex const y12 = -ys / (complex(tap,0.0) * exp(complex(0.0,-th)));
-    // two-port y21-parameter
-    complex const y21 = -ys / (complex(tap,0.0) * exp(complex(0.0,th)));
-    // two-port y22-parameter
-    complex const y22 = ys + yp_to;
-
     // Update admittance matrix Y
-    Y(f,f) += y11;
-    Y(f,t) += y12;
-    Y(t,f) += y21;
-    Y(t,t) += y22;
+    BranchTwoPort const y = branchTwoPort(*branch);
+    Y(f,f) += y.y11;
+    Y(f,t) += y.y12;
+    Y(t,f) += y.y21;
+    Y(t,t) += y.y22;
   }
 
   // Include bus shunt admittances

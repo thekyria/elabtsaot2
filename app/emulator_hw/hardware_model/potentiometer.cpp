@@ -151,27 +151,6 @@ int Potentiometer::set_tap(unsigned int tap){
 }
 
 void Potentiometer::set_sw(bool status){ _sw = status; }
-int Potentiometer::set_swA(bool status, bool updateTap){
-  _swA = status;
-
-  // If the update tap flag is set then the tap setting is updated in order to
-  // retain the resistance value _r in the potentiometer. Otherwise, _r is
-  // changes due to the change in _rw.
-  int ans = 0;
-  if ( updateTap ){
-    ans = set_r( _r, nullptr, true );
-  } else {
-    int const temp_r = static_cast<int>(r_from_tap( _tap, _rab, _rw, _swA ));
-    if ( temp_r < 0 ){
-      ans = 1;
-    } else{
-      _r = temp_r;
-      ans = 0;
-    }
-  }
-
-  return ans;
-}
 
 // --- getters ---
 double Potentiometer::rab() const{ return _rab; }
@@ -188,6 +167,10 @@ double Potentiometer::getRMin() const{
 double Potentiometer::getRMax() const{
   double const rmax = _swA ? _rab : _rw+_rab;
   return rmax;
+}
+
+bool Potentiometer::isAchievable(double r) const{
+  return r > getRMin() && r < getRMax();
 }
 
 // --- static calculator functions ---
@@ -239,7 +222,7 @@ int Potentiometer::tap_from_r( double r,
     // accordingly.
 
     // Let: n = tap / tap_max
-    // and: r = rw + n*rab + (1-n)*rab//rw
+    // and: r = n*rab + (1-n)*rab//rw
     // solve for n (trinomial): A*n^2 + B*n + C = 0
     A = rab;
     B = - r - rab;
@@ -256,7 +239,9 @@ int Potentiometer::tap_from_r( double r,
 //    cout << " n1 = " << n1;
 //    cout << " n2 = " << n2;
 //    cout << endl;
-    // It was found out that the useful root is n2; TODO: prove WHY!
+    // The useful root is the smaller one, n2: the trinomial is positive at
+    // n = 0 (as r > rw//rab) and negative at n = 1 (as r < rab), so only its
+    // smaller root lies between them.
 
     n = n2;
     if ( n >= 1 ){

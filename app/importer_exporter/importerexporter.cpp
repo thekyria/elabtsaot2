@@ -13,6 +13,9 @@ using namespace elabtsaot;
 #include "emulatorhw.h"
 #include "emulator.h"
 #include "scenarioset.h"
+#include "ssutils.h"
+#include "branch.h"
+#include "bus.h"
 #include "tdresults.h"
 #include "auxiliary.h"
 #include "calibrationeditor.h"
@@ -36,6 +39,9 @@ using namespace elabtsaot;
 
 
 
+#include <cmath>
+#include <complex>
+#include <cstddef>
 #include <cstring>
 #include <string>
 using std::string;
@@ -166,6 +172,25 @@ int io::importPowersystem(string const& filename_, Powersystem* pws){
   return 0;
 }
 
+namespace {
+
+// Writes the power [pu] and the current magnitude [pu] that enter a branch at
+// each of its ends, for the voltages stored in the buses of pws
+void logBranchFlow(Powersystem const& pws, Branch const& branch, ostream& ostr){
+  Bus const* from = pws.getBus(static_cast<size_t>(pws.getBus_intId(branch.fromBusExtId)));
+  Bus const* to = pws.getBus(static_cast<size_t>(pws.getBus_intId(branch.toBusExtId)));
+  ssutils::BranchFlow const flow = ssutils::calculateBranchFlow(
+      branch, std::polar(from->V, from->theta), std::polar(to->V, to->theta));
+  for (double const val : { flow.Sfrom.real(), flow.Sfrom.imag(),
+                      flow.Sto.real(), flow.Sto.imag(),
+                      std::abs(flow.Ifrom), std::abs(flow.Ito) }){
+    ostr.width(9);
+    ostr << val;
+  }
+}
+
+} // end of anonymous namespace
+
 int io::logPowerSystem(Powersystem const& pws, ostream& ostr){
 
   if ( ostr.bad() )
@@ -179,7 +204,6 @@ int io::logPowerSystem(Powersystem const& pws, ostream& ostr){
   //ostr.width(xxx);        // set field width to xxx BUT works only for the
   // next insertion operation; no turn around.
   ostr.setf ( ios::fixed, ios::floatfield );  // use fixed-point notation
-  //ostr.setf ( ios::right, ios::adjustfield ); // adjust fields right (TODO!)
 
   ostr << "========================================" ;
   ostr << "=======================================" ;
@@ -225,7 +249,6 @@ int io::logPowerSystem(Powersystem const& pws, ostream& ostr){
   ostr << endl;
   ostr << endl;
 
-  // TODO: fix I flows
   ostr.width(5);
   ostr << "Id";
   ostr.width(5);
@@ -257,7 +280,8 @@ int io::logPowerSystem(Powersystem const& pws, ostream& ostr){
     ostr << branch->fromBusExtId; // branch from bus ext id
     ostr.width(5);
     ostr << branch->toBusExtId;   // branch to bus ext id
-    ostr.width(9);
+    logBranchFlow(pws, *branch, ostr);
+    ostr << endl;
   }
   ostr << endl;
 

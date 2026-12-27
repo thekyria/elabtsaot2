@@ -10,6 +10,7 @@
 #include "event.h"
 #include "generator.h"
 #include "importerexporter.h"
+#include "moteurlapack.h"
 #include "powersystem.h"
 #include "pwsmappermodel.h"
 #include "pwsmappermodelelement.h"
@@ -29,7 +30,10 @@
 #include <QObject>
 #include <QTemporaryDir>
 
+#include <algorithm>
+#include <cmath>
 #include <cstddef>
+#include <sstream>
 #include <string>
 
 using namespace elabtsaot;
@@ -82,6 +86,7 @@ class TestIo : public QObject {
   void scenarioSetXmlRoundTrip();
   void exportsHandleBadAndLongPaths();
   void resultsDigest();
+  void powersystemLogBranchFlows();
 };
 
 void TestIo::powersystemXmlRoundTrip() {
@@ -379,6 +384,42 @@ void TestIo::resultsDigest() {
   QCOMPARE(io::importTDResults(again, &backAgain), 0);
   QCOMPARE(QString::fromStdString(backAgain.sha1Digest()),
            QString::fromStdString(res.sha1Digest()));
+}
+
+// The log has one line per branch, with a value under each of the headers
+void TestIo::powersystemLogBranchFlows() {
+  Powersystem pws = threeBusSystem();
+  QCOMPARE(pws.validate(), 0);
+  QCOMPARE(MoteurLapack().solvePowerFlow(pws), 0);
+  std::ostringstream log;
+  QCOMPARE(io::logPowerSystem(pws, log), 0);
+
+  QStringList const lines = QString::fromStdString(log.str()).split('\n');
+  auto line = std::find_if(lines.cbegin(), lines.cend(),
+                           [](QString const& l) { return l.contains("P_f"); });
+  QVERIFY(line != lines.cend());
+  QCOMPARE(line->simplified(), QString("Id from to P_f Q_f P_t Q_t I_f I_t"));
+
+  for (size_t k = 0; k != pws.getBranchCount(); ++k) {
+    ++line;
+    QVERIFY(line != lines.cend());
+    Branch const* br = pws.getBranch(k);
+    QStringList const cells = line->mid(1).simplified().split(' ');
+    QCOMPARE(static_cast<int>(cells.size()), 9);
+    QCOMPARE(cells[0].toUInt(), br->extId);
+    QCOMPARE(cells[1].toInt(), br->fromBusExtId);
+    QCOMPARE(cells[2].toInt(), br->toBusExtId);
+    // The branch loses active power: R*|I|^2, with nothing in its shunts
+    double const loss = cells[3].toDouble() + cells[5].toDouble();
+    QVERIFY(loss > 0);
+    // |S| = |V|*|I| at the from end; the log has five decimals
+    Bus const* from = pws.getBus(static_cast<size_t>(pws.getBus_intId(br->fromBusExtId)));
+    QVERIFY(std::abs(std::hypot(cells[3].toDouble(), cells[4].toDouble())
+                     - from->V * cells[7].toDouble()) < 1e-4);
+  }
+  // The next line ends the list
+  ++line;
+  QVERIFY(line != lines.cend() && line->isEmpty());
 }
 
 QTEST_GUILESS_MAIN(TestIo)

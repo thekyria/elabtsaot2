@@ -43,6 +43,11 @@ class TDEngine : public PropertyHolder {
   int setTimeStep( double seconds, double* pMismatch = nullptr );
   double getTimeStep() const;
   int simulate(Scenario const& sce, TDResults& res);
+  //! Checks the stability of the generators for each of the scenarios
+  /*! \param genStable stability flag per generator extId, for each scenario;
+           empty for a scenario that could not be checked, which therefore must
+           not be taken for stable
+      \param genInstabilityTime not calculated yet: its maps are left empty */
   int checkStability( std::vector<Scenario> const& scenarios,
            std::vector<std::map<unsigned int,bool> >& genStable,
            std::vector<std::map<unsigned int,double> >* genInstabilityTime = nullptr);

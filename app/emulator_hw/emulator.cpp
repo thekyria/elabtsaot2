@@ -5,6 +5,7 @@
 using namespace elabtsaot;
 
 #include "powersystem.h"
+#include "emulatorbranch.h"
 #include "encoder.h"
 #include "auxiliary.h"
 #include "precisiontimer.h"
@@ -16,6 +17,7 @@ using namespace elabtsaot;
 #include "generator.h"
 #include "load.h"
 #include "node.h"
+#include "potentiometer.h"
 #include "pwsmappermodel.h"
 #include "pwsmappermodelelement.h"
 #include "pwsmodelelement.h"
@@ -436,8 +438,7 @@ int Emulator::nodeSetTD(size_t id_tab, size_t id_ver, size_t id_hor, Generator c
       return 25;
 
     double const shuntR = gen.xd_1 * _ratioZ;
-    double const Vmax = std::min(Vmaxreal,Vmaximag);
-    double const seriesR = Vmax/(_maxIpu*_ratioI);
+    double const seriesR = _seriesR(*slc);
     if ( slc->ana.nodeCurrentSource(id_ver,id_hor, seriesR, shuntR) )
       return 27;
   } else { // ( gen.M() >= GEN_MECHSTARTTIME_THRESHOLD )
@@ -509,11 +510,7 @@ int Emulator::nodeSetTD(size_t id_tab, size_t id_ver, size_t id_hor, Load const&
   }
 
   // Configure atom as load
-  double const Vmaxreal = slc->ana.real_voltage_ref.out_max()- slc->ana.real_voltage_ref.out();
-  double const Vmaximag = slc->ana.imag_voltage_ref.out_max()- slc->ana.imag_voltage_ref.out();
-  double const Vmax = std::min(Vmaxreal,Vmaximag);
-  double const seriesR = Vmax/(_maxIpu*_ratioI);
-  ans |= slc->ana.nodeCurrentSource(id_ver,id_hor, seriesR, -1);
+  ans |= slc->ana.nodeCurrentSource(id_ver,id_hor, _seriesR(*slc), -1);
 
   return ans;
 }
@@ -936,7 +933,7 @@ int Emulator::autoFitting(EmulatorOpType opType, vector<string>* outputMsg){
 }
 
 int Emulator::validateFitting(EmulatorOpType opType){
-  // Calling validateFittingTD() downsets the state of the Emulator to
+  // Calling validateFitting() downsets the state of the Emulator to
   // EMU_STATE_MAPOK
   if (_state>EMU_STATE_MAPOK)
     _state = EMU_STATE_MAPOK;
@@ -946,20 +943,126 @@ int Emulator::validateFitting(EmulatorOpType opType){
     return -1;
 
 
-  // validateFitting() does really nothing. It simply updates the state machine
-  // to EMU_STATE_FITOK
-  // TODO REALLY IMPLEMENT validateFitting()
-  switch (opType){
-  case EMU_OPTYPE_GPF:
-  case EMU_OPTYPE_DCPF:
-  case EMU_OPTYPE_TD:
-    /* TODO: validate the fitting for each operation type */ break;
-  }
+  vector<string> const errors = fittingErrors(opType);
+  for (auto const& error : errors)
+    cout << "Emulator::validateFitting(): " << error << endl;
+  if (!errors.empty()) return 1;
 
   // If the function executed properly, the state of Emulator changes
   // implementing the EMU_STATE_MAPOK -> EMU_STATE_FITOK transition
   _state = EMU_STATE_FITOK;
   return 0;
+}
+
+namespace {
+
+// Whether an emulator branch is connected and each of its two potentiometers
+// can be set to r [Ohm]
+bool isEmbrFitted(EmulatorBranch const& embr, double r){
+  // A resistance too small for the potentiometers is a short circuit
+  if (embr.sw_sc() && r <= POTENTIOMETER_RW) return true;
+  return embr.pot_near_sw() && embr.pot_far_sw()
+      && r > embr.pot_near_getRMin() && r < embr.pot_near_getRMax()
+      && r > embr.pot_far_getRMin()  && r < embr.pot_far_getRMax();
+}
+
+} // end of anonymous namespace
+
+vector<string> Emulator::fittingErrors(EmulatorOpType opType) const{
+  vector<string> errors;
+  auto check = [&errors](bool fitted, string const& type, unsigned int extId){
+    if (!fitted)
+      errors.push_back( type + " with ext id " + auxiliary::to_string(extId)
+                        + " is not fitted, or needs a resistance out of range" );
+  };
+
+  for (size_t k=0; k!=_pws->getBranchCount(); ++k){
+    Branch const* br = _pws->getBranch(k);
+    check(_isBranchFitted(opType,*br), "Branch", br->extId);
+  }
+  if (opType == EMU_OPTYPE_TD){
+    for (size_t k=0; k!=_pws->getGenCount(); ++k){
+      Generator const* gen = _pws->getGenerator(k);
+      check(_isGeneratorFitted(*gen), "Generator", gen->extId);
+    }
+    for (size_t k=0; k!=_pws->getLoadCount(); ++k){
+      Load const* load = _pws->getLoad(k);
+      check(_isLoadFitted(*load), "Load", load->extId);
+    }
+  } else {
+    for (size_t k=0; k!=_pws->getBusCount(); ++k){
+      Bus const* bus = _pws->getBus(k);
+      check(_isBusFitted(opType,*bus), "Bus", bus->extId);
+    }
+  }
+  return errors;
+}
+
+bool Emulator::_isBranchFitted(EmulatorOpType opType, Branch const& br) const{
+  if (!br.status) return true;
+
+  int tab = 0, row = 0, col = 0;
+  size_t pos = 0;
+  if (   _mmd->getElementMapping(PWSMODELELEMENTTYPE_BR, br.extId, &tab,&row,&col, &pos)
+       || tab < 0)
+    return false;
+  Atom const* atom = _emuhw->sliceSet.at(tab).ana.getAtom(row,col);
+  if (!atom->embr_exist[pos]) return false;
+
+  // Resistance of each of the two potentiometers, as in embrSet() and
+  // embrSetXtimesTap()
+  double r = br.X*_ratioZ*0.5;
+  if (opType == EMU_OPTYPE_DCPF && br.Xratio != 0.) r *= br.Xratio;
+
+  return isEmbrFitted(atom->embr(pos,true), r) && isEmbrFitted(atom->embr(pos,false), r);
+}
+
+bool Emulator::_isBusFitted(EmulatorOpType opType, Bus const& bus) const{
+  int tab = 0, row = 0, col = 0;
+  if (   _mmd->getElementMapping(PWSMODELELEMENTTYPE_BUS, bus.extId, &tab,&row,&col, nullptr)
+       || tab < 0)
+    return false;
+  SliceDigital const& dig = _emuhw->sliceSet.at(tab).dig;
+  bool const slack = (bus.type==BUSTYPE_SLACK);
+  if (opType == EMU_OPTYPE_DCPF)
+    return dig.injectionTypes.at(row).at(col)
+        == (slack ? NODE_VINJECTION : NODE_IINJECTION);
+  return slack ? dig.pipe_GPFslack.search_element(row,col) >= 0
+               : dig.pipe_GPFPQ.search_element(row,col) >= 0;
+}
+
+bool Emulator::_isGeneratorFitted(Generator const& gen) const{
+  int tab = 0, row = 0, col = 0;
+  if (   _mmd->getElementMapping(PWSMODELELEMENTTYPE_GEN, gen.extId, &tab,&row,&col, nullptr)
+       || tab < 0)
+    return false;
+  Slice const& sl = _emuhw->sliceSet.at(tab);
+  // A slack generator is in the constant current load pipeline
+  if (gen.M >= GEN_MECHSTARTTIME_THRESHOLD)
+    return sl.dig.pipe_TDiload.search_element(row,col) >= 0;
+  Node const& node = sl.ana.getAtom(row,col)->node;
+  return sl.dig.pipe_TDgen.search_element(row,col) >= 0
+      && node.isCurrentRAchievable(_seriesR(sl))
+      && node.isResistanceRAchievable(gen.xd_1*_ratioZ);
+}
+
+bool Emulator::_isLoadFitted(Load const& load) const{
+  int tab = 0, row = 0, col = 0;
+  if (   _mmd->getElementMapping(PWSMODELELEMENTTYPE_LOAD, load.extId, &tab,&row,&col, nullptr)
+       || tab < 0)
+    return false;
+  Slice const& sl = _emuhw->sliceSet.at(tab);
+  bool const inPipeline = sl.dig.pipe_TDzload.search_element(row,col) >= 0
+                       || sl.dig.pipe_TDiload.search_element(row,col) >= 0
+                       || sl.dig.pipe_TDpload.search_element(row,col) >= 0;
+  return inPipeline
+      && sl.ana.getAtom(row,col)->node.isCurrentRAchievable(_seriesR(sl));
+}
+
+double Emulator::_seriesR(Slice const& sl) const{
+  double const Vmaxreal = sl.ana.real_voltage_ref.out_max() - sl.ana.real_voltage_ref.out();
+  double const Vmaximag = sl.ana.imag_voltage_ref.out_max() - sl.ana.imag_voltage_ref.out();
+  return std::min(Vmaxreal,Vmaximag)/(_maxIpu*_ratioI);
 }
 
 int Emulator::encodePowersystem(EmulatorOpType opType){

@@ -49,6 +49,7 @@ class PwsModel{
   virtual int addGenElement( Generator gen, bool overwrite, int* mdlId = nullptr) = 0;
   virtual int addLoadElement( Load load, bool overwrite, int* mdlId = nullptr ) = 0;
   //! Removes the component of given type and external id.
+  //! Returns non-zero, changing nothing, if the model has no such component.
   virtual int remElement( int type, unsigned int extId );
   //@}
 

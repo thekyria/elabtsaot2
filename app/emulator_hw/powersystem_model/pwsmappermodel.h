@@ -96,7 +96,6 @@ class PwsMapperModel final : public PwsModel{
 
   // --- getters ---
   std::vector<std::vector<std::vector<int> > > hints() const;
-  void display_hints() const;
 
  private:
 

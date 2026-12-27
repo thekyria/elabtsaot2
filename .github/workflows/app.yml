@@ -13,6 +13,7 @@ on:
       - '.clang-tidy'
       - 'scripts/check-const.py'
       - 'scripts/check-includes.py'
+      - 'scripts/check-unused-functions.py'
       - 'scripts/package-sbom.py'
       - 'scripts/check-sbom.py'
       - 'whitelizard.txt'
@@ -27,6 +28,7 @@ on:
       - '.clang-tidy'
       - 'scripts/check-const.py'
       - 'scripts/check-includes.py'
+      - 'scripts/check-unused-functions.py'
       - 'scripts/package-sbom.py'
       - 'scripts/check-sbom.py'
       - 'whitelizard.txt'
@@ -346,6 +348,12 @@ jobs:
             --library=qt --inline-suppr "${includes[@]}" \
             --suppress=missingIncludeSystem --error-exitcode=1 --quiet \
             -j"$(nproc)" app
+
+      # Functions that nothing calls: cppcheck's unusedFunction check, minus
+      # Qt slots connected by name, virtual functions and the tests' slots.
+      # It runs over the whole program at once, on one core (about a minute).
+      - name: Check for unused functions
+        run: scripts/check-unused-functions.py
 
       # References, pointers and parameters that can refer to const; the
       # clang-tidy job checks local variables and member functions. These are

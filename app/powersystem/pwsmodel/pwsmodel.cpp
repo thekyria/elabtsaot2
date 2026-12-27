@@ -101,8 +101,10 @@ int PwsModel::addElement( int type, unsigned int extId,
 
 int PwsModel::remElement( int type, unsigned int extId ){
 
-  // TODO: check argument validity!
   int const mdlId = getElement_mdlId( type, extId );
+  if ( mdlId < 0 )
+    // No such element in the model
+    return 1;
 
   switch ( type ){
   case PWSMODELELEMENTTYPE_BUS:
