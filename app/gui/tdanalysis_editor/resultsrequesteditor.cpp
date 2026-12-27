@@ -220,6 +220,8 @@ void ResultsRequestEditor::checkStabilitySlot(){
   double elapsedTime = timer.Stop();
   if ( ans ){
     cout << "Stability check failed with code " << ans << endl;
+    // Do not leave the results of an earlier check on display
+    _showStability( vector<map<unsigned int,bool> >( _scs->scenarios.size() ) );
     return;
   }
 
@@ -239,12 +241,19 @@ void ResultsRequestEditor::checkStabilitySlot(){
   }
   cout << "Stability check on scenario set completed in "
        << elapsedTime << " sec" << endl;
-  // TODO come up with a more elegant way of presenting the results above
 
   // ----- Update GUI -----
-  for ( size_t k = 0 ; k != _scs->scenarios.size() ; ++k ){
+  _showStability( genStable );
+
+  return;
+}
+
+void ResultsRequestEditor::_showStability(
+    vector<map<unsigned int,bool> > const& genStable ){
+
+  for ( size_t k = 0 ; k != genStable.size() ; ++k ){
     bool tempPwsStable = true;
-    for (auto& genEntry : genStable[k]){
+    for (auto const& genEntry : genStable[k]){
       if ( !genEntry.second ){
         tempPwsStable = false;
         break;
@@ -253,7 +262,10 @@ void ResultsRequestEditor::checkStabilitySlot(){
 
     QTreeWidgetItem* treeItem = _rootItem->child(static_cast<int>(k));
     treeItem->setTextAlignment(7, Qt::AlignCenter);
-    if ( tempPwsStable ){
+    if ( genStable[k].empty() ){
+      treeItem->setBackground(7,Qt::yellow);
+      treeItem->setData(7,0,QVariant("NOT CHECKED"));
+    } else if ( tempPwsStable ){
       treeItem->setBackground(7,Qt::green);
       treeItem->setData(7,0,QVariant("STABLE"));
     } else {
@@ -261,8 +273,6 @@ void ResultsRequestEditor::checkStabilitySlot(){
       treeItem->setData(7,0,QVariant("UNSTABLE"));
     }
   }
-
-  return;
 }
 
 void ResultsRequestEditor::CCTTestSlot(){

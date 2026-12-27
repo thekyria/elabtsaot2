@@ -813,7 +813,7 @@ void ScenarioEditor::_addEventItem( Event const& evn, int sceId ){
   scenariosTree->blockSignals(true);
 
   auto* evnItem = new QTreeWidgetItem;
-  _rootItem->child( sceId )->addChild(evnItem); // TODO check whether sceId behaves well
+  _rootItem->child( sceId )->addChild(evnItem);
   _rootItem->child( sceId )->setExpanded(true);
   evnItem->setFlags( evnItem->flags()|Qt::ItemIsEditable );
 

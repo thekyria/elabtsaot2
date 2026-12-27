@@ -74,6 +74,10 @@ class Node{
   bool real_pot_resistance_sw() const;          //!< getter for _real_pot_resistance._sw
   bool real_pot_resistance_swA() const;         //!< getter for _real_pot_resistance._swA
   double real_pot_resistance_getRMax() const;
+  //! Whether both (real and imag) current potentiometers can be set to r
+  bool isCurrentRAchievable(double r) const;
+  //! Whether both (real and imag) resistance to GND potentiometers can be set to r
+  bool isResistanceRAchievable(double r) const;
 
   double imag_pot_current_rab() const;          //!< getter for _imag_pot_current._rab
   double imag_pot_current_rw() const;           //!< getter for _imag_pot_current._rw

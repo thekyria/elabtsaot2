@@ -1075,8 +1075,8 @@ void encoder::detail::encode_GPFADCDACgot(Slice const& sl,
   for (size_t k=0; k!=atomCount; ++k){
     if (k < sl.dig.pipe_GPFPQ.element_count()){
       Atom const* am = sl.ana.getAtom(pos[k].first,pos[k].second);
-      imag_offset = sl.ana.ADCOffset - am->node.imag_adc_offset_corr; // TODO: 09 May, put a minus "-" instead of plus "+"
-      real_offset = sl.ana.ADCOffset - am->node.real_adc_offset_corr; // TODO: 09 May, put a minus "-" instead of plus "+"
+      imag_offset = sl.ana.ADCOffset - am->node.imag_adc_offset_corr;
+      real_offset = sl.ana.ADCOffset - am->node.real_adc_offset_corr;
     } else { // k >= sl.dig.pipe_GPFPQ.element_count()
       imag_offset = sl.ana.ADCOffset;
       real_offset = sl.ana.ADCOffset;
@@ -1103,7 +1103,7 @@ void encoder::detail::encode_GPFADCDACgot(Slice const& sl,
       Atom const* atom = sl.ana.getAtom(v,h);
       if (sl.dig.pipe_GPFslack.search_element(v,h) < 0){
         detail::form_word(atom->node.imag_dac_gain_corr, 12, 10, false, &tempMSB);
-        detail::form_word(atom->node.real_adc_gain_corr, 12, 10, false, &tempLSB);
+        detail::form_word(atom->node.real_dac_gain_corr, 12, 10, false, &tempLSB);
       } else  {
         // If the node contains a slack element, the nominal values are entered!
         detail::form_word(NODE_DAC_GAIN_CORR_NOMINAL, 12, 10, false, &tempMSB);
@@ -2368,7 +2368,7 @@ void encoder::detail::encode_TDDACGain(Slice const& sl, vector<uint32_t>& dacGai
       Atom const* atom = sl.ana.getAtom(v,h);
       if (sl.dig.pipe_TDiload.search_element(v,h) < 0){
         detail::form_word(atom->node.imag_dac_gain_corr, 12, 10, false, &tempMSB);
-        detail::form_word(atom->node.real_adc_gain_corr, 12, 10, false, &tempLSB);
+        detail::form_word(atom->node.real_dac_gain_corr, 12, 10, false, &tempLSB);
       } else  {
         // If the node contains a iload, the nominal values are entered!
         detail::form_word(NODE_DAC_GAIN_CORR_NOMINAL, 12, 10, false, &tempMSB);
