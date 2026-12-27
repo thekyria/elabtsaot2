@@ -852,16 +852,16 @@ void CalibrationEditor::calibrationSetterSlot(){
   }
   cout << endl;
 
-  // Verify sizes
-  // TODO: slice count, as well as atom count for each slice
-
-  // Calibrate of the real EmulatorHw
+  // Calibrate the real EmulatorHw, if the calibration has its slices and atoms
   cout << "Copying calibration results to global emulator ... ";
-  for (size_t k=0; k!=_emu->emuhw()->sliceSet.size(); ++k ){
-    cout << k << " ";
-    _emu->emuhw()->sliceSet[k].ana.calibrate(_cal_emuhw->sliceSet[k].ana);
-  }
-  cout << endl;
+  int const ans = _emu->emuhw()->calibrate(*_cal_emuhw);
+  if (ans == 1)
+    cout << "failed: the calibration has " << _cal_emuhw->sliceSet.size()
+         << " slices and the emulator " << _emu->emuhw()->sliceSet.size() << endl;
+  else if (ans)
+    cout << "failed: the slices of the calibration and the emulator have different atoms" << endl;
+  else
+    cout << "done" << endl;
 }
 
 void CalibrationEditor::endCalibrationModeSlot(){

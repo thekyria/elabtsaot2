@@ -65,6 +65,10 @@ class EmulatorHw{
 
   int init(size_t sliceCount);
   int reset(bool complete);
+  //! Copies the calibration of every atom from cal, which must have the same
+  //! slices, each with the same atoms. Returns 1 if the slice counts differ
+  //! and 2 if the atoms of a slice do; nothing is copied then.
+  int calibrate(EmulatorHw const& cal);
   double getMinMaxAchievableR() const;
   size_t getEmbrCount() const;
 
