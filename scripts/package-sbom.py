@@ -132,15 +132,31 @@ def upstream_version(version):
 
 
 def licenses_of(fields):
-    """CycloneDX licenses from pacman's Licenses field."""
+    """CycloneDX licenses, and a line for the notices, from pacman's Licenses
+    field. Its entries are separated by two spaces; "spdx:" marks an SPDX
+    expression, and a scope before it ("documentation:spdx:...") a license of
+    a part that the package does not ship, which only the notices mention."""
     text = fields.get('Licenses', '').strip()
     if not text or text == 'None':
         return [], 'unknown'
-    if text.startswith('spdx:'):
-        expr = text[len('spdx:'):].strip()
-        return [{'expression': expr}], expr
-    names = text.split()
-    return [{'license': {'name': n}} for n in names], ', '.join(names)
+    exprs, names, scoped = [], [], []
+    for entry in re.split(r'\s{2,}', text):
+        if entry.startswith('spdx:'):
+            exprs.append(entry[len('spdx:'):].strip())
+        elif re.match(r'^[\w-]+:spdx:', entry):
+            scope, _, expr = entry.partition(':spdx:')
+            scoped.append('%s: %s' % (scope, expr.strip()))
+        else:
+            names += entry.split()
+    if exprs and not names:
+        expr = exprs[0] if len(exprs) == 1 else ' AND '.join('(%s)' % e for e in exprs)
+        lic, line = [{'expression': expr}], expr
+    else:
+        names += exprs
+        lic, line = [{'license': {'name': n}} for n in names], ', '.join(names)
+    if scoped:
+        line += ' (%s)' % '; '.join(scoped)
+    return lic, line
 
 
 def license_texts(pacman, pkg, prefix):
@@ -150,9 +166,11 @@ def license_texts(pacman, pkg, prefix):
         path = line.partition(' ')[2]
         if path.endswith('/'):
             continue
+        # share/licenses/, or a license file elsewhere in share/, such as
+        # ICU's share/icu/<version>/LICENSE
         in_licenses = path.startswith(prefix + '/share/licenses/')
         named = re.search(r'/(LICEN[CS]E|COPYING|NOTICE)[^/]*$', path, re.IGNORECASE)
-        if in_licenses or (named and '/share/doc/' in path):
+        if in_licenses or (named and path.startswith(prefix + '/share/')):
             files.append(path)
     texts = []
     for path in sorted(set(files)):
