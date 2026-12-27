@@ -7,6 +7,8 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-27
+
 ### Added
 
 - CMake build (`app/CMakeLists.txt`) for Linux and Windows (MSYS2), with Qt 6
@@ -153,4 +155,5 @@ and versions follow [Semantic Versioning](https://semver.org/).
   but never read, an unused constant, and unused includes and
   using-declarations, as well as commented-out ones.
 
-[Unreleased]: https://github.com/thekyria/elabtsaot2/compare/v2.0.0...HEAD
+[Unreleased]: https://github.com/thekyria/elabtsaot2/compare/v2.1.0...HEAD
+[2.1.0]: https://github.com/thekyria/elabtsaot2/compare/v2.0.0...v2.1.0
