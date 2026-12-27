@@ -52,7 +52,6 @@ except ImportError:
 REPO = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 FUNCTIONS = {K.FUNCTION_DECL, K.CXX_METHOD, K.CONSTRUCTOR, K.CONVERSION_FUNCTION}
 TEMPLATES = {K.FUNCTION_TEMPLATE, K.CLASS_TEMPLATE, K.CLASS_TEMPLATE_PARTIAL_SPECIALIZATION}
-CLASSES = {K.CLASS_DECL, K.STRUCT_DECL, K.UNION_DECL}
 # Where the C math functions are declared. None is constexpr before C++23,
 # though some compilers and libraries evaluate some of them anyway
 MATH_HEADERS = {'cmath', 'math.h', 'mathcalls.h', 'std_abs.h', 'stdlib.h', 'cstdlib'}
@@ -124,7 +123,6 @@ class File:
                     b'static_assert(__is_literal_type(%s) && __is_trivially_destructible(%s), '
                     b'"probe %d");\n' % (p.encode(), p.encode(), i)
                     for i, p in enumerate(probes)]
-            # latin-1 keeps one byte one character, so offsets stay right
             unsaved.append((path, b''.join(out)))
             maps[path] = (starts, shifts)
         unsaved = [(p, t.decode('utf-8', 'surrogateescape')) for p, t in unsaved]
