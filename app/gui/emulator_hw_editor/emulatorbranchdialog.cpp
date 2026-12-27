@@ -49,7 +49,7 @@ int EmulatorBranchDialog::exec(){
   potNearTapForm->setSingleStep(1);
   potNearTapForm->setValue(static_cast<int>(_embrLocal.pot_near_tap()));
   fLay->addRow((QString("Near potentiometer tap setting"), potNearTapForm));
-  connect(potNearTapForm, SIGNAL(valueChanged(int)), this, SLOT(nearPotSlot(int)));
+  connect(potNearTapForm, qOverload<int>(&QSpinBox::valueChanged), this, &EmulatorBranchDialog::nearPotSlot);
   // Near potentiometer resistor
   potNearRForm = new QDoubleSpinBox();
   potNearRForm->setRange(_embrLocal.pot_near_getRMin(),_embrLocal.pot_near_getRMax());
@@ -68,7 +68,7 @@ int EmulatorBranchDialog::exec(){
   potFarTapForm->setSingleStep(1);
   potFarTapForm->setValue(static_cast<int>(_embrLocal.pot_far_tap()));
   fLay->addRow((QString("Far potentiometer tap setting"), potFarTapForm));
-  connect(potFarTapForm, SIGNAL(valueChanged(int)), this, SLOT(farPotSlot(int)));
+  connect(potFarTapForm, qOverload<int>(&QSpinBox::valueChanged), this, &EmulatorBranchDialog::farPotSlot);
   // Far potentiometer resistor
   potFarRForm = new QDoubleSpinBox();
   potFarRForm->setRange(_embrLocal.pot_far_getRMin(),_embrLocal.pot_far_getRMax());
@@ -82,10 +82,10 @@ int EmulatorBranchDialog::exec(){
   mainLay->addLayout(buttonLay);
   auto* okb = new QPushButton("OK");
   buttonLay->addWidget(okb);
-  connect(okb, SIGNAL(clicked()), dialog, SLOT(accept()));
+  connect(okb, &QPushButton::clicked, dialog, &QDialog::accept);
   auto* cancelb = new QPushButton("Cancel");
   buttonLay->addWidget(cancelb);
-  connect(cancelb, SIGNAL(clicked()), dialog, SLOT(reject()));
+  connect(cancelb, &QPushButton::clicked, dialog, &QDialog::reject);
 
   // Execute dialog
   int const ans = dialog->exec();

@@ -51,24 +51,24 @@ int ResultsRequestDialog::exec(){
 
   // Signal mapper for 'all results' operation
   QSignalMapper signalMapperAll;
-  connect( &signalMapperAll, SIGNAL(mappedInt(int)),
-           this, SLOT(allResultsSlot(int)) );
+  connect(&signalMapperAll, &QSignalMapper::mappedInt,
+          this, &ResultsRequestDialog::allResultsSlot);
   // Signal mapper for 'all gen angles' operation
   QSignalMapper signalMapperAllGenAngles;
-  connect( &signalMapperAllGenAngles, SIGNAL(mappedInt(int)),
-           this, SLOT(allGenAnglesResultsSlot(int)) );
+  connect(&signalMapperAllGenAngles, &QSignalMapper::mappedInt,
+          this, &ResultsRequestDialog::allGenAnglesResultsSlot);
   // Signal mapper for 'all gen voltages' operation
   QSignalMapper signalMappperAllGenVoltages;
-  connect( &signalMappperAllGenVoltages, SIGNAL(mappedInt(int)),
-           this, SLOT(allGenVoltagesResultsSlot(int)) );
+  connect(&signalMappperAllGenVoltages, &QSignalMapper::mappedInt,
+          this, &ResultsRequestDialog::allGenVoltagesResultsSlot);
   // Signal mapper for 'clear all results' operation
   QSignalMapper signalMapperClearAll;
-  connect( &signalMapperClearAll, SIGNAL(mappedInt(int)),
-           this, SLOT(clearAllResultsSlot(int)) );
+  connect(&signalMapperClearAll, &QSignalMapper::mappedInt,
+          this, &ResultsRequestDialog::clearAllResultsSlot);
   // Signal mapper for 'results details' operation
   QSignalMapper signalMapperDetails;
-  connect( &signalMapperDetails, SIGNAL(mappedInt(int)),
-           this, SLOT(resultsDetailsSlot(int)) );
+  connect(&signalMapperDetails, &QSignalMapper::mappedInt,
+          this, &ResultsRequestDialog::resultsDetailsSlot);
   vector<QPushButton*> allResultsBut;
   vector<QPushButton*> allGenAnglesResultsBut;
   vector<QPushButton*> allGenVoltagesResultsBut;
@@ -92,40 +92,40 @@ int ResultsRequestDialog::exec(){
     resultLay->addWidget( allResultsBut[k] );
     allResultsBut[k]->setFixedWidth( 80 );
     signalMapperAll.setMapping( allResultsBut[k], static_cast<int>(k) );
-    connect( allResultsBut[k], SIGNAL(clicked()),
-             &signalMapperAll, SLOT(map()) );
+    connect(allResultsBut[k], &QPushButton::clicked,
+            &signalMapperAll, qOverload<>(&QSignalMapper::map));
 
     // All generator angles button
     allGenAnglesResultsBut.push_back( new QPushButton("All gen angles") );
     resultLay->addWidget( allGenAnglesResultsBut[k] );
     allGenAnglesResultsBut[k]->setFixedWidth( 80 );
     signalMapperAllGenAngles.setMapping( allGenAnglesResultsBut[k], static_cast<int>(k) );
-    connect( allGenAnglesResultsBut[k], SIGNAL(clicked()),
-             &signalMapperAllGenAngles, SLOT(map()) );
+    connect(allGenAnglesResultsBut[k], &QPushButton::clicked,
+            &signalMapperAllGenAngles, qOverload<>(&QSignalMapper::map));
 
     // All generator voltages button
     allGenVoltagesResultsBut.push_back( new QPushButton("All gen voltages") );
     resultLay->addWidget( allGenVoltagesResultsBut[k] );
     allGenVoltagesResultsBut[k]->setFixedWidth( 80 );
     signalMappperAllGenVoltages.setMapping( allGenVoltagesResultsBut[k], static_cast<int>(k) );
-    connect( allGenVoltagesResultsBut[k], SIGNAL(clicked()),
-             &signalMappperAllGenVoltages, SLOT(map()) );
+    connect(allGenVoltagesResultsBut[k], &QPushButton::clicked,
+            &signalMappperAllGenVoltages, qOverload<>(&QSignalMapper::map));
 
     // Clear all results button
     clearAllResultsBut.push_back( new QPushButton("Clear all") );
     resultLay->addWidget( clearAllResultsBut[k] );
     clearAllResultsBut[k]->setFixedWidth( 80 );
     signalMapperClearAll.setMapping( clearAllResultsBut[k], static_cast<int>(k) );
-    connect( clearAllResultsBut[k], SIGNAL(clicked()),
-             &signalMapperClearAll, SLOT(map()) );
+    connect(clearAllResultsBut[k], &QPushButton::clicked,
+            &signalMapperClearAll, qOverload<>(&QSignalMapper::map));
 
     // Details button
     resultDetails.push_back( new QPushButton("Details ...") );
     resultLay->addWidget( resultDetails[k] );
     resultDetails[k]->setFixedWidth( 80 );
     signalMapperDetails.setMapping( resultDetails[k], static_cast<int>(k) );
-    connect( resultDetails[k], SIGNAL(clicked()),
-             &signalMapperDetails, SLOT(map()) );
+    connect(resultDetails[k], &QPushButton::clicked,
+            &signalMapperDetails, qOverload<>(&QSignalMapper::map));
   }
 
   // Buttons
@@ -133,10 +133,10 @@ int ResultsRequestDialog::exec(){
   layoutMain.addLayout( &layoutButtons );
   QPushButton ok("Ok");
   layoutButtons.addWidget( &ok );
-  dialog.connect(&ok, SIGNAL(clicked()), &dialog, SLOT(accept()));
+  dialog.connect(&ok, &QPushButton::clicked, &dialog, &QDialog::accept);
   QPushButton cancel("Cancel");
   layoutButtons.addWidget( &cancel );
-  dialog.connect(&cancel, SIGNAL(clicked()), &dialog, SLOT(reject()));
+  dialog.connect(&cancel, &QPushButton::clicked, &dialog, &QDialog::reject);
 
   if( dialog.exec() ){
     // Dialog executed properly

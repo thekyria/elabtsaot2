@@ -53,8 +53,8 @@ int RawWriteToDeviceDialog::exec(){
   auto* wordCountForm = new QSpinBox( dialog );
   wordCountForm->setRange( 0, 32768 );
   wordCountForm->findChild<QLineEdit*>()->setReadOnly(true);
-  dialog->connect( wordCountForm, SIGNAL(valueChanged(int)),
-                   this, SLOT(wordCountChanged(int)) );
+  dialog->connect(wordCountForm, qOverload<int>(&QSpinBox::valueChanged),
+                  this, &RawWriteToDeviceDialog::wordCountChanged);
   auto* formLay = new QFormLayout();
   mainLay->addLayout( formLay );
   formLay->addRow( "Device:", devIdForm );
@@ -71,10 +71,10 @@ int RawWriteToDeviceDialog::exec(){
   mainLay->addLayout( buttonLay );
   auto* okb = new QPushButton("OK");
   buttonLay->addWidget( okb );
-  dialog->connect( okb, SIGNAL(clicked()), dialog, SLOT(accept()) );
+  dialog->connect(okb, &QPushButton::clicked, dialog, &QDialog::accept);
   auto* cancelb = new QPushButton("Cancel");
   buttonLay->addWidget( cancelb );
-  dialog->connect( cancelb, SIGNAL(clicked()), dialog, SLOT(reject()) );
+  dialog->connect(cancelb, &QPushButton::clicked, dialog, &QDialog::reject);
 
   if ( dialog->exec() ){
     // Dialog executed properly

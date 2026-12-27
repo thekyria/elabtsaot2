@@ -63,14 +63,14 @@ SSAnalysisEditor::SSAnalysisEditor( Powersystem*& pws,
   ssEngineSelectBox->addItem( QIcon(),
                               QString::fromStdString(sse_fen->SSDescription()),
                               QVariant(SSANL_SSE_FEN) );
-  connect( ssEngineSelectBox, SIGNAL(currentIndexChanged(int)),
-           this, SLOT(SSEngineSelectionSlot(int)) );
+  connect(ssEngineSelectBox, qOverload<int>(&QComboBox::currentIndexChanged),
+          this, &SSAnalysisEditor::SSEngineSelectionSlot);
 
   // Set options
   auto* setOptionsAct = new QAction( QIcon(), "Set options", sseToolbar );
   sseToolbar->addAction( setOptionsAct );
-  connect( setOptionsAct, SIGNAL( triggered() ),
-           this, SLOT( SSsetOptionsSlot() ) );
+  connect(setOptionsAct, &QAction::triggered,
+          this, &SSAnalysisEditor::SSsetOptionsSlot);
 
   // ----- Container tab widget -----
   auto* TDAnalysisTabWidget(new QTabWidget(this));

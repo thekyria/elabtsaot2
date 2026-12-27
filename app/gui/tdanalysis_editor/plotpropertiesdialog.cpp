@@ -57,8 +57,8 @@ int PlotPropertiesDialog::exec(){
   legendPosCombo->addItem( "Right", QwtPlot::RightLegend );
   legendPosCombo->addItem( "Bottom", QwtPlot::BottomLegend );
   legendPosCombo->addItem( "Top", QwtPlot::TopLegend );
-  connect( legendCheck, SIGNAL(toggled(bool)),
-           this, SLOT(legendCheckChanged(bool)) );
+  connect(legendCheck, &QCheckBox::toggled,
+          this, &PlotPropertiesDialog::legendCheckChanged);
 
   // Horizontal (x-) axis options
   auto* xAxisBox = new QGroupBox();
@@ -83,8 +83,8 @@ int PlotPropertiesDialog::exec(){
 //                      numeric_limits<double>::max() );
   xMinForm->setDecimals( 3 );
   xMinForm->setValue( _plot.axisScaleDiv(QwtPlot::xBottom).lowerBound() );
-  connect( xMinForm, SIGNAL(valueChanged(double)),
-           this, SLOT( xMinValueChanged(double)) );
+  connect(xMinForm, qOverload<double>(&QDoubleSpinBox::valueChanged),
+          this, &PlotPropertiesDialog::xMinValueChanged);
 
   auto* xMaxLay = new QHBoxLayout();
   xAxisLay->addLayout( xMaxLay );
@@ -96,8 +96,8 @@ int PlotPropertiesDialog::exec(){
 //                      numeric_limits<double>::max() );
   xMaxForm->setDecimals( 3 );
   xMaxForm->setValue( _plot.axisScaleDiv(QwtPlot::xBottom).upperBound() );
-  connect( xMaxForm, SIGNAL(valueChanged(double)),
-           this, SLOT( xMaxValueChanged(double)) );
+  connect(xMaxForm, qOverload<double>(&QDoubleSpinBox::valueChanged),
+          this, &PlotPropertiesDialog::xMaxValueChanged);
 
   // Vertical (y-) axis options
   auto* yAxisBox = new QGroupBox();
@@ -122,8 +122,8 @@ int PlotPropertiesDialog::exec(){
                       numeric_limits<double>::max() );
   yMinForm->setDecimals( 3 );
   yMinForm->setValue( _plot.axisScaleDiv(QwtPlot::yLeft).lowerBound() );
-  connect( yMinForm, SIGNAL(valueChanged(double)),
-           this, SLOT( yMinValueChanged(double)) );
+  connect(yMinForm, qOverload<double>(&QDoubleSpinBox::valueChanged),
+          this, &PlotPropertiesDialog::yMinValueChanged);
 
   auto* yMaxLay = new QHBoxLayout();
   yAxisLay->addLayout( yMaxLay );
@@ -135,18 +135,18 @@ int PlotPropertiesDialog::exec(){
                       numeric_limits<double>::max() );
   yMaxForm->setDecimals( 3 );
   yMaxForm->setValue( _plot.axisScaleDiv(QwtPlot::yLeft).upperBound() );
-  connect( yMaxForm, SIGNAL(valueChanged(double)),
-           this, SLOT( yMaxValueChanged(double)) );
+  connect(yMaxForm, qOverload<double>(&QDoubleSpinBox::valueChanged),
+          this, &PlotPropertiesDialog::yMaxValueChanged);
 
   // Ok & Cancel buttons
   auto* buttonLay = new QHBoxLayout();
   mainLay->addLayout( buttonLay );
   auto* okb = new QPushButton("OK");
   buttonLay->addWidget( okb );
-  dialog->connect( okb, SIGNAL(clicked()), dialog, SLOT(accept()) );
+  dialog->connect(okb, &QPushButton::clicked, dialog, &QDialog::accept);
   auto* cancelb = new QPushButton("Cancel");
   buttonLay->addWidget( cancelb );
-  dialog->connect( cancelb, SIGNAL(clicked()), dialog, SLOT(reject()) );
+  dialog->connect(cancelb, &QPushButton::clicked, dialog, &QDialog::reject);
 
   if ( dialog->exec() ){
     // Dialog executed properly

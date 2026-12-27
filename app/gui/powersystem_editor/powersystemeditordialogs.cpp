@@ -77,8 +77,8 @@ int pwsEditorDialogs::busDialog(Bus *bus){
   QHBoxLayout layoutButtons;
   QPushButton ok("Ok");
   QPushButton cancel("Cancel");
-  dialog.connect(&ok, SIGNAL(clicked()), &dialog, SLOT(accept()));
-  dialog.connect(&cancel, SIGNAL(clicked()), &dialog, SLOT(reject()));
+  dialog.connect(&ok, &QPushButton::clicked, &dialog, &QDialog::accept);
+  dialog.connect(&cancel, &QPushButton::clicked, &dialog, &QDialog::reject);
   layoutButtons.addWidget( &ok );
   layoutButtons.addWidget( &cancel );
   layoutMain.addLayout( &layoutButtons );
@@ -214,8 +214,8 @@ int pwsEditorDialogs::branchDialog(Branch *branch){
   QHBoxLayout layoutButtons;
   QPushButton ok("Ok");
   QPushButton cancel("Cancel");
-  dialog.connect(&ok, SIGNAL(clicked()), &dialog, SLOT(accept()));
-  dialog.connect(&cancel, SIGNAL(clicked()), &dialog, SLOT(reject()));
+  dialog.connect(&ok, &QPushButton::clicked, &dialog, &QDialog::accept);
+  dialog.connect(&cancel, &QPushButton::clicked, &dialog, &QDialog::reject);
   layoutButtons.addWidget( &ok );
   layoutButtons.addWidget( &cancel );
   layoutMain.addLayout( &layoutButtons );
@@ -400,8 +400,8 @@ int pwsEditorDialogs::genDialog(Generator *gen){
   QHBoxLayout layoutButtons;
   QPushButton ok("Ok");
   QPushButton cancel("Cancel");
-  dialog.connect(&ok, SIGNAL(clicked()), &dialog, SLOT(accept()));
-  dialog.connect(&cancel, SIGNAL(clicked()), &dialog, SLOT(reject()));
+  dialog.connect(&ok, &QPushButton::clicked, &dialog, &QDialog::accept);
+  dialog.connect(&cancel, &QPushButton::clicked, &dialog, &QDialog::reject);
   layoutButtons.addWidget( &ok );
   layoutButtons.addWidget( &cancel );
   layoutMain.addLayout( &layoutButtons );
@@ -499,8 +499,8 @@ int pwsEditorDialogs::loadDialog(Load *load){
   QHBoxLayout layoutButtons;
   QPushButton ok("Ok");
   QPushButton cancel("Cancel");
-  dialog.connect(&ok, SIGNAL(clicked()), &dialog, SLOT(accept()));
-  dialog.connect(&cancel, SIGNAL(clicked()), &dialog, SLOT(reject()));
+  dialog.connect(&ok, &QPushButton::clicked, &dialog, &QDialog::accept);
+  dialog.connect(&cancel, &QPushButton::clicked, &dialog, &QDialog::reject);
   layoutButtons.addWidget( &ok );
   layoutButtons.addWidget( &cancel );
   layoutMain.addLayout( &layoutButtons );

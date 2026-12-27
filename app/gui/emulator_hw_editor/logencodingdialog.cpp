@@ -66,8 +66,8 @@ int LogEncodingDialog::exec(){
     targetCombo->addItem( QIcon(),
                           QString::fromStdString(targetOption.second),
                           QVariant(targetOption.first) );
-  connect( targetCombo, SIGNAL(currentIndexChanged(int)),
-           this, SLOT(targetChanged(int)) );
+  connect(targetCombo, qOverload<int>(&QComboBox::currentIndexChanged),
+          this, &LogEncodingDialog::targetChanged);
 
   auto* modeLay = new QHBoxLayout();
   mainLay->addLayout( modeLay );
@@ -89,16 +89,16 @@ int LogEncodingDialog::exec(){
   fnameLine->setReadOnly( true );
   fnameBut = new QPushButton();
   fnameLay->addWidget( fnameBut );
-  connect( fnameBut, SIGNAL(clicked()), this, SLOT(fnameDialog()) );
+  connect(fnameBut, &QPushButton::clicked, this, &LogEncodingDialog::fnameDialog);
 
   auto* buttonLay = new QHBoxLayout();
   mainLay->addLayout( buttonLay );
   auto* okb = new QPushButton("OK");
   buttonLay->addWidget( okb );
-  dialog->connect( okb, SIGNAL(clicked()), dialog, SLOT(accept()) );
+  dialog->connect(okb, &QPushButton::clicked, dialog, &QDialog::accept);
   auto* cancelb = new QPushButton("Cancel");
   buttonLay->addWidget( cancelb );
-  dialog->connect( cancelb, SIGNAL(clicked()), dialog, SLOT(reject()) );
+  dialog->connect(cancelb, &QPushButton::clicked, dialog, &QDialog::reject);
 
   if ( dialog->exec() ){
     // Dialog executed properly

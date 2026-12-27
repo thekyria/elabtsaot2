@@ -64,22 +64,22 @@ TDAnalysisEditor::TDAnalysisEditor( PwsSchematicModel const* smd,
   tdEngineSelectBox->addItem( QIcon(":/images/software.png"),
                             QString::fromStdString(_tde_swe->getDescription()),
                             QVariant(TDANL_TDE_SWE) );
-  connect( tdEngineSelectBox, SIGNAL(currentIndexChanged(int)),
-           this, SLOT(TDEngineSelectionSlot(int)) );
+  connect(tdEngineSelectBox, qOverload<int>(&QComboBox::currentIndexChanged),
+          this, &TDAnalysisEditor::TDEngineSelectionSlot);
 
   // Set TDEngine time step
   auto* setTDEngineTimeStepAct = new QAction( QIcon(":/images/timestep.png"),
                                        "Set time step for the TD engine", this);
   analysisEditorToolbar->addAction( setTDEngineTimeStepAct );
-  connect( setTDEngineTimeStepAct, SIGNAL(triggered()),
-           this, SLOT(setTDEngineTimeStepSlot()) );
+  connect(setTDEngineTimeStepAct, &QAction::triggered,
+          this, &TDAnalysisEditor::setTDEngineTimeStepSlot);
 
   // Set options
   auto* setOptionsAct = new QAction( QIcon(),
                                         "Set options", this);
   analysisEditorToolbar->addAction( setOptionsAct );
-  connect( setOptionsAct, SIGNAL(triggered()),
-           this, SLOT(setOptionsSlot()) );
+  connect(setOptionsAct, &QAction::triggered,
+          this, &TDAnalysisEditor::setOptionsSlot);
 
 
   // ----- Analysis editor tab widget -----
@@ -97,8 +97,8 @@ TDAnalysisEditor::TDAnalysisEditor( PwsSchematicModel const* smd,
   auto*
   resultsBankEditor = new ResultsBankEditor( trb,resultsRequestAndOverviewTab );
   resultsRequestAndOverviewTab->addWidget( resultsBankEditor );
-  connect( resultsRequestEditor, SIGNAL(resultsAdded()),
-           resultsBankEditor, SLOT(updt()) );
+  connect(resultsRequestEditor, &ResultsRequestEditor::resultsAdded,
+          resultsBankEditor, &ResultsBankEditor::updt);
 
   // Results visualization tab
   auto*

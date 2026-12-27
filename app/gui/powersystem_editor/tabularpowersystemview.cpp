@@ -55,8 +55,8 @@ TabularPowersystemView::TabularPowersystemView(int type,
   _view->setSelectionMode(QAbstractItemView::SingleSelection);
   _view->setShowGrid(false);
   _view->resizeColumnsToContents();
-  connect( _view, SIGNAL(pressed(QModelIndex)),
-           this, SLOT(viewClickedSlot(QModelIndex)) );
+  connect(_view, &QTableView::pressed,
+          this, &TabularPowersystemView::viewClickedSlot);
 
   // Tidy up widgets
   addWidget( text );

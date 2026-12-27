@@ -24,14 +24,14 @@ MapperEditor::MapperEditor( Emulator* emu, QWidget* parent ) :
   // --- Tabular component editor ---
   tbl = new TabularMapperEditor( emu->mmd(), false, this );
   addWidget( tbl );
-  connect( tbl, SIGNAL(componentSelected(int,uint)),
-           this, SLOT(componentSelectedSlot(int,uint)) );
+  connect(tbl, &TabularMapperEditor::componentSelected,
+          this, &MapperEditor::componentSelectedSlot);
 
   // --- Emulator editor (mapper edition) ---
   mee = new MapperEmulatorEditor( emu->pws(), emu->mmd(), emu->emuhw(), this );
   addWidget( mee );
-  connect( mee , SIGNAL(mappingPositionClicked(int,int,int)),
-           this, SLOT(mappingPositionClickedSlot(int,int,int)) );
+  connect(mee, &MapperEmulatorEditor::mappingPositionClicked,
+          this, &MapperEditor::mappingPositionClickedSlot);
 
   // --- Mapper editor toolbar ---
   auto* mapToolbar = new QToolBar("Mapper editor toolbar", this);
@@ -42,8 +42,8 @@ MapperEditor::MapperEditor( Emulator* emu, QWidget* parent ) :
   auto* updtAct = new QAction( QIcon(":/images/update.png"),
                                   "Update mapper editor view", mapToolbar );
   mapToolbar->addAction( updtAct );
-  connect( updtAct, SIGNAL(triggered()),
-           this, SLOT(updt()) );
+  connect(updtAct, &QAction::triggered,
+          this, &MapperEditor::updt);
 
   mapToolbar->addSeparator(); // -- Separator
 
@@ -51,22 +51,22 @@ MapperEditor::MapperEditor( Emulator* emu, QWidget* parent ) :
   auto* resetMappingAct = new QAction( QIcon(":/images/reset.png"),
                                           "Reset mapping", mapToolbar );
   mapToolbar->addAction(resetMappingAct);
-  connect( resetMappingAct, SIGNAL(triggered()),
-           this, SLOT(resetMappingSlot()) );
+  connect(resetMappingAct, &QAction::triggered,
+          this, &MapperEditor::resetMappingSlot);
 
   // Automap act (button)
   auto* autoMappingAct = new QAction( QIcon(":/images/execute.png"),
                                          "Automap", mapToolbar );
   mapToolbar->addAction(autoMappingAct);
-  connect( autoMappingAct, SIGNAL(triggered()),
-           this, SLOT(autoMappingSlot()) );
+  connect(autoMappingAct, &QAction::triggered,
+          this, &MapperEditor::autoMappingSlot);
 
   // Validate mapping act (button)
   auto* validateMappingAct = new QAction( QIcon(":/images/validate.png"),
                                              "Validate mapping", mapToolbar );
   mapToolbar->addAction(validateMappingAct);
-  connect( validateMappingAct, SIGNAL(triggered()),
-           this, SLOT(validateMappingSlot()) );
+  connect(validateMappingAct, &QAction::triggered,
+          this, &MapperEditor::validateMappingSlot);
 
   mapToolbar->addSeparator(); // -- Separator
 
@@ -74,8 +74,8 @@ MapperEditor::MapperEditor( Emulator* emu, QWidget* parent ) :
   auto* unmapComponentAct = new QAction( QIcon(":/images/unmap.png"),
                                             "Unmap component", mapToolbar);
   mapToolbar->addAction(unmapComponentAct);
-  connect( unmapComponentAct, SIGNAL(triggered()),
-           this, SLOT(unmapComponentSlot()) );
+  connect(unmapComponentAct, &QAction::triggered,
+          this, &MapperEditor::unmapComponentSlot);
 
   mapToolbar->addSeparator(); // -- Separator
 
@@ -83,19 +83,19 @@ MapperEditor::MapperEditor( Emulator* emu, QWidget* parent ) :
   auto* zoomInAct = new QAction( QIcon(":/images/zoom-in.png"),
                                     "Zoom in", mapToolbar );
   mapToolbar->addAction(zoomInAct);
-  connect( zoomInAct, SIGNAL(triggered()), mee, SLOT(zoomIn()) );
+  connect(zoomInAct, &QAction::triggered, mee, &MapperEmulatorEditor::zoomIn);
 
   // Zoom out act (button)
   auto* zoomOutAct = new QAction( QIcon(":/images/zoom-out.png"),
                                      "Zoom out", mapToolbar );
   mapToolbar->addAction(zoomOutAct);
-  connect( zoomOutAct, SIGNAL(triggered()), mee, SLOT(zoomOut()) );
+  connect(zoomOutAct, &QAction::triggered, mee, &MapperEmulatorEditor::zoomOut);
 
   // Zoom fit act (button)
   auto* zoomFitAct = new QAction( QIcon(":/images/zoom-fit.png"),
                                      "Zoom fit", mapToolbar );
   mapToolbar->addAction(zoomFitAct);
-  connect( zoomFitAct, SIGNAL(triggered()), mee, SLOT(zoomFit()) );
+  connect(zoomFitAct, &QAction::triggered, mee, &MapperEmulatorEditor::zoomFit);
 
   mapToolbar->addSeparator(); // -- Separator
 }

@@ -26,17 +26,17 @@ TabularMapperEditor::TabularMapperEditor( PwsMapperModel const* mmd,
 
   // Tabular component views
   addWidget( busView );
-  connect( busView, SIGNAL(viewClicked(int,QModelIndex)),
-           this, SLOT(viewClicked(int,QModelIndex)) );
+  connect(busView, &TabularMapperView::viewClicked,
+          this, &TabularMapperEditor::viewClicked);
   addWidget( branchView );
-  connect( branchView, SIGNAL(viewClicked(int,QModelIndex)),
-           this, SLOT(viewClicked(int,QModelIndex)) );
+  connect(branchView, &TabularMapperView::viewClicked,
+          this, &TabularMapperEditor::viewClicked);
   addWidget( genView );
-  connect( genView, SIGNAL(viewClicked(int,QModelIndex)),
-           this, SLOT(viewClicked(int,QModelIndex)) );
+  connect(genView, &TabularMapperView::viewClicked,
+          this, &TabularMapperEditor::viewClicked);
   addWidget( loadView );
-  connect( loadView, SIGNAL(viewClicked(int,QModelIndex)),
-           this, SLOT(viewClicked(int,QModelIndex)) );
+  connect(loadView, &TabularMapperView::viewClicked,
+          this, &TabularMapperEditor::viewClicked);
 }
 
 void TabularMapperEditor::viewClicked(int type, QModelIndex index){

@@ -63,15 +63,15 @@ ResultsVisualizationEditor::ResultsVisualizationEditor( TDResultsBank const* trb
   resultsVisualizationEditorToolbar->addAction( showResultsDBBrowserAct );
   showResultsDBBrowserAct->setCheckable( true );
   showResultsDBBrowserAct->setChecked( false );
-  connect( showResultsDBBrowserAct, SIGNAL(triggered()),
-           this, SLOT(showResultsDBBrowserSlot()) );
+  connect(showResultsDBBrowserAct, &QAction::triggered,
+          this, &ResultsVisualizationEditor::showResultsDBBrowserSlot);
 
   // Update resultsDB browser button
   auto* updateResultsDBBrowserAct = new QAction( QIcon(":/images/DBupdate.png"),
                   "Update resultsDB browser", resultsVisualizationEditorToolbar );
   resultsVisualizationEditorToolbar->addAction( updateResultsDBBrowserAct );
-  connect( updateResultsDBBrowserAct, SIGNAL(triggered()),
-           this, SLOT(updateResultsDBBrowserSlot()) );
+  connect(updateResultsDBBrowserAct, &QAction::triggered,
+          this, &ResultsVisualizationEditor::updateResultsDBBrowserSlot);
 
   resultsVisualizationEditorToolbar->addSeparator(); // --- Separator ---
 
@@ -79,22 +79,22 @@ ResultsVisualizationEditor::ResultsVisualizationEditor( TDResultsBank const* trb
   auto* addPlotAct = new QAction( QIcon(":/images/curve.png"),
                   "Add plot", resultsVisualizationEditorToolbar );
   resultsVisualizationEditorToolbar->addAction( addPlotAct );
-  connect( addPlotAct, SIGNAL(triggered()),
-           this, SLOT(addPlotSlot()) );
+  connect(addPlotAct, &QAction::triggered,
+          this, &ResultsVisualizationEditor::addPlotSlot);
 
   // Plot properties button
   auto* plotPropertiesAct = new QAction( QIcon(":/images/curveconf.png"),
                    "Plot properties", resultsVisualizationEditorToolbar);
   resultsVisualizationEditorToolbar->addAction( plotPropertiesAct );
-  connect( plotPropertiesAct, SIGNAL(triggered()),
-           this, SLOT(plotPropertiesSlot()) );
+  connect(plotPropertiesAct, &QAction::triggered,
+          this, &ResultsVisualizationEditor::plotPropertiesSlot);
 
   // Delete plot button
   auto* deletePlotAct = new QAction( QIcon(":/images/curvedel.png"),
                    "Delete plot", resultsVisualizationEditorToolbar );
   resultsVisualizationEditorToolbar->addAction( deletePlotAct );
-  connect( deletePlotAct, SIGNAL(triggered()),
-           this, SLOT(deletePlotSlot()) );
+  connect(deletePlotAct, &QAction::triggered,
+          this, &ResultsVisualizationEditor::deletePlotSlot);
 
   resultsVisualizationEditorToolbar->addSeparator(); // --- Separator ---
 
@@ -102,36 +102,36 @@ ResultsVisualizationEditor::ResultsVisualizationEditor( TDResultsBank const* trb
   auto* addCurveToNewPlotAct = new QAction( QIcon(":/images/resultsadd.png"),
             "Add results curve to new plot", resultsVisualizationEditorToolbar);
   resultsVisualizationEditorToolbar->addAction( addCurveToNewPlotAct );
-  connect( addCurveToNewPlotAct, SIGNAL(triggered()),
-           this, SLOT(addCurveToNewPlotSlot()) );
+  connect(addCurveToNewPlotAct, &QAction::triggered,
+          this, &ResultsVisualizationEditor::addCurveToNewPlotSlot);
 
   // Add selected results to existing plot
   auto* addCurveToExistingPlotAct = new QAction( QIcon(":/images/resultsmodify.png"),
        "Add results curve to existing plot", resultsVisualizationEditorToolbar);
   resultsVisualizationEditorToolbar->addAction( addCurveToExistingPlotAct );
-  connect( addCurveToExistingPlotAct, SIGNAL(triggered()),
-           this, SLOT(addCurveToExistingPlotSlot()) );
+  connect(addCurveToExistingPlotAct, &QAction::triggered,
+          this, &ResultsVisualizationEditor::addCurveToExistingPlotSlot);
 
   // Results curve properties button
   auto* curvePropertiesAct = new QAction( QIcon(":/images/resultsproperties.png"),
                     "Results curve Properties", resultsVisualizationEditorToolbar );
   resultsVisualizationEditorToolbar->addAction( curvePropertiesAct );
-  connect( curvePropertiesAct, SIGNAL(triggered()),
-           this, SLOT(curvePropertiesSlot()) );
+  connect(curvePropertiesAct, &QAction::triggered,
+          this, &ResultsVisualizationEditor::curvePropertiesSlot);
 
   // Delete existing curve in a plot
   auto* deleteCurveFromPlotAct = new QAction( QIcon(":/images/resultsdelete1.png"),
        "Delete curve from plot", resultsVisualizationEditorToolbar);
   resultsVisualizationEditorToolbar->addAction( deleteCurveFromPlotAct );
-  connect( deleteCurveFromPlotAct, SIGNAL(triggered()),
-           this, SLOT(deleteCurveFromPlotSlot()) );
+  connect(deleteCurveFromPlotAct, &QAction::triggered,
+          this, &ResultsVisualizationEditor::deleteCurveFromPlotSlot);
 
   // Delete all existing curves in a plot
   auto* deleteCurvesFromPlotAct = new QAction( QIcon(":/images/resultsdelete2.png"),
        "Delete curves from plot", resultsVisualizationEditorToolbar);
   resultsVisualizationEditorToolbar->addAction( deleteCurvesFromPlotAct );
-  connect( deleteCurvesFromPlotAct, SIGNAL(triggered()),
-           this, SLOT(deleteCurvesFromPlotSlot()) );
+  connect(deleteCurvesFromPlotAct, &QAction::triggered,
+          this, &ResultsVisualizationEditor::deleteCurvesFromPlotSlot);
 
   resultsVisualizationEditorToolbar->addSeparator(); // --- Separator ---
 
@@ -139,8 +139,8 @@ ResultsVisualizationEditor::ResultsVisualizationEditor( TDResultsBank const* trb
   auto* snapshotAct = new QAction( QIcon(":/images/screenshot.png"),
                      "Take snapshot", resultsVisualizationEditorToolbar );
   resultsVisualizationEditorToolbar->addAction( snapshotAct );
-  connect( snapshotAct, SIGNAL(triggered()),
-           this, SLOT(snapshotSlot()) );
+  connect(snapshotAct, &QAction::triggered,
+          this, &ResultsVisualizationEditor::snapshotSlot);
 
   resultsVisualizationEditorToolbar->addSeparator(); // --- Separator ---
 

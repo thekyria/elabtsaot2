@@ -64,40 +64,40 @@ ResultsBankEditor::ResultsBankEditor( TDResultsBank* trb, QWidget* parent ) :
   auto* resetResultsDBAct = new QAction( QIcon(":/images/DBreset.png"), "Reset resultsDB",
                                      resultsBankEditorToolbar );
   resultsBankEditorToolbar->addAction( resetResultsDBAct );
-  connect( resetResultsDBAct, SIGNAL(triggered()),
-           this, SLOT(resetResultsDBSlot()) );
+  connect(resetResultsDBAct, &QAction::triggered,
+          this, &ResultsBankEditor::resetResultsDBSlot);
 
   auto* renameResultsAct = new QAction ( QIcon(), "Rename results",
                                             resultsBankEditorToolbar );
   resultsBankEditorToolbar->addAction( renameResultsAct );
-  connect( renameResultsAct, SIGNAL(triggered()),
-           this, SLOT(renameResultsSlot()) );
+  connect(renameResultsAct, &QAction::triggered,
+          this, &ResultsBankEditor::renameResultsSlot);
 
   auto* deleteSelectedResultsAct = new QAction( QIcon(":/images/DBdelete.png"),"Delete selected results",
                                            resultsBankEditorToolbar );
   resultsBankEditorToolbar->addAction( deleteSelectedResultsAct );
-  connect( deleteSelectedResultsAct, SIGNAL(triggered()),
-           this, SLOT(deleteSelectedResultsSlot()) );
+  connect(deleteSelectedResultsAct, &QAction::triggered,
+          this, &ResultsBankEditor::deleteSelectedResultsSlot);
 
   auto* showResultsDetailsAct = new QAction( QIcon(":/images/DBshow.png"), "Show TDResults details",
                                                 resultsBankEditorToolbar );
   resultsBankEditorToolbar->addAction( showResultsDetailsAct );
-  connect( showResultsDetailsAct, SIGNAL(triggered()),
-           this, SLOT(showResultsDetailsSlot()) );
+  connect(showResultsDetailsAct, &QAction::triggered,
+          this, &ResultsBankEditor::showResultsDetailsSlot);
 
   resultsBankEditorToolbar->addSeparator(); // ----- separator
 
   auto* importResultsAct = new QAction( QIcon(":/images/DBimport.png"), "Import results",
                                            resultsBankEditorToolbar );
   resultsBankEditorToolbar->addAction( importResultsAct );
-  connect( importResultsAct, SIGNAL(triggered()),
-           this, SLOT(importResultsSlot()) );
+  connect(importResultsAct, &QAction::triggered,
+          this, &ResultsBankEditor::importResultsSlot);
 
   auto* exportResultsAct = new QAction( QIcon(":/images/DBexport.png"), "Export results",
                                            resultsBankEditorToolbar );
   resultsBankEditorToolbar->addAction( exportResultsAct );
-  connect( exportResultsAct, SIGNAL(triggered()),
-           this, SLOT(exportResultsSlot()) );
+  connect(exportResultsAct, &QAction::triggered,
+          this, &ResultsBankEditor::exportResultsSlot);
 
 }
 
