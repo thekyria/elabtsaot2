@@ -7,6 +7,8 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-27
+
 ### Added
 
 - A CI check for functions that nothing calls
@@ -42,7 +44,6 @@ and versions follow [Semantic Versioning](https://semver.org/).
 - Validating the fitting of a power system on the emulator now checks it. An
   element that is not fitted, or that needs a resistance out of range, is
   printed and stops the run; before, validation always succeeded.
-
 - The App, cyusb and pre-commit workflows in CI run once per commit of a pull
   request instead of twice, and a new commit cancels the runs for the previous
   one. They no longer run by themselves on a branch without a pull request.
@@ -80,7 +81,6 @@ and versions follow [Semantic Versioning](https://semver.org/).
   per line. The values were missing and all branches were on one line.
 - "Edit element" with nothing selected in the schematic, and removing an
   element that a schematic or mapping does not have, no longer crash.
-
 - `DAC::set_out()` with `force` and a value above the maximum set the highest
   tap but reported an error. It now reports success, as it does for a value
   below the minimum.
@@ -253,5 +253,6 @@ and versions follow [Semantic Versioning](https://semver.org/).
   but never read, an unused constant, and unused includes and
   using-declarations, as well as commented-out ones.
 
-[Unreleased]: https://github.com/thekyria/elabtsaot2/compare/v2.1.0...HEAD
+[Unreleased]: https://github.com/thekyria/elabtsaot2/compare/v2.2.0...HEAD
+[2.2.0]: https://github.com/thekyria/elabtsaot2/compare/v2.1.0...v2.2.0
 [2.1.0]: https://github.com/thekyria/elabtsaot2/compare/v2.0.0...v2.1.0
