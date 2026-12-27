@@ -54,20 +54,6 @@ OTHER_COMPONENTS = [
             'Cypress\'s license terms for it. Its license text is not in the\n'
             'repository this package was built from.'),
     },
-    {
-        'name': 'SHA-1 C++ class by Paul E. Jones',
-        'version': '2009-06-22',
-        'supplier': 'Paul E. Jones',
-        'url': 'https://www.packetizer.com/security/sha1/',
-        'license_name': 'Free to use, including in commercial products, without a fee',
-        'where': 'compiled into elab-tsaot2.exe (app/auxiliary/sha1/)',
-        'notice': (
-            'Copyright (C) 1998, 2009 Paul E. Jones <paulej@packetizer.com>.\n'
-            'All Rights Reserved.\n'
-            'Its author\'s site says that the code "is entirely free and may be\n'
-            'used in commercial products without a fee". Its license text is not\n'
-            'in the repository this package was built from.'),
-    },
 ]
 
 

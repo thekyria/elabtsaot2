@@ -3,7 +3,6 @@
 using namespace elabtsaot;
 
 #include "scenario.h"
-#include "sha1.h"
 #include "auxiliary.h"
 #include "powersystem.h"
 #include "bus.h"
@@ -25,17 +24,7 @@ TDResults::TDResults( Powersystem const* pws, Scenario const* sce ){
 
   // ----- _sha1Digest -----
   if ( sce != nullptr ){
-    string strInp = pws->serialize() + sce->serialize();
-    SHA1 sha;
-    sha.Reset();
-    sha << strInp.c_str();
-    auxiliary::SHA1Digest message_digest{};
-    if(!sha.Result(message_digest.data())) {
-//    cerr << "ERROR-- could not compute message digest" << endl;
-      _sha1Digest = auxiliary::SHA1toStr(auxiliary::SHA1Digest{});
-    } else  {
-      _sha1Digest = auxiliary::SHA1toStr(message_digest);
-    }
+    _sha1Digest = auxiliary::sha1Digest(pws->serialize() + sce->serialize());
   } else { // sce == NULL
     _sha1Digest = auxiliary::SHA1toStr(auxiliary::SHA1Digest{});
   }

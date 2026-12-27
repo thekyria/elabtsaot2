@@ -65,6 +65,11 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- Results digests (SHA-1) are computed with Qt's `QCryptographicHash`
+  instead of a vendored SHA-1 class whose license text was missing. The
+  digests are the same, in the same form: tests check them against the
+  FIPS 180-1 vectors, inputs around the block size, and an example project
+  whose digest the old class computed.
 - Stability checks and critical clearing times judge a scenario by the
   largest angle between any two machines, not by each machine's angle from
   0 rad. The old criterion counted the drift all machines share when none
@@ -86,6 +91,9 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- Results imported from a `.res` file could not be exported and imported
+  again: the import dropped the new line that ends the digest, so the export
+  wrote the digest and the next section marker on one line.
 - The console leaked the font it sets on its output box.
 - The main window was never deleted at exit, and the calibration editor leaked
   four of its widget lists.
@@ -136,6 +144,7 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ### Removed
 
+- The vendored SHA-1 class (`app/auxiliary/sha1/`), replaced by Qt's.
 - The qmake build: CMake is now the only build.
 - The `ELABTSAOT2_NOSPIES` build option and its code: that variant had not
   compiled since 2013.

@@ -187,6 +187,11 @@ inline std::string SHA1toStr( SHA1Digest const& sha1_digest ){
   return ss.str();
 }
 
+/*! SHA-1 message digest of a string, in the form of SHA1toStr: the five
+  32-bit words in upper-case hexadecimal, without leading zeros, each followed
+  by a space, then a new line. Results files (.res) store it in this form. */
+std::string sha1Digest( std::string const& input );
+
 } // end of namespace elabtsaot::auxiliary
 
 #endif // AUXILIARY_H

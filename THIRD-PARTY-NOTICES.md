@@ -39,13 +39,7 @@ build of it.
 | Code | Where | Used in | License |
 | --- | --- | --- | --- |
 | CyAPI, by Cypress Semiconductor | [`third_party/cypress-cyapi/`](third_party/cypress-cyapi/) | `CyUSB.dll`, linked statically | Cypress's license for its EZ-USB development kit |
-| SHA-1 class, by Paul E. Jones | [`app/auxiliary/sha1/`](app/auxiliary/sha1/) | the application, to fingerprint simulation results | See below |
 
 **CyAPI**: "Copyright (c) Cypress Semiconductor, 2011. All rights reserved."
 It comes from Cypress's EZ-USB development kit, unchanged, and is used under
 Cypress's terms for it. Its license text is not in this repository.
-
-**SHA-1 class**: "Copyright (C) 1998, 2009 Paul E. Jones. All Rights
-Reserved." Its author's site, <https://www.packetizer.com/security/sha1/>,
-says that the code "is entirely free and may be used in commercial products
-without a fee". Its license text is not in this repository.

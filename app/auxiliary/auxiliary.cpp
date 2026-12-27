@@ -2,16 +2,33 @@
 #include "auxiliary.h"
 using namespace elabtsaot;
 
+
 #include <fstream> // ofstream;
 #include <cstdint>
 #include <ios>
 #include <ostream>
 #include <string>
 #include <vector>
+#include <QByteArray>
 #include <QCoreApplication>
+#include <QCryptographicHash>
+#include <cstddef>
 #include <QLayout>
 #include <QWidget>
 #include <QLayoutItem>
+
+std::string auxiliary::sha1Digest( std::string const& input ){
+  // Up to the first null character, as the earlier implementation did
+  QByteArray const hash = QCryptographicHash::hash(
+      QByteArray(input.c_str()), QCryptographicHash::Sha1);
+  // The five 32-bit words of the digest, from its 20 bytes, big-endian
+  SHA1Digest digest{};
+  for (int i = 0; i < hash.size(); ++i) {
+    unsigned int& word = digest.at(static_cast<size_t>(i / 4));
+    word = (word << 8U) | static_cast<unsigned char>(hash.at(i));
+  }
+  return SHA1toStr(digest);
+}
 
 void auxiliary::stayAlive(){
   QCoreApplication::processEvents();
