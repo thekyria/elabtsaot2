@@ -59,7 +59,6 @@ find_package(LibXml2 REQUIRED)
 
 #------------------ Sources ------------------
 set(ELABTSAOT2_SOURCES
-  auxiliary/sha1/sha1.cpp
   auxiliary/auxiliary.cpp
   auxiliary/graph.cpp
   auxiliary/physics.cpp
@@ -172,7 +171,6 @@ set(ELABTSAOT2_HEADERS
   auxiliary/precisiontimer.h
   auxiliary/auxiliary.h
   auxiliary/graph.h
-  auxiliary/sha1/sha1.h
   auxiliary/physics.h
   auxiliary/property.h
   auxiliary/property_t.h
@@ -292,7 +290,6 @@ add_library(elabtsaot2_core OBJECT
 target_include_directories(elabtsaot2_core PUBLIC
   ${CMAKE_CURRENT_SOURCE_DIR}
   auxiliary
-  auxiliary/sha1
   powersystem
   powersystem/pwsmodel
   importer_exporter

@@ -62,3 +62,7 @@ CMakeUserPresets.json
 
 # Windows package assembled by CI (.github/workflows/app.yml)
 /dist/
+
+# Python
+__pycache__/
+*.pyc

@@ -480,12 +480,14 @@ int io::importTDResults( string const& filename_, TDResults* res ){
 
   // ----- sha1digest section -----
   bool titleDelimeterRead = false;
+  // In the form the digest has in memory, ending with a new line, which
+  // exportTDResults relies on to end its line
   temp = fin.readLine();
   if ( !temp.contains("$$") ){
-    sha1Digest = temp.toStdString();
+    sha1Digest = temp.toStdString() + '\n';
   } else {
     if ( temp.startsWith("$$") ){
-      sha1Digest = "UNKNOWN";
+      sha1Digest = "UNKNOWN\n";
       titleDelimeterRead = true;
     } else {
       // Weird sha1Digest read!

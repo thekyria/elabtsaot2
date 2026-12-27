@@ -229,14 +229,16 @@ std::string exampleProject(QString const& name) {
       .toStdString();
 }
 
-// Loads the example 'name': its power system, validated and with the power
-// flow solved, and its scenarios. Returns false if any step fails.
-bool loadExample(QString const& name, Powersystem& pws, ScenarioSet& scs) {
+// Loads the example 'name': its power system, validated and, unless 'solve'
+// is false, with the power flow solved, and its scenarios. Returns false if
+// any step fails.
+bool loadExample(QString const& name, Powersystem& pws, ScenarioSet& scs,
+                 bool solve = true) {
   std::string pwsFile, schFile, mapFile, scsFile;
   return io::importProject(exampleProject(name), pwsFile, schFile, mapFile,
                            scsFile) == 0
       && io::importPowersystem(pwsFile, &pws) == 0 && pws.validate() == 0
-      && MoteurLapack().solvePowerFlow(pws) == 0
+      && (!solve || MoteurLapack().solvePowerFlow(pws) == 0)
       && io::importScenarioSet(scsFile, &scs) == 0;
 }
 
@@ -280,6 +282,10 @@ class TestCore : public QObject {
   void wscc9PowerFlow();
   void examplesStability();
   void simulatorSwMatches2012();
+  void sha1Digest_data();
+  void sha1Digest();
+  void sha1DigestStopsAtNull();
+  void resultsDigest();
 };
 
 void TestCore::powerFlowTwoBus_data() {
@@ -1056,6 +1062,78 @@ void TestCore::simulatorSwMatches2012() {
              qPrintable(QStringLiteral("gen %1 at 5 s: %2").arg(ids[j].extId)
                             .arg(data[j][k5], 0, 'g', 12)));
   }
+}
+
+// The SHA-1 digest in the form results files store it: the FIPS 180-1 test
+// vectors, the empty string, and one with leading zeros in two of its words,
+// which are left out
+void TestCore::sha1Digest_data() {
+  QTest::addColumn<QString>("input");
+  QTest::addColumn<QString>("digest");
+  QTest::newRow("abc") << "abc"
+      << "A9993E36 4706816A BA3E2571 7850C26C 9CD0D89D \n";
+  QTest::newRow("448 bits")
+      << "abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq"
+      << "84983E44 1C3BD26E BAAE4AA1 F95129E5 E54670F1 \n";
+  QTest::newRow("empty") << ""
+      << "DA39A3EE 5E6B4B0D 3255BFEF 95601890 AFD80709 \n";
+  QTest::newRow("leading zeros") << "elab-tsaot2 43"
+      << "AF7DD1E4 FCDC0BE CF9A2522 30494B9B A78E07 \n";
+  // Around the 64-byte block size: 55 bytes still fit the padding in one
+  // block, 56 do not, 64 fill a block. Then FIPS 180-1's third vector.
+  QTest::newRow("55 bytes") << QString(55, QLatin1Char('a'))
+      << "C1C8BBDC 22796E28 C0E15163 D20899B6 5621D65A \n";
+  QTest::newRow("56 bytes") << QString(56, QLatin1Char('a'))
+      << "C2DB330F 6083854C 99D4B5BF B6E8F29F 201BE699 \n";
+  QTest::newRow("64 bytes") << QString(64, QLatin1Char('a'))
+      << "98BA82 4B5C1642 7BD7A112 2A5A442A 25EC644D \n";
+  QTest::newRow("a million a") << QString(1000000, QLatin1Char('a'))
+      << "34AA973C D4C4DAA4 F61EEB2B DBAD2731 6534016F \n";
+}
+
+void TestCore::sha1Digest() {
+  QFETCH(QString, input);
+  QFETCH(QString, digest);
+  QCOMPARE(QString::fromStdString(auxiliary::sha1Digest(input.toStdString())),
+           digest);
+}
+
+// Like the implementation before it, the digest stops at a null character
+void TestCore::sha1DigestStopsAtNull() {
+  std::string const withNull("abc\0def", 7);
+  QCOMPARE(auxiliary::sha1Digest(withNull), auxiliary::sha1Digest("abc"));
+}
+
+// The digest of an example's results, from its power system and scenario.
+// Without solving the power flow: its results, such as angles that are zero
+// up to rounding, are not the same to the last digit on every platform.
+void TestCore::resultsDigest() {
+  Powersystem pws("", 100, 50);
+  ScenarioSet scs;
+  QVERIFY(loadExample(QStringLiteral("9-bus"), pws, scs, false));
+  QVERIFY(!scs.scenarios.empty());
+  TDResults const res(&pws, &scs.scenarios.front());
+  // The same as the SHA-1 class the application had until 2.1.0 computes
+  QCOMPARE(QString::fromStdString(res.sha1Digest()),
+           QStringLiteral("3CBCC77D E769B054 113203E9 1112E17C C097BBC7 \n"));
+
+  // A results file keeps it
+  QTemporaryDir dir;
+  QVERIFY(dir.isValid());
+  std::string const file = dir.filePath(QStringLiteral("9-bus.res")).toStdString();
+  QCOMPARE(io::exportTDResults(file, &res), 0);
+  TDResults back;
+  QCOMPARE(io::importTDResults(file, &back), 0);
+  QCOMPARE(QString::fromStdString(back.sha1Digest()),
+           QString::fromStdString(res.sha1Digest()));
+
+  // and so does a file exported from imported results
+  std::string const again = dir.filePath(QStringLiteral("again.res")).toStdString();
+  QCOMPARE(io::exportTDResults(again, &back), 0);
+  TDResults backAgain;
+  QCOMPARE(io::importTDResults(again, &backAgain), 0);
+  QCOMPARE(QString::fromStdString(backAgain.sha1Digest()),
+           QString::fromStdString(res.sha1Digest()));
 }
 
 QTEST_GUILESS_MAIN(TestCore)
