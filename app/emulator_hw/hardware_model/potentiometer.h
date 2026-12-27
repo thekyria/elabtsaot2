@@ -12,7 +12,6 @@ EPFL
 #ifndef POTENTIOMETER_H
 #define POTENTIOMETER_H
 
-#include <array>
 #include <cmath>
 
 constexpr auto POTENTIOMETER_SWA = false; //!< Default status of the terminal A pin switch
@@ -200,8 +199,6 @@ class Potentiometer{
   bool _sw;                               // Internal "switch"
   //! Terminal A pin switch; closed if true
   bool _swA;
-  //! Array containing the trend of rw values vs tap setting
-  static std::array<double, 257> const _rw_trend;
 
 };
 

@@ -43,6 +43,10 @@ and versions follow [Semantic Versioning](https://semver.org/).
   element that is not fitted, or that needs a resistance out of range, is
   printed and stops the run; before, validation always succeeded.
 
+- The App workflow in CI runs once per commit of a pull request instead of
+  twice, and a new commit cancels the run for the previous one. It no longer
+  runs by itself on a branch without a pull request.
+
 ### Fixed
 
 - Exporting results that have no data column wrote about two billion empty
@@ -65,6 +69,11 @@ and versions follow [Semantic Versioning](https://semver.org/).
 - "Edit element" with nothing selected in the schematic, and removing an
   element that a schematic or mapping does not have, no longer crash.
 
+- `DAC::set_out()` with `force` and a value above the maximum set the highest
+  tap but reported an error. It now reports success, as it does for a value
+  below the minimum.
+- The transient stability view leaked the pens of its markers on every repaint.
+
 ### Removed
 
 - Ten functions that nothing called, found by the new check:
@@ -73,6 +82,8 @@ and versions follow [Semantic Versioning](https://semver.org/).
   `MainWindow::con`, `TabularPowersystemEditor::collapseAll` and
   `TabularPowersystemView::collapseView`.
 - `MainWindow::mmdChangedSlot`, which only a commented-out connect named.
+- `TDResultIdentifier::variableToString` and the table
+  `Potentiometer::_rw_trend`, which nothing used.
 
 ## [2.1.0] - 2026-12-27
 
