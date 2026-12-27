@@ -45,7 +45,6 @@ class TabularPowersystemView : public QSplitter{
 
  public slots:
 
-  void collapseView();
   void expandView();
   void viewClickedSlot(QModelIndex index);
 

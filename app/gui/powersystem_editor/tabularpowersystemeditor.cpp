@@ -99,10 +99,3 @@ void TabularPowersystemEditor::expandAll(){
   _genView->expandView();
   _loadView->expandView();
 }
-
-void TabularPowersystemEditor::collapseAll(){
-  _busView->collapseView();
-  _branchView->collapseView();
-  _genView->collapseView();
-  _loadView->collapseView();
-}

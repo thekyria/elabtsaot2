@@ -1335,29 +1335,6 @@ vector<vector<vector<int> > > PwsMapperModel::hints() const{
   return _hints;
 }
 
-void PwsMapperModel::display_hints() const{
-
-  if ( _tabs == 0 || _rows == 0 || _cols == 0 ){
-    // The emulator has invalid structure!
-    cout << "PwsMapperModel::display_hints(): The emulator has invalid structure!";
-    cout << endl;
-    return;
-  }
-
-  for ( size_t k = 0 ; k != 2*_tabs - 1 ; ++k ){
-    cout << "Slice " << static_cast<double>(k)/2.0 << endl;
-    for ( size_t m = 0 ; m != 2*_rows - 1 ; ++m ){
-      for (size_t n = 0 ; n != 2*_cols - 1 ; ++n ){
-        cout << _hints[k][m][n] << " ";
-      }
-      cout << endl;
-    }
-    cout << endl;
-  }
-
-  return;
-}
-
 void PwsMapperModel::_hintBus( int mdlId ){
 
   // Retrieve bus component element

@@ -7,6 +7,13 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- A CI check for functions that nothing calls
+  (`scripts/check-unused-functions.py`): cppcheck's `unusedFunction` check
+  over `app/`, leaving out Qt slots connected by name, virtual functions and
+  the tests' slots.
+
 ### Changed
 
 - The tests are split by area into six Qt Test programs (`tst_powerflow`,
@@ -31,6 +38,14 @@ and versions follow [Semantic Versioning](https://semver.org/).
   per line. The values were missing and all branches were on one line.
 - "Edit element" with nothing selected in the schematic, and removing an
   element that a schematic or mapping does not have, no longer crash.
+
+### Removed
+
+- Ten functions that nothing called, found by the new check:
+  `DAC::resolution`, `Potentiometer::set_swA`, the four
+  `Node::set_*_pot_*_swA` setters, `PwsMapperModel::display_hints`,
+  `MainWindow::con`, `TabularPowersystemEditor::collapseAll` and
+  `TabularPowersystemView::collapseView`.
 
 ## [2.1.0] - 2026-12-27
 

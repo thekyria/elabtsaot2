@@ -96,10 +96,6 @@ TabularPowersystemView::getComponentExtId(QModelIndex const& index){
                                                   Qt::DisplayRole ).toUInt() );
 }
 
-void TabularPowersystemView::collapseView(){
-  _view->hide();
-}
-
 void TabularPowersystemView::expandView(){
   _view->show();
 }

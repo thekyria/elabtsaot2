@@ -33,7 +33,6 @@ class DAC{
   // Getters
   double out() const;
   unsigned int tap() const;
-  unsigned int resolution() const;
   double out_min() const;
   double out_max() const;
   unsigned int tap_max() const;
