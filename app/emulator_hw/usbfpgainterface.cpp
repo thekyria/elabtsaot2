@@ -265,7 +265,7 @@ int USBFPGAInterface::write( [[maybe_unused]] size_t devId,
     // --------------
     // [ MSB:0 ][ LSB:1 ] 0
     // [ MSB:2 ][ LSB:3 ] 1
-    uint32_t const mask16 = static_cast<uint32_t> (0xFFFF);
+    constexpr uint32_t mask16 = static_cast<uint32_t> (0xFFFF);
     unsigned short LSB = 0;
     unsigned short MSB = 0;
     for ( size_t m = 0 ; m != dta[k].size() ; ++m ){

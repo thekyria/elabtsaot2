@@ -139,7 +139,7 @@ class PwsMapperModel final : public PwsModel{
 //! indexing
 struct MappingPosition{
   MappingPosition() = default;
-  MappingPosition(int tab_, int row_, int col_):tab(tab_),row(row_),col(col_){}
+  constexpr MappingPosition(int tab_, int row_, int col_):tab(tab_),row(row_),col(col_){}
   int tab{};
   int row{};
   int col{};

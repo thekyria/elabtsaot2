@@ -29,10 +29,10 @@ constexpr auto SIZEBUFFERREAD = 0x8000;
 constexpr auto MAXGPIFCOUNTER = 0xFFFF;
 // Size, in 16-bit words, of the per-device outgoing packet buffer:
 // 2 header words + a full read buffer + a full write buffer
-#define SIZETOSENDDATA  (2 + SIZEBUFFERREAD + SIZEBUFFERWRITE)
+constexpr auto SIZETOSENDDATA = 2 + SIZEBUFFERREAD + SIZEBUFFERWRITE;
 // Size, in 16-bit words, of the shared incoming data buffer:
 // sendData() reads back up to MAXGPIFCOUNTER words
-#define SIZEINDATA      MAXGPIFCOUNTER
+constexpr auto SIZEINDATA = MAXGPIFCOUNTER;
 
 class CyUSB_impl : public CyUSB {
 

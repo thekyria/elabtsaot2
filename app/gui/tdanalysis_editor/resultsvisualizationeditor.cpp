@@ -408,8 +408,8 @@ void ResultsVisualizationEditor::snapshotSlot(){
   if ( filename.isNull() )
     return;
 
-  QSizeF const size( 300 , 100 );
-  int const resolution = 300;
+  constexpr QSizeF size( 300 , 100 );
+  constexpr int resolution = 300;
   QwtPlotRenderer screenshot;
   screenshot.renderDocument( _plots.at(plotId), filename, size, resolution );
   cout << "Plot saved in file: " << filename.toStdString() << endl;

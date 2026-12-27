@@ -48,10 +48,10 @@ SliceWidget::SliceWidget( Slice const* slc, QWidget* parent) :
 }
 
 // Static variable initialization
-float SliceWidget::_step = 130;
-float SliceWidget::_scale = 1;
-float SliceWidget::_xref = 0;
-float SliceWidget::_yref = 0;
+constinit float SliceWidget::_step = 130;
+constinit float SliceWidget::_scale = 1;
+constinit float SliceWidget::_xref = 0;
+constinit float SliceWidget::_yref = 0;
 
 void SliceWidget::paintEvent(QPaintEvent* event){
   return QFrame::paintEvent( event );
@@ -264,7 +264,7 @@ void SliceWidget::_drawNode( QPainter& painter, QPointF p,
                              unsigned int row, unsigned int col ) const{
 
   QString nodeLabel;
-  QPointF const nodeLabelOffset = QPointF( 10, 15 );
+  constexpr QPointF nodeLabelOffset = QPointF( 10, 15 );
 
   // Draw node proper
   painter.save();

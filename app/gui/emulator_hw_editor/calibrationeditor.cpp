@@ -2,6 +2,7 @@
 #include "calibrationeditor.h"
 using namespace elabtsaot;
 
+#include "auxiliary.h"
 #include "logger.h"
 #include "emulator.h"
 #include "importerexporter.h"
@@ -3153,7 +3154,7 @@ int CalibrationEditor::_parseRawResults( size_t sliceindex ){
   Atom *at = nullptr;
   size_t ver = 0, hor = 0;
   sl->ana.size(ver,hor);
-  bool const updateTap(false);
+  constexpr bool updateTap(false);
   for (size_t v = 0 ; v != ver ; ++v){
     for (size_t h = 0 ; h != hor ; ++h){
       at = &sl->ana._atomSet[v][h];
@@ -3446,8 +3447,8 @@ void CalibrationEditor::_resultsHandling(QVector<uint32_t> const& nodedata,
   //Takes 20 uint values and converts them to double
   //Results handling
   //Vector a contains signed 0x0000Q2.14 format numbers
-  unsigned int const bit16 = (1<<15);
-  unsigned int const signExpansionL = ~( (1<<16) - 1 );
+  constexpr unsigned int bit16 = (1<<15);
+  constexpr unsigned int signExpansionL = ~auxiliary::lowBits<unsigned int>(16);
   int32_t LSB = 0;
   int32_t MSB = 0;
   double temp_double = NAN;

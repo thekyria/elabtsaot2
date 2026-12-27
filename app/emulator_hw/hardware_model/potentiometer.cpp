@@ -8,44 +8,18 @@ using namespace elabtsaot;
 #include <iostream>
 using std::cout;
 using std::endl;
-#include <cmath>
 #include <array>
-// for the round and the power operator: double pow(double,double)
-
-Potentiometer::Potentiometer() :
-    _rab(POTENTIOMETER_RAB), _rw(POTENTIOMETER_RW),
-    _tap_max(static_cast<unsigned int>(pow(2,POTENTIOMETER_RESOLUTION))),
-    _sw(true), _swA(POTENTIOMETER_SWA){
-  set_tap( POTENTIOMETER_DEFTAPVALUE );
-}
 
 Potentiometer::Potentiometer(double r) :
     _rab(POTENTIOMETER_RAB), _rw(POTENTIOMETER_RW),
-    _tap_max(static_cast<unsigned int>(pow(2,POTENTIOMETER_RESOLUTION))),
+    _tap_max(1U << POTENTIOMETER_RESOLUTION),
     _sw(true), _swA(POTENTIOMETER_SWA){
   double temp = NAN;
   set_r(r, &temp);
 }
 
-Potentiometer::Potentiometer(unsigned int tap) :
-    _rab(POTENTIOMETER_RAB), _rw(POTENTIOMETER_RW),
-    _tap_max(static_cast<unsigned int>(pow(2,POTENTIOMETER_RESOLUTION))),
-    _sw(true), _swA(POTENTIOMETER_SWA){
-  set_tap( tap );
-}
-
 void Potentiometer::display() const{
   cout << "Internal sw: " << _sw << " Tap: " << _tap << " => R: " << _r << endl;
-}
-
-int Potentiometer::reset( bool complete ){
-  _sw = false;
-  if ( complete ){
-    _rab = POTENTIOMETER_RAB;
-    _rw = POTENTIOMETER_RW;
-    _swA = POTENTIOMETER_SWA;
-  }
-  return set_tap(POTENTIOMETER_DEFTAPVALUE);
 }
 
 int Potentiometer::set_rab(double rab, bool updateTap){
@@ -139,61 +113,9 @@ int Potentiometer::set_r(double r, double* p_rMismatch, bool force){
   return 0;
 }
 
-int Potentiometer::set_tap(unsigned int tap){
-  if (tap > _tap_max){
-    // Invalid tap value!
-    return 1;
-  } else{
-    _tap = tap;
-    _r = r_from_tap( _tap, _rab, _rw, _swA );
-    return 0;
-  }
-}
-
-void Potentiometer::set_sw(bool status){ _sw = status; }
-
 // --- getters ---
-double Potentiometer::rab() const{ return _rab; }
-double Potentiometer::rw() const{ return _rw; }
-double Potentiometer::r() const{ return _r; }
-unsigned int Potentiometer::tap() const{ return _tap; }
-unsigned int Potentiometer::tap_max() const{ return _tap_max; }
-bool Potentiometer::sw() const{ return _sw; }
-bool Potentiometer::swA() const{ return _swA; }
-double Potentiometer::getRMin() const{
-  double const rmin = _swA ? parallel_r(_rw,_rab) : _rw;
-  return rmin;
-}
-double Potentiometer::getRMax() const{
-  double const rmax = _swA ? _rab : _rw+_rab;
-  return rmax;
-}
-
-bool Potentiometer::isAchievable(double r) const{
-  return r > getRMin() && r < getRMax();
-}
 
 // --- static calculator functions ---
-double Potentiometer::parallel_r(double r1, double r2){ return r1*r2/(r1+r2); }
-
-double Potentiometer::r_from_tap( unsigned int tap, double rab, double rw, bool swA, unsigned int resolution ) {
-
-  auto tap_max = static_cast<unsigned int>(pow(2, resolution));
-
-  if (tap > tap_max)
-    // Invalid tap value! So return a negative value;
-    return -1.0;
-
-  double r = NAN;
-  if ( swA ){
-    r =   ( rab * static_cast<double>(tap)/static_cast<double>(tap_max) )
-        + parallel_r( rw, rab*( 1.0 - static_cast<double>(tap) /
-                                      static_cast<double>(tap_max)  ) );
-  } else{
-    r = rw + ( rab * static_cast<double>(tap)/static_cast<double>(tap_max) );
-  }
-  return r;
-}
 
 int Potentiometer::tap_from_r( double r,
                                double rab,
@@ -201,7 +123,7 @@ int Potentiometer::tap_from_r( double r,
                                bool swA,
                                unsigned int resolution ){
   double n = NAN, n2 = NAN, tap = NAN, A = NAN, B = NAN, C = NAN, D = NAN;
-  auto tap_max = static_cast<unsigned int>(pow(2, resolution));
+  unsigned int const tap_max = 1U << resolution;
 
   if ( swA ){
     // Check that asked for resistance is within limits
@@ -279,7 +201,7 @@ int Potentiometer::tap_from_r( double r,
   return static_cast<int>(static_cast<unsigned int>( auxiliary::round(tap) ));
 }
 
-std::array<double, 257> const Potentiometer::_rw_trend = {
+constexpr std::array<double, 257> Potentiometer::_rw_trend = {
 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2,
 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5,
 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 9, 9, 9, 9, 9,

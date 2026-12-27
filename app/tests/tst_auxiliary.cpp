@@ -1,14 +1,32 @@
-// Helper functions: binary digits and SHA-1 digests.
+// Helper functions: binary digits, SHA-1 digests, and names and units.
 
 #include "auxiliary.h"
+#include "physics.h"
+#include "tdresultsidentifier.h"
 
 #include <QtTest> // IWYU pragma: keep
 #include <QChar>
 #include <QObject>
 
+#include <cstdint>
 #include <string>
+#include <string_view>
 
 using namespace elabtsaot;
+
+// Checked by the compiler, which also shows that these run at compile time
+static_assert(auxiliary::lowBits<uint32_t>(12) == 0xFFF);
+static_assert(auxiliary::lowBits<uint32_t>(32) == 0xFFFFFFFF);
+static_assert(auxiliary::lowBits<int32_t>(31) == INT32_MAX);
+static_assert(auxiliary::lowBits<int64_t>(32) == 0xFFFFFFFF);
+static_assert(std::string_view(physics::variableToString(physics::POWER)) == "power");
+static_assert(physics::defaultUnitOfVariable(physics::ANGLE) == physics::RAD);
+static_assert(!TDResultIdentifier::isValid(TDRESULTS_BUS, TDRESULTS_ANGLE));
+static_assert(TDResultIdentifier::variableType(TDRESULTS_SPEED) == physics::ANGULAR_SPEED);
+static_assert(std::string_view(TDResultIdentifier::defaultName(TDRESULTS_BUS, TDRESULTS_ACTIVE_POWER))
+              == "active power injected at bus");
+static_assert(std::string_view(TDResultIdentifier::defaultUnits(TDRESULTS_OTHER, TDRESULTS_TIME))
+              == "second");
 
 class TestAuxiliary : public QObject {
   Q_OBJECT

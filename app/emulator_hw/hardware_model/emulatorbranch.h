@@ -31,51 +31,51 @@ class EmulatorBranch{
 
  public:
 
-  EmulatorBranch(); //!< Default constructor
-  int reset( bool complete );
+  constexpr EmulatorBranch(); //!< Default constructor
+  constexpr int reset( bool complete );
 
   /*! Getters of private members of the class */
   //@{
-  bool sw_sc() const;                    //!< getter for _sw_sc
-  bool sw_mid() const;                   //!< getter for _sw_mid
+  constexpr bool sw_sc() const;                    //!< getter for _sw_sc
+  constexpr bool sw_mid() const;                   //!< getter for _sw_mid
 
-  double pot_near_rab() const;           //!< getter for _pot_near._rab
-  double pot_near_rw() const;            //!< getter for _pot_near._rw
-  double pot_near_r() const;             //!< getter for _pot_near._r
-  double pot_near_getRMin() const;
-  double pot_near_getRMax() const;       //!< wrapper for _pot_near.getRMax
-  unsigned int pot_near_tap() const;     //!< getter for _pot_near._tap
-  unsigned int pot_near_tap_max() const; //!< getter for _pot_near._tap_max
-  bool pot_near_sw() const;              //!< getter for _pot_near._sw
-  bool pot_near_swA() const;             //!< getter for _pot_near._swA
+  constexpr double pot_near_rab() const;           //!< getter for _pot_near._rab
+  constexpr double pot_near_rw() const;            //!< getter for _pot_near._rw
+  constexpr double pot_near_r() const;             //!< getter for _pot_near._r
+  constexpr double pot_near_getRMin() const;
+  constexpr double pot_near_getRMax() const;       //!< wrapper for _pot_near.getRMax
+  constexpr unsigned int pot_near_tap() const;     //!< getter for _pot_near._tap
+  constexpr unsigned int pot_near_tap_max() const; //!< getter for _pot_near._tap_max
+  constexpr bool pot_near_sw() const;              //!< getter for _pot_near._sw
+  constexpr bool pot_near_swA() const;             //!< getter for _pot_near._swA
 
-  double pot_far_rab() const;            //!< getter for _pot_far._rab
-  double pot_far_rw() const;             //!< getter for _pot_far._rw
-  double pot_far_r() const;              //!< getter for _pot_far._r
-  double pot_far_getRMin() const;
-  double pot_far_getRMax() const;        //!< wrapper for _pot_far.getRMax
-  unsigned int pot_far_tap() const;      //!< getter for _pot_far._tap
-  unsigned int pot_far_tap_max() const;  //!< getter for _pot_far._tap_max
-  bool pot_far_sw() const;               //!< getter for _pot_far._sw
-  bool pot_far_swA() const;              //!< getter for _pot_far._swA
+  constexpr double pot_far_rab() const;            //!< getter for _pot_far._rab
+  constexpr double pot_far_rw() const;             //!< getter for _pot_far._rw
+  constexpr double pot_far_r() const;              //!< getter for _pot_far._r
+  constexpr double pot_far_getRMin() const;
+  constexpr double pot_far_getRMax() const;        //!< wrapper for _pot_far.getRMax
+  constexpr unsigned int pot_far_tap() const;      //!< getter for _pot_far._tap
+  constexpr unsigned int pot_far_tap_max() const;  //!< getter for _pot_far._tap_max
+  constexpr bool pot_far_sw() const;               //!< getter for _pot_far._sw
+  constexpr bool pot_far_swA() const;              //!< getter for _pot_far._swA
   //@}
 
   /*! Setters of private members of the class */
   //@{
-  void set_sw_sc( bool isShortCircuited); //!< setter for _sw_sc
-  void set_sw_mid( bool isGrounded); //!< setter for _sw_mid
+  constexpr void set_sw_sc( bool isShortCircuited); //!< setter for _sw_sc
+  constexpr void set_sw_mid( bool isGrounded); //!< setter for _sw_mid
 
   int set_pot_near_rab( double val, bool updateTap ); //!< setter for _pot_near._rab
   int set_pot_near_rw( double val, bool updateTap ); //!< setter for _pot_near._rw
   int set_pot_near_r( double pot_near_r, double* p_r_mismatch ); //!< setter for _pot_near._r
-  int set_pot_near_tap( unsigned int val ); //!< setter for _pot_near._tap
-  void set_pot_near_sw( bool val ); //!< setter for _pot_near._sw
+  constexpr int set_pot_near_tap( unsigned int val ); //!< setter for _pot_near._tap
+  constexpr void set_pot_near_sw( bool val ); //!< setter for _pot_near._sw
 
   int set_pot_far_rab( double val, bool updateTap ); //!< setter for _pot_far._rab
   int set_pot_far_rw( double val, bool updateTap ); //!< setter for _pot_far._rw
   int set_pot_far_r( double pot_far_r, double* p_r_mismatch ); //!< setter for _pot_far._r
-  int set_pot_far_tap( unsigned int val ); //!< setter for _pot_far._tap
-  void set_pot_far_sw( bool val ); //!< setter for _pot_far._s
+  constexpr int set_pot_far_tap( unsigned int val ); //!< setter for _pot_far._tap
+  constexpr void set_pot_far_sw( bool val ); //!< setter for _pot_far._s
   //@}
 
  private:
@@ -85,6 +85,44 @@ class EmulatorBranch{
   Potentiometer _pot_near; //!< Potentiometer at near end of the branch
   Potentiometer _pot_far; //!< Potentiometer at far end of the branch
 };
+
+constexpr EmulatorBranch::EmulatorBranch():
+    _pot_near(), _pot_far() {}
+
+constexpr int EmulatorBranch::reset( bool complete ){
+  _sw_sc = false;
+  _sw_mid = false;
+  int ans(0);
+  ans |= _pot_near.reset(complete);
+  ans |= _pot_far.reset(complete);
+  return ans;
+}
+constexpr bool EmulatorBranch::sw_sc() const{ return _sw_sc; }
+constexpr bool EmulatorBranch::sw_mid() const{ return _sw_mid; }
+constexpr double EmulatorBranch::pot_near_rab() const{ return _pot_near.rab(); }
+constexpr double EmulatorBranch::pot_near_rw() const{ return _pot_near.rw(); }
+constexpr double EmulatorBranch::pot_near_r() const{ return _pot_near.r(); }
+constexpr double EmulatorBranch::pot_near_getRMin() const{ return _pot_near.getRMin(); }
+constexpr double EmulatorBranch::pot_near_getRMax() const{ return _pot_near.getRMax(); }
+constexpr unsigned int EmulatorBranch::pot_near_tap() const{ return _pot_near.tap(); }
+constexpr unsigned int EmulatorBranch::pot_near_tap_max() const{ return _pot_near.tap_max(); }
+constexpr bool EmulatorBranch::pot_near_sw() const{ return _pot_near.sw(); }
+constexpr bool EmulatorBranch::pot_near_swA() const{ return _pot_near.swA(); }
+constexpr double EmulatorBranch::pot_far_rab() const{ return _pot_far.rab(); }
+constexpr double EmulatorBranch::pot_far_rw() const{ return _pot_far.rw(); }
+constexpr double EmulatorBranch::pot_far_r() const{ return _pot_far.r(); }
+constexpr double EmulatorBranch::pot_far_getRMin() const{ return _pot_far.getRMin(); }
+constexpr double EmulatorBranch::pot_far_getRMax() const{ return _pot_far.getRMax(); }
+constexpr unsigned int EmulatorBranch::pot_far_tap() const{ return _pot_far.tap(); }
+constexpr unsigned int EmulatorBranch::pot_far_tap_max() const{ return _pot_far.tap_max(); }
+constexpr bool EmulatorBranch::pot_far_sw() const{ return _pot_far.sw(); }
+constexpr bool EmulatorBranch::pot_far_swA() const{ return _pot_far.swA(); }
+constexpr void EmulatorBranch::set_sw_sc(bool val){ _sw_sc = val; }
+constexpr void EmulatorBranch::set_sw_mid(bool val){ _sw_mid = val; }
+constexpr int EmulatorBranch::set_pot_near_tap( unsigned int val ){ return _pot_near.set_tap(val); }
+constexpr void EmulatorBranch::set_pot_near_sw(bool val){ _pot_near.set_sw(val); }
+constexpr int EmulatorBranch::set_pot_far_tap( unsigned int val ){ return _pot_far.set_tap(val); }
+constexpr void EmulatorBranch::set_pot_far_sw(bool val){ _pot_far.set_sw(val); }
 
 } // end of namespace elabtsaot
 

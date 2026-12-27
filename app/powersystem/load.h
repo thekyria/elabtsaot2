@@ -34,10 +34,10 @@ class Load {
 
  public:
 
-  Load();
+  constexpr Load();
   std::string serialize() const;  //!< Serializes the contents of the powersystem branch into an std::string
-  void setType(unsigned int val); //!< Pseudo-setter for "Load::_type"; sets Vexpa, Vexpb
-  unsigned int type() const;      //!< Pseudo-getter for "Load::_type"; based on Vexpa, Vexpb
+  constexpr void setType(unsigned int val); //!< Pseudo-setter for "Load::_type"; sets Vexpa, Vexpb
+  constexpr unsigned int type() const;      //!< Pseudo-getter for "Load::_type"; based on Vexpa, Vexpb
 
   // ----- Static parameters -----
   unsigned int extId{0}; //!< External index of the load
@@ -66,6 +66,32 @@ class Load {
   double kpf{0}; //!< Factor for the active power frequency dependency
   double kqf{0}; //!< Factor for the reactive power frequency dependency
 };
+
+constexpr Load::Load() :
+    Vss(std::complex<double>(1,0)) {}
+
+constexpr void Load::setType(unsigned int val){
+  if (val == LOADTYPE_CONSTP){
+    Vexpa = 0;
+    Vexpb = 0;
+  } else if (val == LOADTYPE_CONSTI){
+    Vexpa = 1;
+    Vexpb = 1;
+  } else if (val == LOADTYPE_CONSTZ){
+    Vexpa = 2;
+    Vexpb = 2;
+  }
+}
+
+constexpr unsigned int Load::type() const{
+  if ( Vexpa == 0 && Vexpb == 0 )
+    return LOADTYPE_CONSTP;
+  if ( Vexpa == 1 && Vexpb == 1 )
+    return LOADTYPE_CONSTI;
+  if ( Vexpa == 2 && Vexpb == 2 )
+    return LOADTYPE_CONSTZ;
+  return LOADTYPE_OTHER;
+}
 
 } // end of namespace elabtsaot
 

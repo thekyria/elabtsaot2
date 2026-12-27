@@ -458,8 +458,8 @@ int TDEngine::do_checkStability( vector<Scenario> const& scenarios,
     // The largest angle between any two machines: an angle measured from a
     // fixed reference also counts the drift that all machines share when no
     // machine acts as an infinite bus
-    int const criterion(TDE_STABCRITERION_ANGLEDEVIATION);
-    double const threshold(std::numbers::pi);
+    constexpr int criterion(TDE_STABCRITERION_ANGLEDEVIATION);
+    constexpr double threshold(std::numbers::pi);
     cout << "  TDEngine::do_checkStability(): ";
     timer.Start();
     int const ans = _checkStability(scenarios[k], criterion, threshold, tempGenStable);
@@ -554,7 +554,7 @@ int TDEngine::_do_checkCCT( Scenario const& scenario,
     return 1;
 
   // Initialize bisection method
-  unsigned int const MAX_ITERATIONS(100);  // limit iterations to prevent
+  constexpr unsigned int MAX_ITERATIONS(100);  // limit iterations to prevent
                                            // infinite loop
   unsigned int iteration(0);               // iteration count
   double min(0);                           // starting minimum CCT point;
@@ -585,8 +585,8 @@ int TDEngine::_do_checkCCT( Scenario const& scenario,
     // The largest angle between any two machines: an angle measured from a
     // fixed reference also counts the drift that all machines share when no
     // machine acts as an infinite bus
-    int const criterion(TDE_STABCRITERION_ANGLEDEVIATION);
-    double const threshold(std::numbers::pi);
+    constexpr int criterion(TDE_STABCRITERION_ANGLEDEVIATION);
+    constexpr double threshold(std::numbers::pi);
     int const ans = _checkStability( sce, criterion, threshold, isStable );
     if (ans) return 2;
 

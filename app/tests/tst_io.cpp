@@ -343,7 +343,7 @@ void TestIo::exportsHandleBadAndLongPaths() {
 
   // A 230-character path: longer than the 200-byte buffer the exporters
   // used to copy into, shorter than Windows' 260-character MAX_PATH
-  int const fileLength = 60;
+  constexpr int fileLength = 60;
   int const subLength = 230 - int(dir.path().size()) - fileLength - 6;
   QVERIFY(subLength > 0);
   QString const sub = QString(subLength, QChar('d'));
@@ -398,7 +398,7 @@ void TestIo::resultsDataRoundTrip() {
   std::vector<bool> const exists = res.dataExists();
   QVERIFY(exists.size() >= 3);
   // Three columns of 1000 rows, the others without data
-  size_t const rows = 1000;
+  constexpr size_t rows = 1000;
   for (size_t k = 0; k != exists.size(); ++k) {
     QCOMPARE(res.set_dataExists(k, k < 3), 0);
     std::vector<double> column(k < 3 ? rows : 0);

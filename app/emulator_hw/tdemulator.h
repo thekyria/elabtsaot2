@@ -132,7 +132,7 @@ class TDEmulator : public TDEngine {
 
 struct TDResultsRetrievalInfo{
   TDResultsRetrievalInfo() = default;
-  TDResultsRetrievalInfo( size_t sliceId_, size_t runId_ ) :
+  constexpr TDResultsRetrievalInfo( size_t sliceId_, size_t runId_ ) :
     sliceId(sliceId_), runId(runId_) {}
   size_t sliceId{};
   size_t runId{};

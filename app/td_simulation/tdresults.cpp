@@ -49,7 +49,7 @@ TDResults::TDResults( Powersystem const* pws, Scenario const* sce ){
   _dataExists.push_back( true );
   _identifiers.push_back( tdri );
   _names.push_back( TDResultIdentifier::defaultName(tdri) );
-  _units.push_back( TDResultIdentifier::defaultUnits(tdri) );
+  _units.emplace_back( TDResultIdentifier::defaultUnits(tdri) );
 
   // Dynamic variables of generators
   for ( size_t k = 0 ; k != pws->getGenCount() ; ++k ){
@@ -66,49 +66,49 @@ TDResults::TDResults( Powersystem const* pws, Scenario const* sce ){
       _dataExists.push_back( false );
       _identifiers.push_back( tdri );
       _names.push_back(TDResultIdentifier::defaultName(tdri));
-      _units.push_back(TDResultIdentifier::defaultUnits(tdri));
+      _units.emplace_back(TDResultIdentifier::defaultUnits(tdri));
 
       // Electrical speed (omega) in [pu]
       tdri.variable = TDRESULTS_SPEED;
       _dataExists.push_back( false );
       _identifiers.push_back( tdri );
       _names.push_back(TDResultIdentifier::defaultName(tdri));
-      _units.push_back(TDResultIdentifier::defaultUnits(tdri));
+      _units.emplace_back(TDResultIdentifier::defaultUnits(tdri));
 
       // Accelerating power (pa) in [pu]
       tdri.variable = TDRESULTS_ACCELERATING_POWER;
       _dataExists.push_back( false );
       _identifiers.push_back( tdri );
       _names.push_back(TDResultIdentifier::defaultName(tdri));
-      _units.push_back(TDResultIdentifier::defaultUnits(tdri));
+      _units.emplace_back(TDResultIdentifier::defaultUnits(tdri));
 
       // Voltage (real) at the bus of the generator in [pu]
       tdri.variable = TDRESULTS_VOLTAGE_REAL;
       _dataExists.push_back( false );
       _identifiers.push_back( tdri );
       _names.push_back(TDResultIdentifier::defaultName(tdri));
-      _units.push_back(TDResultIdentifier::defaultUnits(tdri));
+      _units.emplace_back(TDResultIdentifier::defaultUnits(tdri));
 
       // Voltage (imag) at the bus of the generator in [pu]
       tdri.variable = TDRESULTS_VOLTAGE_IMAG;
       _dataExists.push_back( false );
       _identifiers.push_back( tdri );
       _names.push_back(TDResultIdentifier::defaultName(tdri));
-      _units.push_back(TDResultIdentifier::defaultUnits(tdri));
+      _units.emplace_back(TDResultIdentifier::defaultUnits(tdri));
 
       // Current (real) at the bus of generator in [pu]
       tdri.variable = TDRESULTS_CURRENT_REAL;
       _dataExists.push_back( false );
       _identifiers.push_back( tdri );
       _names.push_back(TDResultIdentifier::defaultName(tdri));
-      _units.push_back(TDResultIdentifier::defaultUnits(tdri));
+      _units.emplace_back(TDResultIdentifier::defaultUnits(tdri));
 
       // Current (imag) at the bus of generator in [pu]
       tdri.variable = TDRESULTS_CURRENT_IMAG;
       _dataExists.push_back( false );
       _identifiers.push_back( tdri );
       _names.push_back(TDResultIdentifier::defaultName(tdri));
-      _units.push_back(TDResultIdentifier::defaultUnits(tdri));
+      _units.emplace_back(TDResultIdentifier::defaultUnits(tdri));
     }
 
     // Model 1.1
@@ -118,49 +118,49 @@ TDResults::TDResults( Powersystem const* pws, Scenario const* sce ){
       _dataExists.push_back( false );
       _identifiers.push_back( tdri );
       _names.push_back(TDResultIdentifier::defaultName(tdri));
-      _units.push_back(TDResultIdentifier::defaultUnits(tdri));
+      _units.emplace_back(TDResultIdentifier::defaultUnits(tdri));
 
       // Electrical speed (omega) in [pu]
       tdri.variable = TDRESULTS_SPEED;
       _dataExists.push_back( false );
       _identifiers.push_back( tdri );
       _names.push_back(TDResultIdentifier::defaultName(tdri));
-      _units.push_back(TDResultIdentifier::defaultUnits(tdri));
+      _units.emplace_back(TDResultIdentifier::defaultUnits(tdri));
 
       // Accelerating power (pa) in [pu]
       tdri.variable = TDRESULTS_ACCELERATING_POWER;
       _dataExists.push_back( false );
       _identifiers.push_back( tdri );
       _names.push_back(TDResultIdentifier::defaultName(tdri));
-      _units.push_back(TDResultIdentifier::defaultUnits(tdri));
+      _units.emplace_back(TDResultIdentifier::defaultUnits(tdri));
 
       // Voltage (real) at the bus of the generator in [pu]
       tdri.variable = TDRESULTS_VOLTAGE_REAL;
       _dataExists.push_back( false );
       _identifiers.push_back( tdri );
       _names.push_back(TDResultIdentifier::defaultName(tdri));
-      _units.push_back(TDResultIdentifier::defaultUnits(tdri));
+      _units.emplace_back(TDResultIdentifier::defaultUnits(tdri));
 
       // Voltage (imag) at the bus of the generator in [pu]
       tdri.variable = TDRESULTS_VOLTAGE_IMAG;
       _dataExists.push_back( false );
       _identifiers.push_back( tdri );
       _names.push_back(TDResultIdentifier::defaultName(tdri));
-      _units.push_back(TDResultIdentifier::defaultUnits(tdri));
+      _units.emplace_back(TDResultIdentifier::defaultUnits(tdri));
 
       // q-axis voltage behind transient reactance in [pu]
       tdri.variable = TDRESULTS_VOLTAGE_Q_TR;
       _dataExists.push_back( false );
       _identifiers.push_back( tdri );
       _names.push_back(TDResultIdentifier::defaultName(tdri));
-      _units.push_back(TDResultIdentifier::defaultUnits(tdri));
+      _units.emplace_back(TDResultIdentifier::defaultUnits(tdri));
 
       // d-axis voltage behind transient reactance in [pu]
       tdri.variable = TDRESULTS_VOLTAGE_D_TR;
       _dataExists.push_back( false );
       _identifiers.push_back( tdri );
       _names.push_back(TDResultIdentifier::defaultName(tdri));
-      _units.push_back(TDResultIdentifier::defaultUnits(tdri));
+      _units.emplace_back(TDResultIdentifier::defaultUnits(tdri));
 
     }
 
@@ -180,14 +180,14 @@ TDResults::TDResults( Powersystem const* pws, Scenario const* sce ){
     _dataExists.push_back( false );
     _identifiers.push_back( tdri );
     _names.push_back(TDResultIdentifier::defaultName(tdri));
-    _units.push_back(TDResultIdentifier::defaultUnits(tdri));
+    _units.emplace_back(TDResultIdentifier::defaultUnits(tdri));
 
     // Bus voltage (imag) in [rad]
     tdri.variable = TDRESULTS_VOLTAGE_IMAG;
     _dataExists.push_back( false );
     _identifiers.push_back( tdri );
     _names.push_back(TDResultIdentifier::defaultName(tdri));
-    _units.push_back(TDResultIdentifier::defaultUnits(tdri));
+    _units.emplace_back(TDResultIdentifier::defaultUnits(tdri));
   }
 
   // Algebraic variables for loads
@@ -202,14 +202,14 @@ TDResults::TDResults( Powersystem const* pws, Scenario const* sce ){
     _dataExists.push_back( false );
     _identifiers.push_back( tdri );
     _names.push_back(TDResultIdentifier::defaultName(tdri));
-    _units.push_back(TDResultIdentifier::defaultUnits(tdri));
+    _units.emplace_back(TDResultIdentifier::defaultUnits(tdri));
 
     // Voltage (imag) of the load bus in [pu]
     tdri.variable = TDRESULTS_VOLTAGE_IMAG;
     _dataExists.push_back( false );
     _identifiers.push_back( tdri );
     _names.push_back(TDResultIdentifier::defaultName(tdri));
-    _units.push_back(TDResultIdentifier::defaultUnits(tdri));
+    _units.emplace_back(TDResultIdentifier::defaultUnits(tdri));
   }
 
   // --- _data ---

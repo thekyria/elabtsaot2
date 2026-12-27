@@ -40,7 +40,7 @@ int gesv( ublas::matrix<double,ublas::column_major>& A,
   int const n = static_cast<int>( A.size1() );
   if ( n == 0 )
     return 0;
-  int const nrhs = 1;
+  constexpr int nrhs = 1;
   int const lda = std::max( 1, n );
   int const ldb = std::max( 1, n );
   int info = 0;

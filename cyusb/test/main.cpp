@@ -187,7 +187,7 @@ int main(){
 
     // Test write
     cout << "--- Testing write command ---" << endl;
-    int const st_address = 2;
+    constexpr int st_address = 2;
     vector<uint32_t> wr_data;
     wr_data.push_back(23); wr_data.push_back(23); wr_data.push_back(23); wr_data.push_back(23);
     write_test(pusb, k, st_address, wr_data);
@@ -195,7 +195,7 @@ int main(){
     // Test read
     cout << "--- Testing read command ---" << endl;
     vector<uint32_t> rd_data;
-    int const words_to_read = 10;
+    constexpr int words_to_read = 10;
     read_test(pusb, k, st_address, words_to_read, rd_data);
 
     cout << "----------------------------" << endl;

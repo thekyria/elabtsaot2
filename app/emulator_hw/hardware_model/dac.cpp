@@ -4,18 +4,6 @@ using namespace elabtsaot;
 
 #include "auxiliary.h"
 
-#include <cmath> // double pow(double,double)
-
-DAC::DAC(unsigned int tap, unsigned int resolution, double out_min, double out_max) :
-    _resolution(resolution),
-    _out_min(out_min), _out_min_original(out_min),
-    _out_max(out_max), _out_max_original(out_max),
-    _tap_max(static_cast<unsigned int>(pow(2,resolution)-1)) {
-  set_tap(tap); // sets _tap, _out
-  _tap_original = _tap;
-  _out_original = _out;
-}
-
 int DAC::reset(bool tapwise, bool complete){
 
   int ans = 0;
@@ -67,13 +55,6 @@ int DAC::set_out(double out, double* p_mismatch, bool force){
   return 0;
 }
 
-int DAC::set_tap(unsigned int val){
-  if (val>_tap_max) return 1;
-  _tap = val;
-  _out = _out_min + (_out_max - _out_min) * static_cast<double>(_tap) / static_cast<double>(_tap_max+1);
-  return 0;
-}
-
 int DAC::set_out_max( double out_max, bool updateTap ){
   _out_max = out_max;
   if (updateTap)
@@ -82,10 +63,3 @@ int DAC::set_out_max( double out_max, bool updateTap ){
     return set_tap(_tap);
   return 0;
 }
-
-// Getters
-double DAC::out() const{ return _out; }
-unsigned int DAC::tap() const{ return _tap; }
-double DAC::out_min() const{ return _out_min; }
-double DAC::out_max() const{ return _out_max; }
-unsigned int DAC::tap_max() const{ return _tap_max; }

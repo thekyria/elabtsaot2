@@ -16,9 +16,15 @@ and versions follow [Semantic Versioning](https://semver.org/).
 - Const correctness checks in CI: clang-tidy for local variables, member
   functions and pointer parameters, and cppcheck (`scripts/check-const.py`)
   for references, pointers and parameters that can refer to const.
+- A CI check for what could be `constexpr` or `constinit` but is not
+  (`scripts/check-constexpr.py`), and compile-time tests of the hardware
+  model.
 
 ### Changed
 
+- Constants, lookup tables, small helpers and the hardware model's value
+  classes (`DAC`, `Potentiometer`, `Node`, `EmulatorBranch`, `Load`) are
+  `constexpr`, and mutable static variables `constinit`.
 - Signals and slots are connected with member-function pointers
   (`&Class::name`) instead of the `SIGNAL()`/`SLOT()` strings: the compiler
   checks every connection, where a typo used to fail only at run time with a

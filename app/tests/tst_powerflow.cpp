@@ -29,6 +29,16 @@ using cplx = std::complex<double>;
 
 namespace {
 
+// Load types survive a round trip; checked at compile time
+consteval unsigned int typeAfterSetting(unsigned int type) {
+  Load load;
+  load.setType(type);
+  return load.type();
+}
+static_assert(Load().type() == LOADTYPE_CONSTP);
+static_assert(typeAfterSetting(LOADTYPE_CONSTI) == LOADTYPE_CONSTI);
+static_assert(typeAfterSetting(LOADTYPE_CONSTZ) == LOADTYPE_CONSTZ);
+
 std::unique_ptr<SSEngine> makeEngine(QString const& name) {
   if (name == "renard") return std::unique_ptr<SSEngine>(new MoteurRenard());
   return std::unique_ptr<SSEngine>(new MoteurLapack());
@@ -159,7 +169,7 @@ void TestPowerFlow::branchFlowOfTransformerAndOfflineBranch() {
   Branch br = makeBranch(1, 1, 2, 0.01, 0.1, 0);
   br.Xratio = 1.1;
   br.Xshift = 0.2;
-  cplx const Vto(1, 0);
+  constexpr cplx Vto(1, 0);
   ssutils::BranchFlow flow =
       ssutils::calculateBranchFlow(br, std::polar(1.1, 0.2), Vto);
   QVERIFY(std::abs(flow.Ifrom) < kTol);

@@ -299,7 +299,7 @@ void TestSimulator::simulatorSwZeroFaultImpedance() {
                                        : EVENT_ELEMENT_TYPE_BRANCH;
     unsigned int const event = busFault ? EVENT_EVENTTYPE_BUSFAULT
                                         : EVENT_EVENTTYPE_BRFAULT;
-    unsigned int const element = 3;  // bus 3, or branch 3 (bus 2 to bus 3)
+    constexpr unsigned int element = 3;  // bus 3, or branch 3 (bus 2 to bus 3)
     sce.insertEvent(Event("fault on", 0.1, type, element, event, true,
                           location, z, z));
     sce.insertEvent(Event("fault off", 0.2, type, element, event, false,

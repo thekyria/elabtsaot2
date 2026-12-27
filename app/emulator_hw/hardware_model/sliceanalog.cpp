@@ -1001,7 +1001,7 @@ int SliceAnalog::embrDisconnect(size_t id_ver, size_t id_hor, size_t pos){
   // Cannot modify an emulator hw branch that does not exist!
   if (!_atomSet[id_ver][id_hor].embr_exist[pos]) return 22;
 
-  int const ans = 0;
+  constexpr int ans = 0;
   // Open short-circuiting switch
   _atomSet[id_ver][id_hor].embr_real[pos].set_sw_sc(false);
   _atomSet[id_ver][id_hor].embr_imag[pos].set_sw_sc(false);

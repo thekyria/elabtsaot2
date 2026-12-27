@@ -155,6 +155,33 @@ reference, is up to you and the reviewer. A slot or other command that
 changes a widget or the emulator through a pointer stays non-const, even
 though it would compile as const.
 
+### Compile-time evaluation (constexpr, constinit, consteval)
+
+What the compiler can work out is worked out at compile time. CI fails on
+constants, variables with static storage and functions that could be
+`constexpr` or `constinit` but are not:
+
+```bash
+sudo apt install python3-clang
+scripts/check-constexpr.py -p build app/emulator_hw/encoder.cpp
+```
+
+`build` is a configured build directory, as for clang-tidy. `--fix` makes the
+changes. The script tries each candidate with the compiler, as no released
+clang-tidy check does this; see the script for what it leaves out. To know:
+
+- A function defined in a `.cpp` file but declared in a header has to move to
+  the header to be `constexpr`.
+- `constexpr` only says that a function *can* run at compile time. Add a
+  `static_assert` on a result to the tests to make sure that it does, with
+  every compiler.
+- Math functions such as `std::sqrt` and `std::floor` are not `constexpr`
+  before C++23, even where a compiler accepts them.
+- `consteval`, for functions that must never run at run time (such as
+  `auxiliary::lowBits`), is a choice the script does not make for you. Once
+  chosen, the compiler enforces it at every call.
+- Something that has to stay as it is gets a `// not-constexpr: <why>` comment.
+
 ### Complexity (lizard)
 
 CI fails if a function in `app/` or `cyusb/` has a cyclomatic complexity
