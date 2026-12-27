@@ -7,6 +7,17 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- "Help > About" shows the versions of the application and of the CyUSB
+  library, the license, and the third-party notices: in the Windows package
+  the complete list with the license texts, elsewhere the summary in
+  `THIRD-PARTY-NOTICES.md`. The menu entry did nothing before. The versions
+  are also printed when the application starts.
+- The CyUSB library has its own version, now 1.1.0, set in
+  `cyusb/CMakeLists.txt`, which the new `CyUSBVersion()` function of the DLL
+  returns. A `CyUSB.dll` built from older sources has to be rebuilt.
+
 ## [2.2.0] - 2026-12-27
 
 ### Added

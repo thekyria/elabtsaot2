@@ -11,6 +11,7 @@ using namespace elabtsaot;
 #include "tdemulator.h"
 #include "simulator_sw.h"
 
+#include "aboutdialog.h"
 #include "guiauxiliary.h"
 #include "sidepane.h"
 #include "console.h"
@@ -183,6 +184,8 @@ MainWindow::MainWindow(Powersystem*& pws,
   QMenu* helpMenu = menuBar()->addMenu("Help");
   auto* aboutAct = new QAction( "About", this );
   helpMenu->addAction( aboutAct );
+  connect(aboutAct, &QAction::triggered,
+          this, [this]{ AboutDialog(this).exec(); });
 
 
   // ----- Initialize graphical layout -----

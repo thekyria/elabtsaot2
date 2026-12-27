@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.15)
 
 # CMP0091 (3.15+) lets CMAKE_MSVC_RUNTIME_LIBRARY pick the CRT.
-project(cyusb VERSION 1.0.0 LANGUAGES CXX)
+project(cyusb VERSION 1.1.0 LANGUAGES CXX)
 
 if(NOT MSVC)
   message(FATAL_ERROR
@@ -51,7 +51,9 @@ target_include_directories(CyUSB
   PUBLIC  ${CMAKE_CURRENT_SOURCE_DIR}/include
   PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src
 )
-target_compile_definitions(CyUSB PRIVATE _CRT_SECURE_NO_WARNINGS)
+# CyUSBVersion() returns the project() version above
+target_compile_definitions(CyUSB PRIVATE _CRT_SECURE_NO_WARNINGS
+  CYUSB_VERSION="${PROJECT_VERSION}")
 target_link_libraries(CyUSB PRIVATE CyAPI)
 # CyUSB.dll, and CyUSBd.dll for Debug, the names elabtsaot2 links
 set_target_properties(CyUSB PROPERTIES DEBUG_POSTFIX d)

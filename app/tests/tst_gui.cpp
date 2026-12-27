@@ -2,6 +2,7 @@
 
 #include "testsupport.h"
 
+#include "aboutdialog.h"
 #include "powersystem.h"
 #include "powersystemeditor.h"
 #include "resultsrequesteditor.h"
@@ -10,16 +11,19 @@
 #include "schematiceditor.h"
 #include "tdengine.h"
 #include "tdresultsbank.h"
+#include "versioninfo.h"
 
 #include <QtTest> // IWYU pragma: keep
 #include <QApplication>
 #include <QEvent>
 #include <QKeyEvent>
+#include <QLabel>
 #include <QMouseEvent>
 #include <QPointF>
 #include <QTransform>
 #include <QObject>
 #include <QString>
+#include <QTextBrowser>
 #include <QTreeWidget>
 #include <QTreeWidgetItem>
 
@@ -62,6 +66,7 @@ class TestGui : public QObject {
   void stabilityShownPerScenario();
   void editElementNeedsSelection();
   void panFollowsMouseZoomedOut();
+  void aboutShowsVersionsAndNotices();
 };
 
 // Only a scenario that was checked is shown as stable
@@ -147,6 +152,22 @@ void TestGui::panFollowsMouseZoomedOut() {
   QVERIFY2(std::abs(now.x() - model.x()) < 1e-3 && std::abs(now.y() - model.y()) < 1e-3,
            qPrintable(QStringLiteral("model point (%1, %2), now under the mouse (%3, %4)")
                           .arg(model.x()).arg(model.y()).arg(now.x()).arg(now.y())));
+}
+
+// Help > About shows both versions, the license and the third-party notices
+void TestGui::aboutShowsVersionsAndNotices() {
+  AboutDialog const dialog;
+  auto const* versions = dialog.findChild<QLabel*>("versions");
+  auto const* license = dialog.findChild<QTextBrowser*>("license");
+  auto const* notices = dialog.findChild<QTextBrowser*>("notices");
+  if (versions == nullptr || license == nullptr || notices == nullptr)
+    QFAIL("The dialog is missing a page");
+  QVERIFY(versions->text().contains(versioninfo::application()));
+  // The tests are built without CyUSB
+  QVERIFY(versions->text().contains("CyUSB library: not built in"));
+  QVERIFY(license->toPlainText().contains("MIT License"));
+  QVERIFY(notices->toPlainText().contains("Qwt"));
+  QVERIFY(notices->toPlainText().contains("CyAPI"));
 }
 
 QTEST_MAIN(TestGui)

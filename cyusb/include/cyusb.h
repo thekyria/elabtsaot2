@@ -71,4 +71,7 @@ class CyUSB{
 
 extern "C" CYDLL CyUSB* CYUSBAPI GetCyUSB(void);
 
+// The library's own version, "major.minor.patch", set in cyusb/CMakeLists.txt
+extern "C" CYDLL char const* CYUSBAPI CyUSBVersion(void);
+
 #endif // CYUSB_H

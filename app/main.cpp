@@ -16,6 +16,7 @@
 #include "tdresultsbank.h"
 
 #include "mainwindow.h"
+#include "versioninfo.h"
 using namespace elabtsaot;
 
 #include <QDebug>
@@ -23,6 +24,9 @@ using namespace elabtsaot;
 #include <QIcon>
 #include <QTimer>
 #include <QCoreApplication>
+
+#include <iostream>
+#include <string>
 
 int main(int argc, char *argv[]){
 
@@ -72,11 +76,17 @@ int main(int argc, char *argv[]){
   app.setWindowIcon( QIcon(":/images/elab-tsaot_logo.png") );
   app.setOrganizationName("ELAB EPFL");
   app.setApplicationName("elab-tsaot");
+  app.setApplicationVersion(versioninfo::application());
   // Create an application object and show it
   auto* mainWindow(new MainWindow(pws, emu,
                                         sse, sse_mrn, sse_mlp, sse_fen,
                                         tde, tde_hwe, tde_swe, scs, trb));
   mainWindow->show();
+
+  // The versions, also in the window's console
+  std::string const cyusbVersion = versioninfo::cyusb();
+  std::cout << "elab-tsaot2 " << versioninfo::application() << ", CyUSB library "
+            << (cyusbVersion.empty() ? "not built in" : cyusbVersion) << std::endl;
 
   // For start-up checks: with ELABTSAOT2_QUIT_AFTER_MS set, quit after that
   // many milliseconds, so the app exits normally and leak checkers can run.

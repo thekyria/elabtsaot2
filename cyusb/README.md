@@ -34,6 +34,12 @@ variants) into `lib/`. No prebuilt binaries are kept in the repository. The
 64-bit Windows package that CI builds uses a `-A x64` build; see the
 top-level README.
 
+## Version
+
+The library's version is the `project()` version in `CMakeLists.txt`,
+separate from the application's. The DLL reports it through `CyUSBVersion()`,
+and elabtsaot2 shows it in "Help > About".
+
 ## CI
 
 `.github/workflows/cyusb.yml` runs on pull requests, and on `master`, when

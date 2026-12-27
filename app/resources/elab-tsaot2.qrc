@@ -1,4 +1,8 @@
 <RCC>
+    <qresource prefix="/notices">
+        <file alias="LICENSE">../../LICENSE</file>
+        <file alias="THIRD-PARTY-NOTICES.md">../../THIRD-PARTY-NOTICES.md</file>
+    </qresource>
     <qresource prefix="/images">
         <file alias="zoom-fit.png">images/zoom-fit.png</file>
         <file alias="zoom-in.png">images/zoom-in.png</file>
