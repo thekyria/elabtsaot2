@@ -91,7 +91,7 @@ void TabularPowersystemView::clearSelection(){
 }
 
 unsigned int
-TabularPowersystemView::getComponentExtId(QModelIndex const& index){
+TabularPowersystemView::getComponentExtId(QModelIndex const& index) const{
   return static_cast<unsigned int>( _model->data( _model->index( index.row(),0),
                                                   Qt::DisplayRole ).toUInt() );
 }

@@ -22,7 +22,7 @@ int SSEngine::solvePowerFlow(Powersystem& pws) const{
 
   // Solve power flow problem proper
   vector<complex> V;
-  int ans = do_solvePowerFlow(pws,V);
+  int const ans = do_solvePowerFlow(pws,V);
   if (ans) return ans ;
 
   // Update power system according to the solution

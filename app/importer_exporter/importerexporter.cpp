@@ -61,7 +61,7 @@ int io::importProject(string const& filename_,
                       string& schfilename,
                       string& mapfilename,
                       string& scsfilename){
-  QString filename(QString::fromStdString(filename_));
+  QString const filename(QString::fromStdString(filename_));
   QFile file( filename );
   if ( !file.open(QFile::ReadOnly | QFile::Text) ) // open() returns true if ok
     return 1;
@@ -98,8 +98,8 @@ int io::importProject(string const& filename_,
   title = tempBuffer.toStdString();
 
   // ----- main part -----
-  QFileInfo fileinfo(filename);
-  QDir dir( fileinfo.dir() );
+  QFileInfo const fileinfo(filename);
+  QDir const dir( fileinfo.dir() );
   bool footerDelimeterRead = false;
   while ( !footerDelimeterRead ){
     temp = fin.readLine();
@@ -133,7 +133,7 @@ int io::importProject(string const& filename_,
 }
 
 int io::importPowersystem(string const& filename_, Powersystem* pws){
-  QString filename(QString::fromStdString(filename_));
+  QString const filename(QString::fromStdString(filename_));
 
   if ( pws == nullptr )
     return -1;
@@ -154,7 +154,7 @@ int io::importPowersystem(string const& filename_, Powersystem* pws){
     return 2;
   }
 
-  if( int ans = tempws.validate() ){
+  if( int const ans = tempws.validate() ){
     cout << "Powersystem contained in the XML file cannot be validated" << endl;
     cout << "Exit code: " << ans << " Aborting ... " << endl;
     return 3;
@@ -320,7 +320,7 @@ int io::logPowerSystem(Powersystem const& pws, string const& filename){
 }
 
 int io::importSchematic( string const& filename_, PwsSchematicModel* smd ){
-  QString filename(QString::fromStdString(filename_));
+  QString const filename(QString::fromStdString(filename_));
 
   if ( smd == nullptr )
     return -1;
@@ -348,7 +348,7 @@ int io::importMapping( string const& filename_,
                        PwsMapperModel* mmd,
                        EmulatorHw const* emuhw,
                        Powersystem const* pws){
-  QString filename(QString::fromStdString(filename_));
+  QString const filename(QString::fromStdString(filename_));
 
   if ( mmd == nullptr )
     return -1;
@@ -371,7 +371,7 @@ int io::importMapping( string const& filename_,
 
   // Validate the imported mapping model against the emulator and the
   // powersystem provided as arguments
-  int ans = temp_mmd.validate();
+  int const ans = temp_mmd.validate();
   if( ans ){
     cout << "Mapping contained in the XML file cannot be validated" << endl;
     cout << "Exit code: " << ans << " Aborting ... " << endl;
@@ -382,7 +382,7 @@ int io::importMapping( string const& filename_,
 }
 
 int io::importEncoding(string const& filename_, size_t sliceId, Emulator& emu, bool force){
-  QString filename(QString::fromStdString(filename_));
+  QString const filename(QString::fromStdString(filename_));
   QFile file( filename );
   if (!file.open(QFile::ReadOnly | QFile::Text)) // open() returns true if ok
     return 1;
@@ -396,7 +396,7 @@ int io::importEncoding(string const& filename_, size_t sliceId, Emulator& emu, b
   temp = fin.readLine();
   while (!temp.isNull()){
     bool ok(true);
-    uint32_t tempUint = temp.toUInt(&ok,16);
+    uint32_t const tempUint = temp.toUInt(&ok,16);
     if (!ok){
       file.close();
       return 2;
@@ -418,7 +418,7 @@ int io::importEncoding(string const& filename_, size_t sliceId, Emulator& emu, b
 }
 
 int io::importScenarioSet(string const& filename_, ScenarioSet* scs){
-  QString filename(QString::fromStdString(filename_));
+  QString const filename(QString::fromStdString(filename_));
 
   if (scs==nullptr) return -1;
 
@@ -443,7 +443,7 @@ int io::importScenarioSet(string const& filename_, ScenarioSet* scs){
 }
 
 int io::importTDResults( string const& filename_, TDResults* res ){
-  QString filename(QString::fromStdString(filename_));
+  QString const filename(QString::fromStdString(filename_));
 
   if ( res == nullptr )
     return -1;
@@ -538,7 +538,7 @@ int io::importTDResults( string const& filename_, TDResults* res ){
       dataDelimeterRead = true;
     } else {
       // Parse format section proper
-      QStringList list = temp.split( fieldSeparator );
+      QStringList const list = temp.split( fieldSeparator );
       if ( list.size() < 7 )
         return 8; // inconsistent format-line format
       dataExists.push_back( true );
@@ -555,7 +555,7 @@ int io::importTDResults( string const& filename_, TDResults* res ){
       identifiers.push_back( tempTdri );
     }
   }
-  int numberOfVariables = static_cast<int>(dataExists.size());
+  int const numberOfVariables = static_cast<int>(dataExists.size());
   data.resize( numberOfVariables );
 
   // ----- data section -----
@@ -590,7 +590,7 @@ int io::importTDResults( string const& filename_, TDResults* res ){
   file.close();
 
   // Write temp variables read from the file into the TDResults structure
-  TDResults tempRes( sha1Digest, title, description, dataExists, identifiers,
+  TDResults const tempRes( sha1Digest, title, description, dataExists, identifiers,
                      names, units, data, footer );
   *res = tempRes;
 
@@ -599,7 +599,7 @@ int io::importTDResults( string const& filename_, TDResults* res ){
 
 int io::importCalibrationValues(string const& filename_, CalibrationEditor* cal){
 
-  QString filename(QString::fromStdString(filename_));
+  QString const filename(QString::fromStdString(filename_));
   cout << "Importing from filename: " << filename.toStdString() << endl;
 
   // Check xml's consistency according to schema
@@ -951,7 +951,7 @@ int io::exportScenarioSet( string const& filename, ScenarioSet const* scs ){
 
     for ( size_t m = 0 ; m != scenario.getEventSetSize() ; ++m ){
       fprintf(f, "\t<event>\n");
-      Event evn = scenario.getEvent(m);
+      Event const evn = scenario.getEvent(m);
 
       fprintf(f, "\t\t<name> %s </name>\n", evn.name().c_str() );
       fprintf(f, "\t\t<time> %.12f </time>\n", evn.time() );
@@ -1056,12 +1056,12 @@ int io::exportTDResults( string const& filename, TDResults const* res ){
   return 0;
 }
 
-int io::exportCalibrationValues(std::string const& filename_, CalibrationEditor* cal){
+int io::exportCalibrationValues(std::string const& filename_, CalibrationEditor const* cal){
 
 
-  QString filename(QString::fromStdString(filename_));
+  QString const filename(QString::fromStdString(filename_));
   cout << "Exporting to: " << filename.toStdString() << endl;
-  string fname = filename.toStdString();
+  string const fname = filename.toStdString();
   char const* cstr = fname.c_str();
   FILE *f = fopen( cstr, "w");
   if ( f == nullptr ) return 3;
@@ -1113,7 +1113,7 @@ int io::exportCalibrationValues(std::string const& filename_, CalibrationEditor*
     QVector <QVector<double> > gains = cal->_master_store.at(static_cast<int>(devid))->gainData;
     QVector <QVector<double> > rab = cal->_master_store.at(static_cast<int>(devid))->rab;
     QVector <QVector<double> > rw = cal->_master_store.at(static_cast<int>(devid))->rw;
-    QString devName = cal->_master_store.at(static_cast<int>(devid))->deviceName;
+    QString const devName = cal->_master_store.at(static_cast<int>(devid))->deviceName;
 
     QVector <QString> TestNames;
     TestNames.append("ADC");             //0
@@ -1240,7 +1240,7 @@ void storeFirstError(void* userData, xmlErrorPtr error){
 }
 
 void printError(xmlError const& error){
-  QString message = QString::fromUtf8(error.message ? error.message : "").trimmed();
+  QString const message = QString::fromUtf8(error.message ? error.message : "").trimmed();
   cout << "Error '" << message.toStdString() << "' at line " << error.line;
   if (error.int2 > 0)
     cout << ", column " << error.int2;
@@ -1258,8 +1258,8 @@ bool readFile(QString const& path, QByteArray& data){
 } // end of unnamed namespace
 
 int io::validateSchema(string const& xsdPath_, string const& xmlPath_){
-  QString xsdPath(QString::fromStdString(xsdPath_));
-  QString xmlPath(QString::fromStdString(xmlPath_));
+  QString const xsdPath(QString::fromStdString(xsdPath_));
+  QString const xmlPath(QString::fromStdString(xmlPath_));
 
   // Read both files through Qt, so that resource paths (":/...") and
   // non-ASCII file names work

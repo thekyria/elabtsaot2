@@ -27,6 +27,14 @@
 # - enum-size: changes the underlying type of enums, which saved data and
 #   the hardware code may depend on.
 #
+# Const correctness (these, and check-const.py for what clang-tidy misses,
+# see CONTRIBUTING.md): misc-const-correctness for local variables,
+# readability-make-member-function-const, readability-non-const-parameter for
+# pointer parameters, readability-const-return-type,
+# readability-avoid-const-params-in-decls and misc-misplaced-const.
+# cppcoreguidelines-pro-type-const-cast and -cstyle-cast, on with the Core
+# Guidelines above, stop code from casting const away.
+#
 # Also on: misc-unused-using-decls. Unused includes are found by
 # clang-include-cleaner in the same CI jobs (see scripts/check-includes.py).
 Checks: >-
@@ -36,7 +44,13 @@ Checks: >-
   cppcoreguidelines-*,
   modernize-*,
   performance-*,
+  misc-const-correctness,
+  misc-misplaced-const,
   misc-unused-using-decls,
+  readability-avoid-const-params-in-decls,
+  readability-const-return-type,
+  readability-make-member-function-const,
+  readability-non-const-parameter,
   -bugprone-easily-swappable-parameters,
   -clang-analyzer-security.insecureAPI.strcpy,
   -cppcoreguidelines-avoid-magic-numbers,

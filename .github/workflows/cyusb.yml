@@ -9,6 +9,7 @@ on:
       - 'cyusb/**'
       - 'third_party/cypress-cyapi/**'
       - '.clang-tidy'
+      - 'scripts/check-const.py'
       - 'scripts/check-includes.py'
       - '.editorconfig'
       - '.github/workflows/cyusb.yml'
@@ -17,6 +18,7 @@ on:
       - 'cyusb/**'
       - 'third_party/cypress-cyapi/**'
       - '.clang-tidy'
+      - 'scripts/check-const.py'
       - 'scripts/check-includes.py'
       - '.editorconfig'
       - '.github/workflows/cyusb.yml'
@@ -102,6 +104,12 @@ jobs:
           cppcheck --enable=warning,performance,portability --std=c++11 \
             --platform=win32A -Iinclude -Isrc --suppress=missingIncludeSystem \
             --error-exitcode=1 --quiet src test
+
+      # References, pointers and parameters that can refer to const; the
+      # clang-tidy job checks local variables and member functions
+      - name: Check const correctness
+        if: ${{ !cancelled() }}
+        run: ../scripts/check-const.py --std=c++11 --platform=win32A -Iinclude -Isrc src test
 
   lizard:
     name: cyusb lizard (complexity)

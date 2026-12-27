@@ -94,7 +94,7 @@ GTDAEditor::GTDAEditor( PwsSchematicModel const* smd, TDEngine* const& tde,
 }
 
 int GTDAEditor::init(){
-  int ans = _gav->init();
+  int const ans = _gav->init();
   if (ans) return 1;
   return 0;
 }
@@ -125,7 +125,7 @@ void GTDAEditor::branchStabCheckSlot(){
   // ----- the branches -----
   vector<Scenario> scenarios;
   for ( size_t k = 0 ; k != pws->getBranchCount() ; ++k ){
-    unsigned int brExtId = pws->getBranch(k)->extId;
+    unsigned int const brExtId = pws->getBranch(k)->extId;
     Scenario tempSce( k,
                       "Scenario for branch " + auxiliary::to_string(brExtId),
                       auxiliary::to_string(faultTime)
@@ -133,14 +133,14 @@ void GTDAEditor::branchStabCheckSlot(){
                         + auxiliary::to_string(brExtId)
                         + (trip ? " with " : " without ") + "branch trip" );
     tempSce.set_stopTime(SCESTOPTIME);
-    Event evOn( "fault on", FAULTSTART, EVENT_ELEMENT_TYPE_BRANCH, brExtId,
+    Event const evOn( "fault on", FAULTSTART, EVENT_ELEMENT_TYPE_BRANCH, brExtId,
                 EVENT_EVENTTYPE_BRFAULT, true, FAULTLOCATION);
-    Event evOff( "fault off", FAULTSTART+faultTime, EVENT_ELEMENT_TYPE_BRANCH, brExtId,
+    Event const evOff( "fault off", FAULTSTART+faultTime, EVENT_ELEMENT_TYPE_BRANCH, brExtId,
                  EVENT_EVENTTYPE_BRFAULT, false, FAULTLOCATION );
     tempSce.insertEvent( evOn );
     tempSce.insertEvent( evOff );
     if ( trip ){
-      Event evTrip( "trip", FAULTSTART+faultTime, EVENT_ELEMENT_TYPE_BRANCH, brExtId,
+      Event const evTrip( "trip", FAULTSTART+faultTime, EVENT_ELEMENT_TYPE_BRANCH, brExtId,
                     EVENT_EVENTTYPE_BRTRIP, true );
       tempSce.insertEvent( evTrip );
     }
@@ -158,7 +158,7 @@ void GTDAEditor::branchStabCheckSlot(){
   timer.Start();
   vector<map<unsigned int,bool> > genStable;
   ans = _tde->checkStability(scenarios, genStable );
-  double elapsedTime = timer.Stop();
+  double const elapsedTime = timer.Stop();
   // Check exit code
   if ( ans ){
     cout << "TD engine check stability failed with code " << ans << endl;
@@ -167,7 +167,7 @@ void GTDAEditor::branchStabCheckSlot(){
   // Parse checkStability results
   map<unsigned int,map<unsigned int,bool> > brGenStab;
   for ( unsigned int k = 0 ; k != pws->getBranchCount() ; ++k ){
-    unsigned int brExtId = pws->getBranch(k)->extId;
+    unsigned int const brExtId = pws->getBranch(k)->extId;
     brGenStab[brExtId] = genStable[k];
   }
 
@@ -175,7 +175,7 @@ void GTDAEditor::branchStabCheckSlot(){
   // Detailed (per gen) results
   // In the same time create brStab per-branch stability map
   map<unsigned int,bool> brStab;
-  for (auto& brEntry : brGenStab){
+  for (auto const& brEntry : brGenStab){
     bool brIsStable = true;
     cout << "Generator stability for branch " << brEntry.first << ": " << endl;
     for (auto const& genEntry : brEntry.second){
@@ -188,7 +188,7 @@ void GTDAEditor::branchStabCheckSlot(){
     brStab[brEntry.first] = brIsStable;
   }
   // Comprehensive (per branch) results
-  for (auto& brEntry : brStab){
+  for (auto const& brEntry : brStab){
     cout << "Power system overall stability for branch " << brEntry.first << ": ";
     cout << brEntry.second << endl;
   }
@@ -223,21 +223,21 @@ void GTDAEditor::cctCheckSlot(){
   Powersystem const* pws(_tde->getPws());
   vector<Scenario> scenarios;
   for ( size_t k = 0 ; k != pws->getBranchCount() ; ++k ){
-    unsigned int brExtId = pws->getBranch(k)->extId;
+    unsigned int const brExtId = pws->getBranch(k)->extId;
     Scenario tempSce( k,
                       "Scenario for branch " + auxiliary::to_string(brExtId),
                       "CCT for 3ph fault in the middle of branch "
                         + auxiliary::to_string(brExtId)
                         + (trip ? " with " : " without ") + "branch trip" );
     tempSce.set_stopTime(sceStopTime);
-    Event evOn( "fault on", FAULTSTART, EVENT_ELEMENT_TYPE_BRANCH, brExtId,
+    Event const evOn( "fault on", FAULTSTART, EVENT_ELEMENT_TYPE_BRANCH, brExtId,
                 EVENT_EVENTTYPE_BRFAULT, true, FAULTLOCATION );
-    Event evOff( "fault off", FAULTSTART+maxFaultTime, EVENT_ELEMENT_TYPE_BRANCH, brExtId,
+    Event const evOff( "fault off", FAULTSTART+maxFaultTime, EVENT_ELEMENT_TYPE_BRANCH, brExtId,
                  EVENT_EVENTTYPE_BRFAULT, false, FAULTLOCATION );
     tempSce.insertEvent( evOn );
     tempSce.insertEvent( evOff );
     if ( trip ){
-      Event evTrip( "trip", FAULTSTART+maxFaultTime, EVENT_ELEMENT_TYPE_BRANCH, brExtId,
+      Event const evTrip( "trip", FAULTSTART+maxFaultTime, EVENT_ELEMENT_TYPE_BRANCH, brExtId,
                     EVENT_EVENTTYPE_BRTRIP, true );
       tempSce.insertEvent( evTrip );
     }
@@ -255,7 +255,7 @@ void GTDAEditor::cctCheckSlot(){
   vector<double> cctMin, cctMax;
   timer.Start();
   ans = _tde->checkCCT(scenarios, precision, cctMin, cctMax);
-  double elapsedTime = timer.Stop();
+  double const elapsedTime = timer.Stop();
   if (ans){
     cout << "CheckCCT failed with code " << ans << endl;
     return;
@@ -264,10 +264,10 @@ void GTDAEditor::cctCheckSlot(){
   // ----- Parse results and output detailedly to console -----
   map<unsigned int, pair<double,double> > cctMap;
   for ( size_t k = 0 ; k != pws->getBranchCount() ; ++k ){
-    unsigned int brExtId = pws->getBranch(k)->extId;
+    unsigned int const brExtId = pws->getBranch(k)->extId;
     cctMap[brExtId] = make_pair(cctMin[k], cctMax[k]);
   }
-  for (auto& brEntry : cctMap){
+  for (auto const& brEntry : cctMap){
     cout << "CCT for branch " << brEntry.first << ": ";
     cout << brEntry.second.first << " - " << brEntry.second.second << endl;
   }
@@ -281,7 +281,7 @@ void GTDAEditor::cctCheckSlot(){
   return;
 }
 
-int GTDAEditor::_branchStabCheckDialog(double& faultTime, bool& trip){
+int GTDAEditor::_branchStabCheckDialog(double& faultTime, bool& trip) const{
 
   // Create dialog
   auto* dialog = new QDialog();
@@ -333,7 +333,7 @@ int GTDAEditor::_branchStabCheckDialog(double& faultTime, bool& trip){
 int GTDAEditor::_cctCheckDialog( double& precision,
                                  bool& trip,
                                  double& maxFaultTime,
-                                 double& sceStopTime ){
+                                 double& sceStopTime ) const{
 
   // Create dialog
   auto* dialog = new QDialog();

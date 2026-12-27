@@ -31,7 +31,7 @@ TDResults::TDResults( Powersystem const* pws, Scenario const* sce ){
 
   // ----- title & description -----
   // ----- footer -----
-  time_t unixTime = time(nullptr);
+  time_t const unixTime = time(nullptr);
   _footer = "TDResults struct created at "
            + auxiliary::to_string(unixTime) + " (unix time)";
 
@@ -54,8 +54,8 @@ TDResults::TDResults( Powersystem const* pws, Scenario const* sce ){
   // Dynamic variables of generators
   for ( size_t k = 0 ; k != pws->getGenCount() ; ++k ){
     Generator const* p_gen = pws->getGenerator( k );
-    unsigned int gen_extId = p_gen->extId;
-    int gen_model = p_gen->model;
+    unsigned int const gen_extId = p_gen->extId;
+    int const gen_model = p_gen->model;
     tdri.elementType = TDRESULTS_GENERATOR;
     tdri.extId = gen_extId;
 
@@ -171,7 +171,7 @@ TDResults::TDResults( Powersystem const* pws, Scenario const* sce ){
   // Algebraic variables of buses
   for ( size_t k = 0 ; k != pws->getBusCount() ; ++k ){
     Bus const* p_bus = pws->getBus(k);
-    unsigned int bus_extId = p_bus->extId;
+    unsigned int const bus_extId = p_bus->extId;
     tdri.elementType = TDRESULTS_BUS;
     tdri.extId = bus_extId;
 
@@ -193,7 +193,7 @@ TDResults::TDResults( Powersystem const* pws, Scenario const* sce ){
   // Algebraic variables for loads
   for ( size_t k = 0 ; k != pws->getLoadCount() ; ++k ){
     Load const* p_load = pws->getLoad( k );
-    unsigned int load_extId = p_load->extId;
+    unsigned int const load_extId = p_load->extId;
     tdri.elementType = TDRESULTS_LOAD;
     tdri.extId = load_extId;
 

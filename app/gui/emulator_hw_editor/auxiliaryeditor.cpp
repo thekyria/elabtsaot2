@@ -311,7 +311,7 @@ void AuxiliaryEditor::getMinMaxResistorSlot() const{
 }
 
 void AuxiliaryEditor::buildGSlicesSlot() const{
-  size_t sliceCount = _emu->getHwSliceCount();
+  size_t const sliceCount = _emu->getHwSliceCount();
   ublas::matrix<double,ublas::column_major> G; // temp container
   for (size_t k(0); k!=sliceCount; ++k)
     _emu->emuhw()->sliceSet[k].ana.buildG(G,true); // debug-prints results
@@ -385,28 +385,28 @@ void AuxiliaryEditor::rawWriteToDeviceSlot(){
 }
 
 void AuxiliaryEditor::encodePowersystemGPFSlot(){
-  int ans = _emu->encodePowersystem(EMU_OPTYPE_GPF);
+  int const ans = _emu->encodePowersystem(EMU_OPTYPE_GPF);
   if ( ans ) cout << "Encode (GPF) powersyetem failed with code " << ans << endl;
   else cout << "Encode powersyetem (GPF) was successful!" << endl;
   return;
 }
 
 void AuxiliaryEditor::encodePowersystemDCPFSlot(){
-  int ans = _emu->encodePowersystem(EMU_OPTYPE_DCPF);
+  int const ans = _emu->encodePowersystem(EMU_OPTYPE_DCPF);
   if ( ans ) cout << "Encode (DCPF) powersyetem failed with code " << ans << endl;
   else cout << "Encode powersyetem (DCPF) was successful!" << endl;
   return;
 }
 
 void AuxiliaryEditor::encodePowersystemTDSlot(){
-  int ans = _emu->encodePowersystem(EMU_OPTYPE_TD);
+  int const ans = _emu->encodePowersystem(EMU_OPTYPE_TD);
   if ( ans ) cout << "Encode (TD) powersyetem failed with code " << ans << endl;
   else cout << "Encode powersyetem (TD) was successful!" << endl;
   return;
 }
 
 void AuxiliaryEditor::writeEncodingSlot(){
-  int ans = _emu->writeEncoding(false,true);
+  int const ans = _emu->writeEncoding(false,true);
   if ( ans ) cout << "Write encoding failed with code " << ans << endl;
   else cout << "Write encoding was successful!" << endl;
   return;
@@ -414,14 +414,14 @@ void AuxiliaryEditor::writeEncodingSlot(){
 
 void AuxiliaryEditor::logPowersystemEncodingSlot(){
   // Get slice count, abort if zero
-  size_t sliceCount = _emu->getHwSliceCount();
+  size_t const sliceCount = _emu->getHwSliceCount();
   if (sliceCount==0) return;
   // Show options dialog
   size_t sliceId = 0;
   int target = 0;
   string mode, fname;
   LogEncodingDialog dialog( sliceCount, sliceId, target, mode, fname);
-  int ans = dialog.exec();
+  int const ans = dialog.exec();
   if (ans) return;
   // Log according to options
   if (sliceId>=_emu->encoding.size())
@@ -444,7 +444,7 @@ void AuxiliaryEditor::importEncodingSlot(){
 //  int ans = guiauxiliary::askInt("Select slice",sliceId,-1,_emu->encoding.size()-1);
   int ans = guiauxiliary::askInt("Select slice",sliceId,-1,static_cast<int>(_emu->getHwSliceCount()-1));
   if (ans || sliceId<0) return;
-  QString filename = guiauxiliary::askFileName(QString("tep"),true);
+  QString const filename = guiauxiliary::askFileName(QString("tep"),true);
   ans = io::importEncoding(filename.toStdString(), sliceId , *_emu, true);
   if (ans) cout << "Import encoding failed with code " << ans << endl;
   else cout << "Successfully imported encoding!" << endl;
@@ -456,37 +456,37 @@ void AuxiliaryEditor::hardResetPressedSlot(){
 }
 
 void AuxiliaryEditor::endCalibrationSlot(){
-  int ans = _emu->endCalibrationMode();
+  int const ans = _emu->endCalibrationMode();
   if ( ans ) cout << "Ending calibration mode failed with code " << ans << endl;
   else cout << "Successfully ended calibration mode!" << endl;
 }
 
 void AuxiliaryEditor::resetEmulationSlot(){
-  int ans = _tde_hwe->resetEmulation(true);
+  int const ans = _tde_hwe->resetEmulation(true);
   if ( ans ) cout << "Reset emulation failed with code " << ans << endl;
   else cout << "Successfully reset the emulation!" << endl;
 }
 
 void AuxiliaryEditor::validateSliceAssignementSlot(){
-  int ans = _emu->validateSliceDeviceAssignement();
+  int const ans = _emu->validateSliceDeviceAssignement();
   if ( ans ) cout << "Slice-device assignment validation failed with code " <<ans<<endl;
   else cout << "Slice-device assignment validation was successful!" << endl;
 }
 
 void AuxiliaryEditor::validateMappingSlot(){
-  int ans = _emu->validateMapping();
+  int const ans = _emu->validateMapping();
   if ( ans ) cout << "Mapping validation failed with code " << ans << endl;
   else cout << "Mapping validation was successful!" << endl;
 }
 
 void AuxiliaryEditor::validateFittingPFSlot(){
-  int ans = _emu->validateFitting(EMU_OPTYPE_GPF);
+  int const ans = _emu->validateFitting(EMU_OPTYPE_GPF);
   if ( ans ) cout << "Validate fitting (PF) failed with code " << ans << endl;
   else cout << "Validate fitting was successful!" << endl;
 }
 
 void AuxiliaryEditor::validateFittingTDSlot(){
-  int ans = _emu->validateFitting(EMU_OPTYPE_TD);
+  int const ans = _emu->validateFitting(EMU_OPTYPE_TD);
   if ( ans ) cout << "Validate fitting (TD) failed with code " << ans << endl;
   else cout << "Validate fitting was successful!" << endl;
 }
@@ -501,7 +501,7 @@ void AuxiliaryEditor::getEmulatorHwCalStateSlot(){
 
 
 void AuxiliaryEditor::resetGPFSlot(){
-  int ans = _sse_fen->resetGPF();
+  int const ans = _sse_fen->resetGPF();
   if (ans) cout << "Reset GPF failed with code " << ans << endl;
   else cout << "Successfully reset GPF!" << endl;
 }

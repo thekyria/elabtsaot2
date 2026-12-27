@@ -49,7 +49,7 @@ class ResultsRequestEditor : public QSplitter {
  private:
 
   void _addScenarioItem( Scenario const& sce );
-  int _cctDialog( double& precision, double& maxFaultTime );
+  int _cctDialog( double& precision, double& maxFaultTime ) const;
 
   ScenarioSet const* _scs;
   TDEngine* const& _tde;

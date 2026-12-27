@@ -25,7 +25,7 @@ class TestScenario : public QObject {
 // double_arg_1 (fault resistance) and double_arg_2 (fault reactance) keep
 // their order through the constructor, the setters and an XML round trip
 void TestScenario::eventDoubleArgOrder() {
-  Event ev("fault", 0.1, EVENT_ELEMENT_TYPE_BRANCH, 2,
+  Event const ev("fault", 0.1, EVENT_ELEMENT_TYPE_BRANCH, 2,
            EVENT_EVENTTYPE_BRFAULT, true, 0.5, 0.01, 0.02);
   QCOMPARE(ev.double_arg_1(), 0.01);
   QCOMPARE(ev.double_arg_2(), 0.02);
@@ -41,29 +41,29 @@ void TestScenario::eventDoubleArgOrder() {
   sce.set_stopTime(1);
   sce.insertEvent(ev);
   scs.scenarios.push_back(sce);
-  QTemporaryDir dir;
+  QTemporaryDir const dir;
   QVERIFY(dir.isValid());
-  std::string path = dir.filePath("scs.xml").toStdString();
+  std::string const path = dir.filePath("scs.xml").toStdString();
   QCOMPARE(io::exportScenarioSet(path, &scs), 0);
   ScenarioSet back;
   QCOMPARE(io::importScenarioSet(path, &back), 0);
   QCOMPARE(back.scenarios.size(), size_t(1));
   QCOMPARE(back.scenarios[0].getEventSetSize(), size_t(1));
-  Event got = back.scenarios[0].getEvent(0);
+  Event const got = back.scenarios[0].getEvent(0);
   QCOMPARE(got.double_arg_1(), 0.01);
   QCOMPARE(got.double_arg_2(), 0.02);
   QCOMPARE(back.serialize(), scs.serialize());
 }
 
 void TestScenario::scenarioTsaCompatibility() {
-  Event faultOn("on", 0.1, EVENT_ELEMENT_TYPE_BRANCH, 2,
+  Event const faultOn("on", 0.1, EVENT_ELEMENT_TYPE_BRANCH, 2,
                 EVENT_EVENTTYPE_BRFAULT, true, 0.5);
-  Event faultOff("off", 0.2, EVENT_ELEMENT_TYPE_BRANCH, 2,
+  Event const faultOff("off", 0.2, EVENT_ELEMENT_TYPE_BRANCH, 2,
                  EVENT_EVENTTYPE_BRFAULT, false);
-  Event otherOff("off", 0.2, EVENT_ELEMENT_TYPE_BRANCH, 3,
+  Event const otherOff("off", 0.2, EVENT_ELEMENT_TYPE_BRANCH, 3,
                  EVENT_EVENTTYPE_BRFAULT, false);
 
-  Scenario empty;
+  Scenario const empty;
   QVERIFY(!empty.checkTSACompatibility());
 
   Scenario onOnly;

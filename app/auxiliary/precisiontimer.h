@@ -36,7 +36,7 @@ class PrecisionTimer {
   inline void Start() { lStart = std::chrono::steady_clock::now(); }
   //! Stops the counter and returns the result in seconds
   /*! \return seconds elapsed from last PrecisionTimer::Start() to this stop */
-  inline double Stop() {
+  inline double Stop() const {
     return std::chrono::duration<double>(
              std::chrono::steady_clock::now() - lStart ).count();
   }

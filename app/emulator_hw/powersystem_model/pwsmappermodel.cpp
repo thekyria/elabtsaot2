@@ -119,7 +119,7 @@ int PwsMapperModel::validate(){
 
   size_t k = 0; // counter
 
-  size_t tabs = _emuhw->sliceSet.size();
+  size_t const tabs = _emuhw->sliceSet.size();
   if ( tabs == 0 )
     // The emulator has an invalid structure
     return 1;
@@ -665,7 +665,7 @@ int PwsMapperModel::mapComponent( int type, unsigned int extId,
     return -1;
   }
 
-  int mdlId = getElement_mdlId( type, extId );
+  int const mdlId = getElement_mdlId( type, extId );
   // Component selected non existent in component model!
   if ( mdlId == -1 )
     return 1;
@@ -733,7 +733,7 @@ int PwsMapperModel::unmapComponent(int type, unsigned int extId){
     return -1;
   }
 
-  int mdlId = getElement_mdlId( type, extId );
+  int const mdlId = getElement_mdlId( type, extId );
   // Component selected non existent in component model!
   if ( mdlId == -1 )
     return 1;
@@ -774,7 +774,7 @@ int PwsMapperModel::unmapComponent( int mapper_tab,
   vector< pair<int,unsigned int> > comps;
   PwsMapperModelElement* cd = nullptr;
   comps = elementsMapped(mapper_tab,mapper_row,mapper_col);
-  for (auto& comp : comps){
+  for (auto const& comp : comps){
     cd = element(comp.first, comp.second);
     cd->tab = -1;
     cd->row = -1;
@@ -868,7 +868,7 @@ int PwsMapperModel::addElement( int type, unsigned int extId,
 
 int PwsMapperModel::addBusElement( Bus bus, bool overwrite, int* mdlId ){
 
-  int ans = addElement(PWSMODELELEMENTTYPE_BUS, bus.extId, overwrite, mdlId);
+  int const ans = addElement(PWSMODELELEMENTTYPE_BUS, bus.extId, overwrite, mdlId);
   if ( ans ){
 //    cout << "Error adding bus component (" << bus.extId << ")!" << endl;
     return 1;
@@ -881,7 +881,7 @@ int PwsMapperModel::addBranchElement( Branch br, bool overwrite, int* mdlId ){
 
   // Add branch to model
   int tempMdlId = 0;
-  int ans = addElement( PWSMODELELEMENTTYPE_BR, br.extId, overwrite, &tempMdlId );
+  int const ans = addElement( PWSMODELELEMENTTYPE_BR, br.extId, overwrite, &tempMdlId );
   if ( ans ){
 //    cout << "Error adding branch component (" << br.extId << ")!" << endl;
     return 1;
@@ -896,7 +896,7 @@ int PwsMapperModel::addGenElement( Generator gen, bool overwrite, int* mdlId ){
 
   // Add gen to model
   int tempMdlId = 0;
-  int ans = addElement(PWSMODELELEMENTTYPE_GEN, gen.extId, overwrite, &tempMdlId);
+  int const ans = addElement(PWSMODELELEMENTTYPE_GEN, gen.extId, overwrite, &tempMdlId);
   if ( ans ){
 //    cout << "Error adding gen component (" << gen.extId() << ")!" << endl;
     return 1;
@@ -911,7 +911,7 @@ int PwsMapperModel::addLoadElement( Load load, bool overwrite, int* mdlId ){
 
   // Add load to model
   int tempMdlId = 0;
-  int ans = addElement( PWSMODELELEMENTTYPE_LOAD, load.extId, overwrite, &tempMdlId );
+  int const ans = addElement( PWSMODELELEMENTTYPE_LOAD, load.extId, overwrite, &tempMdlId );
   if ( ans ){
 //    cout << "Error adding load component (" << load.extId() << ")!" << endl;
     return 1;
@@ -1202,7 +1202,7 @@ int PwsMapperModel::getElementMapping( int type,
                                        MappingPosition* pos,
                                        size_t* embr_pos ) const{
   int tab = 0, row = 0, col = 0;
-  int ans = getElementMapping( type, extId, &tab, &row, &col, embr_pos );
+  int const ans = getElementMapping( type, extId, &tab, &row, &col, embr_pos );
   if ( ans ) return ans;
 
   // Update mapping position in the struct; note: embr_pos has already been
@@ -1222,17 +1222,17 @@ int PwsMapperModel::getElementMapping( int type,
   if ( el == nullptr )
     return 1;
 
-  int map_tab = el->tab;
-  int map_row = el->row;
-  int map_col = el->col;
+  int const map_tab = el->tab;
+  int const map_row = el->row;
+  int const map_col = el->col;
   *tab = floor( static_cast<double>(map_tab)/2.0 );
   *row = floor( static_cast<double>(map_row)/2.0 );
   *col = floor( static_cast<double>(map_col)/2.0 );
 
   if ( type == PWSMODELELEMENTTYPE_BR ){
-    bool onTab = (map_tab%2 == 0);
-    bool onRow = (map_row%2 == 0);
-    bool onCol = (map_col%2 == 0);
+    bool const onTab = (map_tab%2 == 0);
+    bool const onRow = (map_row%2 == 0);
+    bool const onCol = (map_col%2 == 0);
   //  bool isOnLeftExtension = false;
   //  bool isOnBottomExtension = false;
     if ( onTab & onRow & !onCol ){
@@ -1360,13 +1360,13 @@ void PwsMapperModel::_hintBus( int mdlId ){
   // If the generators are mapped to different positions then there is a
   // problem! and the bus cannot be hinted!
   auto busIntId = static_cast<size_t>(_pws->getBus_intId(cd->extId));
-  set<size_t> busGensIntIds = _pws->getBusGenMap(busIntId);
+  set<size_t> const busGensIntIds = _pws->getBusGenMap(busIntId);
   if ( busGensIntIds.size() > 0 ){
     PwsMapperModelElement const* cdGen = nullptr;
     unsigned int genExtId = 0;
     vector<int> busPos = vector<int>(3, -1);
     bool busPosIsSet = false;
-    for (size_t busGensIntId : busGensIntIds){
+    for (size_t const busGensIntId : busGensIntIds){
       // In the following normally gen should be present so getGen_extId returns
       // 'unsigned' int
       genExtId = static_cast<unsigned int>(_pws->getGen_extId(busGensIntId));
@@ -1398,13 +1398,13 @@ void PwsMapperModel::_hintBus( int mdlId ){
   // the bus can only be mapped to that position
   // If the loads are mapped to different positions then there is a
   // problem! and the bus cannot be hinted!
-  set<size_t> busLoadsIntIds = _pws->getBusLoadMap(busIntId);
+  set<size_t> const busLoadsIntIds = _pws->getBusLoadMap(busIntId);
   if ( busLoadsIntIds.size() > 0 ){
     PwsMapperModelElement const* cdLoad = nullptr;
     unsigned int loadExtId = 0;
     vector<int> busPos = vector<int>(3, -1);
     bool busPosIsSet = false;
-    for (size_t busLoadsIntId : busLoadsIntIds){
+    for (size_t const busLoadsIntId : busLoadsIntIds){
       // In the following normally load should be present so getLoad_extId returns
       // 'unsigned' int
       loadExtId = static_cast<unsigned int>(_pws->getLoad_extId(busLoadsIntId));
@@ -1460,7 +1460,7 @@ void PwsMapperModel::_hintBus( int mdlId ){
   set<size_t> busBrIntIds = _pws->getBusBrMap(busIntId);
   PwsMapperModelElement const* cdBr = nullptr;
   unsigned int brExtId = 0;
-  for (size_t busBrIntId : busBrIntIds){
+  for (size_t const busBrIntId : busBrIntIds){
     // In the following normally branch should be present so getBr_extId returns
     // 'unsigned' int
     brExtId = static_cast<unsigned int>(_pws->getBr_extId(busBrIntId));
@@ -1469,9 +1469,9 @@ void PwsMapperModel::_hintBus( int mdlId ){
       // All positions are not permitted ...
       _setMask( MAPHINT_INACTIVE );
       // ... except of those where the branch ends
-      bool onTab = (cdBr->tab%2 == 0);
-      bool onRow = (cdBr->row%2 == 0);
-      bool onCol = (cdBr->col%2 == 0);
+      bool const onTab = (cdBr->tab%2 == 0);
+      bool const onRow = (cdBr->row%2 == 0);
+      bool const onCol = (cdBr->col%2 == 0);
 
       if ( (onTab & onRow & onCol) || (!onTab & !onRow & !onCol) ){
         // Invalid position for a branch! All-even positions are allowed only
@@ -1537,9 +1537,9 @@ void PwsMapperModel::_hintBus( int mdlId ){
       _setMask( MAPHINT_ACTIVEVALID );
       // ... except of those where the branch -not ending to the bus in
       // question- ends
-      bool onTab = (cdBr->tab%2 == 0);
-      bool onRow = (cdBr->row%2 == 0);
-      bool onCol = (cdBr->col%2 == 0);
+      bool const onTab = (cdBr->tab%2 == 0);
+      bool const onRow = (cdBr->row%2 == 0);
+      bool const onCol = (cdBr->col%2 == 0);
 
       if ( (onTab & onRow & onCol) || (!onTab & !onRow & !onCol) ){
         // Invalid position for a branch! All-even positions are allowed only
@@ -1603,7 +1603,7 @@ void PwsMapperModel::_hintBus( int mdlId ){
         for ( size_t n = 0 ; n != _cols ; ++n ) {
           vector<pair<int,unsigned int> > comps;
           comps = elementsMapped( static_cast<int>(k), static_cast<int>(m), static_cast<int>(n) );
-          for (auto& comp : comps) {
+          for (auto const& comp : comps) {
             if  ( comp.first == PWSMODELELEMENTTYPE_GEN )
               ++slice_gens;
           }
@@ -1967,7 +1967,7 @@ void PwsMapperModel::_setMask( int state ){
         _mask[i][j][k] = state;
 }
 
-size_t PwsMapperModel::_countAvailablePositions(){
+size_t PwsMapperModel::_countAvailablePositions() const{
 
   size_t ans = 0;
 
@@ -1980,7 +1980,7 @@ size_t PwsMapperModel::_countAvailablePositions(){
   return ans;
 }
 
-MappingPosition PwsMapperModel::_getAvailablePosition( int nth_pos ){
+MappingPosition PwsMapperModel::_getAvailablePosition( int nth_pos ) const{
 
   MappingPosition ans;
 //  MappingPosition ans = {.tab=-1, .row=-1, .col=-1}; // should work in C99!

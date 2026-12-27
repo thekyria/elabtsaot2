@@ -39,7 +39,7 @@ class TabularMapperView : public QSplitter{
                     QWidget *parent = nullptr);
   void updt();
   void clearSelection();
-  unsigned int getComponentExtId(QModelIndex const& index);
+  unsigned int getComponentExtId(QModelIndex const& index) const;
 
  public slots:
 

@@ -87,7 +87,7 @@ int Simulator_sw::init(Powersystem const *pws){
   _pwsLocal = *_pws;
 
   // Transient saliency is not supported! => xq_t = xd_t
-  size_t genCount = _pwsLocal.getGenCount();
+  size_t const genCount = _pwsLocal.getGenCount();
   for (size_t i=0; i!=genCount; ++i){
     Generator* gen = _pwsLocal.getGenerator(i);
     gen->xq_1 = gen->xd_1;
@@ -112,10 +112,10 @@ int Simulator_sw::init(Powersystem const *pws){
 bool Simulator_sw::do_isEngineCompatible(Scenario const& sce) const{
 
   bool sceCompatible(true);
-  size_t eventSetSize = sce.getEventSetSize();
+  size_t const eventSetSize = sce.getEventSetSize();
   for (size_t i=0; i!=eventSetSize; ++i){
     // Update event compatibility flag
-    Event ev = sce.getEvent(i);
+    Event const ev = sce.getEvent(i);
     bool evCompatible = false;
     switch (ev.element_type()){
     case EVENT_ELEMENT_TYPE_BUS:
@@ -173,10 +173,10 @@ int Simulator_sw::do_simulate( Scenario const& sce, TDResults& res){
   Scenario _sce(sce);
   _sce.sort_t(); // Put the events in order
 
-  double baseF = _pwsLocal.baseF;
-  size_t genCount = _pwsLocal.getGenCount();
-  size_t loadCount = _pwsLocal.getLoadCount();
-  size_t busCount = _pwsLocal.getBusCount();
+  double const baseF = _pwsLocal.baseF;
+  size_t const genCount = _pwsLocal.getGenCount();
+  size_t const loadCount = _pwsLocal.getLoadCount();
+  size_t const busCount = _pwsLocal.getBusCount();
   ublas::vector<complex> Vbus(busCount, complex(1.0,0.0)); // bus voltages
   ublas::vector<complex> Ibus(busCount, complex(0.0,0.0)); // bus currents
   ublas::matrix<complex,ublas::column_major> augY;         // augmented Y matrix
@@ -240,16 +240,16 @@ int Simulator_sw::do_simulate( Scenario const& sce, TDResults& res){
   // ***** INITIALIZE GENERATORS *****
   // *********************************
   for (size_t i=0; i!=genCount; ++i){
-    Generator* gen = _pwsLocal.getGenerator(i);
-    int busExtId = gen->busExtId;
-    int busIntId = _pwsLocal.getBus_intId(busExtId);
+    Generator const* gen = _pwsLocal.getGenerator(i);
+    int const busExtId = gen->busExtId;
+    int const busIntId = _pwsLocal.getBus_intId(busExtId);
 
     switch (gen->model){
 
     case GENMODEL_0p0:{
       // Initialize dynamic variables
-      complex Sgen(gen->Pgen,gen->Qgen);
-      complex Vbus_ = Vbus(busIntId);
+      complex const Sgen(gen->Pgen,gen->Qgen);
+      complex const Vbus_ = Vbus(busIntId);
       double delta = NAN;  // = gen->deltass();
       double omega = NAN;
       double EQDm_1 = NAN; // = gen->Ess();
@@ -266,8 +266,8 @@ int Simulator_sw::do_simulate( Scenario const& sce, TDResults& res){
 
     case GENMODEL_1p1:{
       // Initialize dynamic variables
-      complex Sgen(gen->Pgen,gen->Qgen);
-      complex Vbus_ = Vbus(busIntId);
+      complex const Sgen(gen->Pgen,gen->Qgen);
+      complex const Vbus_ = Vbus(busIntId);
       double delta = NAN;
       double omega = NAN;
       double Eq_1 = NAN;
@@ -311,7 +311,7 @@ int Simulator_sw::do_simulate( Scenario const& sce, TDResults& res){
 
   // Store the step size before doing changes in order to restore i in the end
   double currentTimeStep = _timeStep;
-  double stopTime = _sce.stopTime();
+  double const stopTime = _sce.stopTime();
   double t = _sce.startTime() - 2*currentTimeStep; // prevision in case there are events at t=0
 
 //  cout << "INIT" << endl;
@@ -418,7 +418,7 @@ int Simulator_sw::do_simulate( Scenario const& sce, TDResults& res){
         eventCounter++;
       }
     }
-    for (auto& curEvent : curEvents){
+    for (auto const& curEvent : curEvents){
       if (curEvent.element_type() == EVENT_ELEMENT_TYPE_BUS)
         _parseBusFault(curEvent); // Bus fault
       if (curEvent.element_type() == EVENT_ELEMENT_TYPE_BRANCH)
@@ -439,7 +439,7 @@ int Simulator_sw::do_simulate( Scenario const& sce, TDResults& res){
       _augmentYForLoads(augY,Vbus);
       _augmentYForGenerators(augY);
       // LU factorize augmented Y matrix
-      ublas::permutation_matrix<size_t> pm(augY.size1());
+      ublas::permutation_matrix<size_t> const pm(augY.size1());
       PaugY = pm;
       LUaugY = augY;
       BOOST_TRY {
@@ -507,33 +507,33 @@ Powersystem const* Simulator_sw::do_getPws() const{return _pws;}
 
 void Simulator_sw::_augmentYForLoads(ublas::matrix<complex,ublas::column_major>& augY,
                                      ublas::vector<complex> const& Vbus) const{
-  size_t loadCount = _pwsLocal.getLoadCount();
+  size_t const loadCount = _pwsLocal.getLoadCount();
   for (size_t m=0; m!=loadCount; ++m){
     // Get load and bus
     Load const* load = _pwsLocal.getLoad(m);
-    int busExtId = load->busExtId;
-    int busIntId = _pwsLocal.getBus_intId(busExtId);
+    int const busExtId = load->busExtId;
+    int const busIntId = _pwsLocal.getBus_intId(busExtId);
     Bus const* bus = _pwsLocal.getBus(busIntId);
 
     // Steady-state
-    complex V0 = std::polar(bus->V, bus->theta);
-    double Vm0 = std::abs(V0);
-    complex V = Vbus(busIntId);
-    double Vm = std::abs(V);
-    complex S0 = complex(load->Pdemand,load->Qdemand);
-    double P0 = S0.real();
-    double Q0 = S0.imag();
+    complex const V0 = std::polar(bus->V, bus->theta);
+    double const Vm0 = std::abs(V0);
+    complex const V = Vbus(busIntId);
+    double const Vm = std::abs(V);
+    complex const S0 = complex(load->Pdemand,load->Qdemand);
+    double const P0 = S0.real();
+    double const Q0 = S0.imag();
 
     // Current state; below the threshold voltage the load is evaluated at the
     // threshold, which makes it a constant impedance there
-    double Vth = std::min(LOAD_CONSTZ_VOLTAGE, Vm0);
-    double Vload = std::max(Vm, Vth);
-    double P = P0 * std::pow(Vload/Vm0, load->Vexpa); // *(1+load->kpf*(f-f0))
-    double Q = Q0 * std::pow(Vload/Vm0, load->Vexpb); // *(1+load->kpf*(f-f0))
-    complex S(P,Q);
+    double const Vth = std::min(LOAD_CONSTZ_VOLTAGE, Vm0);
+    double const Vload = std::max(Vm, Vth);
+    double const P = P0 * std::pow(Vload/Vm0, load->Vexpa); // *(1+load->kpf*(f-f0))
+    double const Q = Q0 * std::pow(Vload/Vm0, load->Vexpb); // *(1+load->kpf*(f-f0))
+    complex const S(P,Q);
 
     // Compute resulting Y
-    complex Y = std::conj(S)/(Vload*Vload);
+    complex const Y = std::conj(S)/(Vload*Vload);
 
     complex Ytemp;
     switch ( load->type() ){
@@ -556,12 +556,12 @@ void Simulator_sw::_augmentYForLoads(ublas::matrix<complex,ublas::column_major>&
 // Adding the shunt Norton impedance of the generator to the Y matrix of the grid
 // See Padiyar fig. 12.4, p. 417
 void Simulator_sw::_augmentYForGenerators(ublas::matrix<complex,ublas::column_major>& augY) const{
-  size_t genCount = _pwsLocal.getGenCount();
+  size_t const genCount = _pwsLocal.getGenCount();
   for (size_t g=0; g!=genCount; g++){
     Generator const* gen = _pwsLocal.getGenerator(g);
-    int busExtId = gen->busExtId;
-    int busIntId = _pwsLocal.getBus_intId(busExtId);
-    complex ygen = 1.0/complex(gen->ra,gen->xd_1);
+    int const busExtId = gen->busExtId;
+    int const busIntId = _pwsLocal.getBus_intId(busExtId);
+    complex const ygen = 1.0/complex(gen->ra,gen->xd_1);
     augY.at_element(busIntId,busIntId) += ygen;
   }
 }
@@ -575,23 +575,23 @@ ublas::vector<complex> Simulator_sw::_calculateGridVoltages(ublas::matrix<comple
 }
 
 ublas::vector<complex> Simulator_sw::_calculateNortonCurrents(vector<vector<double> > const& Xgen) const{
-  size_t genCount = _pwsLocal.getGenCount();
-  size_t busCount = _pwsLocal.getBusCount();
+  size_t const genCount = _pwsLocal.getGenCount();
+  size_t const busCount = _pwsLocal.getBusCount();
   ublas::vector<complex> IN_1(busCount,complex(0.0,0.0));
   for ( size_t i = 0 ; i != genCount ; ++i ){
     Generator const* gen = _pwsLocal.getGenerator(i);
-    int busExtId = gen->busExtId;
-    int busIntId = _pwsLocal.getBus_intId(busExtId);
+    int const busExtId = gen->busExtId;
+    int const busIntId = _pwsLocal.getBus_intId(busExtId);
     switch (gen->model){
     case GENMODEL_0p0:{
-      double EQDm_1 = Xgen[i][2];
-      double delta = Xgen[i][0];
+      double const EQDm_1 = Xgen[i][2];
+      double const delta = Xgen[i][0];
       IN_1(busIntId) += _calculateNortonCurrent_0p0(EQDm_1, delta, gen->ra, gen->xd_1);
       break;}
     case GENMODEL_1p1:{
-      double delta = Xgen[i][0];
-      double Eq_1 = Xgen[i][2];
-      double Ed_1 = Xgen[i][3];
+      double const delta = Xgen[i][0];
+      double const Eq_1 = Xgen[i][2];
+      double const Ed_1 = Xgen[i][3];
       IN_1(busIntId) += _calculateNortonCurrent_1p1(Eq_1, Ed_1, delta, gen->ra, gen->xq_1);
       break;}
     default:
@@ -603,24 +603,24 @@ ublas::vector<complex> Simulator_sw::_calculateNortonCurrents(vector<vector<doub
 
 vector<double> Simulator_sw::_calculateGeneratorPowers(ublas::vector<complex> const& Vbus,
                                                        vector<vector<double> > const& Xgen) const{
-  size_t genCount = _pwsLocal.getGenCount();
+  size_t const genCount = _pwsLocal.getGenCount();
   std::vector<double> Pel(genCount, 0.0);
   // Calculate machine powers
   for (size_t i(0); i!=genCount; ++i){
     Generator const* gen = _pwsLocal.getGenerator(i);
-    int busExtId = gen->busExtId;
-    int busIntId = _pwsLocal.getBus_intId(busExtId);
+    int const busExtId = gen->busExtId;
+    int const busIntId = _pwsLocal.getBus_intId(busExtId);
     switch (gen->model){
     case GENMODEL_0p0:{
-      complex Vbus_ = Vbus(busIntId);
-      double EQDm_1 = Xgen[i][2];
-      double delta = Xgen[i][0];
-      complex IQD = _calculateCurrent_0p0(Vbus_, EQDm_1, delta, gen->ra, gen->xd_1);
+      complex const Vbus_ = Vbus(busIntId);
+      double const EQDm_1 = Xgen[i][2];
+      double const delta = Xgen[i][0];
+      complex const IQD = _calculateCurrent_0p0(Vbus_, EQDm_1, delta, gen->ra, gen->xd_1);
       Pel[i] = _calculateActivePower_0p0(Vbus_,IQD);
       break;}
     case GENMODEL_1p1:{
-      complex Vbus_ = Vbus(busIntId);
-      complex Iqd = _calculateCurrent_1p1(Vbus_, Xgen[i][0], Xgen[i][2], Xgen[i][3], gen->ra, gen->xd_1, gen->xq_1);
+      complex const Vbus_ = Vbus(busIntId);
+      complex const Iqd = _calculateCurrent_1p1(Vbus_, Xgen[i][0], Xgen[i][2], Xgen[i][3], gen->ra, gen->xd_1, gen->xq_1);
       Pel[i] = _calculateActivePower_1p1(Vbus_, Xgen[i][0], Iqd);;
       break;}
     default:
@@ -635,9 +635,9 @@ vector<double> Simulator_sw::_calculateGeneratorPowers(ublas::vector<complex> co
 ////////////////////////////////////////////////////////////////////////////////
 void Simulator_sw::_init0p0(complex Sgen, complex Vbus_, double ra, double xd_1, double baseF,
                             double& delta, double& omega, double& EQDm_1, double& Pel_) const{
-  complex Z_1(ra,xd_1);                           // transient impedance
-  complex IQD = std::conj(Sgen)/std::conj(Vbus_); // armature current (DQ frame)
-  complex EQD_1 = Vbus_ + Z_1*IQD;                // internal transient voltage (DQ frame)
+  complex const Z_1(ra,xd_1);                           // transient impedance
+  complex const IQD = std::conj(Sgen)/std::conj(Vbus_); // armature current (DQ frame)
+  complex const EQD_1 = Vbus_ + Z_1*IQD;                // internal transient voltage (DQ frame)
   delta = std::arg(EQD_1);  // angle between the Q-axis (system frame of reference)
                             // and the q-axis (machine frame of reference)
   EQDm_1 = std::abs(EQD_1); // internal transient voltage magnitude
@@ -646,21 +646,21 @@ void Simulator_sw::_init0p0(complex Sgen, complex Vbus_, double ra, double xd_1,
 }
 
 complex Simulator_sw::_calculateCurrent_0p0(complex Vbus_, double EQDm_1, double delta, double ra, double xd_1) const{
-  complex EQD_1 = std::polar(EQDm_1,delta); // transient internal voltage (DQ frame)
-  complex Z_1(ra,xd_1);                     // transient impedance
-  complex IQD = (EQD_1-Vbus_)/Z_1;          // armature current (DQ frame)
+  complex const EQD_1 = std::polar(EQDm_1,delta); // transient internal voltage (DQ frame)
+  complex const Z_1(ra,xd_1);                     // transient impedance
+  complex const IQD = (EQD_1-Vbus_)/Z_1;          // armature current (DQ frame)
   return IQD;
 }
 
 double Simulator_sw::_calculateActivePower_0p0(complex Vbus_, complex IQD) const{
-  complex S = Vbus_ * std::conj(IQD);
+  complex const S = Vbus_ * std::conj(IQD);
   return S.real();
 }
 
 complex Simulator_sw::_calculateNortonCurrent_0p0(double EQDm_1, double delta, double ra, double xd_1) const{
-  complex EQD_1 = std::polar(EQDm_1,delta); // transient internal voltage (DQ frame)
-  complex Z_1(ra,xd_1);                     // transient impedance
-  complex IN_1 = EQD_1/Z_1;                 // Norton equivalent transient current source
+  complex const EQD_1 = std::polar(EQDm_1,delta); // transient internal voltage (DQ frame)
+  complex const Z_1(ra,xd_1);                     // transient impedance
+  complex const IN_1 = EQD_1/Z_1;                 // Norton equivalent transient current source
   return IN_1;
 }
 
@@ -668,9 +668,9 @@ void Simulator_sw::_dynamics_0p0(complex Vbus_,
                                  double EQDm_1, double delta, double omega,
                                  double Pmech, double M, double D, double ra, double xd_1,
                                  double& ddelta, double& domega) const{
-  double omegaNominal = 2.0*std::numbers::pi*_pwsLocal.baseF;
-  complex IQD = _calculateCurrent_0p0(Vbus_, EQDm_1, delta, ra, xd_1);
-  double Pel = _calculateActivePower_0p0(Vbus_, IQD);
+  double const omegaNominal = 2.0*std::numbers::pi*_pwsLocal.baseF;
+  complex const IQD = _calculateCurrent_0p0(Vbus_, EQDm_1, delta, ra, xd_1);
+  double const Pel = _calculateActivePower_0p0(Vbus_, IQD);
   ddelta = omega - omegaNominal;
   domega = omegaNominal*(Pmech - Pel - D*(omega-omegaNominal))/M;
 }
@@ -683,27 +683,27 @@ void Simulator_sw::_dynamics_0p0(complex Vbus_,
 void Simulator_sw::_init1p1(complex Sgen, complex Vbus_, double ra, double xq, double xd, double xq_1, [[maybe_unused]] double xd_1, double baseF,
                             double& delta, double& omega, double& Eq_1, double& Ed_1, double& Efd, double& Pel_) const{
   // Steady-state and transient impedances
-  complex Z(ra,xq);           // steady state impedance
-  complex Z_1(ra,xq_1);       // transient impedance
+  complex const Z(ra,xq);           // steady state impedance
+  complex const Z_1(ra,xq_1);       // transient impedance
 
   // Determine the armature current
-  complex IQD = std::conj(Sgen)/std::conj(Vbus_); // armature current (DQ frame)
+  complex const IQD = std::conj(Sgen)/std::conj(Vbus_); // armature current (DQ frame)
 
   // Set the q-axis
-  complex EQD = Vbus_ + Z*IQD; // steady-state internal voltage (DQ frame)
+  complex const EQD = Vbus_ + Z*IQD; // steady-state internal voltage (DQ frame)
                               // only has q-axis component! as per Padiyar p. 189
   delta = std::arg(EQD);     // angle between the Q-axis (system frame of reference)
                               // and the q-axis (machine frame of reference)
 
   // Determine the field voltage
-  complex Iqd = IQD * exp(complex(0,-delta)); // armature current (dq frame)
+  complex const Iqd = IQD * exp(complex(0,-delta)); // armature current (dq frame)
 //  double Iq = Iqd.real();     // q-axis armature current
-  double Id = Iqd.imag();     // q-axis armature current
+  double const Id = Iqd.imag();     // q-axis armature current
   Efd = std::abs(EQD) - (xd-xq) * Id;
 
   // Equivalent circuit of Padiyar figure 12.4, p. 417
-  complex EQD_1 = Vbus_ + Z_1 * IQD;                // internal transient voltage (DQ frame)
-  complex Eqd_1 = EQD_1 * exp(complex(0,-delta)); // internal transient voltage (dq frame)
+  complex const EQD_1 = Vbus_ + Z_1 * IQD;                // internal transient voltage (DQ frame)
+  complex const Eqd_1 = EQD_1 * exp(complex(0,-delta)); // internal transient voltage (dq frame)
 
 //  // Alternatively, the following yields exactly the same result
 //  complex Vdq = Vbus_ * exp(complex(0,-delta));    // bus voltage (dq frame)
@@ -721,9 +721,9 @@ void Simulator_sw::_init1p1(complex Sgen, complex Vbus_, double ra, double xq, d
 
 complex Simulator_sw::_calculateCurrent_1p1(complex Vbus_, double delta, double Eq_1, double Ed_1, double ra, double xd_1, double xq_1) const{
   // Transform Vbus_ to rotor frame of reference (dq), (counterclockwise) rotating the frame of reference by delta
-  complex Vqd = Vbus_ * exp(complex(0,-delta)); // bus voltage (dq frame)
-  double Vq = Vqd.real();     // q-axis bus voltage
-  double Vd = Vqd.imag();     // d-axis bus voltage
+  complex const Vqd = Vbus_ * exp(complex(0,-delta)); // bus voltage (dq frame)
+  double const Vq = Vqd.real();     // q-axis bus voltage
+  double const Vd = Vqd.imag();     // d-axis bus voltage
   // Eq_1 and Ed_1 are already in the dq frame: Eqd_1 = Eq_1 + j*Ed_1
 
   // Transient saliency NOT neglected: xd_1 != xq_1
@@ -732,9 +732,9 @@ complex Simulator_sw::_calculateCurrent_1p1(complex Vbus_, double delta, double 
    *   Vq = Eq_1 - xd_1*Id - ra*Iq
    *   Vd = Ed_1 - xq_1*Iq - ra*Id  */
   // Solution of the system above given in Padiyar (12.26), p. 414
-  double Iq = (ra*(Eq_1-Vq) + xd_1*(Ed_1-Vd))/(ra*ra+xd_1*xq_1);  // q-axis armature current
-  double Id = (-xq_1*(Eq_1-Vq) + ra*(Ed_1-Vd))/(ra*ra+xd_1*xq_1); // d-axis armature current
-  complex Iqd(Iq,Id);                                             // armature current (dq frame)
+  double const Iq = (ra*(Eq_1-Vq) + xd_1*(Ed_1-Vd))/(ra*ra+xd_1*xq_1);  // q-axis armature current
+  double const Id = (-xq_1*(Eq_1-Vq) + ra*(Ed_1-Vd))/(ra*ra+xd_1*xq_1); // d-axis armature current
+  complex const Iqd(Iq,Id);                                             // armature current (dq frame)
   return Iqd;
 
 //  // Transient saliency neglected: xd_1 == xq_1
@@ -755,17 +755,17 @@ complex Simulator_sw::_calculateCurrent_1p1(complex Vbus_, double delta, double 
 
 double Simulator_sw::_calculateActivePower_1p1(complex Vbus_, double delta, complex Iqd) const{
   // Transform Vbus_ to rotor frame of reference (dq), (counterclockwise) rotating the frame of reference by delta
-  complex Vqd = Vbus_ * exp(complex(0,-delta)); // bus voltage (dq frame)
-  complex S = Vqd * std::conj(Iqd);
+  complex const Vqd = Vbus_ * exp(complex(0,-delta)); // bus voltage (dq frame)
+  complex const S = Vqd * std::conj(Iqd);
   return S.real();
 }
 
 complex Simulator_sw::_calculateNortonCurrent_1p1(double Eq_1, double Ed_1, double delta, double ra, double xq_1) const{
-  complex Eqd_1 = complex(Eq_1,Ed_1);                   // internal voltage (qd frame)
-  complex EQD_1 = Eqd_1 * std::exp(complex(0.0,delta)); // internal transient voltage (QD frame)
+  complex const Eqd_1 = complex(Eq_1,Ed_1);                   // internal voltage (qd frame)
+  complex const EQD_1 = Eqd_1 * std::exp(complex(0.0,delta)); // internal transient voltage (QD frame)
                                                         // bring Eqd into the QD frame: multiply by exp(1i*delta)
-  complex Z_1 = complex(ra,xq_1);                       // transient impedance
-  complex IN_1 = EQD_1/Z_1;                             // Norton equivalent transient current source
+  complex const Z_1 = complex(ra,xq_1);                       // transient impedance
+  complex const IN_1 = EQD_1/Z_1;                             // Norton equivalent transient current source
   return IN_1;
 }
 
@@ -773,11 +773,11 @@ void Simulator_sw::_dynamics_1p1(complex Vbus_,
                    double delta, double omega, double Eq_1, double Ed_1, double Efd,
                    double Pmech, double M, double D, double ra, double xd, double xq, double xd_1, double xq_1, double Td0_1, double Tq0_1,
                    double& ddelta, double& domega, double& dEq_1, double& dEd_1) const{
-  double omegaNominal = 2.0*std::numbers::pi*_pwsLocal.baseF;
-  complex Iqd = _calculateCurrent_1p1(Vbus_, delta, Eq_1, Ed_1, ra, xd_1, xq_1);
-  double Iq = Iqd.real(); // q-axis armature current
-  double Id = Iqd.imag(); // d-axis armature current
-  double Pel = _calculateActivePower_1p1(Vbus_, delta, Iqd);
+  double const omegaNominal = 2.0*std::numbers::pi*_pwsLocal.baseF;
+  complex const Iqd = _calculateCurrent_1p1(Vbus_, delta, Eq_1, Ed_1, ra, xd_1, xq_1);
+  double const Iq = Iqd.real(); // q-axis armature current
+  double const Id = Iqd.imag(); // d-axis armature current
+  double const Pel = _calculateActivePower_1p1(Vbus_, delta, Iqd);
   ddelta = omega - omegaNominal;
   domega = omegaNominal*(Pmech - Pel - D*(omega-omegaNominal))/M;
   dEq_1 = (Efd - Eq_1 + (xd-xd_1)*Id)/Td0_1;
@@ -788,18 +788,18 @@ vector<vector<double> > Simulator_sw::_calculateGeneratorDynamics(
                                   vector<vector<double> > const& Xgen,
                                   vector<double> const& Efd,
                                   ublas::vector<complex> const& Vbus ) const{
-  size_t genCount = _pwsLocal.getGenCount();
+  size_t const genCount = _pwsLocal.getGenCount();
   vector<vector<double> > dXgen(genCount, vector<double>(4,0.0));
   for (size_t i=0; i!=genCount; ++i){
     Generator const* gen = _pwsLocal.getGenerator(i);
-    int busExtId = gen->busExtId;
-    int busIntId = _pwsLocal.getBus_intId(busExtId);
-    complex Vbus_ = Vbus(busIntId);
+    int const busExtId = gen->busExtId;
+    int const busIntId = _pwsLocal.getBus_intId(busExtId);
+    complex const Vbus_ = Vbus(busIntId);
     switch (gen->model){
     case GENMODEL_0p0:{
-      double delta = Xgen[i][0];
-      double omega = Xgen[i][1];
-      double EQDm_1 = Xgen[i][2];
+      double const delta = Xgen[i][0];
+      double const omega = Xgen[i][1];
+      double const EQDm_1 = Xgen[i][2];
       double ddelta = NAN; // difference in delta; output variable
       double domega = NAN; // difference in omega; output variable
       _dynamics_0p0(Vbus_, EQDm_1, delta, omega,
@@ -811,10 +811,10 @@ vector<vector<double> > Simulator_sw::_calculateGeneratorDynamics(
       break;}
 
     case GENMODEL_1p1:{
-      double delta = Xgen[i][0];
-      double omega = Xgen[i][1];
-      double Eq_1 = Xgen[i][2];
-      double Ed_1 = Xgen[i][3];
+      double const delta = Xgen[i][0];
+      double const omega = Xgen[i][1];
+      double const Eq_1 = Xgen[i][2];
+      double const Ed_1 = Xgen[i][3];
       double ddelta = NAN; // difference in delta; output variable
       double domega = NAN; // difference in omega; output variable
       double dEq_1 = NAN;  // difference in Eq_1; output variable
@@ -853,8 +853,8 @@ vector<vector<double> > Simulator_sw::_rungeKutta(ublas::matrix<complex,ublas::c
   std::array<double, 4> const RKcoef_b = { 1.0/6.0, 2.0/6.0, 2.0/6.0, 1.0/6.0 };
 
   // ----- Initialization of variables -----
-  size_t genCount = _pwsLocal.getGenCount();
-  size_t busCount = _pwsLocal.getBusCount();
+  size_t const genCount = _pwsLocal.getGenCount();
+  size_t const busCount = _pwsLocal.getBusCount();
   vector<vector<double> > Kgen1, Kgen2, Kgen3, Kgen4;
   vector<vector<double> > XgenNew(genCount, vector<double>(4,0.0));
   ublas::vector<complex> IN_1(busCount,0.0); // Norton equivalent transient current source at buses
@@ -976,11 +976,11 @@ void Simulator_sw::_storeTDResults(vector<double> const& time_store,
     if (!res.dataExists().at(i)) continue;
 
     // Take the identifier for the specific data point
-    TDResultIdentifier tdri = res.identifiers().at(i);
+    TDResultIdentifier const tdri = res.identifiers().at(i);
 
     switch (tdri.elementType) {
     case TDRESULTS_BUS:{
-      int busIntId = _pwsLocal.getBus_intId(tdri.extId);
+      int const busIntId = _pwsLocal.getBus_intId(tdri.extId);
 
       switch (tdri.variable){
       case TDRESULTS_VOLTAGE_REAL:
@@ -1005,21 +1005,21 @@ void Simulator_sw::_storeTDResults(vector<double> const& time_store,
       break;}
 
     case TDRESULTS_GENERATOR:{
-      int genIntId = _pwsLocal.getGen_intId(tdri.extId);
+      int const genIntId = _pwsLocal.getGen_intId(tdri.extId);
 
       switch (tdri.variable){
       case TDRESULTS_ANGLE:
         temp = angles_store[genIntId];
         break;
       case TDRESULTS_SPEED:
-        for (double k : speeds_store[genIntId])
+        for (double const k : speeds_store[genIntId])
           temp.push_back(k - 1);
           // -1 for uniformity with the hardware engine
         break;
       case TDRESULTS_ACCELERATING_POWER:{
         Generator const* gen = _pwsLocal.getGenerator(genIntId);
-        double Pmech = gen->Pgen;
-        for (double k : Pel_store[genIntId])
+        double const Pmech = gen->Pgen;
+        for (double const k : Pel_store[genIntId])
           temp.push_back(Pmech - k);
         break;}
       case TDRESULTS_VOLTAGE_Q_TR:
@@ -1044,9 +1044,9 @@ void Simulator_sw::_storeTDResults(vector<double> const& time_store,
   }
 }
 
-void Simulator_sw::_parseBusFault(Event &event){
-  int busExtId = static_cast<int>(event.element_extId());
-  int busIntId = _pwsLocal.getBus_intId(busExtId);
+void Simulator_sw::_parseBusFault(Event const& event){
+  int const busExtId = static_cast<int>(event.element_extId());
+  int const busIntId = _pwsLocal.getBus_intId(busExtId);
   Bus* bus = _pwsLocal.getBus(busIntId);
 
   switch (event.event_type()){
@@ -1082,10 +1082,10 @@ void Simulator_sw::_parseBusFault(Event &event){
   }
 }
 
-int Simulator_sw::_parseBrFault(Event &event){
+int Simulator_sw::_parseBrFault(Event const& event){
 
   Branch* branchofevent = nullptr;
-  int ans=_pwsLocal.getBranch(event.element_extId(),branchofevent);
+  int const ans=_pwsLocal.getBranch(event.element_extId(),branchofevent);
   if (ans) return 1;
 
   // 0: 3ph fault,we have to handle the location of the fault accordingly, at
@@ -1098,7 +1098,7 @@ int Simulator_sw::_parseBrFault(Event &event){
       if (doubleEq(event.double_arg(),0)){
         // - on the from bus of line
         Bus* busofevent = nullptr; // the bus of fault
-        int ans=_pwsLocal.getBus(branchofevent->fromBusExtId,busofevent);
+        int const ans=_pwsLocal.getBus(branchofevent->fromBusExtId,busofevent);
         if (ans) return 2;
 
         _br_frombus_intid.push_back(_pwsLocal.getBus_intId(branchofevent->fromBusExtId));
@@ -1115,14 +1115,14 @@ int Simulator_sw::_parseBrFault(Event &event){
       // - on the to bus of line
       else if(doubleEq(event.double_arg(),1)){
         Bus* busofevent = nullptr;//the bus of fault
-        int ans=_pwsLocal.getBus(branchofevent->toBusExtId,busofevent);
+        int const ans=_pwsLocal.getBus(branchofevent->toBusExtId,busofevent);
         if (ans) return 3;
 
         _br_tobus_intid.push_back(_pwsLocal.getBus_intId(branchofevent->toBusExtId));
         _br_tobus_oldgsh.push_back(busofevent->Gsh);
         _br_tobus_oldbsh.push_back(busofevent->Bsh);
-        double gsh = faultAdmittance(event.double_arg_1());
-        double bsh = -faultAdmittance(event.double_arg_2());
+        double const gsh = faultAdmittance(event.double_arg_1());
+        double const bsh = -faultAdmittance(event.double_arg_2());
         busofevent->Gsh = gsh;
         busofevent->Bsh = bsh;
       }
@@ -1130,7 +1130,7 @@ int Simulator_sw::_parseBrFault(Event &event){
       // - at an other location of line between two buses
       else {
         // Create a new fault bus in location
-        double loc = event.double_arg();
+        double const loc = event.double_arg();
         Bus busofevent;
         // Set the default first ext id
         unsigned int maxextid = _pwsLocal.getBus_extId(0);
@@ -1143,8 +1143,8 @@ int Simulator_sw::_parseBrFault(Event &event){
 //        if ( _pwsLocal.getBus_intId( maxextid ) == -1 )
 //        break;
         busofevent.extId = maxextid+1;
-        double gsh = faultAdmittance(event.double_arg_1());
-        double bsh = -faultAdmittance(event.double_arg_2());
+        double const gsh = faultAdmittance(event.double_arg_1());
+        double const bsh = -faultAdmittance(event.double_arg_2());
         busofevent.Gsh = gsh;
         busofevent.Bsh = bsh;
         branchofevent->status = false; //trip the old line
@@ -1212,7 +1212,7 @@ int Simulator_sw::_parseBrFault(Event &event){
       if (doubleEq(event.double_arg(),0)){
         // - on the from bus of line
         Bus* busofevent = nullptr; // the bus of fault
-        int ans = _pwsLocal.getBus(branchofevent->fromBusExtId,busofevent);
+        int const ans = _pwsLocal.getBus(branchofevent->fromBusExtId,busofevent);
         if ( ans ) return 7;
 
         for(size_t i=0;i< _br_frombus_intid.size();++i){
@@ -1229,7 +1229,7 @@ int Simulator_sw::_parseBrFault(Event &event){
       else if(doubleEq(event.double_arg(),1)){
         // - on the to bus of line
         Bus* busofevent = nullptr; // the bus of fault
-        int ans=_pwsLocal.getBus(branchofevent->toBusExtId,busofevent);
+        int const ans=_pwsLocal.getBus(branchofevent->toBusExtId,busofevent);
         if (ans) return 8;
 
         for(size_t i=0;i< _br_tobus_intid.size();++i){
@@ -1247,7 +1247,7 @@ int Simulator_sw::_parseBrFault(Event &event){
         // - at an other location of line between two buses
         // Search to find the fault bus that corresponds to the branch that had
         // a fault
-        Bus* busofevent = nullptr;
+        Bus const* busofevent = nullptr;
         for (size_t i=0;i<_br_branchoffault_extid.size();++i){
           // We found the line in the two vectors that corresponds to the
           // particular branch
@@ -1273,7 +1273,7 @@ int Simulator_sw::_parseBrFault(Event &event){
   // 1: trip
   else if (event.event_type()==EVENT_EVENTTYPE_BRTRIP){
     if (event.bool_arg()){
-      Bus* busofevent = nullptr;
+      Bus const* busofevent = nullptr;
       // Search to find if the trip is in an already faulty branch
       for (size_t i=0;i<_br_branchoffault_extid.size();++i){
         if (_br_branchoffault_extid[i]==branchofevent->extId){

@@ -335,22 +335,22 @@ int Emulator::nodeSetGPF(size_t id_tab, size_t id_ver, size_t id_hor, Bus bus){
   int ans = 0;
   Slice* slc = &_emuhw->sliceSet[id_tab];
 
-  bool slack = (bus.type==BUSTYPE_SLACK);
+  bool const slack = (bus.type==BUSTYPE_SLACK);
   // Disconnect everything from the node
   ans |= slc->dig.remove(id_ver,id_hor);
   if (ans) return 21;
   slc->ana.nodeDisconnect(id_ver,id_hor);
 
-  double Vmaxreal = slc->ana.real_voltage_ref.out_max() - slc->ana.real_voltage_ref.out();
-  double Vmaximag = slc->ana.imag_voltage_ref.out_max()- slc->ana.imag_voltage_ref.out();
+  double const Vmaxreal = slc->ana.real_voltage_ref.out_max() - slc->ana.real_voltage_ref.out();
+  double const Vmaximag = slc->ana.imag_voltage_ref.out_max()- slc->ana.imag_voltage_ref.out();
   // Normal PQ (non-slack) bus
   if (!slack){
     // Normal (non-slack) bus inserted into PQ pipeline
     ans = slc->dig.pipe_GPFPQ.insert_element(id_ver,id_hor,bus,true);
     if (ans) return 22;
     // Connect analog node as current source
-    double Vmax = std::min(Vmaxreal,Vmaximag);
-    double seriesR = Vmax/(_maxIpu*_ratioI);
+    double const Vmax = std::min(Vmaxreal,Vmaximag);
+    double const seriesR = Vmax/(_maxIpu*_ratioI);
     slc->ana.nodeCurrentSource(id_ver,id_hor, seriesR, -1); // result ignored: check below is disabled
 //    if (ans) return 23;
   }
@@ -358,11 +358,11 @@ int Emulator::nodeSetGPF(size_t id_tab, size_t id_ver, size_t id_hor, Bus bus){
   // Slack bus
   else {
     // Adjust bus.P & .Q accordingly
-    complex V(polar(bus.V,bus.theta));
-    double imagI = _maxIpu *  V.real()*_ratioV / Vmaxreal;
-    double realI = _maxIpu *  V.imag()*_ratioV / Vmaximag;
-    complex I(realI,imagI);
-    complex S = V*conj(I);
+    complex const V(polar(bus.V,bus.theta));
+    double const imagI = _maxIpu *  V.real()*_ratioV / Vmaxreal;
+    double const realI = _maxIpu *  V.imag()*_ratioV / Vmaximag;
+    complex const I(realI,imagI);
+    complex const S = V*conj(I);
     bus.P = S.real();
     bus.Q = S.imag();
     // Slack bus inserted into Slack pipeline
@@ -379,7 +379,7 @@ int Emulator::nodeSetDCPF(size_t id_tab, size_t id_ver, size_t id_hor, Bus const
   int ans = 0;
   Slice* slc = &_emuhw->sliceSet[id_tab];
 
-  bool slack = (bus.type==BUSTYPE_SLACK);
+  bool const slack = (bus.type==BUSTYPE_SLACK);
   // Disconnect everything from the node
   ans |= slc->dig.remove(id_ver,id_hor);
   if (ans) return 21;
@@ -401,8 +401,8 @@ int Emulator::nodeSetDCPF(size_t id_tab, size_t id_ver, size_t id_hor, Bus const
      *  Vdac_max - Vref = Ipu_max*ratioI * R
      *  R = (Vdac_max-Vref)/(Ipu_max*ratioI)
      * The latter value for R, respect limits for Vdac_max and Ipu_max */
-    double realVmax = NODE_DAC_MAXOUT-slc->ana.real_voltage_ref.out();
-    double seriesR = realVmax /(_maxIpu*_ratioI);
+    double const realVmax = NODE_DAC_MAXOUT-slc->ana.real_voltage_ref.out();
+    double const seriesR = realVmax /(_maxIpu*_ratioI);
     slc->dig.injectionTypes.at(id_ver).at(id_hor) = NODE_IINJECTION;
     slc->dig.IInjections.at(id_ver).at(id_hor) = bus.P; // Ideally i would like to have bus.P*_ratioI here
                                                   // but Guillaume is expecting value in [pu]
@@ -427,17 +427,17 @@ int Emulator::nodeSetTD(size_t id_tab, size_t id_ver, size_t id_hor, Generator c
   slc->dig.remove(id_ver,id_hor);
   slc->ana.nodeDisconnect(id_ver,id_hor);
 
-  double Vmaxreal = slc->ana.real_voltage_ref.out_max()- slc->ana.real_voltage_ref.out();
-  double Vmaximag = slc->ana.imag_voltage_ref.out_max()- slc->ana.imag_voltage_ref.out();
+  double const Vmaxreal = slc->ana.real_voltage_ref.out_max()- slc->ana.real_voltage_ref.out();
+  double const Vmaximag = slc->ana.imag_voltage_ref.out_max()- slc->ana.imag_voltage_ref.out();
   if ( gen.M < GEN_MECHSTARTTIME_THRESHOLD ){
     // Normal (non-slack) generator inserted into generator pipeline
     // Configure dig.pipe_gen
     if ( slc->dig.pipe_TDgen.insert_element(id_ver, id_hor, gen, true) )
       return 25;
 
-    double shuntR = gen.xd_1 * _ratioZ;
-    double Vmax = std::min(Vmaxreal,Vmaximag);
-    double seriesR = Vmax/(_maxIpu*_ratioI);
+    double const shuntR = gen.xd_1 * _ratioZ;
+    double const Vmax = std::min(Vmaxreal,Vmaximag);
+    double const seriesR = Vmax/(_maxIpu*_ratioI);
     if ( slc->ana.nodeCurrentSource(id_ver,id_hor, seriesR, shuntR) )
       return 27;
   } else { // ( gen.M() >= GEN_MECHSTARTTIME_THRESHOLD )
@@ -456,12 +456,12 @@ int Emulator::nodeSetTD(size_t id_tab, size_t id_ver, size_t id_hor, Generator c
     // for desired Voltage = 1 + j0 [u] -> 2 + j0 [V]
     // the resulting DAC code would be 2/maxV = 2/2.5 = 0.8
     // and the resulting currents = maxI(0*0.8 + j 1*0.8) = 0 + j12.8 pu
-    double imagI = _maxIpu *  gen.Vss.real()*_ratioV / Vmaxreal;
-    double realI = _maxIpu *  gen.Vss.imag()*_ratioV / Vmaximag;
+    double const imagI = _maxIpu *  gen.Vss.real()*_ratioV / Vmaxreal;
+    double const realI = _maxIpu *  gen.Vss.imag()*_ratioV / Vmaximag;
     // So into the const I load pipeline we have to insert a fake "load" that
     // results in the above currents in [pu]
-    complex I ( realI, imagI );
-    complex S = gen.Vss * conj(I);
+    complex const I ( realI, imagI );
+    complex const S = gen.Vss * conj(I);
     Load temp_iload = Load();
     temp_iload.Pdemand = real(S);
     temp_iload.Qdemand = imag(S);
@@ -509,10 +509,10 @@ int Emulator::nodeSetTD(size_t id_tab, size_t id_ver, size_t id_hor, Load const&
   }
 
   // Configure atom as load
-  double Vmaxreal = slc->ana.real_voltage_ref.out_max()- slc->ana.real_voltage_ref.out();
-  double Vmaximag = slc->ana.imag_voltage_ref.out_max()- slc->ana.imag_voltage_ref.out();
-  double Vmax = std::min(Vmaxreal,Vmaximag);
-  double seriesR = Vmax/(_maxIpu*_ratioI);
+  double const Vmaxreal = slc->ana.real_voltage_ref.out_max()- slc->ana.real_voltage_ref.out();
+  double const Vmaximag = slc->ana.imag_voltage_ref.out_max()- slc->ana.imag_voltage_ref.out();
+  double const Vmax = std::min(Vmaxreal,Vmaximag);
+  double const seriesR = Vmax/(_maxIpu*_ratioI);
   ans |= slc->ana.nodeCurrentSource(id_ver,id_hor, seriesR, -1);
 
   return ans;
@@ -528,8 +528,8 @@ int Emulator::nodeSetTD(size_t id_tab, size_t id_ver, size_t id_hor, Load const&
 int Emulator::embrSet(size_t id_tab, size_t id_ver, size_t id_hor, size_t pos,
                        Branch const& br, double distanceOfGndFromNearEnd){
   Slice* slc = &_emuhw->sliceSet[id_tab];
-  double r_near = br.X * _ratioZ * distanceOfGndFromNearEnd;
-  double r_far  = br.X * _ratioZ * (1 - distanceOfGndFromNearEnd);
+  double const r_near = br.X * _ratioZ * distanceOfGndFromNearEnd;
+  double const r_far  = br.X * _ratioZ * (1 - distanceOfGndFromNearEnd);
   if (br.status) return slc->ana.embrConnect(id_ver,id_hor,pos,r_near,r_far);
   else           return slc->ana.embrDisconnect(id_ver, id_hor, pos);
 }
@@ -538,11 +538,11 @@ int Emulator::embrSetXtimesTap(size_t id_tab, size_t id_ver, size_t id_hor, size
   Slice* slc = &_emuhw->sliceSet[id_tab];
   double tap = br.Xratio;
   if (tap==0.) tap=1.; // assuming that (tap==0) => denotes line
-  double XtimesTap = br.X*tap;
+  double const XtimesTap = br.X*tap;
   // The resistance is split evenly between the near and far ends
   // cppcheck-suppress duplicateAssignExpression
-  double r_near = XtimesTap*_ratioZ*0.5;
-  double r_far  = XtimesTap*_ratioZ*0.5;
+  double const r_near = XtimesTap*_ratioZ*0.5;
+  double const r_far  = XtimesTap*_ratioZ*0.5;
   if (br.status) return slc->ana.embrConnect(id_ver,id_hor,pos,r_near,r_far);
   else           return slc->ana.embrDisconnect(id_ver, id_hor, pos);
 }
@@ -555,7 +555,7 @@ int Emulator::initializeUSB(){
   // Calling initializeUSB() also resets the calibration state of Emulator
   _state_calibration = EMU_CALSTATE_YES;
 
-  int ans = _usb->init();
+  int const ans = _usb->init();
   if (ans) return ans;
 
   // If the function executed properly, the state of Emulator changes
@@ -588,7 +588,7 @@ int Emulator::assignSliceToDevice( size_t sliceId, int devId ){
   // De-assign the selected device from the slice it was assigned to
   size_t oldSliceId = 0;
   bool deviceAssigned = false; // whether the device was assigned to another slice
-  for (auto& it : _sliceDeviceMap){
+  for (auto const& it : _sliceDeviceMap){
     if ( it.first == sliceId )
       // Skip if the device was assigned to the slice currently in question
       continue;
@@ -650,10 +650,10 @@ int Emulator::autoAssignSlicesToDevices(){
   clearSliceDeviceMap();
 
   // Sets number of slices
-  size_t deviceCount = _usb->devices.size();
+  size_t const deviceCount = _usb->devices.size();
   if (deviceCount > 2*MAX_SLICE_COUNT)
     return 2;
-  size_t sliceCount = deviceCount;
+  size_t const sliceCount = deviceCount;
   ans = setSliceCount(sliceCount,EMU_OPTYPE_TD);
   if (ans) return 3;
 
@@ -811,8 +811,8 @@ void Emulator::autoRatioZ(EmulatorOpType opType){
 //  default:
 //    break;
   }
-  double maxEmulatorR = _emuhw->getMinMaxAchievableR();
-  double newRatioZ = maxEmulatorR/maxFlownetZ;
+  double const maxEmulatorR = _emuhw->getMinMaxAchievableR();
+  double const newRatioZ = maxEmulatorR/maxFlownetZ;
   set_ratioZ( newRatioZ );
 }
 
@@ -848,7 +848,7 @@ int Emulator::resetMapping(){
 void Emulator::cleaMappingHints(){ _mmd->clearHints(); }
 
 void Emulator::hintComponent( int type, unsigned int extId){
-  int mdlId = _mmd->getElement_mdlId( type, extId );
+  int const mdlId = _mmd->getElement_mdlId( type, extId );
   _mmd->hintComponent(type, mdlId);
 }
 
@@ -860,7 +860,7 @@ int Emulator::mapComponent( int type, unsigned int extId,
   if ( _state > EMU_STATE_SLCDEVASSIGNED )
     _state = EMU_STATE_SLCDEVASSIGNED;
 
-  int ans = _mmd->mapComponent( type, extId,
+  int const ans = _mmd->mapComponent( type, extId,
                                 mapper_tab, mapper_row, mapper_col );
   if ( !ans )
     hintComponent( type, extId );
@@ -891,7 +891,7 @@ int Emulator::validateMapping(){
   else if ( _state < EMU_STATE_SLCDEVASSIGNED )
     return -1;
 
-  int ans = _mmd->validate();
+  int const ans = _mmd->validate();
   if (ans) return ans;
 
   // If the function executed properly, the state of Emulator changes
@@ -1009,7 +1009,7 @@ int Emulator::writeEncoding(bool verify, bool force){
   int ans = 0;
   for( size_t k = 0 ; k != _emuhw->sliceSet.size(); ++k ){
     // Limit checking
-    int devId = _sliceDeviceMap.at(k);
+    int const devId = _sliceDeviceMap.at(k);
     if ( devId < 0 || devId >= static_cast<int>(_usb->devices.size()) )
       return 1;
 
@@ -1033,7 +1033,7 @@ int Emulator::writeEncoding(bool verify, bool force){
 }
 
 EmulatorHw* Emulator::emuhw(){ return _emuhw; }
-Powersystem const* Emulator::pws(){ return _pws; }
+Powersystem const* Emulator::pws() const{ return _pws; }
 PwsMapperModel* Emulator::mmd(){ return _mmd; }
 vector<USBDevice> Emulator::getUSBDevices() const{ return _usb->devices; }
 size_t Emulator::getUSBDevicesCount() const{ return _usb->devices.size(); }
@@ -1054,7 +1054,7 @@ int Emulator::_precalibrateSlice( size_t sliceId, bool toDefaultVoltage ){
     return 1;
 
   // Validate slice mapping
-  int devId = _sliceDeviceMap.at( sliceId );
+  int const devId = _sliceDeviceMap.at( sliceId );
   if ( devId < 0 || devId >= static_cast<int>(_usb->devices.size()) )
     return 2;
 
@@ -1062,15 +1062,15 @@ int Emulator::_precalibrateSlice( size_t sliceId, bool toDefaultVoltage ){
   // slice in question
   Slice* sl = &_emuhw->sliceSet[sliceId];
   // by using the device name
-  string devName = _usb->devices[devId].deviceName;
+  string const devName = _usb->devices[devId].deviceName;
   map<string, pair<unsigned int, unsigned int> >::const_iterator itName;
   itName = _vRefsPrecalibrationMap.find( devName );
-  bool foundName = (itName != _vRefsPrecalibrationMap.end());
+  bool const foundName = (itName != _vRefsPrecalibrationMap.end());
   // by using the product label
-  wstring devProduct = _usb->devices[devId].product;
+  wstring const devProduct = _usb->devices[devId].product;
   map<wstring, pair<unsigned int, unsigned int> >::const_iterator itProduct;
   itProduct = _vRefsPrecalibrationMapW.find( devProduct );
-  bool foundProduct = (itProduct!= _vRefsPrecalibrationMapW.end());
+  bool const foundProduct = (itProduct!= _vRefsPrecalibrationMapW.end());
 
   // Get the actual measurements
   pair<unsigned int, unsigned int> tapMeasurements;
@@ -1082,8 +1082,8 @@ int Emulator::_precalibrateSlice( size_t sliceId, bool toDefaultVoltage ){
     // No measurement data for device with name devName
     return 3;
   }
-  unsigned int tapRealMeaserement = tapMeasurements.first;
-  unsigned int tapImagMeasurement = tapMeasurements.second;
+  unsigned int const tapRealMeaserement = tapMeasurements.first;
+  unsigned int const tapImagMeasurement = tapMeasurements.second;
 
   // Real voltage reference precalibration
   double newOutMax = sl->ana.real_voltage_ref.out_min()
@@ -1112,7 +1112,7 @@ int Emulator::_precalibrateSlice( size_t sliceId, bool toDefaultVoltage ){
   return 0;
 }
 
-vector<bool> Emulator::_isAtCalibrationMode(){
+vector<bool> Emulator::_isAtCalibrationMode() const{
   vector<bool> ans;
   vector<uint32_t> tempvector;
   for ( size_t k = 0 ; k != _usb->devices.size() ; ++k ){
@@ -1128,7 +1128,7 @@ vector<bool> Emulator::_isAtCalibrationMode(){
 int Emulator::_endCalibrationMode(size_t devId){
   vector<uint32_t> tempvector;
   tempvector.push_back(5555);
-  int ans = _usb->write( devId, START_RESET_CHANGE_LOC , tempvector);
+  int const ans = _usb->write( devId, START_RESET_CHANGE_LOC , tempvector);
   if (ans) return 1;
   return 0;
 }
@@ -1146,9 +1146,9 @@ int Emulator::_fitBranches(EmulatorOpType opType, vector<string>* outputMsg){
       return 40;
 
     // Determine fitting position
-    bool onTab = (cdBr->tab%2 == 0);
-    bool onRow = (cdBr->row%2 == 0);
-    bool onCol = (cdBr->col%2 == 0);
+    bool const onTab = (cdBr->tab%2 == 0);
+    bool const onRow = (cdBr->row%2 == 0);
+    bool const onCol = (cdBr->col%2 == 0);
     size_t rows = 0, cols = 0;
     _emuhw->sliceSet[0].ana.size( rows, cols);
 
@@ -1260,7 +1260,7 @@ int Emulator::_fitBranches(EmulatorOpType opType, vector<string>* outputMsg){
     }
 
     if (ans){
-      string msg( "Fitting branch with ext id " + auxiliary::to_string(cdBr->extId)
+      string const msg( "Fitting branch with ext id " + auxiliary::to_string(cdBr->extId)
                   + " failed with code " + auxiliary::to_string(ans) );
       if (outputMsg) outputMsg->push_back(msg);
     }
@@ -1274,9 +1274,9 @@ int Emulator::_fitBusesGPF(vector<string>* outputMsg){
     if (!cdBus->mapped) return 60;
 
     // Determine fitting position
-    size_t fit_tab = static_cast<size_t>(cdBus->tab) / 2;
-    size_t fit_row = static_cast<size_t>(cdBus->row) / 2;
-    size_t fit_col = static_cast<size_t>(cdBus->col) / 2;
+    size_t const fit_tab = static_cast<size_t>(cdBus->tab) / 2;
+    size_t const fit_row = static_cast<size_t>(cdBus->row) / 2;
+    size_t const fit_col = static_cast<size_t>(cdBus->col) / 2;
 
     // Retrieve bus to be fitted
     Bus const* pBus = nullptr;
@@ -1286,7 +1286,7 @@ int Emulator::_fitBusesGPF(vector<string>* outputMsg){
     // Fit
     ans = nodeSetGPF(fit_tab,fit_row,fit_col, *pBus);
     if (ans){
-      string msg( "Fitting bus with ext id " + auxiliary::to_string(cdBus->extId)
+      string const msg( "Fitting bus with ext id " + auxiliary::to_string(cdBus->extId)
                   + " failed with code " + auxiliary::to_string(ans) );
       if (outputMsg) outputMsg->push_back(msg);
     }
@@ -1296,11 +1296,11 @@ int Emulator::_fitBusesGPF(vector<string>* outputMsg){
 
 int Emulator::_fitBusesDCPF(vector<string>* outputMsg){
 
-  size_t N(_pws->getBusCount());
+  size_t const N(_pws->getBusCount());
 
   // Active power due to phase shifters
   ublas::vector<double> Pshift(N);
-  size_t Nbr(_pws->getBranchCount());
+  size_t const Nbr(_pws->getBranchCount());
   ublas::vector<double> branchB(Nbr);
   ssutils::buildBranchB(*_pws,branchB);
   ublas::vector<double> Pshiftf(Nbr);
@@ -1336,18 +1336,18 @@ int Emulator::_fitBusesDCPF(vector<string>* outputMsg){
     if (!cdBus->mapped) return 60;
 
     // Determine fitting position
-    size_t fit_tab = static_cast<size_t>(cdBus->tab) / 2;
-    size_t fit_row = static_cast<size_t>(cdBus->row) / 2;
-    size_t fit_col = static_cast<size_t>(cdBus->col) / 2;
+    size_t const fit_tab = static_cast<size_t>(cdBus->tab) / 2;
+    size_t const fit_row = static_cast<size_t>(cdBus->row) / 2;
+    size_t const fit_col = static_cast<size_t>(cdBus->col) / 2;
 
     // Retrieve intId of bus to be fitted
-    int busIntId = _pws->getBus_intId(cdBus->extId);
+    int const busIntId = _pws->getBus_intId(cdBus->extId);
     if (busIntId<0) return 61;
 
     // Fit
-    int ans = nodeSetDCPF(fit_tab,fit_row,fit_col, tempBus[busIntId]);
+    int const ans = nodeSetDCPF(fit_tab,fit_row,fit_col, tempBus[busIntId]);
     if (ans){
-      string msg( "Fitting but with ext id " + auxiliary::to_string(cdBus->extId)
+      string const msg( "Fitting but with ext id " + auxiliary::to_string(cdBus->extId)
                   + " failed with code " + auxiliary::to_string(ans) );
       if (outputMsg) outputMsg->push_back(msg);
     }
@@ -1363,9 +1363,9 @@ int Emulator::_fitGeneratorsTD(vector<string>* outputMsg){
     if (!cdGen->mapped) return 50;
 
     // Determine fitting position
-    size_t fit_tab = static_cast<size_t>(cdGen->tab) / 2;
-    size_t fit_row = static_cast<size_t>(cdGen->row) / 2;
-    size_t fit_col = static_cast<size_t>(cdGen->col) / 2;
+    size_t const fit_tab = static_cast<size_t>(cdGen->tab) / 2;
+    size_t const fit_row = static_cast<size_t>(cdGen->row) / 2;
+    size_t const fit_col = static_cast<size_t>(cdGen->col) / 2;
 
     // Retrieve generator to be fitted
     Generator const* pGen = nullptr;
@@ -1375,7 +1375,7 @@ int Emulator::_fitGeneratorsTD(vector<string>* outputMsg){
     // Fit
     ans = nodeSetTD(fit_tab,fit_row,fit_col, *pGen);
     if (ans){
-      string msg( "Fitting generator with ext id " + auxiliary::to_string(cdGen->extId)
+      string const msg( "Fitting generator with ext id " + auxiliary::to_string(cdGen->extId)
                   + " failed with code " + auxiliary::to_string(ans) );
       if (outputMsg) outputMsg->push_back(msg);
     }
@@ -1390,9 +1390,9 @@ int Emulator::_fitLoadsTD(vector<string>* outputMsg){
     if (!cdLoad->mapped) return 52;
 
     // Determine fitting position
-    size_t fit_tab = static_cast<size_t>(cdLoad->tab) / 2;
-    size_t fit_row = static_cast<size_t>(cdLoad->row) / 2;
-    size_t fit_col = static_cast<size_t>(cdLoad->col) / 2;
+    size_t const fit_tab = static_cast<size_t>(cdLoad->tab) / 2;
+    size_t const fit_row = static_cast<size_t>(cdLoad->row) / 2;
+    size_t const fit_col = static_cast<size_t>(cdLoad->col) / 2;
 
     // Retrieve load to be fitted
     Load const* pLoad = nullptr;
@@ -1404,7 +1404,7 @@ int Emulator::_fitLoadsTD(vector<string>* outputMsg){
     // Fit
     ans = nodeSetTD(fit_tab,fit_row,fit_col, *pLoad);
     if (ans){
-      string msg( "Fitting load with ext id "
+      string const msg( "Fitting load with ext id "
                   + auxiliary::to_string(cdLoad->extId)
                   + " failed with code " + auxiliary::to_string(ans) );
       if ( outputMsg )
@@ -1414,18 +1414,18 @@ int Emulator::_fitLoadsTD(vector<string>* outputMsg){
   return 0;
 }
 
-int Emulator::_verifyEncoding(){
+int Emulator::_verifyEncoding() const{
 
   vector<uint32_t> temp;
 
   for( size_t k = 0 ; k != _emuhw->sliceSet.size(); ++k ){
     // Limit checking
-    int devId = _sliceDeviceMap.at(k);
+    int const devId = _sliceDeviceMap.at(k);
     if ( devId < 0 || devId >= static_cast<int>( _usb->devices.size()) )
       return -devId;
 
     // Verify data written
-    int ans = _usb->read( devId,  1 , encoding[k].size(), temp );
+    int const ans = _usb->read( devId,  1 , encoding[k].size(), temp );
     if (ans)
       return static_cast<int>(k);
     if ( temp.size() != encoding[k].size() )

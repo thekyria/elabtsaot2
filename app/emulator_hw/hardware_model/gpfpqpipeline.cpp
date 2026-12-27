@@ -38,7 +38,7 @@ int GPFPQPipeline::insert_element(size_t ver_pos, size_t hor_pos, Bus const& el,
   // first in the pipeline would be stored an el. at pos (0,0), then (0,1) up
   // to (0,hor_id_max-1) then (1,0) [yielding a pseudo_id = hor_id_max] (1,1)
   // and so on
-  size_t new_pseudo_id = calculate_pseudo_id(ver_pos, hor_pos);
+  size_t const new_pseudo_id = calculate_pseudo_id(ver_pos, hor_pos);
   size_t old_pseudo_id = 0;
   // The new element should be stored at a position in the pipeline that
   // retains the sorting in increasing pseudo_ids.
@@ -80,9 +80,9 @@ int GPFPQPipeline::insert_element(size_t ver_pos, size_t hor_pos, Bus const& el,
 
   // Insert new element at pipeline position k
   _position[k] = make_pair((int) ver_pos, (int) hor_pos);
-  complex<double> S(el.P, el.Q);
-  complex<double> U(polar(el.V,el.theta));
-  complex<double> I = conj(S)/conj(U);
+  complex<double> const S(el.P, el.Q);
+  complex<double> const U(polar(el.V,el.theta));
+  complex<double> const I = conj(S)/conj(U);
   Sset[k] = S;
   I0[k] = I;
 

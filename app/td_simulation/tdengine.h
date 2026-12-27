@@ -70,7 +70,7 @@ class TDEngine : public PropertyHolder {
   //! time domain results
   virtual int _checkStability( TDResults const& res,
                                int criterion, double threshold,
-                               bool& pwsStable );
+                               bool& pwsStable ) const;
   //! Returns the stability flags for the gens of the powersystem for the input
   //! time domain results
   /*! \param genStable contains a map of the extIds of gens in res and the
@@ -78,17 +78,17 @@ class TDEngine : public PropertyHolder {
              etc */
   virtual int _checkStability( TDResults const& res,
                                int criterion, double threshold,
-                               std::map<unsigned int,bool>& genStable );
+                               std::map<unsigned int,bool>& genStable ) const;
   //! Returns the per-trajectory stability flag corresponding to the input
   //! vectors, which are interpreted as generator angle trajectories; output arg
   //! indexing follows the indexing of the input vector
   virtual int _findAnglesStability( std::vector<std::vector<double> > const& genAngles,
                                     int criterion, double threshold,
-                                    std::vector<bool>& genStabilityFlag );
+                                    std::vector<bool>& genStabilityFlag ) const;
   //! Returns the overall stability flag corresponding to the input vectors, which
   //! are interpreted as generator angle trajectories
   virtual bool _findAnglesOverallStability( std::vector<std::vector<double> > const& genAngles,
-                                            int criterion, double threshold );
+                                            int criterion, double threshold ) const;
 
   Powersystem const* _pws;
   std::string _tdDescription;

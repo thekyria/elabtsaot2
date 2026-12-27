@@ -66,7 +66,7 @@ void TestPowerFlow::powerFlowTwoBus_data() {
 }
 
 void TestPowerFlow::powerFlowTwoBus() {
-  QFETCH(QString, engine);
+  QFETCH(QString const, engine);
   Powersystem pws = twoBusSystem();
   QCOMPARE(pws.validate(), 0);
   QCOMPARE(makeEngine(engine)->solvePowerFlow(pws), 0);
@@ -82,11 +82,11 @@ void TestPowerFlow::powerFlowTwoBus() {
   QVERIFY(load->theta < 0.0);
 
   // Check the solution against the line equations directly
-  cplx V1 = std::polar(slack->V, slack->theta);
-  cplx V2 = std::polar(load->V, load->theta);
-  cplx I12 = (V1 - V2) / cplx(0.01, 0.1);
-  cplx S1 = V1 * std::conj(I12);
-  cplx S2 = V2 * std::conj(-I12);
+  cplx const V1 = std::polar(slack->V, slack->theta);
+  cplx const V2 = std::polar(load->V, load->theta);
+  cplx const I12 = (V1 - V2) / cplx(0.01, 0.1);
+  cplx const S1 = V1 * std::conj(I12);
+  cplx const S2 = V2 * std::conj(-I12);
   QVERIFY(std::abs(S2 - cplx(-0.5, -0.2)) < kTol);
   QVERIFY(std::abs(S1 - cplx(slack->P, slack->Q)) < kTol);
   // The slack bus covers the load plus the line losses R*|I|^2
@@ -103,7 +103,7 @@ void TestPowerFlow::powerFlowPvBus_data() {
 }
 
 void TestPowerFlow::powerFlowPvBus() {
-  QFETCH(QString, engine);
+  QFETCH(QString const, engine);
   Powersystem pws = threeBusSystem();
   QCOMPARE(pws.validate(), 0);
   QCOMPARE(makeEngine(engine)->solvePowerFlow(pws), 0);
@@ -120,7 +120,7 @@ void TestPowerFlow::powerFlowPvBus() {
   QVERIFY(std::abs(pq->P - -0.8) < kTol);
   QVERIFY(std::abs(pq->Q - -0.3) < kTol);
   // Losses are positive and small
-  double losses = slack->P + pv->P + pq->P;
+  double const losses = slack->P + pv->P + pq->P;
   QVERIFY(losses > 0 && losses < 0.1);
   // The generator takes the solved bus power
   QVERIFY(std::abs(pws.getGenerator(size_t(0))->Pgen - 0.4) < kTol);

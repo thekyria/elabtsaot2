@@ -45,44 +45,44 @@ class CyUSB_impl : public CyUSB {
   int CYUSBAPI init() override;
 
   // Information
-  int CYUSBAPI deviceCount(int* ans) override;
+  int CYUSBAPI deviceCount(int* ans) const override;
   // --- Device specific ---
-  int CYUSBAPI isHighSpeed(int devId, bool* ans) override;
-  int CYUSBAPI USBVersion(int devId, int* ans) override;
-  int CYUSBAPI deviceClass(int devId, int* ans) override;
-  int CYUSBAPI deviceName(int devId, char* ans) override;
-  int CYUSBAPI deviceProtocol(int devId, int* ans) override;
-  int CYUSBAPI friendlyName(int devId, char* ans) override;
-  int CYUSBAPI isOpen(int devId, bool* ans) override;
-  int CYUSBAPI manufacturer(int devId, wchar_t* ans) override;
-  int CYUSBAPI maxPower(int devId, int* ans) override;
-  int CYUSBAPI powerState(int devId, int* ans) override;
-  int CYUSBAPI product(int devId, wchar_t* ans) override;
-  int CYUSBAPI productId(int devId, int* ans) override;
-  int CYUSBAPI serialNumber(int devId, wchar_t* ans) override;
-  int CYUSBAPI languageId(int devId, int* ans) override;
-  int CYUSBAPI USBAddress(int devId, int* ans) override;
-  int CYUSBAPI USBControlerDriver(int devId, unsigned long* ans) override;
-  int CYUSBAPI vendorId(int devId, int* ans) override;
+  int CYUSBAPI isHighSpeed(int devId, bool* ans) const override;
+  int CYUSBAPI USBVersion(int devId, int* ans) const override;
+  int CYUSBAPI deviceClass(int devId, int* ans) const override;
+  int CYUSBAPI deviceName(int devId, char* ans) const override;
+  int CYUSBAPI deviceProtocol(int devId, int* ans) const override;
+  int CYUSBAPI friendlyName(int devId, char* ans) const override;
+  int CYUSBAPI isOpen(int devId, bool* ans) const override;
+  int CYUSBAPI manufacturer(int devId, wchar_t* ans) const override;
+  int CYUSBAPI maxPower(int devId, int* ans) const override;
+  int CYUSBAPI powerState(int devId, int* ans) const override;
+  int CYUSBAPI product(int devId, wchar_t* ans) const override;
+  int CYUSBAPI productId(int devId, int* ans) const override;
+  int CYUSBAPI serialNumber(int devId, wchar_t* ans) const override;
+  int CYUSBAPI languageId(int devId, int* ans) const override;
+  int CYUSBAPI USBAddress(int devId, int* ans) const override;
+  int CYUSBAPI USBControlerDriver(int devId, unsigned long* ans) const override;
+  int CYUSBAPI vendorId(int devId, int* ans) const override;
   // --- Endpoint specific ---
-  int CYUSBAPI endpointCount(int devId, int* ans) override;
-  int CYUSBAPI endpoint_address(int devId, int epId, int* ans) override;
-  int CYUSBAPI endpoint_attributes(int devId, int epId, int* ans) override;
-  int CYUSBAPI endpoint_isIn(int devId, int epId, bool* ans) override;
-  int CYUSBAPI endpoint_maxPacketSize(int devId, int epId, int* ans) override;
-  int CYUSBAPI endpoint_lastErrorCode(int devId, int epId, unsigned long* ans) override;
-  int CYUSBAPI endpoint_timeout(int devId, int epId, unsigned long* ans) override;
+  int CYUSBAPI endpointCount(int devId, int* ans) const override;
+  int CYUSBAPI endpoint_address(int devId, int epId, int* ans) const override;
+  int CYUSBAPI endpoint_attributes(int devId, int epId, int* ans) const override;
+  int CYUSBAPI endpoint_isIn(int devId, int epId, bool* ans) const override;
+  int CYUSBAPI endpoint_maxPacketSize(int devId, int epId, int* ans) const override;
+  int CYUSBAPI endpoint_lastErrorCode(int devId, int epId, unsigned long* ans) const override;
+  int CYUSBAPI endpoint_timeout(int devId, int epId, unsigned long* ans) const override;
   int CYUSBAPI set_endpoint_timeout(int devId, int epId, unsigned long val) override;
 
   // Read/write
-  int CYUSBAPI addWriteCommand(int devId, unsigned short word_count, unsigned short start_address, unsigned short* p_data) override;
+  int CYUSBAPI addWriteCommand(int devId, unsigned short word_count, unsigned short start_address, unsigned short const* p_data) override;
   int CYUSBAPI addReadCommand(int devId, unsigned short word_count, unsigned short start_address) override;
   int CYUSBAPI sendData(int devId, unsigned short* p_readData, unsigned short readData_dim1) override;
 
  private:
 
   // Returns 0 if the connected devices match _dev, non-zero otherwise
-  int CYUSBAPI _checkChange();
+  int CYUSBAPI _checkChange() const;
 
   // Reads back the data asked for by the queued read commands of devId, and
   // writes each command's words to its row of p_readData (readData_dim1

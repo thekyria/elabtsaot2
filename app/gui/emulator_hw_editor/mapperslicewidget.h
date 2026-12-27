@@ -47,10 +47,10 @@ class MapperSliceWidget : public SliceWidget {
   void _drawMapperNode( QPainter& painter, QPointF p,
                         unsigned int row, unsigned int col,
                         int hint,
-                        QString const& label = "[]" );
+                        QString const& label = "[]" ) const;
   void _drawMapperBranch( QPainter& painter, QPointF p, QPointF q,
                           int hint,
-                          QString const& label = "[]" );
+                          QString const& label = "[]" ) const;
 
   Powersystem const* _pws;
   PwsMapperModel const* _mmd;

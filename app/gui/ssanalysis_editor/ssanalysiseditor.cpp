@@ -101,9 +101,9 @@ void SSAnalysisEditor::SSEngineSelectionSlot(int index){
 
 void SSAnalysisEditor::SSsetOptionsSlot(){
   list<elabtsaot::property> optionValues = _sse->getPropertyList();
-  vector<property_type> availableOptions = _sse->getPropertyTypes();
+  vector<property_type> const availableOptions = _sse->getPropertyTypes();
   PropertyDialog dialog( availableOptions, optionValues );
-  int ans = dialog.exec();
+  int const ans = dialog.exec();
   if ( ans ) return;
   _sse->updateProperties( optionValues );
 }

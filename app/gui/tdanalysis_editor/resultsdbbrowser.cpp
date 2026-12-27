@@ -15,7 +15,7 @@ using namespace elabtsaot;
 
 using std::string;
 
-ResultsDBBrowser::ResultsDBBrowser( TDResultsBank* trb, QWidget* parent ) :
+ResultsDBBrowser::ResultsDBBrowser( TDResultsBank const* trb, QWidget* parent ) :
     QTreeWidget(parent), _trb(trb){
 
   setColumnCount( 5 );
@@ -43,7 +43,7 @@ void ResultsDBBrowser::updt(){
   for ( it = _trb->getResultsDBBegin() ; it != _trb->getResultsDBEnd() ; ++it ){
 
     // Retrieve results at current position of the iterator
-    TDResults res = it->second;
+    TDResults const res = it->second;
 
     auto* resItem = new QTreeWidgetItem(_rootItem);
     _rootItem->addChild(resItem);
@@ -86,16 +86,16 @@ int ResultsDBBrowser::getSelectedResults( TDResultsBankConstIterator* it,
     // Selected item is a TDResults object
     return 3;
 
-  string resTitle = item->parent()->data(0,TDRESULTS_ROLE).toString().toStdString();
+  string const resTitle = item->parent()->data(0,TDRESULTS_ROLE).toString().toStdString();
   auto tempIt = _trb->findInResultsDB( resTitle );
   if ( tempIt == _trb->getResultsDBEnd() )
     // Cannot find TDResults in the TDResultsDB
     return 4;
 
   // TODO perhaps counting too much on the name in the following!
-  string resDataName = item->data(0, TDRESULTSDATA_ROLE).toString().toStdString();
-  unsigned int resDataExtId = item->data(3, TDRESULTSDATA_ROLE).toUInt();
-  TDResults res = tempIt->second;
+  string const resDataName = item->data(0, TDRESULTSDATA_ROLE).toString().toStdString();
+  unsigned int const resDataExtId = item->data(3, TDRESULTSDATA_ROLE).toUInt();
+  TDResults const res = tempIt->second;
   size_t k = 0;
   bool found = false; // TODO redundant
   for ( k = 0 ; k != res.dataExists().size() ; ++k ){

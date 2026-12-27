@@ -132,7 +132,7 @@ class Emulator {
 
   // Getters
   EmulatorHw* emuhw();
-  Powersystem const* pws();
+  Powersystem const* pws() const;
   PwsMapperModel* mmd();
   std::vector<USBDevice> getUSBDevices() const;
   size_t getUSBDevicesCount() const;
@@ -153,7 +153,7 @@ class Emulator {
   // ---------- Functions ----------
   // Calibration
   int _precalibrateSlice(size_t sliceId, bool toDefaultVoltage);
-  std::vector<bool> _isAtCalibrationMode();
+  std::vector<bool> _isAtCalibrationMode() const;
   int _endCalibrationMode( size_t devId );
   // Fitting
   int _fitBranches(EmulatorOpType opType, std::vector<std::string>* outputMsg = nullptr);
@@ -162,7 +162,7 @@ class Emulator {
   int _fitGeneratorsTD(std::vector<std::string>* outputMsg = nullptr);
   int _fitLoadsTD(std::vector<std::string>* outputMsg =nullptr);
   // Encoding functions
-  int _verifyEncoding();
+  int _verifyEncoding() const;
 
   // ---------- Variables ----------
   EmulatorHw* _emuhw;

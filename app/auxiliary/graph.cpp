@@ -88,7 +88,7 @@ graph::planarizeGraph( int vertexCount,
 //  }
 //  std::cout << std::endl;
   // Initialize the interior edge index
-  property_map<graph, edge_index_t>::type e_index = get(edge_index, g);
+  property_map<graph, edge_index_t>::type const e_index = get(edge_index, g);
   graph_traits<graph>::edges_size_type edge_count = 0;
   graph_traits<graph>::edge_iterator ei, ei_end;
   for ( tie(ei, ei_end) = edges(g); ei != ei_end; ++ei )
@@ -171,7 +171,7 @@ graph::planarizeGraph( int vertexCount,
     }
 //    std::cout << std::endl;
 
-    bool isKuratowskiSub = is_kuratowski_subgraph( g,
+    bool const isKuratowskiSub = is_kuratowski_subgraph( g,
                                                    kuratowski_edges.begin(),
                                                    kuratowski_edges.end() );
     if ( isKuratowskiSub ){
@@ -196,11 +196,11 @@ graph::planarizeGraph( int vertexCount,
 //    }
 //    std::cout << std::endl;
 
-    int vertexCount_new = static_cast<int>(num_vertices(g));
+    int const vertexCount_new = static_cast<int>(num_vertices(g));
     vector<pair<int,int> > e_new;
     for ( tie(ei, ei_end) = edges(g); ei != ei_end; ++ei ){
-      int fr = static_cast<int>(source(*ei, g));
-      int to = static_cast<int>(target(*ei, g));
+      int const fr = static_cast<int>(source(*ei, g));
+      int const to = static_cast<int>(target(*ei, g));
       e_new.emplace_back(fr,to);
     }
 //    std::cout << "Reduced graph as function arguments:" << std::endl;
@@ -332,7 +332,7 @@ graph::planarizeGraph( int vertexCount,
   straight_line_drawing_storage_t
       straight_line_drawing_storage( num_vertices(g) );
   straight_line_drawing_t
-      straight_line_drawing( straight_line_drawing_storage.begin(),
+      const straight_line_drawing( straight_line_drawing_storage.begin(),
                              get(vertex_index,g) );
   // Chrobak-Payne Straight Line Drawing can be performed (vertexCount >= 3)
   chrobak_payne_straight_line_drawing( g,
@@ -354,7 +354,7 @@ graph::planarizeGraph( int vertexCount,
   // Return result
   vector< pair<int,int> > ans;
   for( tie(vi,vi_end) = vertices(g); vi != vi_end; ++vi){
-    coord_t coord(get(straight_line_drawing,*vi));
+    coord_t const coord(get(straight_line_drawing,*vi));
     ans.emplace_back(static_cast<int>(coord.x), static_cast<int>(coord.y));
   }
 
@@ -369,13 +369,13 @@ int graph::countIslands( Powersystem const& pws ){
 
   // Fill the graph (adjacency list) used to check about islands in the topology
   // ---------- Initialize topology graph from powersystem ----------
-  size_t branchCount = pws.getBranchCount();
+  size_t const branchCount = pws.getBranchCount();
   for( size_t k = 0 ; k != branchCount ; ++k ){
     Branch const* br = pws.getBranch(k);
     if( !br ) break;
 
-    int fr = pws.getBus_intId( br->fromBusExtId );
-    int to = pws.getBus_intId( br->toBusExtId );
+    int const fr = pws.getBus_intId( br->fromBusExtId );
+    int const to = pws.getBus_intId( br->toBusExtId );
 //    if( fr<0 || to<0 ) return false;
 
     boost::add_edge( fr, to, Gr );
@@ -407,7 +407,7 @@ bool graph::isPlanar( Powersystem const& pws ){
 
   // ---------- Initialize topology graph from powersystem ----------
   std::vector<std::pair<int,int> > edges;
-  size_t branchCount = pws.getBranchCount();
+  size_t const branchCount = pws.getBranchCount();
   for( size_t k = 0 ; k != branchCount ; ++k ){
 
     // Get next branch
@@ -415,16 +415,16 @@ bool graph::isPlanar( Powersystem const& pws ){
     if( !br )
       break;
 
-    int fr = pws.getBus_intId( br->fromBusExtId );
-    int to = pws.getBus_intId( br->toBusExtId );
+    int const fr = pws.getBus_intId( br->fromBusExtId );
+    int const to = pws.getBus_intId( br->toBusExtId );
 //    if( fr<0 || to<0 ) return false;
 
     // Add edge
-    std::pair<int,int> e = std::pair<int,int>(fr,to);
+    std::pair<int,int> const e = std::pair<int,int>(fr,to);
     edges.push_back( e );
   }
   // Count how many buses exist in the network
-  size_t vertexCount = pws.getBusCount();
+  size_t const vertexCount = pws.getBusCount();
   if ( vertexCount <= 0 )
     return false; // Planarization of an empty powersystem is trivial!
 
@@ -463,7 +463,7 @@ bool graph::isPlanar( int vertexCount, std::vector<std::pair<int,int> > const& e
   kuratowski_edges_t kuratowski_edges;
 
   // ---------- Run Boyer-Myrvold planarity test ----------
-  bool is_planar = boyer_myrvold_planarity_test
+  bool const is_planar = boyer_myrvold_planarity_test
       (
     boyer_myrvold_params::graph = g,
     boyer_myrvold_params::embedding = embedding,

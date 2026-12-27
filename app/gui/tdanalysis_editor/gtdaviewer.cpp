@@ -110,9 +110,9 @@ void GTDAViewer::enterCCTCheckMode(
   return;
 }
 
-void GTDAViewer::_drawBrStabCheck( QPainter& painter ){
+void GTDAViewer::_drawBrStabCheck( QPainter& painter ) const{
 
-  for (auto& brEntry : _brGenStab){
+  for (auto const& brEntry : _brGenStab){
 
     // Determine overall pws stability for fault on branch extId #(brEntry->first)
     bool pwsStable = true;
@@ -145,8 +145,8 @@ void GTDAViewer::_drawBrStabCheckSelectionMarkers( QPainter& painter ){
 
   painter.save(); // save painter options
 
-  map<unsigned int, bool> genStable = _brGenStab[_selected[0].second];
-  for (auto& genEntry : genStable){
+  map<unsigned int, bool> const genStable = _brGenStab[_selected[0].second];
+  for (auto const& genEntry : genStable){
     PwsSchematicModelElement const*
         cd = _smd->element( PWSMODELELEMENTTYPE_GEN, genEntry.first );
     _drawGenStabMarker(painter, *cd, genEntry.second);
@@ -159,7 +159,7 @@ void GTDAViewer::_drawBrStabCheckSelectionMarkers( QPainter& painter ){
 
 void GTDAViewer::_drawBrStabMarker( QPainter& painter,
                                     PwsSchematicModelElement const& brCd,
-                                    bool isStable ){
+                                    bool isStable ) const{
 
   // Assert that argument passed is indeed a branch
   if (brCd.type != PWSMODELELEMENTTYPE_BR ) return;
@@ -172,8 +172,8 @@ void GTDAViewer::_drawBrStabMarker( QPainter& painter,
   painter.setPen( *pen );
 
   // Draw component
-  QPoint P0( static_cast<int>(brCd.x1), static_cast<int>(brCd.y1) );
-  QPoint P1( static_cast<int>(brCd.x2), static_cast<int>(brCd.y2) );
+  QPoint const P0( static_cast<int>(brCd.x1), static_cast<int>(brCd.y1) );
+  QPoint const P1( static_cast<int>(brCd.x2), static_cast<int>(brCd.y2) );
   painter.drawLine( P0, P1 );
 
   // Restore painter options
@@ -184,20 +184,20 @@ void GTDAViewer::_drawBrStabMarker( QPainter& painter,
 
 void GTDAViewer::_drawGenStabMarker( QPainter& painter,
                                      PwsSchematicModelElement const& genCd,
-                                     bool isStable ){
+                                     bool isStable ) const{
   // Assert that argument passed is indeed a branch
   if ( genCd.type != PWSMODELELEMENTTYPE_GEN ) return;
 
   // Find bounding box and augment by 2
-  float top = qMin( genCd.y1, genCd.y2 );
-  float bot = qMax( genCd.y1, genCd.y2 );
-  float lef = qMin( genCd.x1, genCd.x2 );
-  float rig = qMax( genCd.x1, genCd.x2 );
-  QRect rect = QRect( QPoint(static_cast<int>(lef-2),static_cast<int>(top-2)), QPoint(static_cast<int>(rig+2),static_cast<int>(bot+2)) );
+  float const top = qMin( genCd.y1, genCd.y2 );
+  float const bot = qMax( genCd.y1, genCd.y2 );
+  float const lef = qMin( genCd.x1, genCd.x2 );
+  float const rig = qMax( genCd.x1, genCd.x2 );
+  QRect const rect = QRect( QPoint(static_cast<int>(lef-2),static_cast<int>(top-2)), QPoint(static_cast<int>(rig+2),static_cast<int>(bot+2)) );
 
   // Draw selection rectangle
   painter.save();
-  QBrush brush( isStable ? QColor(0,255,0, 128) :  QColor(255,0,0, 128) );
+  QBrush const brush( isStable ? QColor(0,255,0, 128) :  QColor(255,0,0, 128) );
 //  painter.setBrush( brush );
   painter.fillRect( rect, brush );
   painter.restore();
@@ -205,13 +205,13 @@ void GTDAViewer::_drawGenStabMarker( QPainter& painter,
   return;
 }
 
-void GTDAViewer::_drawCCTCheck( QPainter& painter ){
+void GTDAViewer::_drawCCTCheck( QPainter& painter ) const{
 
-  for (auto& brEntry : _cctMap){
+  for (auto const& brEntry : _cctMap){
 
     // Retrieve CCT min & max for each branch
-    double cctMin = brEntry.second.first;
-    double cctMax = brEntry.second.second;
+    double const cctMin = brEntry.second.first;
+    double const cctMax = brEntry.second.second;
 
     // Draw CCT branch marker
     PwsSchematicModelElement const*
@@ -224,7 +224,7 @@ void GTDAViewer::_drawCCTCheck( QPainter& painter ){
 
 void GTDAViewer::_drawCCTBrMarker( QPainter& painter,
                                    PwsSchematicModelElement const& brCd,
-                                   double cctMin, double cctMax ){
+                                   double cctMin, double cctMax ) const{
 
   // Assert that argument passed is indeed a branch
   if (brCd.type != PWSMODELELEMENTTYPE_BR ) return;
@@ -233,20 +233,20 @@ void GTDAViewer::_drawCCTBrMarker( QPainter& painter,
   painter.save();
 
   // Draw CCT min marker
-  QPoint P0( static_cast<int>(brCd.x1), static_cast<int>(brCd.y1) );
-  QPoint P1( static_cast<int>(brCd.x2), static_cast<int>(brCd.y2) );
-  QPointF Pmin( (P0+P1)/2 + QPointF(15,0) );
-  QString CCTMinLabel = QString::asprintf("%3.0f ms",cctMin*1000.0);
+  QPoint const P0( static_cast<int>(brCd.x1), static_cast<int>(brCd.y1) );
+  QPoint const P1( static_cast<int>(brCd.x2), static_cast<int>(brCd.y2) );
+  QPointF const Pmin( (P0+P1)/2 + QPointF(15,0) );
+  QString const CCTMinLabel = QString::asprintf("%3.0f ms",cctMin*1000.0);
 //  QString CCTMinLabel = QString("%0 ms").arg(cctMin*1000.0);
-  QPen* penMin = new QPen( QColor(0,255,0, 128) );
+  QPen const* penMin = new QPen( QColor(0,255,0, 128) );
   painter.setPen( *penMin );
   painter.drawText( Pmin, CCTMinLabel);
 
   // Draw CCT max marker
-  QPointF Pmax( Pmin + QPointF(0,15) );
-  QString CCTMaxLabel = QString::asprintf("%3.0f ms",cctMax*1000.0);
+  QPointF const Pmax( Pmin + QPointF(0,15) );
+  QString const CCTMaxLabel = QString::asprintf("%3.0f ms",cctMax*1000.0);
 //  QString CCTMaxLabel = QString("%0 ms").arg(cctMax*1000.0);
-  QPen* penMax = new QPen( QColor(255,0,0, 128) );
+  QPen const* penMax = new QPen( QColor(255,0,0, 128) );
   painter.setPen( *penMax );
   painter.drawText( Pmax, CCTMaxLabel );
 

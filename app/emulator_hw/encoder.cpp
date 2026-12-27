@@ -1035,7 +1035,7 @@ void encoder::detail::encode_GPFADCDACgot(Slice const& sl,
   int32_t tempMSB = 0, tempLSB = 0, temp = 0;
   size_t rows = 0, cols = 0;
   sl.ana.size(rows,cols);
-  size_t atomCount = rows*cols;
+  size_t const atomCount = rows*cols;
   vector<pair<int,int> > pos = sl.dig.pipe_GPFPQ.position();
 
   adcGain_conf.clear();
@@ -1071,7 +1071,7 @@ void encoder::detail::encode_GPFADCDACgot(Slice const& sl,
   // ------------------------------
   adcOffset_conf.clear();
   double real_offset = NAN, imag_offset = NAN;
-  int32_t mask12 = (1<<12) - 1;
+  int32_t const mask12 = (1<<12) - 1;
   for (size_t k=0; k!=atomCount; ++k){
     if (k < sl.dig.pipe_GPFPQ.element_count()){
       Atom const* am = sl.ana.getAtom(pos[k].first,pos[k].second);
@@ -1172,7 +1172,7 @@ void encoder::detail::encode_GPFpositions(Slice const& sl,
 
   int32_t temp(0);
   int32_t temp5bit(0);
-  int32_t mask5bit = (1<<5)-1;  // 0b00000000000000000000000000011111
+  int32_t const mask5bit = (1<<5)-1;  // 0b00000000000000000000000000011111
 
   // ***** node count (nodeCount_conf) *****
   temp = 0;
@@ -1271,7 +1271,7 @@ void encoder::detail::encode_GPFIinit(Slice const& sl, vector<uint32_t>& icar_co
     }
   }
 
-  size_t atomCount = rows*cols;
+  size_t const atomCount = rows*cols;
   int32_t tempMSB = 0, tempLSB = 0, temp = 0;
   // --------- Icartesian ---------
   // 31    24 23      12 11       0
@@ -1284,12 +1284,12 @@ void encoder::detail::encode_GPFIinit(Slice const& sl, vector<uint32_t>& icar_co
   vector<pair<int,int> > pos = pipePQ.position();
   for (size_t k=0; k!=pipePQ.element_count(); ++k){
     // Get the atom which corresponds to the current node
-    int ver = pos[k].first;
-    int hor = pos[k].second;
+    int const ver = pos[k].first;
+    int const hor = pos[k].second;
     Atom const* atom = sl.ana.getAtom(ver,hor);
 
     // Get the (original, perfect, uncalibrated) current that is stored in the pipelines
-    complex<double> I0 = pipePQ.I0[k];
+    complex<double> const I0 = pipePQ.I0[k];
     double Ireal =  I0.real();
     double Iimag = -I0.imag();
 
@@ -1303,7 +1303,7 @@ void encoder::detail::encode_GPFIinit(Slice const& sl, vector<uint32_t>& icar_co
     Iimag *= atom->node.real_dac_gain_corr;   // real_dac_gain_corr is a multiplicative factor, so no translation is required
 
     // Form the word
-    int32_t mask12 = (1<<12) - 1;
+    int32_t const mask12 = (1<<12) - 1;
     detail::form_word(Ireal, 12, 7, true, &tempLSB);
     detail::form_word(Iimag, 12, 7, true, &tempMSB);
     if (calibrated){ // Only if calibration data is available subtract one "HARDSUBSTRACT" from the intermediate results
@@ -1315,7 +1315,7 @@ void encoder::detail::encode_GPFIinit(Slice const& sl, vector<uint32_t>& icar_co
     temp = (tempMSB<<12)|(tempLSB);
 
     // Write it to the _conf (using nodeId indexing)
-    size_t nodeId = pipePQ.calculate_pseudo_id(ver, hor);
+    size_t const nodeId = pipePQ.calculate_pseudo_id(ver, hor);
     icar_conf[nodeId] = static_cast<uint32_t>(temp);
   }
   // Include the slack in the cartesian configuration
@@ -1331,12 +1331,12 @@ void encoder::detail::encode_GPFIinit(Slice const& sl, vector<uint32_t>& icar_co
   pos = pipeSlack.position();
   for (size_t k(0); k!=pipeSlack.element_count(); ++k){
     // Get the atom which corresponds to the current node
-    int ver = pos[k].first;
-    int hor = pos[k].second;
+    int const ver = pos[k].first;
+    int const hor = pos[k].second;
     Atom const* atom = sl.ana.getAtom(ver,hor);
 
     // Get the (original, perfect, uncalibrated) current that is stored in the pipelines
-    complex<double> I0 = pipeSlack.I0[k];
+    complex<double> const I0 = pipeSlack.I0[k];
     double Ireal = -  I0.real() ;
     double Iimag = -(-I0.imag());
 
@@ -1350,7 +1350,7 @@ void encoder::detail::encode_GPFIinit(Slice const& sl, vector<uint32_t>& icar_co
     Iimag *= atom->node.real_dac_gain_corr;   // real_dac_gain_corr is a multiplicative factor, so no translation is required
 
     // Form the word
-    int32_t mask12 = (1<<12) - 1;
+    int32_t const mask12 = (1<<12) - 1;
     detail::form_word(Ireal, 12, 7, true, &tempLSB);
     detail::form_word(Iimag, 12, 7, true, &tempMSB);
     if (calibrated){ // Only if calibration data is available subtract "HARDSUBSTRACT" from the intermediate results
@@ -1362,7 +1362,7 @@ void encoder::detail::encode_GPFIinit(Slice const& sl, vector<uint32_t>& icar_co
     temp = (tempMSB<<12)|(tempLSB);
 
     // Write it to the _conf (using nodeId indexing)
-    size_t nodeId = pipeSlack.calculate_pseudo_id(ver, hor);
+    size_t const nodeId = pipeSlack.calculate_pseudo_id(ver, hor);
     icar_conf[nodeId] = static_cast<uint32_t>(temp);
   }
 
@@ -1374,7 +1374,7 @@ void encoder::detail::encode_GPFIinit(Slice const& sl, vector<uint32_t>& icar_co
   // -------------------------------
   ipol_conf.resize(atomCount,0);
   for (size_t k=0; k!=pipePQ.element_count(); ++k){
-    complex<double> I0 = pipePQ.I0[k];
+    complex<double> const I0 = pipePQ.I0[k];
     detail::form_word(std::abs(I0) , 16, 11, true, &tempLSB);
     detail::form_word(std::arg(I0) , 16, 10, true, &tempMSB);
     temp = (tempMSB<<16)|(tempLSB);
@@ -1388,7 +1388,7 @@ void encoder::detail::encode_GPFIinit(Slice const& sl, vector<uint32_t>& icar_co
 void encoder::detail::encode_GPFPQsetpoints(Slice const& sl, vector<uint32_t>& pqset_conf){
   size_t rows = 0, cols = 0;
   sl.ana.size(rows, cols);
-  size_t atomCount = rows*cols;
+  size_t const atomCount = rows*cols;
 
   pqset_conf.resize(atomCount,0);
   int32_t tempMSB = 0, tempLSB = 0, temp = 0;
@@ -1428,7 +1428,7 @@ void encoder::detail::encode_DCPFgot(Slice const& sl, vector<uint32_t>& got_conf
   // 00000000 [       temp        ]
   // ------------------------------
   int32_t tempMSB = 0, tempLSB = 0, temp = 0;
-  int32_t mask12 = (1 << 12) - 1;
+  int32_t const mask12 = (1 << 12) - 1;
   for (size_t k(0);k!=MAX_VERATOMCOUNT;++k){
     for (size_t m(0);m!=MAX_HORATOMCOUNT;++m){
       // An element is added into the P-node pipeline only if there is a
@@ -1437,16 +1437,16 @@ void encoder::detail::encode_DCPFgot(Slice const& sl, vector<uint32_t>& got_conf
         Atom const* am = sl.ana.getAtom(k,m);
 
         // gain
-        double imag_gain = sl.ana.ADCGain * am->node.imag_adc_gain_corr;
-        double real_gain = sl.ana.ADCGain * am->node.real_adc_gain_corr;
+        double const imag_gain = sl.ana.ADCGain * am->node.imag_adc_gain_corr;
+        double const real_gain = sl.ana.ADCGain * am->node.real_adc_gain_corr;
         detail::form_word(imag_gain, 13, 10, true, &tempMSB);
         detail::form_word(real_gain, 13, 10, true, &tempLSB);
         temp = (tempMSB << 13) | (tempLSB);
         gain_conf.push_back(static_cast<uint32_t>(temp));
 
         // offset
-        double imag_offset = sl.ana.ADCOffset + am->node.imag_adc_offset_corr;
-        double real_offset = sl.ana.ADCOffset + am->node.real_adc_offset_corr;
+        double const imag_offset = sl.ana.ADCOffset + am->node.imag_adc_offset_corr;
+        double const real_offset = sl.ana.ADCOffset + am->node.real_adc_offset_corr;
         tempMSB = static_cast<int32_t>(auxiliary::round(imag_offset/DAC_DEF_OUTMAX*pow(2,12)));
         tempMSB &= mask12;
         tempLSB = static_cast<int32_t>(auxiliary::round(real_offset/DAC_DEF_OUTMAX*pow(2,12)));
@@ -1487,7 +1487,7 @@ void encoder::detail::encode_DCPFpositions(Slice const& sl,
 
   int32_t temp     = 0;         // (32bit) word to be appended to p/th-pos_conf
   int32_t temp5bit = 0;         // 5bit-pos of the element currently under examination
-  int32_t mask5bit = (1<<5)-1;  // 0b00000000000000000000000000011111
+  int32_t const mask5bit = (1<<5)-1;  // 0b00000000000000000000000000011111
 
   // ----- P-nodes as IInjections -----
   size_t Ielements(0);
@@ -1574,7 +1574,7 @@ void encoder::detail::encode_DCPFI(Slice const& sl, vector<uint32_t>& i_conf){
   // 00000000 00000000 [  temp  ]
   // ----------------------------
   int32_t temp = 0;
-  int32_t mask12bit = (1<<12)-1;  // 0b00000000000000000000111111111111
+  int32_t const mask12bit = (1<<12)-1;  // 0b00000000000000000000111111111111
   for (size_t k(0); k!=MAX_VERATOMCOUNT; ++k){
     for (size_t m(0); m!=MAX_HORATOMCOUNT; ++m){
       auto nodeId = static_cast<size_t>(k*MAX_HORATOMCOUNT+m+1);
@@ -1584,10 +1584,10 @@ void encoder::detail::encode_DCPFI(Slice const& sl, vector<uint32_t>& i_conf){
         i_conf[nodeId] = temp;
       } else if (sl.dig.injectionTypes.at(k).at(m)==NODE_VINJECTION){
         // The corrected DAC code has to be written in i_conf, if the node is a V injection
-        double realV = sl.dig.VInjections.at(k).at(m)+sl.ana.real_voltage_ref.out();
+        double const realV = sl.dig.VInjections.at(k).at(m)+sl.ana.real_voltage_ref.out();
         // Node DAC value 4095 is max tap setting, giving 5Volts * 4095/4096 as max V out
-        double Vmax = NODE_DAC_MAXOUT*(pow(2,NODE_DAC_RES)-1)/pow(2,NODE_DAC_RES);
-        double normalizedRealV = realV/Vmax; // [0,1]
+        double const Vmax = NODE_DAC_MAXOUT*(pow(2,NODE_DAC_RES)-1)/pow(2,NODE_DAC_RES);
+        double const normalizedRealV = realV/Vmax; // [0,1]
         double VtapD = normalizedRealV*(pow(2,NODE_DAC_RES)-1); // convert to tap (double)
         VtapD = auxiliary::round(VtapD); // round double
         temp = static_cast<int32_t>(VtapD); // cast into uint
@@ -1645,7 +1645,7 @@ void encoder::detail::encode_TDADCgGain(Slice const& sl, vector<uint32_t>& adcgG
   int32_t tempMSB = 0, tempLSB = 0, temp = 0;
   size_t rows = 0, cols = 0;
   sl.ana.size(rows,cols);
-  size_t atomCount = rows*cols;
+  size_t const atomCount = rows*cols;
   vector<pair<int,int> > pos = sl.dig.pipe_TDgen.position();
   double real_gain = NAN, imag_gain = NAN;
   for (size_t k=0; k!=atomCount; ++k){
@@ -1677,10 +1677,10 @@ void encoder::detail::encode_TDADCgOffset(Slice const& sl, vector<uint32_t>& adc
   int32_t tempMSB = 0, tempLSB = 0, temp = 0;
   size_t rows = 0, cols = 0;
   sl.ana.size(rows,cols);
-  size_t atomCount = rows*cols;
+  size_t const atomCount = rows*cols;
   vector<pair<int,int> > pos = sl.dig.pipe_TDgen.position();
   double real_offset = NAN, imag_offset = NAN;
-  int32_t mask12 = (1 << 12) - 1;
+  int32_t const mask12 = (1 << 12) - 1;
   for (size_t  k = 0 ; k != atomCount ; ++k){
 
     if ( k < sl.dig.pipe_TDgen.element_count() ){
@@ -1712,7 +1712,7 @@ void encoder::detail::encode_TDADCzGain(Slice const& sl, vector<uint32_t>& adczG
   int32_t tempMSB = 0, tempLSB = 0, temp = 0;
   size_t rows = 0, cols = 0;
   sl.ana.size(rows,cols);
-  size_t atomCount = rows*cols;
+  size_t const atomCount = rows*cols;
   vector<pair<int,int> > pos = sl.dig.pipe_TDzload.position();
   double real_gain = NAN, imag_gain = NAN;
   for (size_t k=0; k!=atomCount; ++k){
@@ -1743,10 +1743,10 @@ void encoder::detail::encode_TDADCzOffset(Slice const& sl, vector<uint32_t>& adc
   int32_t tempMSB = 0, tempLSB = 0, temp = 0;
   size_t rows = 0, cols = 0;
   sl.ana.size(rows,cols);
-  size_t atomCount = rows*cols;
+  size_t const atomCount = rows*cols;
   vector<pair<int,int> > pos = sl.dig.pipe_TDzload.position();
   double real_offset = NAN, imag_offset = NAN;
-  int32_t mask12 = (1 << 12) - 1;
+  int32_t const mask12 = (1 << 12) - 1;
   for (size_t k=0; k!=atomCount; ++k){
     if ( k < sl.dig.pipe_TDzload.element_count() ){
       Atom const* am = sl.ana.getAtom(pos[k].first,pos[k].second);
@@ -1777,7 +1777,7 @@ void encoder::detail::encode_TDADCiGain(Slice const& sl, vector<uint32_t>& adciG
   int32_t tempMSB = 0, tempLSB = 0, temp = 0;
   size_t rows = 0, cols = 0;
   sl.ana.size(rows,cols);
-  size_t atomCount = rows*cols;
+  size_t const atomCount = rows*cols;
   vector<pair<int,int> > pos = sl.dig.pipe_TDiload.position();
   double real_gain = NAN, imag_gain = NAN;
   for (size_t k=0; k!=atomCount; ++k){
@@ -1808,10 +1808,10 @@ void encoder::detail::encode_TDADCiOffset(Slice const& sl, vector<uint32_t>& adc
   int32_t tempMSB = 0, tempLSB = 0, temp = 0;
   size_t rows = 0, cols = 0;
   sl.ana.size(rows,cols);
-  size_t atomCount = rows*cols;
+  size_t const atomCount = rows*cols;
   vector<pair<int,int> > pos = sl.dig.pipe_TDiload.position();
   double real_offset = NAN, imag_offset = NAN;
-  int32_t mask12 = (1 << 12) - 1;
+  int32_t const mask12 = (1 << 12) - 1;
   for (size_t k=0; k!=atomCount; ++k){
     if ( k < sl.dig.pipe_TDiload.element_count() ){
       Atom const* am = sl.ana.getAtom(pos[k].first,pos[k].second);
@@ -1915,7 +1915,7 @@ void encoder::detail::encode_TDgenerators(Slice const& sl,
 
   // ********** gen_conf3 **********
   int64_t temp64 = 0;
-  int64_t mask32 = (1LL << 32) - 1;
+  int64_t const mask32 = (1LL << 32) - 1;
 //  cout << "mask32 = " << mask32 << endl;
   // IG1 Past input values for generators: Accelerating power
   for (size_t  k = 0 ; k != sl.dig.pipe_TDgen.element_count_max() ; ++k ){
@@ -1986,7 +1986,7 @@ void encoder::detail::encode_TDIinit(Slice const& sl, vector<uint32_t>& iInit_co
 
   size_t rows = 0, cols = 0;
   sl.ana.size(rows, cols);
-  size_t atomCount = rows*cols;
+  size_t const atomCount = rows*cols;
 
   // Try to detect whether the board has been calibrated
   bool calibrated(false);
@@ -2034,12 +2034,12 @@ void encoder::detail::encode_TDIinit(Slice const& sl, vector<uint32_t>& iInit_co
   for (size_t k=0; k!=pipeG.element_count(); ++k){
 
     // Get the atom which corresponds to the current node
-    int ver = pos[k].first;
-    int hor = pos[k].second;
+    int const ver = pos[k].first;
+    int const hor = pos[k].second;
     Atom const* atom = sl.ana.getAtom(ver,hor);
 
     // Get the (original, perfect, uncalibrated) current that is stored in the pipelines
-    complex<double> I0 = pipeG.I0[k];
+    complex<double> const I0 = pipeG.I0[k];
     double Ireal =  I0.real() ;
     double Iimag = -I0.imag();
 
@@ -2053,7 +2053,7 @@ void encoder::detail::encode_TDIinit(Slice const& sl, vector<uint32_t>& iInit_co
     Iimag *= atom->node.real_dac_gain_corr;   // real_dac_gain_corr is a multiplicative factor, so no translation is required
 
     // Form the word
-    int32_t mask12 = (1<<12) - 1;
+    int32_t const mask12 = (1<<12) - 1;
     detail::form_word(Ireal, 12, 7, true, &tempLSB);
     detail::form_word(Iimag, 12, 7, true, &tempMSB);
     if (calibrated){ // Only if calibration data is available subtract "HARDSUBSTRACT" from the intermediate results
@@ -2065,7 +2065,7 @@ void encoder::detail::encode_TDIinit(Slice const& sl, vector<uint32_t>& iInit_co
     temp = (tempMSB << 12) | (tempLSB);
 
     // Write it to conf
-    size_t nodeId = pipeG.calculate_pseudo_id(ver,hor);
+    size_t const nodeId = pipeG.calculate_pseudo_id(ver,hor);
     iInit_conf[nodeId] = static_cast<uint32_t>(temp);
   }
 
@@ -2075,12 +2075,12 @@ void encoder::detail::encode_TDIinit(Slice const& sl, vector<uint32_t>& iInit_co
   for (size_t k=0; k!=pipeI.element_count(); ++k){
 
     // Get the atom which corresponds to the current node
-    int ver = pos[k].first;
-    int hor = pos[k].second;
+    int const ver = pos[k].first;
+    int const hor = pos[k].second;
     Atom const* atom = sl.ana.getAtom(ver,hor);
 
     // Get the (original, perfect, uncalibrated) current that is stored in the pipelines
-    complex<double> I0 = pipeI.Iconst[k];
+    complex<double> const I0 = pipeI.Iconst[k];
     double Ireal =   -I0.real() ;
     double Iimag = -(-I0.imag());
 
@@ -2094,7 +2094,7 @@ void encoder::detail::encode_TDIinit(Slice const& sl, vector<uint32_t>& iInit_co
     Iimag *= atom->node.real_dac_gain_corr;   // real_dac_gain_corr is a multiplicative factor, so no translation is required
 
     // Form the word
-    int32_t mask12 = (1<<12) - 1;
+    int32_t const mask12 = (1<<12) - 1;
     detail::form_word(Ireal, 12, 7, true, &tempLSB);
     detail::form_word(Iimag, 12, 7, true, &tempMSB);
     if (calibrated){ // Only if calibration data is available subtract "HARDSUBSTRACT" from the intermediate results
@@ -2106,7 +2106,7 @@ void encoder::detail::encode_TDIinit(Slice const& sl, vector<uint32_t>& iInit_co
     temp = (tempMSB << 12) | (tempLSB);
 
     // Write it to conf
-    size_t nodeId = pipeI.calculate_pseudo_id(ver,hor);
+    size_t const nodeId = pipeI.calculate_pseudo_id(ver,hor);
     iInit_conf[nodeId] = static_cast<uint32_t>(temp);
   }
 
@@ -2116,12 +2116,12 @@ void encoder::detail::encode_TDIinit(Slice const& sl, vector<uint32_t>& iInit_co
   for (size_t k=0; k!=pipeZ.element_count(); ++k){
 
     // Get the atom which corresponds to the current node
-    int ver = pos[k].first;
-    int hor = pos[k].second;
+    int const ver = pos[k].first;
+    int const hor = pos[k].second;
     Atom const* atom = sl.ana.getAtom(ver,hor);
 
     // Get the (original, perfect, uncalibrated) current that is stored in the pipelines
-    complex<double> I0 = pipeZ.I0[k];
+    complex<double> const I0 = pipeZ.I0[k];
     double Ireal =   -I0.real() ;
     double Iimag = -(-I0.imag());
 
@@ -2135,7 +2135,7 @@ void encoder::detail::encode_TDIinit(Slice const& sl, vector<uint32_t>& iInit_co
     Iimag *= atom->node.real_dac_gain_corr;   // real_dac_gain_corr is a multiplicative factor, so no translation is required
 
     // Form the word
-    int32_t mask12 = (1<<12) - 1;
+    int32_t const mask12 = (1<<12) - 1;
     detail::form_word(Ireal, 12, 7, true, &tempLSB);
     detail::form_word(Iimag, 12, 7, true, &tempMSB);
     if (calibrated){ // Only if calibration data is available subtract "HARDSUBSTRACT" from the intermediate results
@@ -2147,7 +2147,7 @@ void encoder::detail::encode_TDIinit(Slice const& sl, vector<uint32_t>& iInit_co
     temp = (tempMSB << 12) | (tempLSB);
 
     // Write it to conf
-    size_t nodeId = pipeZ.calculate_pseudo_id(ver,hor);
+    size_t const nodeId = pipeZ.calculate_pseudo_id(ver,hor);
     iInit_conf[nodeId] = static_cast<uint32_t>(temp);
   }
 
@@ -2157,12 +2157,12 @@ void encoder::detail::encode_TDIinit(Slice const& sl, vector<uint32_t>& iInit_co
   for (size_t k=0; k!=pipeP.element_count(); ++k){
 
     // Get the atom which corresponds to the current node
-    int ver = pos[k].first;
-    int hor = pos[k].second;
+    int const ver = pos[k].first;
+    int const hor = pos[k].second;
     Atom const* atom = sl.ana.getAtom(ver,hor);
 
     // Get the (original, perfect, uncalibrated) current that is stored in the pipelines
-    complex<double> I0 = pipeP.I0[k];
+    complex<double> const I0 = pipeP.I0[k];
     double Ireal =   -I0.real() ;
     double Iimag = -(-I0.imag());
 
@@ -2176,7 +2176,7 @@ void encoder::detail::encode_TDIinit(Slice const& sl, vector<uint32_t>& iInit_co
     Iimag *= atom->node.real_dac_gain_corr;   // real_dac_gain_corr is a multiplicative factor, so no translation is required
 
     // Form the word
-    int32_t mask12 = (1<<12) - 1;
+    int32_t const mask12 = (1<<12) - 1;
     detail::form_word(Ireal, 12, 7, true, &tempLSB );
     detail::form_word(Iimag, 12, 7, true, &tempMSB );
     if (calibrated){ // Only if calibration data is available subtract "HARDSUBSTRACT" from the intermediate results
@@ -2188,7 +2188,7 @@ void encoder::detail::encode_TDIinit(Slice const& sl, vector<uint32_t>& iInit_co
     temp = (tempMSB << 12) | (tempLSB);
 
     // Write it to conf
-    size_t nodeId = pipeP.calculate_pseudo_id(ver,hor);
+    size_t const nodeId = pipeP.calculate_pseudo_id(ver,hor);
     iInit_conf[nodeId] = static_cast<uint32_t>(temp);
   }
 
@@ -2221,7 +2221,7 @@ void encoder::detail::encode_TDpositions(Slice const& sl, vector<uint32_t>& pos_
   size_t k = 0;
   int32_t temp = 0;
   int32_t temp5bit = 0;
-  int32_t mask5bit = (1<<5)-1;  // 0b00000000000000000000000000011111
+  int32_t const mask5bit = (1<<5)-1;  // 0b00000000000000000000000000011111
 
   // ***** generator positions *****
 //  for (k=0; k!=sl.dig.pipe_TDgen.element_count_max(); ++k){
@@ -2353,7 +2353,7 @@ void encoder::detail::encode_TDpositions(Slice const& sl, vector<uint32_t>& pos_
 
 void encoder::detail::encode_TDDACGain(Slice const& sl, vector<uint32_t>& dacGain_conf){
   int32_t tempMSB = 0, tempLSB = 0, temp = 0;
-  int32_t mask12 = (1<<12) - 1;
+  int32_t const mask12 = (1<<12) - 1;
   size_t rows = 0, cols = 0;
   sl.ana.size(rows,cols);
   dacGain_conf.clear();
@@ -2384,7 +2384,7 @@ void encoder::detail::encode_TDDACGain(Slice const& sl, vector<uint32_t>& dacGai
 
 void encoder::detail::encode_TDDACOffset(Slice const& sl, vector<uint32_t>& dacOffset_conf){
   int32_t tempMSB = 0, tempLSB = 0, temp = 0;
-  int32_t mask12 = (1<<12) - 1;
+  int32_t const mask12 = (1<<12) - 1;
   size_t rows = 0, cols = 0;
   sl.ana.size(rows,cols);
   dacOffset_conf.clear();
@@ -2446,10 +2446,10 @@ int encoder::detail::form_word(double val, size_t total_bits, size_t decimal_bit
     // invalid arguments! 'val' is negative and flag 'isSigned' set to false
     return 3;
 
-  int32_t limit_u = (1 << total_bits) - 1;
-  int32_t limit_s_hi = (+1 << (total_bits-1) ) - 1;
-  int32_t limit_s_lo = -limit_s_hi - 1;
-  int32_t mask = limit_u;
+  int32_t const limit_u = (1 << total_bits) - 1;
+  int32_t const limit_s_hi = (+1 << (total_bits-1) ) - 1;
+  int32_t const limit_s_lo = -limit_s_hi - 1;
+  int32_t const mask = limit_u;
   auto tempword = static_cast<int32_t>( val * (1 << decimal_bits) );
   if (isSigned){
     if ( tempword > limit_s_hi )
@@ -2482,10 +2482,10 @@ int encoder::detail::form_word( double val,
     // invalid arguments! 'val' is negative and flag 'isSigned' set to false
     return 3;
 
-  int64_t limit_u = (1LL << total_bits) - 1LL;
-  int64_t limit_s_hi = (+1LL << (total_bits-1) ) - 1LL;
-  int64_t limit_s_lo = -limit_s_hi - 1;
-  int64_t mask = limit_u;
+  int64_t const limit_u = (1LL << total_bits) - 1LL;
+  int64_t const limit_s_hi = (+1LL << (total_bits-1) ) - 1LL;
+  int64_t const limit_s_lo = -limit_s_hi - 1;
+  int64_t const mask = limit_u;
   auto tempword = static_cast<int64_t>( val * static_cast<double>( 1LL << decimal_bits) );
   if (isSigned){
     if ( tempword > limit_s_hi )

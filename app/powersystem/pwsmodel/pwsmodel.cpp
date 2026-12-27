@@ -102,7 +102,7 @@ int PwsModel::addElement( int type, unsigned int extId,
 int PwsModel::remElement( int type, unsigned int extId ){
 
   // TODO: check argument validity!
-  int mdlId = getElement_mdlId( type, extId );
+  int const mdlId = getElement_mdlId( type, extId );
 
   switch ( type ){
   case PWSMODELELEMENTTYPE_BUS:

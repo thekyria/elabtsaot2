@@ -61,7 +61,7 @@ class SliceWidget : public QFrame{
  protected:
 
   virtual void _drawNode( QPainter& painter, QPointF p,
-                          unsigned int row, unsigned int col );
+                          unsigned int row, unsigned int col ) const;
 
   // slice related members
   Slice const* _slc;

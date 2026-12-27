@@ -60,7 +60,7 @@ int Potentiometer::set_rab(double rab, bool updateTap){
   if (updateTap){
     ans = set_r( _r, nullptr, true );
   } else {
-    int temp_r = static_cast<int>(r_from_tap( _tap, _rab, _rw, _swA ));
+    int const temp_r = static_cast<int>(r_from_tap( _tap, _rab, _rw, _swA ));
     if ( temp_r < 0 ){
       ans = 2;
     } else{
@@ -83,7 +83,7 @@ int Potentiometer::set_rw(double rw, bool updateTap){
   if ( updateTap ){
     ans = set_r( _r, nullptr, true );
   } else {
-    int temp_r = static_cast<int>(r_from_tap( _tap, _rab, _rw, _swA ));
+    int const temp_r = static_cast<int>(r_from_tap( _tap, _rab, _rw, _swA ));
     if ( temp_r < 0 ){
       ans = 2;
     } else{
@@ -96,8 +96,8 @@ int Potentiometer::set_rw(double rw, bool updateTap){
 
 int Potentiometer::set_r(double r, double* p_rMismatch, bool force){
 
-  double rmin = _swA ? parallel_r( _rw, _rab) : _rw;
-  double rmax = getRMax();
+  double const rmin = _swA ? parallel_r( _rw, _rab) : _rw;
+  double const rmax = getRMax();
   // Check that asked for resistance is within limits
   if ( r >= rmax ){
     // If the resistance value asked for is above the maximum achievable
@@ -128,7 +128,7 @@ int Potentiometer::set_r(double r, double* p_rMismatch, bool force){
   // The resistance asked for is within the achievable limits of the
   // potentiometer. So calculate the respective tap setting and update
   // accordingly.
-  int new_tap = tap_from_r( r, _rab, _rw, _swA );
+  int const new_tap = tap_from_r( r, _rab, _rw, _swA );
   if ( new_tap < 0 )
     return 3;
 
@@ -161,7 +161,7 @@ int Potentiometer::set_swA(bool status, bool updateTap){
   if ( updateTap ){
     ans = set_r( _r, nullptr, true );
   } else {
-    int temp_r = static_cast<int>(r_from_tap( _tap, _rab, _rw, _swA ));
+    int const temp_r = static_cast<int>(r_from_tap( _tap, _rab, _rw, _swA ));
     if ( temp_r < 0 ){
       ans = 1;
     } else{
@@ -182,11 +182,11 @@ unsigned int Potentiometer::tap_max() const{ return _tap_max; }
 bool Potentiometer::sw() const{ return _sw; }
 bool Potentiometer::swA() const{ return _swA; }
 double Potentiometer::getRMin() const{
-  double rmin = _swA ? parallel_r(_rw,_rab) : _rw;
+  double const rmin = _swA ? parallel_r(_rw,_rab) : _rw;
   return rmin;
 }
 double Potentiometer::getRMax() const{
-  double rmax = _swA ? _rab : _rw+_rab;
+  double const rmax = _swA ? _rab : _rw+_rab;
   return rmax;
 }
 

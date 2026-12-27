@@ -97,9 +97,9 @@ void TestIo::powersystemXmlRoundTrip() {
   pws.getBranch(size_t(1))->status = false;
   QCOMPARE(pws.validate(), 0);
 
-  QTemporaryDir dir;
+  QTemporaryDir const dir;
   QVERIFY(dir.isValid());
-  std::string path = dir.filePath("pws.xml").toStdString();
+  std::string const path = dir.filePath("pws.xml").toStdString();
   QCOMPARE(io::exportPowersystem(path, &pws), 0);
 
   Powersystem back("empty", 1, 1);
@@ -147,9 +147,9 @@ void TestIo::powersystemXmlRoundTrip() {
 void TestIo::powersystemXmlRejectsInvalidFile() {
   Powersystem pws = threeBusSystem();
   QCOMPARE(pws.validate(), 0);
-  QTemporaryDir dir;
+  QTemporaryDir const dir;
   QVERIFY(dir.isValid());
-  QString path = dir.filePath("pws.xml");
+  QString const path = dir.filePath("pws.xml");
   QCOMPARE(io::exportPowersystem(path.toStdString(), &pws), 0);
 
   // The file as written passes the schema
@@ -158,7 +158,7 @@ void TestIo::powersystemXmlRejectsInvalidFile() {
   // A non-numeric base frequency does not
   QFile file(path);
   QVERIFY(file.open(QIODevice::ReadOnly));
-  QByteArray xml = file.readAll();
+  QByteArray const xml = file.readAll();
   file.close();
   QByteArray broken = xml;
   broken.replace("<baseFreq> 50.000000000000 </baseFreq>", "<baseFreq> fifty </baseFreq>");
@@ -219,9 +219,9 @@ void TestIo::schematicXmlRoundTrip() {
   QCOMPARE(smd.init(), 0);
   QVERIFY(elementCount(smd) > 0);
 
-  QTemporaryDir dir;
+  QTemporaryDir const dir;
   QVERIFY(dir.isValid());
-  QString first = dir.filePath("first.xml"), second = dir.filePath("second.xml");
+  QString const first = dir.filePath("first.xml"), second = dir.filePath("second.xml");
   QCOMPARE(io::exportSchematic(first.toStdString(), &smd), 0);
   PwsSchematicModel back;
   QCOMPARE(io::importSchematic(first.toStdString(), &back), 0);
@@ -240,9 +240,9 @@ void TestIo::mappingXmlRoundTrip() {
   QVERIFY(elementCount(mmd) > 0);
   mmd.autoMapping();
 
-  QTemporaryDir dir;
+  QTemporaryDir const dir;
   QVERIFY(dir.isValid());
-  QString first = dir.filePath("first.xml"), second = dir.filePath("second.xml");
+  QString const first = dir.filePath("first.xml"), second = dir.filePath("second.xml");
   QCOMPARE(io::exportMapping(first.toStdString(), &mmd), 0);
   QVERIFY(readAll(first).contains("<mapped> 1 </mapped>"));
   PwsMapperModel back(&pws, &emuhw);
@@ -310,9 +310,9 @@ void TestIo::scenarioSetXmlRoundTrip() {
   scs.scenarios.push_back(a);
   scs.scenarios.push_back(b);
 
-  QTemporaryDir dir;
+  QTemporaryDir const dir;
   QVERIFY(dir.isValid());
-  QString first = dir.filePath("first.xml"), second = dir.filePath("second.xml");
+  QString const first = dir.filePath("first.xml"), second = dir.filePath("second.xml");
   QCOMPARE(io::exportScenarioSet(first.toStdString(), &scs), 0);
   ScenarioSet back;
   QCOMPARE(io::importScenarioSet(first.toStdString(), &back), 0);
@@ -324,12 +324,12 @@ void TestIo::scenarioSetXmlRoundTrip() {
 }
 
 void TestIo::exportsHandleBadAndLongPaths() {
-  Powersystem pws = threeBusSystem();
-  QTemporaryDir dir;
+  Powersystem const pws = threeBusSystem();
+  QTemporaryDir const dir;
   QVERIFY(dir.isValid());
 
   // A file that cannot be created gives an error code, not a crash
-  std::string missing = dir.filePath("no/such/dir/pws.xml").toStdString();
+  std::string const missing = dir.filePath("no/such/dir/pws.xml").toStdString();
   QVERIFY(io::exportPowersystem(missing, &pws) != 0);
   QVERIFY(io::exportScenarioSet(missing, nullptr) != 0);
 
@@ -338,9 +338,9 @@ void TestIo::exportsHandleBadAndLongPaths() {
   int const fileLength = 60;
   int const subLength = 230 - int(dir.path().size()) - fileLength - 6;
   QVERIFY(subLength > 0);
-  QString sub = QString(subLength, QChar('d'));
+  QString const sub = QString(subLength, QChar('d'));
   QVERIFY(QDir(dir.path()).mkdir(sub));
-  QString path =
+  QString const path =
       dir.filePath(sub + "/" + QString(fileLength, QChar('f')) + ".xml");
   QCOMPARE(path.size(), 230);
   QCOMPARE(io::exportPowersystem(path.toStdString(), &pws), 0);
@@ -363,7 +363,7 @@ void TestIo::resultsDigest() {
            QStringLiteral("3CBCC77D E769B054 113203E9 1112E17C C097BBC7 \n"));
 
   // A results file keeps it
-  QTemporaryDir dir;
+  QTemporaryDir const dir;
   QVERIFY(dir.isValid());
   std::string const file = dir.filePath(QStringLiteral("9-bus.res")).toStdString();
   QCOMPARE(io::exportTDResults(file, &res), 0);

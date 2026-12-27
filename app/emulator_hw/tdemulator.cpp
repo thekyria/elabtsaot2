@@ -156,7 +156,7 @@ int TDEmulator::resetEmulation( bool waitForAck ){
 //    resetData.push_back( static_cast<uint32_t>(0) );
 //    resetData.push_back( static_cast<uint32_t>(0) );
 //    resetData.push_back( static_cast<uint32_t>(0) );
-    int ans = _emu->usbWrite( k, 556, resetData );
+    int const ans = _emu->usbWrite( k, 556, resetData );
     if ( ans ) return static_cast<int>(k);
 
     cout << "TDEmulator::resetEmulation(): ";
@@ -166,8 +166,8 @@ int TDEmulator::resetEmulation( bool waitForAck ){
 
   // Check for stop code 3333 denoting that the reset was successfully performed
   if ( waitForAck ){
-    vector<int> stopCodes( _emu->getUSBDevicesCount(), 3333 );
-    int ans =_waitForStopCodes( stopCodes, 5.0 );
+    vector<int> const stopCodes( _emu->getUSBDevicesCount(), 3333 );
+    int const ans =_waitForStopCodes( stopCodes, 5.0 );
     cout << "TDEmulator::resetEmulation(): ";
     cout << "wait for reset ack " << timer.Stop() << " s" << endl;
     timer.Start();
@@ -389,14 +389,14 @@ int TDEmulator::do_setTimeStep( double seconds, double* pMismatch ){
     if (_int_tstep_values[k]>seconds) break;
   if (--k<0) return 1; // invalid time step requested
 
-  int intTStepOption = k;
+  int const intTStepOption = k;
   int ans = _setIntTStepOption(intTStepOption); // actually register intTStepOption
   if ( ans )
     return 2;
 
   // Calculate NIOS sample rate to minimize mismatch between seconds and _timeStep
-  double intTimeStepValue = _int_tstep_values[intTStepOption];
-  int NIOSSampleRate = static_cast<int>( auxiliary::round(seconds/intTimeStepValue) );
+  double const intTimeStepValue = _int_tstep_values[intTStepOption];
+  int const NIOSSampleRate = static_cast<int>( auxiliary::round(seconds/intTimeStepValue) );
   ans = _setNIOSSampleRate(NIOSSampleRate); // actually register NIOSSampleRate
   if (ans) return 3;
 
@@ -502,8 +502,8 @@ int TDEmulator::do_simulate( Scenario const& sce, TDResults& res ){
     if (    resultsIdentifiers[k].elementType == TDRESULTS_BUS
          && (    resultsIdentifiers[k].variable == TDRESULTS_VOLTAGE_REAL
               || resultsIdentifiers[k].variable == TDRESULTS_VOLTAGE_IMAG ) ){
-      unsigned int busExtId = resultsIdentifiers[k].extId;
-      int busIntId = _pws->getBus_intId( busExtId );
+      unsigned int const busExtId = resultsIdentifiers[k].extId;
+      int const busIntId = _pws->getBus_intId( busExtId );
       if ( busIntId < 0){
         // Bus does not exist in the bus set! Should never happen
         // Mark results as non available and continue
@@ -665,7 +665,7 @@ int TDEmulator::do_simulate( Scenario const& sce, TDResults& res ){
     if ( _niosStartCodes[k].size() > numberOfRuns )
       numberOfRuns = _niosStartCodes[k].size();
     if ( _niosStartCodes[k].size() == 0 ){
-      Slice* sl = &_emu->emuhw()->sliceSet[k];
+      Slice const* sl = &_emu->emuhw()->sliceSet[k];
       if (    sl->dig.pipe_TDgen.element_count()   == 0   // if all sl pipelines are
            && sl->dig.pipe_TDzload.element_count() == 0   // empty then start code is
            && sl->dig.pipe_TDiload.element_count() == 0   // 6666 == slice in HiZ
@@ -713,7 +713,7 @@ int TDEmulator::do_simulate( Scenario const& sce, TDResults& res ){
     for ( sliceId_ = 0 ; sliceId_ != _emu->getHwSliceCount() ; ++sliceId_ ){
       encoding556[0] = _niosStartCodes[sliceId_][runId_];
       runCodes.push_back( _niosStartCodes[sliceId_][runId_] );
-      int devId = _emu->sliceDeviceMap(sliceId_);
+      int const devId = _emu->sliceDeviceMap(sliceId_);
       ans = _emu->usbWrite( devId, 556, encoding556 );
       if ( ans ) return 54; // start command not sent
     }
@@ -743,13 +743,13 @@ int TDEmulator::do_simulate( Scenario const& sce, TDResults& res ){
       // Check to see whether results read from the emulator correspond to any
       // requested results
       for (riit = retrievalInfo.begin() ; riit != retrievalInfo.end() ; ++riit){
-        TDResultsRetrievalInfo tdrri = riit->second;
+        TDResultsRetrievalInfo const tdrri = riit->second;
         if ( tdrri.runId == runId_ && tdrri.sliceId == sliceId_ ){
           // Results for resId correspond to this runId_ and sliceId_
-          size_t resId = riit->first;
+          size_t const resId = riit->first;
 
           // So perform a read operation on the slice
-          int devId = _emu->sliceDeviceMap(sliceId_);
+          int const devId = _emu->sliceDeviceMap(sliceId_);
 
           // Determine how results should be read from the boards
           if (    resultsIdentifiers[resId].elementType == TDRESULTS_GENERATOR
@@ -760,7 +760,7 @@ int TDEmulator::do_simulate( Scenario const& sce, TDResults& res ){
             unsigned int spyCode = 0;
             ans = _getSpyCode( resultsIdentifiers[resId], spyCode );
             if ( ans ) return 60;
-            vector<uint32_t> encoding558(1, static_cast<uint32_t>(spyCode));
+            vector<uint32_t> const encoding558(1, static_cast<uint32_t>(spyCode));
             ans = _emu->usbWrite(devId, 558, encoding558);
             if ( ans ) return 62; // spy request not sent
             // Wait for the spy to fetch the results
@@ -859,9 +859,9 @@ int TDEmulator::do_simulate( Scenario const& sce, TDResults& res ){
   _emu->encoding[*][336] (cyp.add 333) -> 0
   _emu->encoding[*][337] (cyp.add 334) -> 0
   _emu->encoding[*][338] (cyp.add 335) -> 0 */
-  vector<uint32_t> encoding331( 8, 0 );
+  vector<uint32_t> const encoding331( 8, 0 );
   for ( sliceId_ = 0 ; sliceId_ != _emu->getHwSliceCount() ; ++sliceId_ ){
-    int devId = _emu->sliceDeviceMap(sliceId_);
+    int const devId = _emu->sliceDeviceMap(sliceId_);
     ans = _emu->usbWrite(devId, 331, encoding331);
     if ( ans ) return 56; // spy encoding not reset
   }
@@ -961,7 +961,7 @@ int TDEmulator::do_checkStability( vector<Scenario> const& scenarios,
   vector<uint32_t> encoding556(1, 0);
   for (size_t k = 0 ; k != _emu->getHwSliceCount() ; ++k ){
     // Determine start code for slice k
-    Slice* sl = &_emu->emuhw()->sliceSet[k];
+    Slice const* sl = &_emu->emuhw()->sliceSet[k];
     if (    sl->dig.pipe_TDgen.element_count()   == 0   // if all sl pipelines are
          && sl->dig.pipe_TDzload.element_count() == 0   // empty then start code is
          && sl->dig.pipe_TDiload.element_count() == 0   // 6666 == slice in HiZ
@@ -973,7 +973,7 @@ int TDEmulator::do_checkStability( vector<Scenario> const& scenarios,
     }
 
     // Write start code to slice
-    int devId = _emu->sliceDeviceMap(k);
+    int const devId = _emu->sliceDeviceMap(k);
     ans = _emu->usbWrite( devId, 556, encoding556 );
     if ( ans ) return 54; // start command not sent
   }
@@ -998,22 +998,22 @@ int TDEmulator::do_checkStability( vector<Scenario> const& scenarios,
   if (genInstabilityTime)
     genInstabilityTime->clear();
   vector<uint32_t> readBuffer;
-  uint32_t mask8 = (1<<8)-1;
+  uint32_t const mask8 = (1<<8)-1;
 //  uint32_t mask16 = (1<<16)-1; // TODO: use to extract time to first instabil
   for ( size_t sliceId = 0 ; sliceId != _emu->getHwSliceCount() ; ++sliceId ){
     // Read results
-    int devId = _emu->sliceDeviceMap(sliceId);
+    int const devId = _emu->sliceDeviceMap(sliceId);
     // 761 is the address that the FPGA starts writing the requested results to
     ans = _emu->usbRead(devId, 761, sceRunCount, readBuffer);
     if (ans) return 52;
 
     // Parse results
-    Slice* sl = &_emu->emuhw()->sliceSet[sliceId];
+    Slice const* sl = &_emu->emuhw()->sliceSet[sliceId];
     for ( size_t sceRunId = 0 ; sceRunId != sceRunCount ; ++sceRunId ){
       // Scenario that run sceRunId'th (as encoded by _encodeMultiScenarios)
       // corresponds to input argument 'scenarios' scenario index as per
       // newSceIndex
-      size_t sceId = newSceIndex.at(sceRunId);
+      size_t const sceId = newSceIndex.at(sceRunId);
 
       // Get gen stability flags returned by the emulator; tempGenStab contains
       // boolean flags (0/1) denoting stability for the generator present in the
@@ -1029,8 +1029,8 @@ int TDEmulator::do_checkStability( vector<Scenario> const& scenarios,
 
         // So for each one of the gens in the pipeline retrieve its mapping
         // position
-        pair<int,int> genPipePos = sl->dig.pipe_TDgen.position().at( genPipeId );
-        MappingPosition genMapPos( static_cast<int>(2*sliceId),
+        pair<int,int> const genPipePos = sl->dig.pipe_TDgen.position().at( genPipeId );
+        MappingPosition const genMapPos( static_cast<int>(2*sliceId),
                                    2*genPipePos.first,
                                    2*genPipePos.second );
 
@@ -1046,7 +1046,7 @@ int TDEmulator::do_checkStability( vector<Scenario> const& scenarios,
           }
         }
         if ( !genExtIdFound ) return 53; // Weird error!
-        unsigned int genExtId = elementsMapped[elId].second;
+        unsigned int const genExtId = elementsMapped[elId].second;
 
         // And update the result stab map 'genStable'
         genStable[sceId][genExtId] = !tempGenStab[genPipeId];
@@ -1174,7 +1174,7 @@ int TDEmulator::do_checkCCT( vector<Scenario> const& scenarios,
   // Check active slices
   vector<bool> activeSlices(_emu->getHwSliceCount());
   for ( size_t k = 0 ; k != _emu->getHwSliceCount() ; ++k ){
-    Slice* sl = &_emu->emuhw()->sliceSet[k];
+    Slice const* sl = &_emu->emuhw()->sliceSet[k];
     if (    sl->dig.pipe_TDgen.element_count()   == 0   // if all sl pipelines are
          && sl->dig.pipe_TDzload.element_count() == 0   // empty then start code is
          && sl->dig.pipe_TDiload.element_count() == 0   // 6666 == slice in HiZ
@@ -1204,14 +1204,14 @@ int TDEmulator::do_checkCCT( vector<Scenario> const& scenarios,
   if ( _emu->getHwSliceCount() == 1 ){
     // Case when only one slice is physically present in the system
     encoding556[0] = 3200;
-    int devId = _emu->sliceDeviceMap(0);
+    int const devId = _emu->sliceDeviceMap(0);
     ans = _emu->usbWrite( devId, 556, encoding556 );
     if ( ans ) return 54; // start command not sent
   } else {
     // Case when there are multiple slices
     for ( size_t k = 0; k != _emu->getHwSliceCount() ; ++k ){
       encoding556[0] = activeSlices[k] ? 3001+k : 6666;
-      int devId = _emu->sliceDeviceMap(k);
+      int const devId = _emu->sliceDeviceMap(k);
       ans = _emu->usbWrite( devId, 556, encoding556 );
       if ( ans ) return 54; // start command not sent
     }
@@ -1232,12 +1232,12 @@ int TDEmulator::do_checkCCT( vector<Scenario> const& scenarios,
   }
   stopCodes[lastPerturbed] = 8777; // wait for the stop code only at the last
                                    // slice that was concerned by the multiCCT
-  size_t intTimeStepOption = _getIntTStepOption();
-  double intTimeStepValue = _int_tstep_values[intTimeStepOption];
-  double itCount = stopTime/intTimeStepValue;
-  double timePerRun = itCount * (2*REALTIME_PER_ITERATION); // safety factor of *2
-  double runsPerSce = ceil(log2(maxFault/precision));
-  double timeout = static_cast<double>(sceRunCount)*runsPerSce*timePerRun;
+  size_t const intTimeStepOption = _getIntTStepOption();
+  double const intTimeStepValue = _int_tstep_values[intTimeStepOption];
+  double const itCount = stopTime/intTimeStepValue;
+  double const timePerRun = itCount * (2*REALTIME_PER_ITERATION); // safety factor of *2
+  double const runsPerSce = ceil(log2(maxFault/precision));
+  double const timeout = static_cast<double>(sceRunCount)*runsPerSce*timePerRun;
 //  cout << "TDEmulator::do_checkCCT(): timeout = " << timeout << endl; // DEBUG
   ans = _waitForStopCodes( stopCodes, timeout );
   if ( ans ){
@@ -1260,7 +1260,7 @@ int TDEmulator::do_checkCCT( vector<Scenario> const& scenarios,
   vector<uint32_t> results;
   size_t readStartOffset(0);
   for ( size_t sliceId = 0 ; sliceId != _emu->getHwSliceCount() ; ++sliceId ){
-    int devId = _emu->sliceDeviceMap(sliceId);
+    int const devId = _emu->sliceDeviceMap(sliceId);
     // 663 is the address that the FPGA starts writing the requested results to
     // Note: on each slice, results are present only for scenarios concerning
     // that particular slice; other result positions are left empty (0)
@@ -1305,7 +1305,7 @@ void TDEmulator::updateProperties( list<property> const& properties ){
 }
 
 int TDEmulator::updateProperty( property const& property_ ){
-  int ans = PropertyHolder::updateProperty(property_);
+  int const ans = PropertyHolder::updateProperty(property_);
   if ( ans )
     return ans;
   _updateTimeStep();
@@ -1314,31 +1314,31 @@ int TDEmulator::updateProperty( property const& property_ ){
 
 int TDEmulator::_getIntTStepOption() const{
   boost::any anyIntTStepOption = _getPropertyValueFromKey(TDEHWE_PROPERTY_INTOPT);
-  int intTStepOption = boost::any_cast<int>( anyIntTStepOption );
+  int const intTStepOption = boost::any_cast<int>( anyIntTStepOption );
   return intTStepOption;
 }
 int TDEmulator::_getNIOSSampleRate() const{
   boost::any anyNIOSSampleRate = _getPropertyValueFromKey(TDEHWE_PROPERTY_NIOSS);
-  int NIOSSampleRate = boost::any_cast<int>( anyNIOSSampleRate );
+  int const NIOSSampleRate = boost::any_cast<int>( anyNIOSSampleRate );
   return NIOSSampleRate;
 }
 
 int TDEmulator::_getDampIt() const{
   boost::any anyDampIt = _getPropertyValueFromKey(TDEHWE_PROPERTY_DAMPIT);
-  int dampIt = boost::any_cast<int>( anyDampIt );
+  int const dampIt = boost::any_cast<int>( anyDampIt );
   return dampIt;
 }
 
 int TDEmulator::_getTrigDelay() const{
   boost::any anyTrigDelay = _getPropertyValueFromKey(TDEHWE_PROPERTY_TRIGD);
-  int trigDelay = boost::any_cast<int>( anyTrigDelay );
+  int const trigDelay = boost::any_cast<int>( anyTrigDelay );
   return trigDelay;
 }
 
 int TDEmulator::_setIntTStepOption( int val ){
   // Update property proper
-  property prop(TDEHWE_PROPERTY_INTOPT, val);
-  int ans = updateProperty( prop );
+  property const prop(TDEHWE_PROPERTY_INTOPT, val);
+  int const ans = updateProperty( prop );
   if ( ans )
     return ans;
 
@@ -1352,8 +1352,8 @@ int TDEmulator::_setIntTStepOption( int val ){
 
 int TDEmulator::_setNIOSSampleRate( int val ){
   // Update property proper
-  property prop(TDEHWE_PROPERTY_NIOSS, val);
-  int ans = updateProperty( prop );
+  property const prop(TDEHWE_PROPERTY_NIOSS, val);
+  int const ans = updateProperty( prop );
   if ( ans )
     return ans;
 
@@ -1367,9 +1367,9 @@ int TDEmulator::_setNIOSSampleRate( int val ){
 }
 
 void TDEmulator::_updateTimeStep(){
-  int intTStepOption = _getIntTStepOption();
-  double intTStepValue = _int_tstep_values[intTStepOption];
-  int NIOSSampleRate = _getNIOSSampleRate();
+  int const intTStepOption = _getIntTStepOption();
+  double const intTStepValue = _int_tstep_values[intTStepOption];
+  int const NIOSSampleRate = _getNIOSSampleRate();
   _timeStep = intTStepValue * static_cast<double>(NIOSSampleRate);
 //  cout << "Time step is set to: " << _timeStep << endl;
 }
@@ -1387,26 +1387,26 @@ void TDEmulator::_updateTimeStep(){
 void TDEmulator::_encodeTimeOptions(){
 
   // ----- intTStepOption -----
-  int intTStepOption = _getIntTStepOption();
+  int const intTStepOption = _getIntTStepOption();
   for ( size_t k = 0 ; k != _emu->getHwSliceCount() ; ++k ){
     _emu->encoding[k][217] = intTStepOption;
     _emu->encoding[k][218] = intTStepOption;
   }
 
   // ----- NIOSSampleRate + trigDelay -----
-  int NIOSSampleRate = _getNIOSSampleRate();
-  int trigDelaySet = _getTrigDelay();
+  int const NIOSSampleRate = _getNIOSSampleRate();
+  int const trigDelaySet = _getTrigDelay();
   int maxMetric = 0;
   if ( trigDelaySet < 0 ){
     // Determine the wait time (metric) required between start signals for every
     // board due to pipeline elements latency; for every slice it is the max among
     // all pipelines of any slice
     for ( size_t k = 0 ; k != _emu->getHwSliceCount() ; ++k ){
-      Slice* sl = &_emu->emuhw()->sliceSet[k];
-      int genMetric = static_cast<int>(107 + sl->dig.pipe_TDgen.element_count());
+      Slice const* sl = &_emu->emuhw()->sliceSet[k];
+      int const genMetric = static_cast<int>(107 + sl->dig.pipe_TDgen.element_count());
       if ( genMetric > maxMetric )
         maxMetric = genMetric;
-      int iloadMetric = static_cast<int>(76 + sl->dig.pipe_TDzload.element_count());
+      int const iloadMetric = static_cast<int>(76 + sl->dig.pipe_TDzload.element_count());
       if ( iloadMetric > maxMetric )
         maxMetric = iloadMetric;
     }
@@ -1414,9 +1414,9 @@ void TDEmulator::_encodeTimeOptions(){
     maxMetric = trigDelaySet;
   }
   for ( size_t k = 0 ; k != _emu->getHwSliceCount() ; ++k ){
-    uint32_t mask15 = (1 << 15) - 1;
+    uint32_t const mask15 = (1 << 15) - 1;
     auto temp = static_cast<uint32_t>( (NIOSSampleRate & mask15) << 15 );
-    Slice* sl = &_emu->emuhw()->sliceSet[k];
+    Slice const* sl = &_emu->emuhw()->sliceSet[k];
     if (    sl->dig.pipe_TDgen.element_count()   != 0   // if the slice pipelines are
          || sl->dig.pipe_TDzload.element_count() != 0   // empty then the LSB of
          || sl->dig.pipe_TDiload.element_count() != 0   // _emu->encoding[k][381] is left 0
@@ -1702,15 +1702,15 @@ int TDEmulator::_encodeScenarioBase( Scenario const& sce_,
   vector<Event> off_events; // at most 1 expected (fault off )
   ans = splitScenarioEvents( sce.getEventSet(), on_events, off_events );
   if ( ans ) return ans;
-  int error_type = faultErrorType( on_events, off_events );
+  int const error_type = faultErrorType( on_events, off_events );
   if ( error_type < 0 ) return 4;
 
   // --------------- Determine scenario time options ---------------
   stopStartIter = _faultStopStartIter( on_events, off_events );
 
   // Retrieve mapping of the faulted element
-  int el_type = static_cast<int>(on_events[0].element_type());
-  int el_extId = static_cast<int>(on_events[0].element_extId());
+  int const el_type = static_cast<int>(on_events[0].element_type());
+  int const el_extId = static_cast<int>(on_events[0].element_extId());
   int tab = 0, row = 0, col = 0;
   size_t embr_pos = 0;
   ans = _emu->mmd()->getElementMapping( el_type, el_extId, &tab, &row, &col, &embr_pos);
@@ -1733,19 +1733,19 @@ int TDEmulator::_encodeScenarioBase( Scenario const& sce_,
                             row, col, embr_pos, switchAddress );
   if ( ans ) return ans;
 
-  uint32_t mask5 = (1 << 5) - 1;
+  uint32_t const mask5 = (1 << 5) - 1;
   nodeAddress &= mask5;
   switchConf |= static_cast<uint32_t>(nodeAddress << 1);
-  uint32_t mask4 = (1 << 4) - 1;
+  uint32_t const mask4 = (1 << 4) - 1;
   switchAddress &= mask4;
   switchConf |= static_cast<uint32_t>(switchAddress << 6);
 
   // --- Damping ---
-  int dampIterSet = _getDampIt();
+  int const dampIterSet = _getDampIt();
   if ( dampIterSet >= 0 ){
     dampIter = static_cast<unsigned int>(dampIterSet);
   } else {
-    uint32_t mask16 = (1 << 16) - 1;
+    uint32_t const mask16 = (1 << 16) - 1;
     dampIter = stopStartIter & mask16; // damp till the beginning of the first event
   }
 
@@ -1771,8 +1771,8 @@ uint32_t TDEmulator::_faultStopStartIter( vector<Event> const& on_events,
     stopTime = startTime; // saturate stopTime to startTime
 
   // Determine start and stop iterations
-  size_t intTimeStepOption = _getIntTStepOption();
-  double intTimeStepValue = _int_tstep_values[intTimeStepOption];
+  size_t const intTimeStepOption = _getIntTStepOption();
+  double const intTimeStepValue = _int_tstep_values[intTimeStepOption];
   double startIterD = startTime/intTimeStepValue;
   if ( startIterD < 1 )
     startIterD = 1; // saturate startIterD at 1
@@ -1782,7 +1782,7 @@ uint32_t TDEmulator::_faultStopStartIter( vector<Event> const& on_events,
   auto startIter = static_cast<uint32_t>(auxiliary::round(startIterD));
   auto stopIter = static_cast<uint32_t>(auxiliary::round(stopIterD));
   uint32_t stopStartIter = startIter;
-  uint32_t mask16 = (1 << 16) - 1;
+  uint32_t const mask16 = (1 << 16) - 1;
   stopIter &= mask16;
   stopStartIter |= ( stopIter << 16);
   return stopStartIter;
@@ -1816,8 +1816,8 @@ int TDEmulator::_refitFaultedBranch( int error_type, Event const& fault,
 int TDEmulator::_refitBranchFault( Event const& fault,
                                    int tab, int row, int col,
                                    size_t embr_pos ){
-  int el_type = static_cast<int>(fault.element_type());
-  int el_extId = static_cast<int>(fault.element_extId());
+  int const el_type = static_cast<int>(fault.element_type());
+  int const el_extId = static_cast<int>(fault.element_extId());
   if ( el_type != EVENT_ELEMENT_TYPE_BRANCH )
     return 10; // weirdo!
 
@@ -1836,10 +1836,10 @@ int TDEmulator::_refitBranchFault( Event const& fault,
   // then the embr location coincides with the location of the fault
   // location. Otherwise (to bus of the powersystem branch mapped to node in
   // question) it holds: embr_loc = 1 - fault_loc
-  double fault_loc = fault.double_arg();
+  double const fault_loc = fault.double_arg();
   // Find out which elements are mapped to the node in question
   vector<pair<int,unsigned int> >
-      nodeElements = _emu->mmd()->elementsMapped(tab,row,col);
+      const nodeElements = _emu->mmd()->elementsMapped(tab,row,col);
   // Retrieve from and to bus of the branch
   Bus const* pFromBus = nullptr;
   Bus const* pToBus = nullptr;
@@ -1877,8 +1877,8 @@ int TDEmulator::_refitBranchFault( Event const& fault,
 int TDEmulator::_refitBusFault( Event const& fault,
                                 int& tab, int& row, int& col,
                                 size_t& embr_pos ){
-  int el_type = static_cast<int>(fault.element_type());
-  int el_extId = static_cast<int>(fault.element_extId());
+  int const el_type = static_cast<int>(fault.element_type());
+  int const el_extId = static_cast<int>(fault.element_extId());
   if ( el_type != EVENT_ELEMENT_TYPE_BUS )
     return 13; // weirdo!
 
@@ -1887,19 +1887,19 @@ int TDEmulator::_refitBusFault( Event const& fault,
   //    ans = _pws->getBus( el_extId, pBus );
   //    if ( ans )
   //      return 14;
-  int el_intId = _pws->getBus_intId( el_extId );
+  int const el_intId = _pws->getBus_intId( el_extId );
   if ( el_intId < 0 )
     return 15;
 
   // Retrieve the branch incident to the fault bus that has the largest x val
-  set<size_t> incidentBrExtIds = _pws->getBusBrMap(el_intId);
+  set<size_t> const incidentBrExtIds = _pws->getBusBrMap(el_intId);
   set<size_t>::const_iterator it;
   double maxBrX = -1;
   unsigned int maxBrX_brExtId = 0;
   Branch const* pBr = nullptr;
   int ans = 0;
   for ( it = incidentBrExtIds.begin() ; it != incidentBrExtIds.end() ; ++it ){
-    unsigned int brExtId = *it;
+    unsigned int const brExtId = *it;
     ans = _pws->getBranch( brExtId, pBr );
     if ( ans )
       return 16;
@@ -1999,9 +1999,9 @@ int TDEmulator::_encodeScenario( Scenario const& sce ){
     ans = _emu->encodePowersystem(EMU_OPTYPE_TD);
     if ( ans ) return 3;
   }
-  size_t intTimeStepOption = _getIntTStepOption();
-  double intTimeStepValue = _int_tstep_values[intTimeStepOption];
-  int NIOSSampleRate = _getNIOSSampleRate();
+  size_t const intTimeStepOption = _getIntTStepOption();
+  double const intTimeStepValue = _int_tstep_values[intTimeStepOption];
+  int const NIOSSampleRate = _getNIOSSampleRate();
 
 
   // --- Determine spy-specific variables ---
@@ -2023,7 +2023,7 @@ int TDEmulator::_encodeScenario( Scenario const& sce ){
     // *** SPIES ***
     Slice const* sl = &_emu->emuhw()->sliceSet[k];
     // Directive to spy all elements in the gen pipeline of the slice
-    uint32_t spyDirective = ((1 << sl->dig.pipe_TDgen.element_count()) - 1) << 1;
+    uint32_t const spyDirective = ((1 << sl->dig.pipe_TDgen.element_count()) - 1) << 1;
     // For spy0 attached to gen angles
     _emu->encoding[k][331] = spyDirective;
     _emu->encoding[k][332] = startIt;
@@ -2152,7 +2152,7 @@ int TDEmulator::_encodeMultiScenarios( vector<Scenario> scenarios,
     size_t sliceId_ = 0;
     unsigned int stopStartIter_ = 0, dampIter_ = 0, switchConf_ = 0;
     bool refittingPerformed_ = false;
-    int ans = _encodeScenarioBase(scenarios[k],
+    int const ans = _encodeScenarioBase(scenarios[k],
                                   sliceId_, stopStartIter_, dampIter_,
                                   switchConf_, stopSample, refittingPerformed_);
     if ( ans ){
@@ -2207,7 +2207,7 @@ int TDEmulator::_encodeMultiScenarios( vector<Scenario> scenarios,
   newSceIndex.clear();
   size_t tempSceRunCount = 0;
   for ( size_t k = 0 ; k != sliceScenariosIds.size() ; ++k ){
-    for (size_t m : sliceScenariosIds[k]){
+    for (size_t const m : sliceScenariosIds[k]){
       newSceIndex[ tempSceRunCount++ ] = m;
       _scenariosEncoding.push_back( stopStartIter.at(m) );
       _scenariosEncoding.push_back( switchConf.at(m) );
@@ -2297,9 +2297,9 @@ int TDEmulator::_encodeMultiCCT( vector<Scenario> const& scenarios,
   if ( precision < 0 ) return 2;
 
   // ----- Determine precisionIt -----
-  size_t intTimeStepOption = _getIntTStepOption();
-  double intTimeStepValue = _int_tstep_values[intTimeStepOption];
-  double precisionItD = precision/intTimeStepValue;
+  size_t const intTimeStepOption = _getIntTStepOption();
+  double const intTimeStepValue = _int_tstep_values[intTimeStepOption];
+  double const precisionItD = precision/intTimeStepValue;
   auto precisionIt = static_cast<uint32_t>(auxiliary::round(precisionItD));
 
   // ----- Determine scenario encoding info -----
@@ -2334,7 +2334,7 @@ int TDEmulator::_encodeMultiCCT( vector<Scenario> const& scenarios,
 
     // Find maxFault - unless already found (maxFault>0)
     if ( maxFault < 0 ){
-      Event tempEvent = scenarios[k].getEvent(1);
+      Event const tempEvent = scenarios[k].getEvent(1);
       maxFault = tempEvent.time();
     }
 
@@ -2342,7 +2342,7 @@ int TDEmulator::_encodeMultiCCT( vector<Scenario> const& scenarios,
     size_t sliceId_ = 0;
     unsigned int stopStartIter_ = 0, dampIter_ = 0, switchConf_ = 0;
     bool refittingPerformed_ = false;
-    int ans = _encodeScenarioBase(scenarios[k],
+    int const ans = _encodeScenarioBase(scenarios[k],
                                   sliceId_, stopStartIter_, dampIter_,
                                   switchConf_, stopSample, refittingPerformed_);
     stopTime = static_cast<double>(stopSample)*getTimeStep();
@@ -2377,7 +2377,7 @@ int TDEmulator::_encodeMultiCCT( vector<Scenario> const& scenarios,
   if ( maxFault < 0 )
     // maxFault has not been successfully determined so quit!
     return 3;
-  double maxFaultItD = maxFault/intTimeStepValue;
+  double const maxFaultItD = maxFault/intTimeStepValue;
   auto maxFaultIt = static_cast<uint32_t>(auxiliary::round(maxFaultItD));
 
   /* Multi-scenarios are executed one after the other, with the perturbation
@@ -2409,7 +2409,7 @@ int TDEmulator::_encodeMultiCCT( vector<Scenario> const& scenarios,
   newSceIndex.clear();
   size_t tempSceRunCount = 0;
   for ( size_t k = 0 ; k != sliceScenariosIds.size() ; ++k ){
-    for (size_t m : sliceScenariosIds[k]){
+    for (size_t const m : sliceScenariosIds[k]){
       newSceIndex[ tempSceRunCount++ ] = m;
       _scenariosEncoding.push_back( switchConf.at(m) );
     }
@@ -2709,14 +2709,14 @@ int TDEmulator::_getSpyCode( TDResultIdentifier const& tdri,
   case TDRESULTS_GENERATOR:{
     PwsMapperModelElement const* el
         = _emu->mmd()->element( PWSMODELELEMENTTYPE_GEN, tdri.extId );
-    int tab = floor( static_cast<double>(el->tab)/2.0 );
-    int row = floor( static_cast<double>(el->row)/2.0 );
-    int col = floor( static_cast<double>(el->col)/2.0 );
+    int const tab = floor( static_cast<double>(el->tab)/2.0 );
+    int const row = floor( static_cast<double>(el->row)/2.0 );
+    int const col = floor( static_cast<double>(el->col)/2.0 );
 
     // Determine whether the gen is in the gen pipeline or in the const I load
     // pipeline
     Generator const* pGen = nullptr;
-    int ans = _pws->getGenerator( tdri.extId, pGen );
+    int const ans = _pws->getGenerator( tdri.extId, pGen );
     if ( ans ) return 10;
 
     // Determine pipelineId accordingly
@@ -2729,7 +2729,7 @@ int TDEmulator::_getSpyCode( TDResultIdentifier const& tdri,
       pipe = &_emu->emuhw()->sliceSet[tab].dig.pipe_TDiload;
       isInGenPipeline = false;
     }
-    int pipelineId = pipe->search_element(row,col);
+    int const pipelineId = pipe->search_element(row,col);
     if ( pipelineId < 0 )
       // TODO something better!
       return 11;
@@ -2757,12 +2757,12 @@ int TDEmulator::_getSpyCode( TDResultIdentifier const& tdri,
 }
 
 // stopCodes are given with sliceId indexing!
-int TDEmulator::_waitForStopCodes(vector<int> const& stopCodes, double timeout_){
+int TDEmulator::_waitForStopCodes(vector<int> const& stopCodes, double timeout_) const{
 
   if (stopCodes.size()!=_emu->getHwSliceCount()) return 1;
 
   // If timeout negative then default to 5 seconds
-  double timeout = (timeout_>0) ? timeout_ : 5.0 ;
+  double const timeout = (timeout_>0) ? timeout_ : 5.0 ;
 
   // Retrieve device ids for slices
   size_t k = 0; // counter
@@ -2789,14 +2789,14 @@ int TDEmulator::_waitForStopCodes(vector<int> const& stopCodes, double timeout_)
   PrecisionTimer timer; // counts in seconds
   timer.Start();
 
-  vector<uint32_t> debugBuffer;
+  vector<uint32_t> const debugBuffer;
   while ( elapsedTime < timeout ){
     // Read stop code for each slice and update stopCodesReady accordingly
     for ( k = 0 ; k != _emu->getHwSliceCount(); ++k ){
       // Skip for read slices
       if ( stopCodesReady[k] ) continue;
 
-      int ans = _emu->usbRead(devId[k], 557, 1, readBuffer);
+      int const ans = _emu->usbRead(devId[k], 557, 1, readBuffer);
 //      // DEBUG
 //      cout << "DEBUG >> 0557: " << readBuffer[0] << endl;
 //      _emu->usbRead(devId[k], 1000, 5, debugBuffer);
@@ -2831,7 +2831,7 @@ int TDEmulator::_waitForStopCodes(vector<int> const& stopCodes, double timeout_)
 }
 
 // runCodes are given with sliceId indexing!
-int TDEmulator::_waitForResults( vector<uint32_t> const& runCodes, double timeout ){
+int TDEmulator::_waitForResults( vector<uint32_t> const& runCodes, double timeout ) const{
 
   // Prepare stopCodes vector to wait for
   vector<int> stopCodes( runCodes.size() );
@@ -2847,7 +2847,7 @@ int TDEmulator::_waitForResults( vector<uint32_t> const& runCodes, double timeou
 // from the FPGA to complete
 int TDEmulator::_waitForSpy( size_t sliceId,
                              uint32_t spyCode,
-                             double timeout ){
+                             double timeout ) const{
   vector<int> stopCodes( _emu->getHwSliceCount(), -1 );
   stopCodes[sliceId] = static_cast<int>(spyCode);
   return _waitForStopCodes( stopCodes, timeout );
@@ -2856,7 +2856,7 @@ int TDEmulator::_waitForSpy( size_t sliceId,
 constexpr auto ANGLERES_FOLDLIMIT = 2.0;
 
 void TDEmulator::_parseGenAngles( vector<uint32_t> const& resultsRead,
-                                  vector<double>& ys, bool unfold ){
+                                  vector<double>& ys, bool unfold ) const{
 
   ys.clear();
 
@@ -2864,13 +2864,13 @@ void TDEmulator::_parseGenAngles( vector<uint32_t> const& resultsRead,
   // To convert a number from Qm.n format to floating point:
   //   - Convert the number to floating point as if it were an integer
   //   - Multiply by 2-n
-  unsigned int bit22 = (1<<21);
-  unsigned int signExpansion = ~( (1<<22) - 1 );
+  unsigned int const bit22 = (1<<21);
+  unsigned int const signExpansion = ~( (1<<22) - 1 );
   double last_res(0.0);
   double curr_res = NAN;
   double angle = NAN;
   double base_angle = 0.0;
-  for (unsigned int k : resultsRead){
+  for (unsigned int const k : resultsRead){
     auto temp_int32 = static_cast<int32_t>( k );
     if ( temp_int32 & bit22 ) // get sign
       temp_int32 |= static_cast<int32_t>(signExpansion);
@@ -2893,7 +2893,7 @@ void TDEmulator::_parseGenAngles( vector<uint32_t> const& resultsRead,
 }
 
 void TDEmulator::_parseGenSpeeds( vector<uint32_t> const& resultsRead,
-                                  vector<double>& ys ){
+                                  vector<double>& ys ) const{
 
   ys.clear();
 
@@ -2901,13 +2901,13 @@ void TDEmulator::_parseGenSpeeds( vector<uint32_t> const& resultsRead,
   // To convert a number from Qm.n format to floating point:
   //   - Convert the number to floating point as if it were an integer
   //   - Multiply by 2-n
-  unsigned int bit14 = (1<<13);
-  unsigned int signExpansion = ~( (1<<14) - 1 );
-  for (unsigned int k : resultsRead){
+  unsigned int const bit14 = (1<<13);
+  unsigned int const signExpansion = ~( (1<<14) - 1 );
+  for (unsigned int const k : resultsRead){
     auto temp_int32 = static_cast<int32_t>( k );
     if ( temp_int32 & bit14 ) // get sign
       temp_int32 |= static_cast<int32_t>(signExpansion);
-    double temp_double = static_cast<double>(temp_int32) / static_cast<double>(1<<12);
+    double const temp_double = static_cast<double>(temp_int32) / static_cast<double>(1<<12);
     ys.push_back( temp_double );
   }
 
@@ -2915,7 +2915,7 @@ void TDEmulator::_parseGenSpeeds( vector<uint32_t> const& resultsRead,
 }
 
 void TDEmulator::_parseGenPmec( vector<uint32_t> const& resultsRead,
-                                vector<double>& ys ){
+                                vector<double>& ys ) const{
 
   ys.clear();
 
@@ -2923,13 +2923,13 @@ void TDEmulator::_parseGenPmec( vector<uint32_t> const& resultsRead,
   // To convert a number from Qm.n format to floating point:
   //   - Convert the number to floating point as if it were an integer
   //   - Multiply by 2-n
-  unsigned int bit18 = (1<<17);
-  unsigned int signExpansion = ~( (1<<18) - 1 );
-  for (unsigned int k : resultsRead){
+  unsigned int const bit18 = (1<<17);
+  unsigned int const signExpansion = ~( (1<<18) - 1 );
+  for (unsigned int const k : resultsRead){
     auto temp_int32 = static_cast<int32_t>( k );
     if ( temp_int32 & bit18 ) // get sign
       temp_int32 |= static_cast<int32_t>(signExpansion);
-    double temp_double = static_cast<double>(temp_int32) / static_cast<double>(1<<13);
+    double const temp_double = static_cast<double>(temp_int32) / static_cast<double>(1<<13);
     ys.push_back( temp_double );
   }
 
@@ -2937,7 +2937,7 @@ void TDEmulator::_parseGenPmec( vector<uint32_t> const& resultsRead,
 }
 
 void TDEmulator::_parseVoltage( vector<uint32_t> const& resultsRead,
-                                vector<double>& ys1, vector<double>& ys2 ){
+                                vector<double>& ys1, vector<double>& ys2 ) const{
 
   ys1.clear();
   ys2.clear();
@@ -2946,9 +2946,9 @@ void TDEmulator::_parseVoltage( vector<uint32_t> const& resultsRead,
   // To convert a number from Qm.n format to floating point:
   //   - Convert the number to floating point as if it were an integer
   //   - Multiply by 2-n
-  unsigned int bit16 = (1<<15);
-  unsigned int signExpansionL = ~( (1<<16) - 1 );
-  for (unsigned int k : resultsRead){
+  unsigned int const bit16 = (1<<15);
+  unsigned int const signExpansionL = ~( (1<<16) - 1 );
+  for (unsigned int const k : resultsRead){
     auto LSB = static_cast<int32_t>( k & 0x0000FFFF );
     auto MSB = static_cast<int32_t>( k & 0xFFFF0000 );
     if ( LSB & bit16 ) // get sign
@@ -2964,16 +2964,16 @@ void TDEmulator::_parseVoltage( vector<uint32_t> const& resultsRead,
 
 void TDEmulator::_parseVoltage( vector<uint32_t> const& resultsRead,
                                 bool realPart,
-                                vector<double>& ys){
+                                vector<double>& ys) const{
   ys.clear();
 
   // Vector a contains signed 0x0000Q2.14 format numbers
   // To convert a number from Qm.n format to floating point:
   //   - Convert the number to floating point as if it were an integer
   //   - Multiply by 2-n
-  unsigned int bit16 = (1<<15);
-  unsigned int signExpansionL = ~( (1<<16) - 1 );
-  for (unsigned int k : resultsRead){
+  unsigned int const bit16 = (1<<15);
+  unsigned int const signExpansionL = ~( (1<<16) - 1 );
+  for (unsigned int const k : resultsRead){
     auto LSB = static_cast<int32_t>( k & 0x0000FFFF );
     auto MSB = static_cast<int32_t>( k & 0xFFFF0000 );
     if ( LSB & bit16 ) // get sign
@@ -2991,7 +2991,7 @@ void TDEmulator::_parseVoltage( vector<uint32_t> const& resultsRead,
 }
 
 void TDEmulator::_parseCurrent( vector<uint32_t> const& resultsRead,
-                                vector<double>& ys1, vector<double>& ys2 ){
+                                vector<double>& ys1, vector<double>& ys2 ) const{
 
   ys1.clear();
   ys2.clear();
@@ -3000,9 +3000,9 @@ void TDEmulator::_parseCurrent( vector<uint32_t> const& resultsRead,
   // To convert a number from Qm.n format to floating point:
   //   - Convert the number to floating point as if it were an integer
   //   - Multiply by 2-n
-  unsigned int bit16 = (1<<15);
-  unsigned int signExpansionL = ~( (1<<16) - 1 );
-  for (unsigned int k : resultsRead){
+  unsigned int const bit16 = (1<<15);
+  unsigned int const signExpansionL = ~( (1<<16) - 1 );
+  for (unsigned int const k : resultsRead){
     auto LSB = static_cast<int32_t>( k & 0x0000FFFF );
     auto MSB = static_cast<int32_t>( k & 0xFFFF0000 );
     if ( LSB & bit16 ) // get sign
@@ -3019,7 +3019,7 @@ void TDEmulator::_parseCurrent( vector<uint32_t> const& resultsRead,
 
 void TDEmulator::_parseCurrent( vector<uint32_t> const& resultsRead,
                                 bool realPart,
-                                vector<double>& ys ){
+                                vector<double>& ys ) const{
 
   ys.clear();
 
@@ -3027,9 +3027,9 @@ void TDEmulator::_parseCurrent( vector<uint32_t> const& resultsRead,
   // To convert a number from Qm.n format to floating point:
   //   - Convert the number to floating point as if it were an integer
   //   - Multiply by 2-n
-  unsigned int bit16 = (1<<15);
-  unsigned int signExpansionL = ~( (1<<16) - 1 );
-  for (unsigned int k : resultsRead){
+  unsigned int const bit16 = (1<<15);
+  unsigned int const signExpansionL = ~( (1<<16) - 1 );
+  for (unsigned int const k : resultsRead){
     auto LSB = static_cast<int32_t>( k & 0x0000FFFF );
     auto MSB = static_cast<int32_t>( k & 0xFFFF0000 );
     if ( LSB & bit16 ) // get sign

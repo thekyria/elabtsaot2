@@ -17,7 +17,7 @@ PowersystemXMLHandler::PowersystemXMLHandler( Powersystem* p_ps ) :
 // Implementation of virtual functions
 bool PowersystemXMLHandler::characters(QString const& ch){
 
-  QString value = ch.trimmed();
+  QString const value = ch.trimmed();
 
   if(value.length()==0)
     return true;

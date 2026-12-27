@@ -45,22 +45,22 @@ int TDEngine::setTimeStep( double seconds, double* pMismatch){
 double TDEngine::getTimeStep() const{ return _timeStep; }
 
 int TDEngine::simulate( Scenario const& sce, TDResults& res ){
-  ScopedTimer t; // prints the elapsed time when it goes out of scope
-  int ans = do_simulate(sce, res);
+  ScopedTimer const t; // prints the elapsed time when it goes out of scope
+  int const ans = do_simulate(sce, res);
   return ans;
 }
 
 int TDEngine::checkStability( std::vector<Scenario> const& scenarios,
          std::vector<std::map<unsigned int,bool> >& genStable,
          std::vector<std::map<unsigned int,double> >* genInstabilityTime){
-  int ans = do_checkStability(scenarios, genStable, genInstabilityTime);
+  int const ans = do_checkStability(scenarios, genStable, genInstabilityTime);
   return ans;
 }
 
 int TDEngine::checkCCT(std::vector<Scenario> const& scenarios,
                        double precision,
                        std::vector<double>& cctMin, std::vector<double>& cctMax){
-  int ans = do_checkCCT(scenarios, precision, cctMin, cctMax);
+  int const ans = do_checkCCT(scenarios, precision, cctMin, cctMax);
   return ans;
 }
 
@@ -132,7 +132,7 @@ int TDEngine::_checkStability( Scenario const& sce,
 
 int TDEngine::_checkStability( TDResults const& res,
                                int criterion, double threshold,
-                               bool& pwsStable ){
+                               bool& pwsStable ) const{
 
   // Retrieve res vectors
   vector<bool> dataExists = res.dataExists();
@@ -160,7 +160,7 @@ int TDEngine::_checkStability( TDResults const& res,
       deltas.push_back( data[k] );
 
   // Check stability
-  bool tempIsStable = _findAnglesOverallStability( deltas, criterion, threshold );
+  bool const tempIsStable = _findAnglesOverallStability( deltas, criterion, threshold );
 
   // Output results
   if ( angleResultsFound ){
@@ -179,7 +179,7 @@ int TDEngine::_checkStability( TDResults const& res,
 // eg. 2->false; 3->true; 6->true; 31->true
 int TDEngine::_checkStability( TDResults const& res,
                                int criterion, double threshold,
-                               map<unsigned int,bool>& genStable ){
+                               map<unsigned int,bool>& genStable ) const{
 
   // Retrieve res vectors
   vector<bool> dataExists = res.dataExists();
@@ -225,7 +225,7 @@ int TDEngine::_checkStability( TDResults const& res,
 int TDEngine::_findAnglesStability( vector<vector<double> > const& genAngles,
                                     int criterion,
                                     double threshold,
-                                    vector<bool>& genStabilityFlag ){
+                                    vector<bool>& genStabilityFlag ) const{
 
   genStabilityFlag.clear();
   genStabilityFlag.resize( genAngles.size(), true );
@@ -334,7 +334,7 @@ int TDEngine::_findAnglesStability( vector<vector<double> > const& genAngles,
 
 bool TDEngine::_findAnglesOverallStability( vector<vector<double> > const& genAngles,
                                             int criterion,
-                                            double threshold ){
+                                            double threshold ) const{
 
   // Check for trivial stability
   if ( genAngles.size() == 0 )
@@ -452,19 +452,19 @@ int TDEngine::do_checkStability( vector<Scenario> const& scenarios,
 //  TDResults res;
   map<unsigned int,bool> tempGenStable;
 //  map<unsigned int,int> tempInstabSample;
-  map<unsigned int,double> tempInstabTime;
+  map<unsigned int,double> const tempInstabTime;
   PrecisionTimer timer;
   for ( unsigned int k = 0 ; k != scenarios.size() ; ++k ){
 
     // The largest angle between any two machines: an angle measured from a
     // fixed reference also counts the drift that all machines share when no
     // machine acts as an infinite bus
-    int criterion(TDE_STABCRITERION_ANGLEDEVIATION);
-    double threshold(std::numbers::pi);
+    int const criterion(TDE_STABCRITERION_ANGLEDEVIATION);
+    double const threshold(std::numbers::pi);
     cout << "  TDEngine::do_checkStability(): ";
     timer.Start();
-    int ans = _checkStability(scenarios[k], criterion, threshold, tempGenStable);
-    double elapsedTime = timer.Stop();
+    int const ans = _checkStability(scenarios[k], criterion, threshold, tempGenStable);
+    double const elapsedTime = timer.Stop();
     cout << " " << elapsedTime << " s" << endl;
     // If generator stability could not be determined for scenario[k] then
     // leave the respective output arguments empty
@@ -505,8 +505,8 @@ int TDEngine::do_checkCCT( vector<Scenario> const& scenarios,
     double tempCctMin = NAN, tempCctMax = NAN;
     cout << "  TDEngine::do_checkCCT(): ";
     timer.Start();
-    int ans = _do_checkCCT( tempSce, precision, tempCctMin, tempCctMax );
-    double elapsedTime = timer.Stop();
+    int const ans = _do_checkCCT( tempSce, precision, tempCctMin, tempCctMax );
+    double const elapsedTime = timer.Stop();
     cout << " " << elapsedTime << " s" << endl;
     if ( ans ){
       // checkCCT failure
@@ -570,7 +570,7 @@ int TDEngine::_do_checkCCT( Scenario const& scenario,
     }
 
     // Update scenario for 'mid'
-    double mid = (min+max)/2;
+    double const mid = (min+max)/2;
     // all scenarios at time 'off' (fault offs, trips, etc)
     for ( unsigned int m = 1 ; m != sce.getEventSetSize() ; ++m ){
       Event atOff = sce.getEvent(m);
@@ -582,9 +582,9 @@ int TDEngine::_do_checkCCT( Scenario const& scenario,
     // The largest angle between any two machines: an angle measured from a
     // fixed reference also counts the drift that all machines share when no
     // machine acts as an infinite bus
-    int criterion(TDE_STABCRITERION_ANGLEDEVIATION);
-    double threshold(std::numbers::pi);
-    int ans = _checkStability( sce, criterion, threshold, isStable );
+    int const criterion(TDE_STABCRITERION_ANGLEDEVIATION);
+    double const threshold(std::numbers::pi);
+    int const ans = _checkStability( sce, criterion, threshold, isStable );
     if (ans) return 2;
 
     if (isStable){

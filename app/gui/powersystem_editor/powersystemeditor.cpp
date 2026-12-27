@@ -193,7 +193,7 @@ PwsSchematicModel const* PowersystemEditor::smd() const{ return _smd; }
 
 void PowersystemEditor::resetSchematicSlot(){
 
-  int ans = _smd->planarizeSchematic(_pws);
+  int const ans = _smd->planarizeSchematic(_pws);
   if ( ans )
     cout << "Reset schematic failed with code " << ans << endl;
   else
@@ -226,7 +226,7 @@ void PowersystemEditor::removeSelectedElements(){
   // Schematic editor has focus so delete elements selected in the schematic
   // view
   // --- Determine selected elements ---
-  QVector< pair<int,int> > selectedElements = _sch->selected();
+  QVector< pair<int,int> > const selectedElements = _sch->selected();
 
   // --- Remove selected elements from the powersystem and the component model ---
   int type = 0;
@@ -276,13 +276,13 @@ void PowersystemEditor::editElement(){
     // view
 
     // --- Determine selected elements ---
-    QVector< pair<int,int> > selectedElements = _sch->selected();
+    QVector< pair<int,int> > const selectedElements = _sch->selected();
     if ( selectedElements.size() > 1 )
       // Cannot edit element if more than one selected!
       return;
 
-    int type = selectedElements.at(0).first;
-    unsigned int extId = selectedElements.at(0).second;
+    int const type = selectedElements.at(0).first;
+    unsigned int const extId = selectedElements.at(0).second;
     int ans = 0;
     switch ( type ){
     case PWSMODELELEMENTTYPE_BUS:{
@@ -484,7 +484,7 @@ void PowersystemEditor::addLoadSlot(){
 }
 
 void PowersystemEditor::validatePowersystem(){
-  int ans = _pws->validate();
+  int const ans = _pws->validate();
   if( ans )
     cout << "Network validation failed with code " << ans << "." << endl;
   else

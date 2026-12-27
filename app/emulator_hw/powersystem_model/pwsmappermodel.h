@@ -108,8 +108,8 @@ class PwsMapperModel final : public PwsModel{
   void _hintLoad( int mdlId );
   void _andMask();
   void _setMask( int state );
-  size_t _countAvailablePositions();
-  MappingPosition _getAvailablePosition( int nth_pos );
+  size_t _countAvailablePositions() const;
+  MappingPosition _getAvailablePosition( int nth_pos ) const;
 //  std::vector<int> _getAvailablePosition( int nth_pos );
 
   // ------------ variables ------------

@@ -30,7 +30,7 @@ void ScenarioSet::reset(){
   _description = "";
 }
 
-string ScenarioSet::serialize(){
+string ScenarioSet::serialize() const{
   stringstream ss;
 
   ss << _extId << " ";
@@ -40,7 +40,7 @@ string ScenarioSet::serialize(){
   return ss.str();
 }
 
-void ScenarioSet::display(){
+void ScenarioSet::display() const{
   cout << "Scenario set: " << _name << " (id=" << _extId << ")" << endl;
   cout << " " << _description << endl;
 
@@ -66,24 +66,24 @@ void ScenarioSet::createScenariosPerBranch( Powersystem const* pws,
 
     // Retrieve branch
     const Branch* br( pws->getBranch(k) );
-    unsigned int brExtId = br->extId;
+    unsigned int const brExtId = br->extId;
 
     // Create scenarios only for ON branches
     if (!br->status)  continue;
 
     // Check whether impedance of the branch is tool low (<SCE_LOWZTHRESHOLD)
-    complex<double> branchZ( br->R, br->X );
+    complex<double> const branchZ( br->R, br->X );
     if ( ignoreLowZBrnahces )
       if ( std::abs(branchZ) < SCE_LOWZTHRESHOLD )
         continue;
 
     // Use faultLocation/Duration arguments unless out-of-bounds (eg. negative);
     // otherwise get randoms
-    double tempFaultLocation = (faultLocation < 0.0 || faultLocation > 1.0 ) ?
+    double const tempFaultLocation = (faultLocation < 0.0 || faultLocation > 1.0 ) ?
           auxiliary::getRandom(double(0.0),double(1.0)) : faultLocation;
-    double tempFaultStop = (faultStop < 0.0) ?
+    double const tempFaultStop = (faultStop < 0.0) ?
           auxiliary::getRandom(SCS_MNRNDFLTSTOP,SCS_MXRNDFLTSTOP) : faultStop;
-    double tempFaultStart = (faultStart < 0.0) ?
+    double const tempFaultStart = (faultStart < 0.0) ?
           auxiliary::getRandom(0.0, tempFaultStop) : faultStart;
 
 
@@ -95,14 +95,14 @@ void ScenarioSet::createScenariosPerBranch( Powersystem const* pws,
                         + auxiliary::to_string(brExtId)
                         + (trip ? " with " : " without ") + "branch trip" );
     tempSce.set_stopTime(scenarioStopTime);
-    Event evOn( "fault on", tempFaultStart, EVENT_ELEMENT_TYPE_BRANCH, brExtId,
+    Event const evOn( "fault on", tempFaultStart, EVENT_ELEMENT_TYPE_BRANCH, brExtId,
                 EVENT_EVENTTYPE_BRFAULT, true, tempFaultLocation);
-    Event evOff( "fault off", tempFaultStop, EVENT_ELEMENT_TYPE_BRANCH, brExtId,
+    Event const evOff( "fault off", tempFaultStop, EVENT_ELEMENT_TYPE_BRANCH, brExtId,
                  EVENT_EVENTTYPE_BRFAULT, false, tempFaultLocation );
     tempSce.insertEvent( evOn );
     tempSce.insertEvent( evOff );
     if ( trip ){
-      Event evTrip( "trip", tempFaultStop, EVENT_ELEMENT_TYPE_BRANCH, brExtId,
+      Event const evTrip( "trip", tempFaultStop, EVENT_ELEMENT_TYPE_BRANCH, brExtId,
                     EVENT_EVENTTYPE_BRTRIP, true );
       tempSce.insertEvent( evTrip );
     }
