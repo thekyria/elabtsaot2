@@ -397,7 +397,7 @@ if(BUILD_TESTING)
   enable_testing()
   find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Test)
   # One test program per area of the core, each with the helpers they share
-  foreach(area auxiliary examples io powerflow scenario simulator)
+  foreach(area auxiliary emulator examples gui io powerflow scenario simulator)
     add_executable(tst_${area} tests/tst_${area}.cpp tests/testsupport.cpp)
     target_link_libraries(tst_${area} PRIVATE
       elabtsaot2_core Qt${QT_VERSION_MAJOR}::Test)
@@ -409,4 +409,8 @@ if(BUILD_TESTING)
       ELABTSAOT2_TESTDATA_DIR="${CMAKE_CURRENT_SOURCE_DIR}/tests/data")
     add_test(NAME tst_${area} COMMAND tst_${area})
   endforeach()
+  # Widgets without a display; the suppressions hide leaks in Qt's offscreen
+  # platform plugin when the tests are built with the sanitizers
+  set_tests_properties(tst_gui PROPERTIES ENVIRONMENT
+    "QT_QPA_PLATFORM=offscreen;LSAN_OPTIONS=suppressions=${CMAKE_CURRENT_SOURCE_DIR}/tests/lsan.supp")
 endif()

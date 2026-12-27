@@ -636,7 +636,8 @@ void MapperSliceWidget::mousePressEvent(QMouseEvent *event){
          || (    yblock == static_cast<int>(_rows)-2
               && xblock == static_cast<int>(_cols)-1 ) ){
       // Top-right-most atom embr EMBRPOS_UR: this embr is floating! Do nothing
-      // Second from top, last column: TODO check what is going on here!!
+      // Second from top, last column: also floating (interslice link that the
+      // hardware leaves unconnected)
     } else if ( xblock == static_cast<int>(_cols)-1 ){
       // Last-column atom embr EMBRPOS_UR
       // This embr is an interslice one; so check whether we are not at the top

@@ -20,6 +20,24 @@ and versions follow [Semantic Versioning](https://semver.org/).
   `tst_io`, `tst_scenario`, `tst_simulator`, `tst_examples`,
   `tst_auxiliary`), which replace `tst_core`. `ctest` runs them in parallel
   with `-j` and names the area that fails.
+- New test programs for the emulator model (`tst_emulator`) and the editors
+  (`tst_gui`).
+- Validating the fitting of a power system on the emulator now checks it. An
+  element that is not fitted, or that needs a resistance out of range, is
+  printed and stops the run; before, validation always succeeded.
+
+### Fixed
+
+- The DAC gain sent to the emulator used the ADC gain correction for its real
+  part. Results from the emulator can change slightly.
+- A scenario whose stability could not be checked was shown as "STABLE". It is
+  now shown as "NOT CHECKED".
+- The mapper offered branches a diagonal interslice link that the emulator
+  hardware leaves unconnected. A mapping that uses it is now invalid.
+- The power system log lists the power and current of each branch, one branch
+  per line. The values were missing and all branches were on one line.
+- "Edit element" with nothing selected in the schematic, and removing an
+  element that a schematic or mapping does not have, no longer crash.
 
 ### Removed
 

@@ -11,6 +11,7 @@
 #include "moteurrenard.h"
 #include "powersystem.h"
 #include "ssengine.h"
+#include "ssutils.h"
 
 #include <QtTest> // IWYU pragma: keep
 #include <QObject>
@@ -19,6 +20,7 @@
 #include <complex>
 #include <cstddef>
 #include <memory>
+#include <vector>
 
 using namespace elabtsaot;
 using namespace elabtsaot::testsupport;
@@ -56,6 +58,8 @@ class TestPowerFlow : public QObject {
   void powerFlowPvBus_data();
   void powerFlowPvBus();
   void powerFlowEnginesAgree();
+  void branchFlowsAddUpToBusPower();
+  void branchFlowOfTransformerAndOfflineBranch();
   void deleteBusRecursive();
 };
 
@@ -124,6 +128,49 @@ void TestPowerFlow::powerFlowPvBus() {
   QVERIFY(losses > 0 && losses < 0.1);
   // The generator takes the solved bus power
   QVERIFY(std::abs(pws.getGenerator(size_t(0))->Pgen - 0.4) < kTol);
+}
+
+// What enters the branches at a bus is what is injected into the bus
+void TestPowerFlow::branchFlowsAddUpToBusPower() {
+  Powersystem pws = threeBusSystem();
+  QCOMPARE(pws.validate(), 0);
+  QCOMPARE(MoteurLapack().solvePowerFlow(pws), 0);
+  std::vector<cplx> S(pws.getBusCount());
+  for (size_t k = 0; k != pws.getBranchCount(); ++k) {
+    Branch const* br = pws.getBranch(k);
+    int f = pws.getBus_intId(br->fromBusExtId);
+    int t = pws.getBus_intId(br->toBusExtId);
+    Bus const* from = pws.getBus(static_cast<size_t>(f));
+    Bus const* to = pws.getBus(static_cast<size_t>(t));
+    ssutils::BranchFlow flow = ssutils::calculateBranchFlow(
+        *br, std::polar(from->V, from->theta), std::polar(to->V, to->theta));
+    S[static_cast<size_t>(f)] += flow.Sfrom;
+    S[static_cast<size_t>(t)] += flow.Sto;
+  }
+  for (size_t k = 0; k != pws.getBusCount(); ++k) {
+    Bus const* bus = pws.getBus(k);
+    QVERIFY(std::abs(S[k] - cplx(bus->P, bus->Q)) < kTol);
+  }
+}
+
+void TestPowerFlow::branchFlowOfTransformerAndOfflineBranch() {
+  // An ideal ratio of 1.1 and a phase shift: no current when the from end
+  // is at 1.1 times the voltage of the to end, and leads it by the shift
+  Branch br = makeBranch(1, 1, 2, 0.01, 0.1, 0);
+  br.Xratio = 1.1;
+  br.Xshift = 0.2;
+  cplx const Vto(1, 0);
+  ssutils::BranchFlow flow =
+      ssutils::calculateBranchFlow(br, std::polar(1.1, 0.2), Vto);
+  QVERIFY(std::abs(flow.Ifrom) < kTol);
+  QVERIFY(std::abs(flow.Ito) < kTol);
+  flow = ssutils::calculateBranchFlow(br, cplx(1.1, 0), Vto);
+  QVERIFY(std::abs(flow.Ifrom) > 0.1);
+
+  br.status = false;
+  flow = ssutils::calculateBranchFlow(br, cplx(1.1, 0), Vto);
+  QCOMPARE(std::abs(flow.Ifrom) + std::abs(flow.Ito), 0.0);
+  QCOMPARE(std::abs(flow.Sfrom) + std::abs(flow.Sto), 0.0);
 }
 
 void TestPowerFlow::powerFlowEnginesAgree() {

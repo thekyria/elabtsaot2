@@ -141,6 +141,7 @@ class Potentiometer{
   bool swA() const;                //!< getter for _swA
   double getRMin() const;          //!< returns the minimum achievable r
   double getRMax() const;          //!< returns the maximum achievable r
+  bool isAchievable(double r) const; //!< whether set_r() can set r
   //@}
 
   //! Static calculator function; returns the equivalent resistance of two
