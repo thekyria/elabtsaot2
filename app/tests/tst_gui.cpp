@@ -121,14 +121,14 @@ void TestGui::panFollowsMouseZoomedOut() {
   // Once painted at the 0.25 zoom-out limit, the inverse scales by 4
   QTRY_VERIFY(std::abs(schematic->inverseTransform().m11() - 4.0) < 1e-9);
   QVERIFY(schematic->isInvertible());
-  QPointF const start(100, 100);
+  constexpr QPointF start(100, 100);
   QPointF const model = schematic->inverseTransform().map(start);
 
   QKeyEvent altDown(QEvent::KeyPress, Qt::Key_Alt, Qt::AltModifier);
   QApplication::sendEvent(schematic, &altDown);
   QMouseEvent press(QEvent::MouseButtonPress, start, start, Qt::LeftButton, Qt::LeftButton, Qt::AltModifier);
   QApplication::sendEvent(schematic, &press);
-  QPointF const moved(140, 120);
+  constexpr QPointF moved(140, 120);
   for (int k = 0; k != 20; ++k) {
     QPointF const at = (k % 2 == 0) ? moved : moved + QPointF(1, 1);
     QMouseEvent move(QEvent::MouseMove, at, at, Qt::NoButton, Qt::LeftButton, Qt::AltModifier);
