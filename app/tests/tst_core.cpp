@@ -229,14 +229,16 @@ std::string exampleProject(QString const& name) {
       .toStdString();
 }
 
-// Loads the example 'name': its power system, validated and with the power
-// flow solved, and its scenarios. Returns false if any step fails.
-bool loadExample(QString const& name, Powersystem& pws, ScenarioSet& scs) {
+// Loads the example 'name': its power system, validated and, unless 'solve'
+// is false, with the power flow solved, and its scenarios. Returns false if
+// any step fails.
+bool loadExample(QString const& name, Powersystem& pws, ScenarioSet& scs,
+                 bool solve = true) {
   std::string pwsFile, schFile, mapFile, scsFile;
   return io::importProject(exampleProject(name), pwsFile, schFile, mapFile,
                            scsFile) == 0
       && io::importPowersystem(pwsFile, &pws) == 0 && pws.validate() == 0
-      && MoteurLapack().solvePowerFlow(pws) == 0
+      && (!solve || MoteurLapack().solvePowerFlow(pws) == 0)
       && io::importScenarioSet(scsFile, &scs) == 0;
 }
 
@@ -1102,16 +1104,18 @@ void TestCore::sha1DigestStopsAtNull() {
   QCOMPARE(auxiliary::sha1Digest(withNull), auxiliary::sha1Digest("abc"));
 }
 
-// The digest of an example's results, from its power system and scenario
+// The digest of an example's results, from its power system and scenario.
+// Without solving the power flow: its results, such as angles that are zero
+// up to rounding, are not the same to the last digit on every platform.
 void TestCore::resultsDigest() {
   Powersystem pws("", 100, 50);
   ScenarioSet scs;
-  QVERIFY(loadExample(QStringLiteral("9-bus"), pws, scs));
+  QVERIFY(loadExample(QStringLiteral("9-bus"), pws, scs, false));
   QVERIFY(!scs.scenarios.empty());
   TDResults const res(&pws, &scs.scenarios.front());
-  // From the SHA-1 implementation the application had until 2.1.0
+  // The same as the SHA-1 class the application had until 2.1.0 computes
   QCOMPARE(QString::fromStdString(res.sha1Digest()),
-           QStringLiteral("936CF21A 4E473F2B 49CB2701 FE41EE9E D608EC6 \n"));
+           QStringLiteral("3CBCC77D E769B054 113203E9 1112E17C C097BBC7 \n"));
 
   // A results file keeps it
   QTemporaryDir dir;
