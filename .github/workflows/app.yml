@@ -336,9 +336,10 @@ jobs:
       - name: Run clang-tidy
         # The const checks of .clang-tidy
         run: |
-          clang-tidy --quiet app/emulator_hw/usbfpgainterface.cpp \
+          clang-tidy --quiet app/emulator_hw/usbfpgainterface.cpp app/auxiliary/versioninfo.cpp \
             --checks='-*,misc-const-correctness,misc-misplaced-const,readability-avoid-const-params-in-decls,readability-const-return-type,readability-make-member-function-const,readability-non-const-parameter,cppcoreguidelines-pro-type-const-cast,cppcoreguidelines-pro-type-cstyle-cast' \
             -- --target=x86_64-w64-mingw32 -std=c++20 -DELABTSAOT2_CYUSB \
+            -DELABTSAOT2_VERSION='"0.0.0"' \
             -I"$PWD/cyusb/include" -I"$PWD/app/auxiliary" -I"$PWD/app/emulator_hw"
 
       - name: Check constexpr

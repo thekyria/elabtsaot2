@@ -62,6 +62,7 @@ set(ELABTSAOT2_SOURCES
   auxiliary/auxiliary.cpp
   auxiliary/graph.cpp
   auxiliary/propertyholder.cpp
+  auxiliary/versioninfo.cpp
   powersystem/powersystem.cpp
   powersystem/load.cpp
   powersystem/generator.cpp
@@ -110,6 +111,7 @@ set(ELABTSAOT2_SOURCES
   emulator_hw/powersystem_model/pwsmappermodel.cpp
   emulator_hw/powersystem_model/pwsmappermodelelement.cpp
   emulator_hw/usbfpgainterface.cpp
+  gui/aboutdialog.cpp
   gui/mainwindow.cpp
   gui/sidepane.cpp
   gui/auxiliary/guiauxiliary.cpp
@@ -175,6 +177,7 @@ set(ELABTSAOT2_HEADERS
   auxiliary/property_t.h
   auxiliary/propertyholder.h
   auxiliary/ublascompat.h
+  auxiliary/versioninfo.h
   powersystem/powersystem.h
   powersystem/load.h
   powersystem/generator.h
@@ -224,6 +227,7 @@ set(ELABTSAOT2_HEADERS
   emulator_hw/powersystem_model/pwsmappermodel.h
   emulator_hw/powersystem_model/pwsmappermodelelement.h
   emulator_hw/usbfpgainterface.h
+  gui/aboutdialog.h
   gui/mainwindow.h
   gui/sidepane.h
   gui/auxiliary/guiauxiliary.h
@@ -277,6 +281,11 @@ set(ELABTSAOT2_HEADERS
   gui/tdanalysis_editor/resultsdbbrowser.h
   gui/tdanalysis_editor/addplotdialog.h
 )
+
+# The application's version is project()'s; only this file is told it, so a
+# new version does not rebuild everything
+set_source_files_properties(auxiliary/versioninfo.cpp PROPERTIES
+  COMPILE_DEFINITIONS "ELABTSAOT2_VERSION=\"${PROJECT_VERSION}\"")
 
 #------------------ Core ------------------
 # Everything but main.cpp, shared by the application and the tests. An

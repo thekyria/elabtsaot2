@@ -251,6 +251,12 @@ maintainer.
 Add user-facing changes to the `[Unreleased]` section of `CHANGELOG.md` as
 you make them.
 
+The application and the CyUSB library have their own versions. The release
+version above is the application's. Raise the library's, in
+`cyusb/CMakeLists.txt`, in the pull request that changes `cyusb/`: the major
+number when its interface changes incompatibly, the minor one for an addition
+and the last for a fix. Both are shown in "Help > About".
+
 ## Reporting issues
 
 Include what you expected, what happened, steps to reproduce, your platform
