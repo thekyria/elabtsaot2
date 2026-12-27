@@ -151,27 +151,6 @@ int Potentiometer::set_tap(unsigned int tap){
 }
 
 void Potentiometer::set_sw(bool status){ _sw = status; }
-int Potentiometer::set_swA(bool status, bool updateTap){
-  _swA = status;
-
-  // If the update tap flag is set then the tap setting is updated in order to
-  // retain the resistance value _r in the potentiometer. Otherwise, _r is
-  // changes due to the change in _rw.
-  int ans = 0;
-  if ( updateTap ){
-    ans = set_r( _r, nullptr, true );
-  } else {
-    int temp_r = static_cast<int>(r_from_tap( _tap, _rab, _rw, _swA ));
-    if ( temp_r < 0 ){
-      ans = 1;
-    } else{
-      _r = temp_r;
-      ans = 0;
-    }
-  }
-
-  return ans;
-}
 
 // --- getters ---
 double Potentiometer::rab() const{ return _rab; }

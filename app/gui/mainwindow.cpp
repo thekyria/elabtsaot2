@@ -242,7 +242,6 @@ MainWindow::MainWindow(Powersystem*& pws,
 
 MainWindow::~MainWindow() = default;
 
-Console* MainWindow::con(){ return _con; }
 ScenarioEditor* MainWindow::sce(){ return _sce; }
 
 void MainWindow::showSplash(){ topStack->setCurrentIndex(MWSHOW_SPLASH); }

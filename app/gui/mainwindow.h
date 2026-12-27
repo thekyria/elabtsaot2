@@ -66,7 +66,6 @@ class MainWindow : public QMainWindow{
   MainWindow(MainWindow const&) = delete;
   MainWindow& operator=(MainWindow const&) = delete;
 
-  Console* con();
   ScenarioEditor* sce();
 
  public slots:
