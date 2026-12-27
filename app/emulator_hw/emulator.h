@@ -16,6 +16,7 @@ EPFL
 #include "pwsmappermodel.h"
 #include "gpfpqpipeline.h"
 #include "pwsmodel.h"
+#include "slice.h"
 #include "tdconstiloadpipeline.h"
 #include "tdgeneratorpipeline.h"
 
@@ -68,6 +69,9 @@ enum EmulatorOpType{
 };
 
 class Emulator {
+
+  // Lets the tests set the state that otherwise needs the hardware
+  friend struct EmulatorTestAccess;
 
  public:
 
@@ -124,7 +128,11 @@ class Emulator {
 
   // Powersystem model - fitting TD
   int autoFitting(EmulatorOpType opType, std::vector<std::string>* outputMsg = nullptr);
+  //! Checks that every element of the power system is fitted, and that the
+  //! emulator can achieve the resistances it needs; prints what fails
   int validateFitting(EmulatorOpType opType);
+  //! One message per element that fails the checks of validateFitting()
+  std::vector<std::string> fittingErrors(EmulatorOpType opType) const;
 
   // Encoding powersystems and scenarios
   int encodePowersystem(EmulatorOpType opType);
@@ -161,6 +169,12 @@ class Emulator {
   int _fitBusesDCPF(std::vector<std::string>* outputMsg = nullptr);
   int _fitGeneratorsTD(std::vector<std::string>* outputMsg = nullptr);
   int _fitLoadsTD(std::vector<std::string>* outputMsg =nullptr);
+  bool _isBranchFitted(EmulatorOpType opType, Branch const& br) const;
+  bool _isBusFitted(EmulatorOpType opType, Bus const& bus) const;
+  bool _isGeneratorFitted(Generator const& gen) const;
+  bool _isLoadFitted(Load const& load) const;
+  //! Series resistance [Ohm] of a node that injects current in a TD simulation
+  double _seriesR(Slice const& sl) const;
   // Encoding functions
   int _verifyEncoding();
 

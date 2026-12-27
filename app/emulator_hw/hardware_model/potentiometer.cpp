@@ -190,6 +190,10 @@ double Potentiometer::getRMax() const{
   return rmax;
 }
 
+bool Potentiometer::isAchievable(double r) const{
+  return r > getRMin() && r < getRMax();
+}
+
 // --- static calculator functions ---
 double Potentiometer::parallel_r(double r1, double r2){ return r1*r2/(r1+r2); }
 
@@ -239,7 +243,7 @@ int Potentiometer::tap_from_r( double r,
     // accordingly.
 
     // Let: n = tap / tap_max
-    // and: r = rw + n*rab + (1-n)*rab//rw
+    // and: r = n*rab + (1-n)*rab//rw
     // solve for n (trinomial): A*n^2 + B*n + C = 0
     A = rab;
     B = - r - rab;
@@ -256,7 +260,9 @@ int Potentiometer::tap_from_r( double r,
 //    cout << " n1 = " << n1;
 //    cout << " n2 = " << n2;
 //    cout << endl;
-    // It was found out that the useful root is n2; TODO: prove WHY!
+    // The useful root is the smaller one, n2: the trinomial is positive at
+    // n = 0 (as r > rw//rab) and negative at n = 1 (as r < rab), so only its
+    // smaller root lies between them.
 
     n = n2;
     if ( n >= 1 ){

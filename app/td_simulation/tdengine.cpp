@@ -427,7 +427,6 @@ int TDEngine::do_setTimeStep( double seconds,
   return 0;
 }
 
-// TODO: improve
 int TDEngine::do_checkStability( vector<Scenario> const& scenarios,
                                  vector<map<unsigned int,bool> >& genStable,
                                  vector<map<unsigned int,double> >* genInstabilityTime){
@@ -468,7 +467,11 @@ int TDEngine::do_checkStability( vector<Scenario> const& scenarios,
     cout << " " << elapsedTime << " s" << endl;
     // If generator stability could not be determined for scenario[k] then
     // leave the respective output arguments empty
-    if (ans) continue;
+    if (ans){
+      cout << "  Stability check of scenario " << scenarios[k].name();
+      cout << " failed with code " << ans << endl;
+      continue;
+    }
 
     // Update output arguments
     genStable[k] = tempGenStable;

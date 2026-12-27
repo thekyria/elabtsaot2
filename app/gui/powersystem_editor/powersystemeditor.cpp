@@ -268,8 +268,7 @@ void PowersystemEditor::removeSelectedElements(){
 
 void PowersystemEditor::editElement(){
   if ( _tbl->hasFocus() ){
-    // Tabular editor has focus so edit elements selected in the tabular view
-    // TODO: delete selected elements in tabular view
+    // Tabular editor has focus: its cells are edited in place
 
   } else if ( _sch->hasFocus() ){
     // Schematic editor has focus so edit elements selected in the schematic
@@ -277,8 +276,8 @@ void PowersystemEditor::editElement(){
 
     // --- Determine selected elements ---
     QVector< pair<int,int> > selectedElements = _sch->selected();
-    if ( selectedElements.size() > 1 )
-      // Cannot edit element if more than one selected!
+    if ( selectedElements.size() != 1 )
+      // Exactly one element has to be selected to be edited!
       return;
 
     int type = selectedElements.at(0).first;

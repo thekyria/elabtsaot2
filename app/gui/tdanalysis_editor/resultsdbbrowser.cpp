@@ -97,7 +97,7 @@ int ResultsDBBrowser::getSelectedResults( TDResultsBankConstIterator* it,
   unsigned int resDataExtId = item->data(3, TDRESULTSDATA_ROLE).toUInt();
   TDResults res = tempIt->second;
   size_t k = 0;
-  bool found = false; // TODO redundant
+  bool found = false;
   for ( k = 0 ; k != res.dataExists().size() ; ++k ){
     if ( !resDataName.compare(res.names().at(k)) ){
       // names match

@@ -388,8 +388,8 @@ void MainWindow::emuChangedSlot(bool complete){
   // editors (rebuild the respective GUI)
   if (complete){
     // Update calibration editor (directly bound to the emulator)
-    _cal->init(); // TODO check when to use _cal->init()/updt()
-    _cal->updt();           // TODO check when to use _cal->init()/updt()
+    _cal->init();
+    _cal->updt();
 
     // Reinitialize mapper editor (directly bound to emulator)
     int ans = _map->init();
@@ -404,7 +404,7 @@ void MainWindow::emuChangedSlot(bool complete){
 
   // Else, just update the fitter editor to incorporate any changes
   else {
-    _cal->updt(); // TODO check when to use _cal->init() & _cal->updt()
+    _cal->updt();
 //    _cal->init();
     _fit->updt();
   }

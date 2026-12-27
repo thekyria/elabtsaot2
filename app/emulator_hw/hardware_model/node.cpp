@@ -62,6 +62,13 @@ bool Node::real_pot_resistance_sw() const{ return _real_pot_resistance.sw(); }
 bool Node::real_pot_resistance_swA() const{ return _real_pot_resistance.swA(); }
 double Node::real_pot_resistance_getRMax() const{ return _real_pot_resistance.getRMax(); }
 
+bool Node::isCurrentRAchievable(double r) const{
+  return _real_pot_current.isAchievable(r) && _imag_pot_current.isAchievable(r);
+}
+bool Node::isResistanceRAchievable(double r) const{
+  return _real_pot_resistance.isAchievable(r) && _imag_pot_resistance.isAchievable(r);
+}
+
 double Node::imag_pot_current_rab() const{ return _imag_pot_current.rab(); }
 double Node::imag_pot_current_rw() const{ return _imag_pot_current.rw(); }
 double Node::imag_pot_current_r() const{ return _imag_pot_current.r(); }
