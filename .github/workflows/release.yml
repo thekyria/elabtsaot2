@@ -98,13 +98,15 @@ jobs:
           path: ${{ runner.temp }}/dist
 
       - name: Zip the Windows package
+        # The SBOM is in the package, and also published next to it
         env:
           TAG: ${{ needs.check.outputs.tag }}
         run: |
           cd "${RUNNER_TEMP}/dist"
           zip -qr "${RUNNER_TEMP}/elab-tsaot2-${TAG}-windows-x64.zip" elab-tsaot2
+          cp elab-tsaot2/sbom.cdx.json "${RUNNER_TEMP}/elab-tsaot2-${TAG}-windows-x64.cdx.json"
           cd "${RUNNER_TEMP}"
-          sha256sum "elab-tsaot2-${TAG}-windows-x64.zip" > SHA256SUMS
+          sha256sum "elab-tsaot2-${TAG}-windows-x64.zip" "elab-tsaot2-${TAG}-windows-x64.cdx.json" > SHA256SUMS
           cat SHA256SUMS
 
       - name: Create the release
@@ -120,6 +122,7 @@ jobs:
             --notes-file "${RUNNER_TEMP}/notes.md" \
             --target "${GITHUB_SHA}" \
             "${RUNNER_TEMP}/elab-tsaot2-${TAG}-windows-x64.zip" \
+            "${RUNNER_TEMP}/elab-tsaot2-${TAG}-windows-x64.cdx.json" \
             "${RUNNER_TEMP}/SHA256SUMS"
           echo "Released ${TAG}." >> "$GITHUB_STEP_SUMMARY"
 
@@ -131,5 +134,6 @@ jobs:
         run: |
           gh release upload "${TAG}" --clobber \
             "${RUNNER_TEMP}/elab-tsaot2-${TAG}-windows-x64.zip" \
+            "${RUNNER_TEMP}/elab-tsaot2-${TAG}-windows-x64.cdx.json" \
             "${RUNNER_TEMP}/SHA256SUMS"
           echo "Replaced the assets of ${TAG}." >> "$GITHUB_STEP_SUMMARY"

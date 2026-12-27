@@ -36,6 +36,13 @@ and versions follow [Semantic Versioning](https://semver.org/).
 - `scripts/convert-v1-powersystem.py` converts power systems from the
   application's first XML format (before October 2013) to the current one.
 - cppcheck on `app/` in CI (it already ran on `cyusb/`).
+- A software bill of materials and third-party notices in the Windows
+  package: `sbom.cdx.json` (CycloneDX 1.5, also attached to each release)
+  and `THIRD-PARTY-NOTICES.txt` with every component's version, license and
+  license texts, generated in CI from the package itself
+  (`scripts/package-sbom.py`, checked by `scripts/check-sbom.py`).
+  `THIRD-PARTY-NOTICES.md` lists the libraries and vendored code in the
+  repository.
 - A test against results from 2012: a 59-bus case simulated in May 2012
   (`app/tests/data/laurent59-2012/`) is simulated again and compared with
   them, and with today's results at 1 s and 5 s.

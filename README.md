@@ -20,6 +20,11 @@ for how to run the checks locally.
 Windows package (`elab-tsaot2-vX.Y.Z-windows-x64.zip`): unzip it and run
 `elab-tsaot2.exe`. [CHANGELOG.md](CHANGELOG.md) lists what changed.
 
+The package lists the third-party software it contains, with versions and
+licenses, in `THIRD-PARTY-NOTICES.txt`, and as a software bill of materials
+(CycloneDX) in `sbom.cdx.json`, which the release page also has
+(`elab-tsaot2-vX.Y.Z-windows-x64.cdx.json`).
+
 ## Using it
 
 The side pane on the left switches between views:
@@ -172,3 +177,8 @@ ctest --test-dir build --output-on-failure
 To run them under AddressSanitizer and UndefinedBehaviorSanitizer (Linux or
 macOS), configure with `-DELABTSAOT2_SANITIZE=ON`; see
 [CONTRIBUTING.md](CONTRIBUTING.md#sanitizers).
+
+## License
+
+MIT ([LICENSE](LICENSE)). The third-party libraries and code it uses, and
+their licenses, are in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

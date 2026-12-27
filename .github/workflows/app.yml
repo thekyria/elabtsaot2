@@ -12,6 +12,8 @@ on:
       - 'README.md'
       - '.clang-tidy'
       - 'scripts/check-includes.py'
+      - 'scripts/package-sbom.py'
+      - 'scripts/check-sbom.py'
       - 'whitelizard.txt'
       - '.github/workflows/app.yml'
   pull_request:
@@ -23,6 +25,8 @@ on:
       - 'README.md'
       - '.clang-tidy'
       - 'scripts/check-includes.py'
+      - 'scripts/package-sbom.py'
+      - 'scripts/check-sbom.py'
       - 'whitelizard.txt'
       - '.github/workflows/app.yml'
   workflow_dispatch:
@@ -383,6 +387,8 @@ jobs:
         with:
           msystem: UCRT64
           update: true
+          # MSYS2's own Python, which reads MSYS2 paths, for the SBOM script
+          install: python
           pacboy: >-
             gcc:p
             ccache:p
@@ -491,6 +497,14 @@ jobs:
           find "$PKG" -type f | sort
           du -sh "$PKG"
 
+      - name: SBOM and third-party notices
+        # sbom.cdx.json and THIRD-PARTY-NOTICES.txt in the package, from what
+        # pacman says installed each of its files. Fails on a file that no
+        # MSYS2 package installed. Boost is header-only, so it is named.
+        run: |
+          /usr/bin/python3 scripts/package-sbom.py dist/elab-tsaot2 --compiled-in boost
+          head -n 40 dist/elab-tsaot2/THIRD-PARTY-NOTICES.txt
+
       - name: Packaged start-up check
         # Outside MSYS2 and with a bare PATH, so that the application can only
         # use the DLLs in the package. Uses the normal Windows platform plugin.
@@ -514,6 +528,28 @@ jobs:
           name: elab-tsaot2-windows-x64
           path: dist/
           if-no-files-found: error
+
+  sbom:
+    name: SBOM check
+    needs: msys2
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: elab-tsaot2-windows-x64
+          path: dist
+
+      - name: Check the SBOM and the notices
+        # Valid CycloneDX 1.5, every component with a license and in
+        # THIRD-PARTY-NOTICES.txt
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet "cyclonedx-python-lib[json-validation]==11.*"
+          "$RUNNER_TEMP/venv/bin/python" scripts/check-sbom.py dist/elab-tsaot2
 
   msys2-qt5:
     # Builds and tests on Qt 5; the Windows package above uses Qt 6
