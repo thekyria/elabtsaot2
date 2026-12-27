@@ -1,0 +1,72 @@
+// Helper functions: binary digits and SHA-1 digests.
+
+#include "auxiliary.h"
+
+#include <QtTest> // IWYU pragma: keep
+#include <QChar>
+#include <QObject>
+
+#include <string>
+
+using namespace elabtsaot;
+
+class TestAuxiliary : public QObject {
+  Q_OBJECT
+
+ private slots:
+  void dec2binDigits();
+  void sha1Digest_data();
+  void sha1Digest();
+  void sha1DigestStopsAtNull();
+};
+
+void TestAuxiliary::dec2binDigits() {
+  QCOMPARE(auxiliary::dec2bin(0), std::string("0"));
+  QCOMPARE(auxiliary::dec2bin(1), std::string("1"));
+  QCOMPARE(auxiliary::dec2bin(5), std::string("101"));
+  QCOMPARE(auxiliary::dec2bin(0x80000000u), "1" + std::string(31, '0'));
+  QCOMPARE(auxiliary::dec2bin(0xFFFFFFFFu), std::string(32, '1'));
+}
+
+// The SHA-1 digest in the form results files store it: the FIPS 180-1 test
+// vectors, the empty string, and one with leading zeros in two of its words,
+// which are left out
+void TestAuxiliary::sha1Digest_data() {
+  QTest::addColumn<QString>("input");
+  QTest::addColumn<QString>("digest");
+  QTest::newRow("abc") << "abc"
+      << "A9993E36 4706816A BA3E2571 7850C26C 9CD0D89D \n";
+  QTest::newRow("448 bits")
+      << "abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq"
+      << "84983E44 1C3BD26E BAAE4AA1 F95129E5 E54670F1 \n";
+  QTest::newRow("empty") << ""
+      << "DA39A3EE 5E6B4B0D 3255BFEF 95601890 AFD80709 \n";
+  QTest::newRow("leading zeros") << "elab-tsaot2 43"
+      << "AF7DD1E4 FCDC0BE CF9A2522 30494B9B A78E07 \n";
+  // Around the 64-byte block size: 55 bytes still fit the padding in one
+  // block, 56 do not, 64 fill a block. Then FIPS 180-1's third vector.
+  QTest::newRow("55 bytes") << QString(55, QLatin1Char('a'))
+      << "C1C8BBDC 22796E28 C0E15163 D20899B6 5621D65A \n";
+  QTest::newRow("56 bytes") << QString(56, QLatin1Char('a'))
+      << "C2DB330F 6083854C 99D4B5BF B6E8F29F 201BE699 \n";
+  QTest::newRow("64 bytes") << QString(64, QLatin1Char('a'))
+      << "98BA82 4B5C1642 7BD7A112 2A5A442A 25EC644D \n";
+  QTest::newRow("a million a") << QString(1000000, QLatin1Char('a'))
+      << "34AA973C D4C4DAA4 F61EEB2B DBAD2731 6534016F \n";
+}
+
+void TestAuxiliary::sha1Digest() {
+  QFETCH(QString, input);
+  QFETCH(QString, digest);
+  QCOMPARE(QString::fromStdString(auxiliary::sha1Digest(input.toStdString())),
+           digest);
+}
+
+// Like the implementation before it, the digest stops at a null character
+void TestAuxiliary::sha1DigestStopsAtNull() {
+  std::string const withNull("abc\0def", 7);
+  QCOMPARE(auxiliary::sha1Digest(withNull), auxiliary::sha1Digest("abc"));
+}
+
+QTEST_GUILESS_MAIN(TestAuxiliary)
+#include "tst_auxiliary.moc"
