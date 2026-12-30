@@ -673,7 +673,9 @@ jobs:
         # Qt renames main() to qMain() on Windows
         if: matrix.msystem == 'CLANG64'
         run: |
-          cmp build/elab-tsaot2.exe dist/elab-tsaot2/elab-tsaot2.exe
+          # The PDB is next to the one in build/, which has to be the same
+          sha256sum < build/elab-tsaot2.exe > built.sha256
+          sha256sum -c built.sha256 < dist/elab-tsaot2/elab-tsaot2.exe
           python3 scripts/crash-probe/check-minidump.py \
             "$(cygpath "$LOCALAPPDATA")/ELAB EPFL/elab-tsaot/crashes" build/elab-tsaot2.exe \
             --expect testCrash@crashreporter.cpp --expect qMain@main.cpp \
