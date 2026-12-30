@@ -23,6 +23,7 @@ using namespace elabtsaot;
 #include <QDebug>
 #include <QApplication>
 #include <QIcon>
+#include <QSettings>
 #include <QTimer>
 #include <QCoreApplication>
 
@@ -38,7 +39,7 @@ int main(int argc, char *argv[]){
   QCoreApplication::setOrganizationName("ELAB EPFL");
   QCoreApplication::setApplicationName("elab-tsaot");
   QCoreApplication::setApplicationVersion(versioninfo::application());
-  crashreporter::start(versioninfo::application(), versioninfo::cyusb());
+  crashreporter::start();
 
   // ----- Initialize backend components -----
   qDebug() << "Creating powersystem ... ";
@@ -88,6 +89,10 @@ int main(int argc, char *argv[]){
                                         sse, sse_mrn, sse_mlp, sse_fen,
                                         tde, tde_hwe, tde_swe, scs, trb));
   mainWindow->show();
+
+  // Ask about crash reports until the user answers
+  if (crashreporter::available() && !crashreporter::userAnswered(QSettings()))
+    mainWindow->showCrashReports();
 
   // The versions, also in the window's console
   std::string const cyusbVersion = versioninfo::cyusb();

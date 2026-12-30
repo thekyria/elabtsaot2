@@ -3,6 +3,7 @@
 #include "testsupport.h"
 
 #include "aboutdialog.h"
+#include "crashreportsdialog.h"
 #include "powersystem.h"
 #include "powersystemeditor.h"
 #include "resultsrequesteditor.h"
@@ -20,11 +21,13 @@
 #include <QLabel>
 #include <QMouseEvent>
 #include <QPointF>
+#include <QPushButton>
 #ifdef ELABTSAOT2_CYUSB
 #include <QRegularExpression>
 #endif
 #include <QTransform>
 #include <QObject>
+#include <QSignalSpy>
 #include <QString>
 #include <QTextBrowser>
 #include <QTreeWidget>
@@ -70,6 +73,8 @@ class TestGui : public QObject {
   void editElementNeedsSelection();
   void panFollowsMouseZoomedOut();
   void aboutShowsVersionsAndNotices();
+  void crashReportsAnswers();
+  void crashReportsTextNotCut();
 };
 
 // Only a scenario that was checked is shown as stable
@@ -179,6 +184,46 @@ void TestGui::aboutShowsVersionsAndNotices() {
   QVERIFY(license->toPlainText().contains("MIT License"));
   QVERIFY(notices->toPlainText().contains("Qwt"));
   QVERIFY(notices->toPlainText().contains("CyAPI"));
+}
+
+// Only the two buttons are an answer. Enter does not agree, and closing the
+// dialog, also with Escape, changes nothing.
+void TestGui::crashReportsAnswers() {
+  auto answersAfter = [](auto const& act) {
+    CrashReportsDialog dialog(CrashReportsDialog::Answer::NONE);
+    QSignalSpy const answers(&dialog, &CrashReportsDialog::answered);
+    dialog.show();
+    act(dialog);
+    QString all;
+    for (auto const& arguments : answers)
+      all += arguments.at(0).toBool() ? "yes " : "no ";
+    return dialog.isVisible() ? QString("still open") : all;
+  };
+  auto click = [](char const* button) {
+    return [button](CrashReportsDialog& dialog) {
+      dialog.findChild<QPushButton*>(button)->click();
+    };
+  };
+  QCOMPARE(answersAfter(click("send")), QString("yes "));
+  QCOMPARE(answersAfter(click("doNotSend")), QString("no "));
+  auto press = [](Qt::Key key) {
+    return [key](CrashReportsDialog& dialog) {
+      QKeyEvent event(QEvent::KeyPress, key, Qt::NoModifier);
+      QApplication::sendEvent(&dialog, &event);
+    };
+  };
+  QCOMPARE(answersAfter(press(Qt::Key_Return)), QString("no "));
+  QCOMPARE(answersAfter(press(Qt::Key_Escape)), QString());
+  QCOMPARE(answersAfter([](auto& dialog) { dialog.close(); }), QString());
+}
+
+// The user has to see all that a report contains before agreeing
+void TestGui::crashReportsTextNotCut() {
+  CrashReportsDialog dialog(CrashReportsDialog::Answer::NONE);
+  dialog.show();
+  auto const* text = dialog.findChild<QLabel*>("explanation");
+  if (text == nullptr) QFAIL("The dialog has no explanation");
+  QVERIFY(text->height() >= text->heightForWidth(text->width()));
 }
 
 QTEST_MAIN(TestGui)

@@ -178,16 +178,18 @@ cmake --build build
 `-DELABTSAOT2_SENTRY_DSN=...` sets the Sentry project key; without it nothing
 is sent, and crash dumps stay on the computer.
 
-Even then, nothing is recorded or sent unless the user agreed: the value
-`enabled` in the registry key
-`HKEY_CURRENT_USER\Software\ELAB EPFL\elab-tsaot\crashReports` has to be
-`true`. There is no question or setting for it in the application yet. Crash
-dumps are kept in `%LOCALAPPDATA%\ELAB EPFL\elab-tsaot\crashes` until they are
-sent, for up to 2 days.
+Even then, nothing is recorded or sent unless the user agreed. The
+application asks when it starts, until it has an answer, and **Help > Crash
+reports** changes the answer. After a no, nothing more is sent, and reports not
+sent yet are deleted. Crash dumps are kept in
+`%LOCALAPPDATA%\ELAB EPFL\elab-tsaot\crashes` until they are sent, for up to
+2 days.
 
 A crash dump contains parts of the application's memory. It also contains its
 environment variables, so with crash reports on, the application first removes
-those that it does not need, as they can hold passwords. To try it out, set
+those that it does not need, as they can hold passwords. Sentry also gets a
+random number that identifies the installation and, like any server, the IP
+address, from which it derives an approximate location. To try it out, set
 `ELABTSAOT2_TEST_CRASH=1`: the application then crashes right after it starts.
 
 ## Tests
