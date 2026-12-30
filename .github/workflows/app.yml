@@ -692,6 +692,7 @@ jobs:
       - name: Crash the application and read the crash dump
         # Without a project key nothing is sent, and the crash dump stays.
         # Environment variables that may be secret must not be in it.
+        # Qt renames main() to qMain() on Windows.
         if: matrix.msystem == 'CLANG64'
         env:
           QT_QPA_PLATFORM: offscreen
@@ -707,7 +708,7 @@ jobs:
           fi
           python3 scripts/crash-probe/check-minidump.py \
             "$(cygpath "$LOCALAPPDATA")/ELAB EPFL/elab-tsaot/crashes" build/elab-tsaot2.exe \
-            --expect testCrash@crashreporter.cpp --expect main@main.cpp \
+            --expect testCrash@crashreporter.cpp --expect qMain@main.cpp \
             --absent canary-in-the-environment
 
   crash-probe:
