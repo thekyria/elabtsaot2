@@ -25,13 +25,19 @@ and on the maintainer's time; there are no guaranteed timelines.
 
 ## Scope
 
-ELAB-TSAOT2 is a desktop application with no network access. The main
-concerns are:
+ELAB-TSAOT2 is a desktop application. It has no network access, with one
+exception: a build with crash reports (`ELABTSAOT2_SENTRY`; no released
+package yet) sends them to Sentry, if the user agreed. See
+[Crash reports](README.md#crash-reports-sentry) for what they contain.
+
+The main concerns are:
 
 - the files it reads: power systems, schematics, mappings, scenarios and
   calibration data in XML or CSV, which may come from someone else. A file
   that crashes the application or corrupts memory is in scope.
 - the files it writes when exporting
+- crash reports: anything sent without the user's agreement, or a secret in a
+  report that the application could have left out
 - loading `CyUSB.dll`, and the CyUSB wrapper in `cyusb/`
 
 Cypress's CyAPI in `third_party/cypress-cyapi/` is vendored as is; problems

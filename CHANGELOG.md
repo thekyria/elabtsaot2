@@ -22,7 +22,8 @@ and versions follow [Semantic Versioning](https://semver.org/).
   report made with the Sentry SDK shows where a program crashed
   (`scripts/crash-probe/`). The released package is still built with GCC.
 - The application can report its crashes to Sentry, in a build with
-  `-DELABTSAOT2_SENTRY=ON` and only if the user agreed. The released package
+  `-DELABTSAOT2_SENTRY=ON` and only if the user agreed. It asks when it
+  starts, and "Help > Crash reports" changes the answer. The released package
   is built without it.
 
 ## [2.2.0] - 2026-12-27

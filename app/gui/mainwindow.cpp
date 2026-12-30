@@ -12,6 +12,8 @@ using namespace elabtsaot;
 #include "simulator_sw.h"
 
 #include "aboutdialog.h"
+#include "crashreporter.h"
+#include "crashreportsdialog.h"
 #include "guiauxiliary.h"
 #include "sidepane.h"
 #include "console.h"
@@ -38,6 +40,7 @@ using namespace elabtsaot;
 #include <QFileInfo>
 #include <QFrame>
 #include <QObject>
+#include <QSettings>
 
 #include <iostream>
 #include <string>
@@ -186,6 +189,12 @@ MainWindow::MainWindow(Powersystem*& pws,
   helpMenu->addAction( aboutAct );
   connect(aboutAct, &QAction::triggered,
           this, [this]{ AboutDialog(this).exec(); });
+  if (crashreporter::available()) {
+    auto* crashReportsAct = new QAction( "Crash reports", this );
+    helpMenu->addAction( crashReportsAct );
+    connect(crashReportsAct, &QAction::triggered,
+            this, &MainWindow::showCrashReports);
+  }
 
 
   // ----- Initialize graphical layout -----
@@ -244,6 +253,21 @@ MainWindow::MainWindow(Powersystem*& pws,
 MainWindow::~MainWindow() = default;
 
 ScenarioEditor* MainWindow::sce(){ return _sce; }
+
+void MainWindow::showCrashReports(){
+
+  using Answer = CrashReportsDialog::Answer;
+  QSettings const settings;
+  Answer before = Answer::NONE;
+  if (crashreporter::userAnswered(settings))
+    before = crashreporter::userAgreed(settings) ? Answer::SEND : Answer::DO_NOT_SEND;
+
+  // open() instead of exec(), so that the application goes on starting
+  auto* dialog = new CrashReportsDialog(before, this);
+  dialog->setAttribute(Qt::WA_DeleteOnClose);
+  connect(dialog, &CrashReportsDialog::answered, this, &crashreporter::answer);
+  dialog->open();
+}
 
 void MainWindow::showSplash(){ topStack->setCurrentIndex(MWSHOW_SPLASH); }
 void MainWindow::showPowersystem(){ topStack->setCurrentIndex(MWSHOW_NET); }
