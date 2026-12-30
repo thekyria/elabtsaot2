@@ -16,6 +16,7 @@
 #include "tdresultsbank.h"
 
 #include "mainwindow.h"
+#include "crashreporter.h"
 #include "versioninfo.h"
 using namespace elabtsaot;
 
@@ -31,6 +32,14 @@ using namespace elabtsaot;
 int main(int argc, char *argv[]){
 
   int ans = 0;
+
+  // First, so that a crash during start-up is reported too. The names say where
+  // the settings are.
+  QCoreApplication::setOrganizationName("ELAB EPFL");
+  QCoreApplication::setApplicationName("elab-tsaot");
+  QCoreApplication::setApplicationVersion(versioninfo::application());
+  crashreporter::start(versioninfo::application(), versioninfo::cyusb());
+
   // ----- Initialize backend components -----
   qDebug() << "Creating powersystem ... ";
   auto* pws( new Powersystem("unnamed power system", 100, 50) );
@@ -74,9 +83,6 @@ int main(int argc, char *argv[]){
   // Set up app parameters
   QApplication app(argc, argv);
   app.setWindowIcon( QIcon(":/images/elab-tsaot_logo.png") );
-  app.setOrganizationName("ELAB EPFL");
-  app.setApplicationName("elab-tsaot");
-  app.setApplicationVersion(versioninfo::application());
   // Create an application object and show it
   auto* mainWindow(new MainWindow(pws, emu,
                                         sse, sse_mrn, sse_mlp, sse_fen,
@@ -96,6 +102,11 @@ int main(int argc, char *argv[]){
   if (quitAfterOk && quitAfterMs >= 0)
     QTimer::singleShot(quitAfterMs, &app, &QCoreApplication::quit);
 
+  // For testing the crash reports: with ELABTSAOT2_TEST_CRASH set, crash once
+  // the application runs. Does nothing unless crashes are reported.
+  if (qEnvironmentVariableIsSet("ELABTSAOT2_TEST_CRASH"))
+    QTimer::singleShot(0, &app, &crashreporter::testCrash);
+
   // Application is event-driven
   ans = app.exec();
 
@@ -112,5 +123,6 @@ int main(int argc, char *argv[]){
   delete scs;
   delete trb;
 
+  crashreporter::stop();
   return ans;
 }

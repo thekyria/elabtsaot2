@@ -160,6 +160,36 @@ CI builds and packages only a 64-bit application. A 32-bit `CyUSB.dll` is
 built by the `cyusb` workflow (its Win32 artifacts), but no CI job builds a
 32-bit application that links it.
 
+### Crash reports (Sentry)
+
+The application can report its crashes to [Sentry](https://sentry.io/), but
+no released package does so yet. It is off by default, and needs Windows and
+MSYS2's CLANG64 environment, as the Sentry SDK does not support MinGW's GCC.
+With the CLANG64 packages of the list above (`clang`, `lld` and `llvm-tools`
+instead of `gcc`) and `unzip`:
+
+```
+scripts/build-sentry-sdk.sh sentry-sdk
+cmake -S app -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \
+  -DELABTSAOT2_SENTRY=ON -DCMAKE_PREFIX_PATH="$PWD/sentry-sdk"
+cmake --build build
+```
+
+`-DELABTSAOT2_SENTRY_DSN=...` sets the Sentry project key; without it nothing
+is sent, and crash dumps stay on the computer.
+
+Even then, nothing is recorded or sent unless the user agreed: the value
+`enabled` in the registry key
+`HKEY_CURRENT_USER\Software\ELAB EPFL\elab-tsaot\crashReports` has to be
+`true`. There is no question or setting for it in the application yet. Crash
+dumps are kept in `%LOCALAPPDATA%\ELAB EPFL\elab-tsaot\crashes` until they are
+sent, for up to 2 days.
+
+A crash dump contains parts of the application's memory. It also contains its
+environment variables, so with crash reports on, the application first removes
+those that it does not need, as they can hold passwords. To try it out, set
+`ELABTSAOT2_TEST_CRASH=1`: the application then crashes right after it starts.
+
 ## Tests
 
 `app/tests/` holds Qt Test tests for the application's core, one program per

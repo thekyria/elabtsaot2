@@ -21,6 +21,8 @@ on:
       - 'scripts/check-unused-functions.py'
       - 'scripts/package-sbom.py'
       - 'scripts/check-sbom.py'
+      - 'scripts/crash-probe/**'
+      - 'scripts/build-sentry-sdk.sh'
       - 'whitelizard.txt'
       - '.github/workflows/app.yml'
   pull_request:
@@ -37,6 +39,8 @@ on:
       - 'scripts/check-unused-functions.py'
       - 'scripts/package-sbom.py'
       - 'scripts/check-sbom.py'
+      - 'scripts/crash-probe/**'
+      - 'scripts/build-sentry-sdk.sh'
       - 'whitelizard.txt'
       - '.github/workflows/app.yml'
   workflow_dispatch:
@@ -428,8 +432,32 @@ jobs:
           if-no-files-found: error
 
   msys2:
-    name: Windows (MSYS2 UCRT64, Qt 6)
+    # UCRT64 (GCC) builds the package that is released. CLANG64 is being tried
+    # out to replace it: the Sentry SDK, for crash reports, needs Clang, and
+    # its debug symbols as PDB files (see the crash-probe job).
+    name: Windows (MSYS2 ${{ matrix.msystem }}, Qt 6)
     runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - msystem: UCRT64
+            compiler: gcc:p
+            artifact: elab-tsaot2-windows-x64
+            ccache: ccache-msys2-qt6-
+            flags: ''
+          - msystem: CLANG64
+            compiler: >-
+              clang:p
+              lld:p
+              llvm-tools:p
+            artifact: elab-tsaot2-windows-x64-clang64
+            ccache: ccache-msys2-clang64-qt6-
+            # Debug information as PDB files, next to each executable
+            flags: >-
+              -DCMAKE_CXX_FLAGS=-gcodeview
+              -DCMAKE_CXX_FLAGS_RELEASE='-O3 -DNDEBUG -g'
+              -DCMAKE_EXE_LINKER_FLAGS='-fuse-ld=lld -Wl,--pdb='
     defaults:
       run:
         shell: msys2 {0}
@@ -460,12 +488,15 @@ jobs:
 
       - uses: msys2/setup-msys2@v2
         with:
-          msystem: UCRT64
+          msystem: ${{ matrix.msystem }}
           update: true
-          # MSYS2's own Python, which reads MSYS2 paths, for the SBOM script
-          install: python
+          # MSYS2's own Python, which reads MSYS2 paths, for the SBOM script;
+          # unzip for the Sentry SDK
+          install: >-
+            python
+            unzip
           pacboy: >-
-            gcc:p
+            ${{ matrix.compiler }}
             ccache:p
             cmake:p
             ninja:p
@@ -483,14 +514,14 @@ jobs:
         uses: actions/cache/restore@v6
         with:
           path: ${{ env.CCACHE_DIR }}
-          key: ccache-msys2-qt6-${{ github.run_id }}
-          restore-keys: ccache-msys2-qt6-
+          key: ${{ matrix.ccache }}${{ github.run_id }}
+          restore-keys: ${{ matrix.ccache }}
 
       - name: Configure
         run: |
           cmake -S app -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DELABTSAOT2_QT_VERSION=6 \
             -DELABTSAOT2_WERROR=ON -DELABTSAOT2_CYUSB=ON -DCYUSB_PATH="$(cygpath -m "$PWD/cyusb-x64")" \
-            -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
+            -DCMAKE_CXX_COMPILER_LAUNCHER=ccache ${{ matrix.flags }}
 
       - name: Build
         # -k 0: keep going after a failure, so one run shows every error
@@ -507,7 +538,7 @@ jobs:
         uses: actions/cache/save@v6
         with:
           path: ${{ env.CCACHE_DIR }}
-          key: ccache-msys2-qt6-${{ github.run_id }}
+          key: ${{ matrix.ccache }}${{ github.run_id }}
 
       - name: Start-up check
         # The app should start and keep running until the timeout stops it
@@ -531,6 +562,17 @@ jobs:
 
       - name: Run tests
         run: ctest --test-dir build --output-on-failure
+
+      - name: Separate the debug symbols
+        # The PDB stays out of the package. The DWARF debug information that
+        # MinGW's start-up code brings into the executable goes: tools that
+        # find it there do not look at the PDB.
+        if: matrix.msystem == 'CLANG64'
+        run: |
+          llvm-objcopy --strip-debug build/elab-tsaot2.exe
+          mkdir -p symbols
+          cp build/elab-tsaot2.exe build/elab-tsaot2.pdb symbols/
+          ls -l symbols
 
       - name: Package
         # A self-contained folder: the application, the Qt libraries and
@@ -600,9 +642,178 @@ jobs:
 
       - uses: actions/upload-artifact@v7
         with:
-          name: elab-tsaot2-windows-x64
+          name: ${{ matrix.artifact }}
           path: dist/
           if-no-files-found: error
+
+      - uses: actions/upload-artifact@v7
+        if: matrix.msystem == 'CLANG64'
+        with:
+          name: ${{ matrix.artifact }}-symbols
+          path: symbols/
+          if-no-files-found: error
+
+      # From here on, a build with crash reports. It comes after the package,
+      # which does not have them yet, and compiles only one file again.
+      - name: Build with crash reports
+        if: matrix.msystem == 'CLANG64'
+        run: |
+          scripts/build-sentry-sdk.sh sentry-sdk
+          cmake -S app -B build -DELABTSAOT2_SENTRY=ON \
+            -DCMAKE_PREFIX_PATH="$(cygpath -m "$PWD/sentry-sdk")"
+          cmake --build build
+          llvm-objcopy --strip-debug build/elab-tsaot2.exe
+          ctest --test-dir build --output-on-failure
+
+      - name: No crash reports without the user's agreement
+        # Asked to crash, the application must not, as it does not report
+        # crashes, and must leave nothing behind
+        if: matrix.msystem == 'CLANG64'
+        env:
+          QT_QPA_PLATFORM: offscreen
+          ELABTSAOT2_TEST_CRASH: 1
+          ELABTSAOT2_QUIT_AFTER_MS: 2000
+        run: |
+          timeout 60 build/elab-tsaot2.exe
+          reports="$(cygpath "$LOCALAPPDATA")/ELAB EPFL/elab-tsaot/crashes"
+          if [ -e "$reports" ]; then
+            echo "::error::The application started crash reports without agreement"
+            exit 1
+          fi
+
+      - name: Agree to crash reports
+        if: matrix.msystem == 'CLANG64'
+        shell: pwsh
+        run: |
+          $key = 'HKCU:\Software\ELAB EPFL\elab-tsaot\crashReports'
+          New-Item -Path $key -Force | Out-Null
+          Set-ItemProperty -Path $key -Name enabled -Value 'true'
+
+      - name: Crash the application and read the crash dump
+        # Without a project key nothing is sent, and the crash dump stays.
+        # Environment variables that may be secret must not be in it.
+        # Qt renames main() to qMain() on Windows.
+        if: matrix.msystem == 'CLANG64'
+        env:
+          QT_QPA_PLATFORM: offscreen
+          ELABTSAOT2_TEST_CRASH: 1
+          NOT_REALLY_A_SECRET: canary-in-the-environment
+        run: |
+          code=0
+          timeout 60 build/elab-tsaot2.exe || code=$?
+          echo "exit code $code"
+          if [ "$code" -eq 0 ] || [ "$code" -eq 124 ]; then
+            echo "::error::The application did not crash"
+            exit 1
+          fi
+          python3 scripts/crash-probe/check-minidump.py \
+            "$(cygpath "$LOCALAPPDATA")/ELAB EPFL/elab-tsaot/crashes" build/elab-tsaot2.exe \
+            --expect testCrash@crashreporter.cpp --expect qMain@main.cpp \
+            --absent canary-in-the-environment
+
+  crash-probe:
+    # Checks that crash reporting with the Sentry SDK works with the CLANG64
+    # toolchain: a program crashes on purpose (scripts/crash-probe), and the
+    # crash dump has to show where, by function and line. The msys2 job does
+    # the same with the application.
+    name: Crash reports (MSYS2 CLANG64)
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}
+    env:
+      SENTRY_CLI_VERSION: 4.9.0
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
+
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: CLANG64
+          update: true
+          install: unzip
+          pacboy: >-
+            clang:p
+            lld:p
+            llvm-tools:p
+            cmake:p
+            ninja:p
+            python:p
+
+      - name: Build the Sentry SDK
+        run: scripts/build-sentry-sdk.sh sentry-sdk
+
+      - name: Build the crash probe
+        run: |
+          cmake -S scripts/crash-probe -B probe -G Ninja -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_PREFIX_PATH="$(cygpath -m "$PWD/sentry-sdk")"
+          cmake --build probe
+          # The SDK and its crash handler, where Windows and the SDK look first
+          cp sentry-sdk/bin/* probe/
+
+      - name: Crash and read the crash dumps
+        # Without a project key nothing is sent, and the crash dump stays
+        run: |
+          for kind in access-violation abort exception; do
+            echo "::group::$kind"
+            code=0
+            timeout 60 probe/crash-probe.exe "$kind" "db-$kind" || code=$?
+            echo "exit code $code"
+            echo "::endgroup::"
+            if [ "$code" -eq 0 ] || [ "$code" -eq 124 ]; then
+              echo "::error::The probe did not crash ($kind)"
+              exit 1
+            fi
+            python scripts/crash-probe/check-minidump.py "db-$kind" probe/crash-probe.exe \
+              --expect crashNow@crash-probe.cpp --expect probeCaller@crash-probe.cpp \
+              --expect main@crash-probe.cpp
+          done
+
+      - name: Check that Sentry can use the symbols
+        # Offline: what Sentry's own tool makes of the files
+        shell: pwsh
+        run: |
+          python -m pip install --quiet "sentry-cli==$env:SENTRY_CLI_VERSION"
+          sentry debug-files check probe/crash-probe.exe
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          sentry debug-files check probe/crash-probe.pdb
+          exit $LASTEXITCODE
+
+      # The next two steps run only when started by hand, as each run adds an
+      # event to the project. They need the secret SENTRY_AUTH_TOKEN (to upload
+      # symbols) and the variable SENTRY_DSN (the project key).
+      #
+      # A crash dump contains the environment variables of the program. So the
+      # token is only in the environment of the upload, never of the probe,
+      # and the crash dumps are not kept as artifacts, which anyone can read.
+      - name: Upload the symbols to Sentry
+        id: symbols
+        if: github.event_name == 'workflow_dispatch'
+        shell: pwsh
+        env:
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+          SENTRY_DSN: ${{ vars.SENTRY_DSN }}
+        run: |
+          if (-not $env:SENTRY_AUTH_TOKEN -or -not $env:SENTRY_DSN) {
+            Write-Host "::notice::SENTRY_AUTH_TOKEN or SENTRY_DSN is not set: no crash report sent."
+            exit 0
+          }
+          sentry debug-files upload --wait theodoros-kyriakidis/elab-tsaot2 `
+            probe/crash-probe.exe probe/crash-probe.pdb
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          "uploaded=true" >> $env:GITHUB_OUTPUT
+
+      - name: Send a crash report to Sentry
+        if: steps.symbols.outputs.uploaded == 'true'
+        env:
+          SENTRY_DSN: ${{ vars.SENTRY_DSN }}
+        run: |
+          code=0
+          timeout 120 probe/crash-probe.exe access-violation db-sent "crash-probe@$GITHUB_SHA" || code=$?
+          echo "exit code $code"
+          test "$code" -ne 0
+          test "$code" -ne 124
 
   sbom:
     name: SBOM check

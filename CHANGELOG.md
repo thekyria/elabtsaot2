@@ -17,6 +17,13 @@ and versions follow [Semantic Versioning](https://semver.org/).
 - The CyUSB library has its own version, now 1.1.0, set in
   `cyusb/CMakeLists.txt`, which the new `CyUSBVersion()` function of the DLL
   returns. A `CyUSB.dll` built from older sources has to be rebuilt.
+- CI also builds, tests and packages the application with Clang (MSYS2
+  CLANG64), with its debug symbols as a PDB file, and checks that a crash
+  report made with the Sentry SDK shows where a program crashed
+  (`scripts/crash-probe/`). The released package is still built with GCC.
+- The application can report its crashes to Sentry, in a build with
+  `-DELABTSAOT2_SENTRY=ON` and only if the user agreed. The released package
+  is built without it.
 
 ## [2.2.0] - 2026-12-27
 
