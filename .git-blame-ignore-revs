@@ -1,0 +1,5 @@
+# Commits for git blame to skip. Enable locally with:
+#   git config blame.ignoreRevsFile .git-blame-ignore-revs
+
+# Convert CRLF files to LF
+1840d11ecd125d2a42ed05cfb8fd4f9e37a85a05
