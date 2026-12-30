@@ -24,6 +24,10 @@ option(BUILD_TESTING "Build the tests in tests/" ON)
 option(ELABTSAOT2_WERROR "Treat compiler warnings as errors (CI turns this on)" OFF)
 option(ELABTSAOT2_SANITIZE
   "Build with AddressSanitizer and UndefinedBehaviorSanitizer (GCC or Clang, not MinGW)" OFF)
+option(ELABTSAOT2_SENTRY
+  "Report crashes to Sentry, if the user agrees (Windows with Clang or MSVC)" OFF)
+set(ELABTSAOT2_SENTRY_DSN "" CACHE STRING
+  "Sentry project key (DSN) to send crash reports to; empty sends nothing")
 set(CYUSB_PATH "${CMAKE_CURRENT_SOURCE_DIR}/../cyusb" CACHE PATH
   "Folder with include/ and lib/ of CyUSB (with ELABTSAOT2_CYUSB)")
 set(QWT_PATH "" CACHE PATH "Qwt installed from source (include/, lib/)")
@@ -63,6 +67,7 @@ set(ELABTSAOT2_SOURCES
   auxiliary/graph.cpp
   auxiliary/propertyholder.cpp
   auxiliary/versioninfo.cpp
+  auxiliary/crashreporter.cpp
   powersystem/powersystem.cpp
   powersystem/load.cpp
   powersystem/generator.cpp
@@ -178,6 +183,7 @@ set(ELABTSAOT2_HEADERS
   auxiliary/propertyholder.h
   auxiliary/ublascompat.h
   auxiliary/versioninfo.h
+  auxiliary/crashreporter.h
   powersystem/powersystem.h
   powersystem/load.h
   powersystem/generator.h
@@ -387,6 +393,22 @@ if(ELABTSAOT2_CYUSB)
   )
 endif()
 
+# The Sentry SDK, for crash reports (scripts/build-sentry-sdk.sh builds it).
+# Only crashreporter.cpp uses it, so only that file gets its settings.
+if(ELABTSAOT2_SENTRY)
+  if(NOT WIN32 OR (MINGW AND NOT CMAKE_CXX_COMPILER_ID STREQUAL "Clang"))
+    message(FATAL_ERROR "ELABTSAOT2_SENTRY needs Windows, and Clang (MSYS2 "
+      "CLANG64) or MSVC: the Sentry SDK does not support MinGW's GCC.")
+  endif()
+  find_package(sentry REQUIRED CONFIG)
+  set_source_files_properties(auxiliary/crashreporter.cpp PROPERTIES
+    COMPILE_DEFINITIONS
+      "ELABTSAOT2_SENTRY;ELABTSAOT2_SENTRY_DSN=\"${ELABTSAOT2_SENTRY_DSN}\";$<TARGET_PROPERTY:sentry::sentry,INTERFACE_COMPILE_DEFINITIONS>"
+    INCLUDE_DIRECTORIES
+      "$<TARGET_PROPERTY:sentry::sentry,INTERFACE_INCLUDE_DIRECTORIES>")
+  target_link_libraries(elabtsaot2_core INTERFACE sentry::sentry)
+endif()
+
 # Lets a MinGW build link against the MSVC-built, __stdcall CyUSB.dll
 if(MINGW)
   target_link_options(elabtsaot2_core PUBLIC
@@ -404,6 +426,15 @@ if(WIN32)
   target_sources(${ELABTSAOT2_TARGET} PRIVATE resources/elab-tsaot2.rc)
 endif()
 target_link_libraries(${ELABTSAOT2_TARGET} PRIVATE elabtsaot2_core)
+if(ELABTSAOT2_SENTRY)
+  # The SDK and its crash handler run from the application's folder
+  add_custom_command(TARGET ${ELABTSAOT2_TARGET} POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+      $<TARGET_FILE:sentry::sentry>
+      $<TARGET_FILE:sentry_crashpad::crashpad_handler>
+      $<TARGET_FILE:sentry_crashpad::crashpad_wer>
+      $<TARGET_FILE_DIR:${ELABTSAOT2_TARGET}>)
+endif()
 
 #------------------ Tests ------------------
 if(BUILD_TESTING)

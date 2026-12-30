@@ -6,6 +6,8 @@
 #
 #   cmake -S scripts/crash-probe -B build-probe -G Ninja
 #     -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=<installed Sentry SDK>
+#
+# scripts/build-sentry-sdk.sh builds and installs the SDK.
 cmake_minimum_required(VERSION 3.19)
 project(crash-probe LANGUAGES CXX)
 
