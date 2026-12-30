@@ -16,9 +16,12 @@ writes into the package folder:
 - THIRD-PARTY-NOTICES.txt: each component's version, home page and license,
   then the license texts that MSYS2 installs with each package.
 
+With --sentry-sdk FOLDER, the package may also have the files of the Sentry
+SDK that scripts/build-sentry-sdk.sh installed there.
+
 It fails if a file of the package is neither the application's own (OWN
-below) nor installed by an MSYS2 package, so that the SBOM always covers the
-whole package.
+below), nor the Sentry SDK's, nor installed by an MSYS2 package, so that the
+SBOM always covers the whole package.
 """
 
 import argparse
@@ -54,6 +57,22 @@ OTHER_COMPONENTS = [
             'Cypress\'s license terms for it. Its license text is not in the\n'
             'repository this package was built from.'),
     },
+]
+
+# What is compiled into the Sentry SDK's files. Each has its license text in
+# share/sentry-native/<name>.txt of the SDK's folder. (name, home page, SPDX
+# license or None, description of a license without SPDX identifier)
+SENTRY_SDK = [
+    ('sentry-native', 'https://github.com/getsentry/sentry-native', 'MIT', None),
+    ('crashpad', 'https://github.com/getsentry/crashpad', 'Apache-2.0', None),
+    ('mini_chromium', 'https://chromium.googlesource.com/chromium/mini_chromium',
+     'BSD-3-Clause', None),
+    ('icu_utf', 'https://icu.unicode.org/', 'ICU', None),
+    ('zlib', 'https://zlib.net/', 'Zlib', None),
+    ('getopt', 'https://github.com/getsentry/crashpad', None, 'Public domain (Gregory Pietsch)'),
+    ('mpack', 'https://github.com/ludocode/mpack', 'MIT', None),
+    ('jsmn', 'https://github.com/zserge/jsmn', 'MIT', None),
+    ('stb_sprintf', 'https://github.com/nothings/stb', 'MIT', None),
 ]
 
 
@@ -173,6 +192,50 @@ def sha256(path):
     return h.hexdigest()
 
 
+def sentry_components(package, sdk):
+    """The Sentry SDK's components and notices, if the package has its files."""
+    folder = os.path.join(sdk, 'share', 'sentry-native')
+    with open(os.path.join(folder, 'VERSION')) as f:
+        version = f.read().strip()
+    files = sorted(f for f in os.listdir(os.path.join(sdk, 'bin'))
+                   if f.lower().endswith(('.exe', '.dll')))
+    hashes = {f: sha256(os.path.join(sdk, 'bin', f)) for f in files}
+    for f in files:
+        path = os.path.join(package, f)
+        if not os.path.exists(path) or sha256(path) != hashes[f]:
+            sys.exit('package-sbom: %s in the package is not the one in %s' % (f, sdk))
+    components, notices = [], []
+    for name, url, spdx, other in SENTRY_SDK:
+        own = name == 'sentry-native'
+        # The SDK does not say which versions of the others it contains
+        comp_version = version if own else 'as in sentry-native %s' % version
+        where = ('files: ' + ', '.join(files) if own
+                 else 'compiled into the files of sentry-native')
+        comp = {
+            'type': 'library',
+            'bom-ref': 'sentry:' + name,
+            'name': name,
+            'version': comp_version,
+            'licenses': [{'license': {'id': spdx} if spdx else {'name': other}}],
+            'externalReferences': [{'type': 'website', 'url': url}],
+            'properties': ([{'name': 'elab-tsaot2:file', 'value': f} for f in files] if own
+                           else [{'name': 'elab-tsaot2:linkage', 'value': where}]),
+        }
+        if own:
+            comp['purl'] = 'pkg:github/getsentry/sentry-native@' + version
+        components.append(comp)
+        with open(os.path.join(folder, name + '.txt'), encoding='utf-8', errors='replace') as f:
+            text = f.read().strip()
+        notices.append({
+            'title': '%s (%s)' % (name, comp_version),
+            'lines': ['Home page: %s' % url,
+                      'License: %s' % (spdx or other),
+                      'In this package: %s' % where],
+            'texts': [('', text)],
+        })
+    return files, components, notices
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     parser.add_argument('package', help='the package folder')
@@ -184,6 +247,9 @@ def main():
     parser.add_argument('--package-prefix', default=os.environ.get('MINGW_PACKAGE_PREFIX',
                                                                    'mingw-w64-ucrt-x86_64'),
                         help='the MSYS2 package name prefix (default: $MINGW_PACKAGE_PREFIX)')
+    parser.add_argument('--sentry-sdk', metavar='FOLDER',
+                        help='where scripts/build-sentry-sdk.sh installed the Sentry SDK, '
+                             'if the package has it')
     parser.add_argument('--pacman', default='pacman', help=argparse.SUPPRESS)
     args = parser.parse_args()
     pkg_prefix = args.package_prefix + '-'
@@ -192,13 +258,18 @@ def main():
     owner = installed_files(args.pacman)
     owner_by_lower = {k.lower(): v for k, v in owner.items()}
 
+    sentry_files, sentry_comps, sentry_notices = [], [], []
+    if args.sentry_sdk:
+        sentry_files, sentry_comps, sentry_notices = sentry_components(args.package,
+                                                                      args.sentry_sdk)
+
     # Which MSYS2 package each file of the package comes from
     files_of = {}
     unknown = []
     for root, _, names in os.walk(args.package):
         for name in names:
             rel = os.path.relpath(os.path.join(root, name), args.package).replace(os.sep, '/')
-            if OWN.fullmatch(rel):
+            if OWN.fullmatch(rel) or rel in sentry_files:
                 continue
             pkg = find_owner(rel, args.prefix, owner_by_lower)
             if pkg is None:
@@ -259,6 +330,10 @@ def main():
                       % (pkg, fields['Version'])],
             'texts': texts,
         })
+
+    from_msys2 = len(components)
+    components += sentry_comps
+    notices += sentry_notices
 
     for other in OTHER_COMPONENTS:
         components.append({
@@ -330,7 +405,7 @@ def main():
               newline='\r\n', encoding='utf-8') as f:
         f.write('\n'.join(out) + '\n')
     print('package-sbom: %d components (%d from MSYS2) for elab-tsaot2 %s'
-          % (len(components), len(components) - len(OTHER_COMPONENTS), version))
+          % (len(components), from_msys2, version))
 
 
 if __name__ == '__main__':

@@ -52,6 +52,13 @@ on:
         description: Commit or tag to build; empty for the triggering commit
         type: string
         default: ''
+      official:
+        description: >-
+          Whether this is for a release: the Windows package then gets the
+          Sentry project key (the variable SENTRY_DSN), and can send crash
+          reports if the user agrees
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -443,7 +450,8 @@ jobs:
         include:
           - msystem: UCRT64
             compiler: gcc:p
-            artifact: elab-tsaot2-windows-x64
+            # Not released; to compare with if the Clang build misbehaves
+            artifact: elab-tsaot2-windows-x64-gcc
             ccache: ccache-msys2-qt6-
             flags: ''
           - msystem: CLANG64
@@ -451,13 +459,16 @@ jobs:
               clang:p
               lld:p
               llvm-tools:p
-            artifact: elab-tsaot2-windows-x64-clang64
+            # The package that is released
+            artifact: elab-tsaot2-windows-x64
             ccache: ccache-msys2-clang64-qt6-
             # Debug information as PDB files, next to each executable
             flags: >-
               -DCMAKE_CXX_FLAGS=-gcodeview
               -DCMAKE_CXX_FLAGS_RELEASE='-O3 -DNDEBUG -g'
               -DCMAKE_EXE_LINKER_FLAGS='-fuse-ld=lld -Wl,--pdb='
+              -DELABTSAOT2_SENTRY=ON
+              -DCMAKE_PREFIX_PATH="$(cygpath -m "$PWD/sentry-sdk")"
     defaults:
       run:
         shell: msys2 {0}
@@ -517,6 +528,10 @@ jobs:
           key: ${{ matrix.ccache }}${{ github.run_id }}
           restore-keys: ${{ matrix.ccache }}
 
+      - name: Build the Sentry SDK
+        if: matrix.msystem == 'CLANG64'
+        run: scripts/build-sentry-sdk.sh sentry-sdk
+
       - name: Configure
         run: |
           cmake -S app -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DELABTSAOT2_QT_VERSION=6 \
@@ -563,16 +578,11 @@ jobs:
       - name: Run tests
         run: ctest --test-dir build --output-on-failure
 
-      - name: Separate the debug symbols
-        # The PDB stays out of the package. The DWARF debug information that
-        # MinGW's start-up code brings into the executable goes: tools that
-        # find it there do not look at the PDB.
+      - name: Remove the debug information that is not in the PDB
+        # The DWARF debug information that MinGW's start-up code brings into
+        # the executable: tools that find it there do not look at the PDB
         if: matrix.msystem == 'CLANG64'
-        run: |
-          llvm-objcopy --strip-debug build/elab-tsaot2.exe
-          mkdir -p symbols
-          cp build/elab-tsaot2.exe build/elab-tsaot2.pdb symbols/
-          ls -l symbols
+        run: llvm-objcopy --strip-debug build/elab-tsaot2.exe
 
       - name: Package
         # A self-contained folder: the application, the Qt libraries and
@@ -582,10 +592,14 @@ jobs:
           mkdir -p "$PKG"
           cp build/elab-tsaot2.exe "$PKG/"
           cp cyusb-x64/lib/CyUSB.dll "$PKG/"
+          if [ -d sentry-sdk ]; then
+            cp sentry-sdk/bin/*.exe sentry-sdk/bin/*.dll "$PKG/"
+          fi
           cp LICENSE README.md "$PKG/"
           cp -r app/examples "$PKG/examples"
           # Qwt is not a Qt module, so name the Qt modules it uses as well.
-          # The app does not use the network: the "generic" plugin (TUIO
+          # The app does not use Qt's network classes (the Sentry SDK sends
+          # crash reports with Windows's own): the "generic" plugin (TUIO
           # touch input) would bring in Qt6Network, and with it the tls and
           # networkinformation plugins.
           WINDEPLOYQT=$(command -v windeployqt6 || command -v windeployqt-qt6)
@@ -614,12 +628,100 @@ jobs:
           find "$PKG" -type f | sort
           du -sh "$PKG"
 
+      # The next steps crash the packaged application, outside MSYS2 and with
+      # a bare PATH, so that it and the crash handler can only use the DLLs in
+      # the package. It has no project key yet, so nothing is sent, and the
+      # crash dump stays.
+      - name: No crash reports without the user's agreement
+        # Asked to crash, the application must not, as it does not report
+        # crashes, and must leave nothing behind
+        if: matrix.msystem == 'CLANG64'
+        shell: pwsh
+        env:
+          ELABTSAOT2_TEST_CRASH: 1
+          ELABTSAOT2_QUIT_AFTER_MS: 3000
+        run: |
+          $env:PATH = "$env:SystemRoot\System32;$env:SystemRoot"
+          $p = Start-Process -FilePath dist\elab-tsaot2\elab-tsaot2.exe -PassThru
+          $null = $p.Handle  # keeps the exit code available
+          if (-not $p.WaitForExit(60000)) { $p.Kill(); throw "The application did not quit" }
+          if ($p.ExitCode -ne 0) { throw ("Exit code 0x{0:X8}" -f $p.ExitCode) }
+          if (Test-Path "$env:LOCALAPPDATA\ELAB EPFL\elab-tsaot\crashes") {
+            throw "The application started crash reports without agreement"
+          }
+
+      - name: Crash the packaged application
+        # Environment variables that may be secret must not be in the crash
+        # dump, which the next step checks
+        if: matrix.msystem == 'CLANG64'
+        shell: pwsh
+        env:
+          ELABTSAOT2_TEST_CRASH: 1
+          NOT_REALLY_A_SECRET: canary-in-the-environment
+        run: |
+          $key = 'HKCU:\Software\ELAB EPFL\elab-tsaot\crashReports'
+          New-Item -Path $key -Force | Out-Null
+          Set-ItemProperty -Path $key -Name enabled -Value 'true'
+          $env:PATH = "$env:SystemRoot\System32;$env:SystemRoot"
+          $p = Start-Process -FilePath dist\elab-tsaot2\elab-tsaot2.exe -PassThru
+          $null = $p.Handle
+          if (-not $p.WaitForExit(60000)) { $p.Kill(); throw "The application did not crash" }
+          Write-Host ("Exit code 0x{0:X8}" -f $p.ExitCode)
+          if ($p.ExitCode -eq 0) { throw "The application did not crash" }
+
+      - name: Read the crash dump
+        # Qt renames main() to qMain() on Windows
+        if: matrix.msystem == 'CLANG64'
+        run: |
+          # The PDB is next to the one in build/, which has to be the same
+          sha256sum < build/elab-tsaot2.exe > built.sha256
+          sha256sum -c built.sha256 < dist/elab-tsaot2/elab-tsaot2.exe
+          python3 scripts/crash-probe/check-minidump.py \
+            "$(cygpath "$LOCALAPPDATA")/ELAB EPFL/elab-tsaot/crashes" build/elab-tsaot2.exe \
+            --expect testCrash@crashreporter.cpp --expect qMain@main.cpp \
+            --absent canary-in-the-environment
+
+      - name: Withdraw the agreement to crash reports
+        if: matrix.msystem == 'CLANG64'
+        shell: pwsh
+        run: |
+          Remove-Item -Recurse 'HKCU:\Software\ELAB EPFL\elab-tsaot\crashReports'
+          Remove-Item -Recurse "$env:LOCALAPPDATA\ELAB EPFL\elab-tsaot\crashes"
+
+      - name: Add the Sentry project key
+        # Only for a release. Compiles only crashreporter.cpp again. Without
+        # the variable, as in a fork, the package does not ask for crash
+        # reports and cannot send them.
+        if: matrix.msystem == 'CLANG64' && inputs.official
+        env:
+          SENTRY_DSN: ${{ vars.SENTRY_DSN }}
+        run: |
+          if [ -z "$SENTRY_DSN" ]; then
+            echo "::notice::The variable SENTRY_DSN is not set: the package cannot send crash reports."
+            exit 0
+          fi
+          cmake -S app -B build -DELABTSAOT2_SENTRY_DSN="$SENTRY_DSN"
+          cmake --build build --target elab-tsaot2
+          llvm-objcopy --strip-debug build/elab-tsaot2.exe
+          cp build/elab-tsaot2.exe dist/elab-tsaot2/
+          grep -qF "$SENTRY_DSN" dist/elab-tsaot2/elab-tsaot2.exe
+
+      - name: Collect the debug symbols
+        # Not in the package. The release workflow gives them to Sentry.
+        if: matrix.msystem == 'CLANG64'
+        run: |
+          mkdir -p symbols
+          cp build/elab-tsaot2.exe build/elab-tsaot2.pdb symbols/
+          ls -l symbols
+
       - name: SBOM and third-party notices
         # sbom.cdx.json and THIRD-PARTY-NOTICES.txt in the package, from what
         # pacman says installed each of its files. Fails on a file that no
-        # MSYS2 package installed. Boost is header-only, so it is named.
+        # MSYS2 package installed, other than the Sentry SDK's. Boost is
+        # header-only, so it is named.
         run: |
-          /usr/bin/python3 scripts/package-sbom.py dist/elab-tsaot2 --compiled-in boost
+          /usr/bin/python3 scripts/package-sbom.py dist/elab-tsaot2 --compiled-in boost \
+            ${{ matrix.msystem == 'CLANG64' && '--sentry-sdk sentry-sdk' || '' }}
           head -n 40 dist/elab-tsaot2/THIRD-PARTY-NOTICES.txt
 
       - name: Packaged start-up check
@@ -639,6 +741,9 @@ jobs:
             exit 1
           }
           Write-Host "Still running after 15 s: OK"
+          if (Test-Path "$env:LOCALAPPDATA\ELAB EPFL\elab-tsaot\crashes") {
+            throw "The application started crash reports without agreement"
+          }
 
       - uses: actions/upload-artifact@v7
         with:
@@ -653,69 +758,11 @@ jobs:
           path: symbols/
           if-no-files-found: error
 
-      # From here on, a build with crash reports. It comes after the package,
-      # which does not have them yet, and compiles only one file again.
-      - name: Build with crash reports
-        if: matrix.msystem == 'CLANG64'
-        run: |
-          scripts/build-sentry-sdk.sh sentry-sdk
-          cmake -S app -B build -DELABTSAOT2_SENTRY=ON \
-            -DCMAKE_PREFIX_PATH="$(cygpath -m "$PWD/sentry-sdk")"
-          cmake --build build
-          llvm-objcopy --strip-debug build/elab-tsaot2.exe
-          ctest --test-dir build --output-on-failure
-
-      - name: No crash reports without the user's agreement
-        # Asked to crash, the application must not, as it does not report
-        # crashes, and must leave nothing behind
-        if: matrix.msystem == 'CLANG64'
-        env:
-          QT_QPA_PLATFORM: offscreen
-          ELABTSAOT2_TEST_CRASH: 1
-          ELABTSAOT2_QUIT_AFTER_MS: 2000
-        run: |
-          timeout 60 build/elab-tsaot2.exe
-          reports="$(cygpath "$LOCALAPPDATA")/ELAB EPFL/elab-tsaot/crashes"
-          if [ -e "$reports" ]; then
-            echo "::error::The application started crash reports without agreement"
-            exit 1
-          fi
-
-      - name: Agree to crash reports
-        if: matrix.msystem == 'CLANG64'
-        shell: pwsh
-        run: |
-          $key = 'HKCU:\Software\ELAB EPFL\elab-tsaot\crashReports'
-          New-Item -Path $key -Force | Out-Null
-          Set-ItemProperty -Path $key -Name enabled -Value 'true'
-
-      - name: Crash the application and read the crash dump
-        # Without a project key nothing is sent, and the crash dump stays.
-        # Environment variables that may be secret must not be in it.
-        # Qt renames main() to qMain() on Windows.
-        if: matrix.msystem == 'CLANG64'
-        env:
-          QT_QPA_PLATFORM: offscreen
-          ELABTSAOT2_TEST_CRASH: 1
-          NOT_REALLY_A_SECRET: canary-in-the-environment
-        run: |
-          code=0
-          timeout 60 build/elab-tsaot2.exe || code=$?
-          echo "exit code $code"
-          if [ "$code" -eq 0 ] || [ "$code" -eq 124 ]; then
-            echo "::error::The application did not crash"
-            exit 1
-          fi
-          python3 scripts/crash-probe/check-minidump.py \
-            "$(cygpath "$LOCALAPPDATA")/ELAB EPFL/elab-tsaot/crashes" build/elab-tsaot2.exe \
-            --expect testCrash@crashreporter.cpp --expect qMain@main.cpp \
-            --absent canary-in-the-environment
-
   crash-probe:
     # Checks that crash reporting with the Sentry SDK works with the CLANG64
     # toolchain: a program crashes on purpose (scripts/crash-probe), and the
     # crash dump has to show where, by function and line. The msys2 job does
-    # the same with the application.
+    # the same with the packaged application.
     name: Crash reports (MSYS2 CLANG64)
     runs-on: windows-latest
     defaults:

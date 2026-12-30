@@ -18,7 +18,11 @@ class QString;
 
 namespace elabtsaot::crashreporter {
 
-//! Whether this build can report crashes; if not, there is nothing to ask
+//! Whether this build can send crash reports; if not, there is nothing to ask
+/*!
+  It needs the Sentry SDK and a project key (DSN), which the released package
+  has. With only the SDK, crashes can be recorded but not sent, for tests.
+*/
 bool available();
 
 //! Whether the user said yes or no to crash reports

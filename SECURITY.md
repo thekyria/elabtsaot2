@@ -26,8 +26,8 @@ and on the maintainer's time; there are no guaranteed timelines.
 ## Scope
 
 ELAB-TSAOT2 is a desktop application. It has no network access, with one
-exception: a build with crash reports (`ELABTSAOT2_SENTRY`; no released
-package yet) sends them to Sentry, if the user agreed. See
+exception: the released Windows package sends crash reports to Sentry, if the
+user agreed. See
 [Crash reports](README.md#crash-reports-sentry) for what they contain.
 
 The main concerns are:
