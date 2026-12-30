@@ -43,7 +43,6 @@ class DAC{
   double _out_original;
   unsigned int _tap{};
   unsigned int _tap_original;
-  unsigned int _resolution;
   double _out_min;
   double _out_min_original;
   double _out_max;
@@ -53,7 +52,6 @@ class DAC{
 };
 
 constexpr DAC::DAC(unsigned int tap, unsigned int resolution, double out_min, double out_max) :
-    _resolution(resolution),
     _out_min(out_min), _out_min_original(out_min),
     _out_max(out_max), _out_max_original(out_max),
     _tap_max((1U << resolution) - 1) {
