@@ -13,20 +13,35 @@ and these functions do nothing.
 #ifndef CRASHREPORTER_H
 #define CRASHREPORTER_H
 
-#include <string>
-
 class QSettings;
 class QString;
 
 namespace elabtsaot::crashreporter {
 
+//! Whether this build can report crashes; if not, there is nothing to ask
+bool available();
+
+//! Whether the user said yes or no to crash reports
+bool userAnswered(QSettings const& settings);
+
 //! Whether the user agreed to send crash reports; no, unless they said so
 bool userAgreed(QSettings const& settings);
+
+//! Store what userAnswered() and userAgreed() read
+void storeAnswer(QSettings& settings, bool agreed);
+
+//! Store the user's answer in the application's settings, and act on it now
+/*!
+  After a no, nothing more is sent, and the reports not sent yet are deleted.
+  If crashes were reported until then, a crash before the application ends still
+  leaves a crash dump on the computer, which the next start() deletes.
+*/
+void answer(bool agreed);
 
 //! Report crashes from now on, if the user agreed
 /*!
   Without the user's agreement the SDK is not started at all: it writes no file
-  and sends nothing.
+  and sends nothing. Files from when the user did agree are deleted.
 
   A crash report has a crash dump, which contains the program's environment
   variables. So this also removes the variables that keepsVariable() does not
@@ -34,11 +49,12 @@ bool userAgreed(QSettings const& settings);
 
   Needs the organization and application names of QCoreApplication, which say
   where the settings and the reports not sent yet are.
-  \param version of the application
-  \param cyusbVersion version of the CyUSB library; empty if there is none
   \return whether crashes are reported
 */
-bool start(std::string const& version, std::string const& cyusbVersion);
+bool start();
+
+//! Whether crashes are reported now
+bool reporting();
 
 //! Stop reporting crashes; call it last
 void stop();

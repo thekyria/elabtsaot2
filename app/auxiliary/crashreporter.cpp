@@ -2,6 +2,8 @@
 #include "crashreporter.h"
 
 #ifdef ELABTSAOT2_SENTRY
+#include "versioninfo.h"
+
 #include <sentry.h>
 
 #include <QByteArray>
@@ -18,7 +20,9 @@
 
 #include <algorithm>
 #include <array>
+#ifdef ELABTSAOT2_SENTRY
 #include <string>
+#endif
 
 using namespace elabtsaot;
 
@@ -39,10 +43,20 @@ constexpr std::array KEPT_PREFIXES = {
   "ELABTSAOT2_", "QT_", "QSG_", "LC_", "OMP_", "OPENBLAS_"
 };
 
+QString settingsKey(){ return QStringLiteral("crashReports/enabled"); }
+
 } // namespace
 
+bool crashreporter::userAnswered(QSettings const& settings){
+  return settings.contains(settingsKey());
+}
+
 bool crashreporter::userAgreed(QSettings const& settings){
-  return settings.value(QStringLiteral("crashReports/enabled"), false).toBool();
+  return settings.value(settingsKey(), false).toBool();
+}
+
+void crashreporter::storeAnswer(QSettings& settings, bool agreed){
+  settings.setValue(settingsKey(), agreed);
 }
 
 bool crashreporter::keepsVariable(QString const& name){
@@ -60,7 +74,8 @@ bool crashreporter::keepsVariable(QString const& name){
 
 namespace {
 
-constinit bool running = false;
+constinit bool started = false; // the SDK runs
+constinit bool sending = false; // and the user agrees to it
 
 // volatile, so that the compiler cannot see the crash coming and remove it
 constinit int* volatile nowhere = nullptr;
@@ -72,15 +87,15 @@ void removeOtherVariables(){
       qunsetenv(name.toLocal8Bit().constData());
 }
 
-} // namespace
-
-bool crashreporter::start(std::string const& version, std::string const& cyusbVersion){
-
-  if (running || !userAgreed(QSettings())) return running;
-
-  QString const folder =
-      QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation)
+QString reportsFolder(){
+  return QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation)
       + QStringLiteral("/crashes");
+}
+
+// Starts the SDK; it sends nothing until it is told that the user agrees
+bool startSdk(){
+
+  QString const folder = reportsFolder();
   if (!QDir().mkpath(folder)) {
     qWarning() << "Crash reports are off: cannot create" << folder;
     return false;
@@ -93,11 +108,14 @@ bool crashreporter::start(std::string const& version, std::string const& cyusbVe
     sentry_options_set_dsn(options, dsn.c_str());
   sentry_options_set_database_pathw(options,
       QDir::toNativeSeparators(folder).toStdWString().c_str());
-  sentry_options_set_release(options, ("elab-tsaot2@" + version).c_str());
+  sentry_options_set_release(options,
+      (std::string("elab-tsaot2@") + versioninfo::application()).c_str());
   // Only crashes: no record of when the application is used
   sentry_options_set_auto_session_tracking(options, 0);
-  running = sentry_init(options) == 0;
-  if (!running) {
+  // sentry_close() does not stop the reporting of crashes, but taking back the
+  // consent does stop the sending
+  sentry_options_set_require_user_consent(options, 1);
+  if (sentry_init(options) != 0) {
     qWarning() << "Crash reports are off: the Sentry SDK did not start";
     return false;
   }
@@ -107,23 +125,72 @@ bool crashreporter::start(std::string const& version, std::string const& cyusbVe
   removeOtherVariables();
 
   sentry_set_tag("qt", qVersion());
-  sentry_set_tag("cyusb", cyusbVersion.empty() ? "none" : cyusbVersion.c_str());
+  std::string const cyusb = versioninfo::cyusb();
+  sentry_set_tag("cyusb", cyusb.empty() ? "none" : cyusb.c_str());
   return true;
 }
 
+} // namespace
+
+// not-constexpr: tells builds with and without the SDK apart
+bool crashreporter::available(){ return true; }
+
+bool crashreporter::reporting(){ return sending; }
+
+bool crashreporter::start(){
+  if (!userAgreed(QSettings())) {
+    QDir(reportsFolder()).removeRecursively();
+    return false;
+  }
+  if (!started) started = startSdk();
+  if (started) sentry_user_consent_give();
+  sending = started;
+  return sending;
+}
+
+void crashreporter::answer(bool agreed){
+  QSettings settings;
+  storeAnswer(settings, agreed);
+  settings.sync(); // so that start() reads it
+  if (agreed) {
+    start();
+    return;
+  }
+  sending = false;
+  if (started) {
+    sentry_user_consent_revoke();
+    // The crash handler still uses the folder, so only empty it
+    for (char const* reports : {"reports", "attachments"}) {
+      QString const folder = reportsFolder() + '/' + QLatin1String(reports);
+      QDir(folder).removeRecursively();
+      QDir().mkpath(folder);
+    }
+  } else {
+    start(); // deletes the whole folder
+  }
+}
+
 void crashreporter::stop(){
-  if (running) sentry_close();
-  running = false;
+  if (started) sentry_close();
+  started = false;
+  sending = false;
 }
 
 void crashreporter::testCrash(){
-  if (running) *nowhere = 42;
+  if (sending) *nowhere = 42;
 }
 
 #else // no Sentry SDK in this build
 
-bool crashreporter::start(std::string const& /*version*/, std::string const& /*cyusbVersion*/){
-  return false;
+// not-constexpr: tells builds with and without the SDK apart
+bool crashreporter::available(){ return false; }
+// not-constexpr: the same
+bool crashreporter::reporting(){ return false; }
+// not-constexpr: the same
+bool crashreporter::start(){ return false; }
+void crashreporter::answer(bool agreed){
+  QSettings settings;
+  storeAnswer(settings, agreed);
 }
 // not-constexpr: only empty in a build without the SDK
 void crashreporter::stop(){}

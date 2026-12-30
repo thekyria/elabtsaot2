@@ -117,6 +117,7 @@ set(ELABTSAOT2_SOURCES
   emulator_hw/powersystem_model/pwsmappermodelelement.cpp
   emulator_hw/usbfpgainterface.cpp
   gui/aboutdialog.cpp
+  gui/crashreportsdialog.cpp
   gui/mainwindow.cpp
   gui/sidepane.cpp
   gui/auxiliary/guiauxiliary.cpp
@@ -234,6 +235,7 @@ set(ELABTSAOT2_HEADERS
   emulator_hw/powersystem_model/pwsmappermodelelement.h
   emulator_hw/usbfpgainterface.h
   gui/aboutdialog.h
+  gui/crashreportsdialog.h
   gui/mainwindow.h
   gui/sidepane.h
   gui/auxiliary/guiauxiliary.h
@@ -441,7 +443,12 @@ if(BUILD_TESTING)
   enable_testing()
   find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Test)
   # One test program per area of the core, each with the helpers they share
-  foreach(area auxiliary emulator examples gui io powerflow scenario simulator)
+  set(ELABTSAOT2_TEST_AREAS
+    auxiliary emulator examples gui io powerflow scenario simulator)
+  if(ELABTSAOT2_SENTRY)
+    list(APPEND ELABTSAOT2_TEST_AREAS crashreporter)
+  endif()
+  foreach(area ${ELABTSAOT2_TEST_AREAS})
     add_executable(tst_${area} tests/tst_${area}.cpp tests/testsupport.cpp)
     target_link_libraries(tst_${area} PRIVATE
       elabtsaot2_core Qt${QT_VERSION_MAJOR}::Test)

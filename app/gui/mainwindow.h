@@ -71,6 +71,7 @@ class MainWindow : public QMainWindow{
  public slots:
 
   void showSplash();                //!< Show the splash screen
+  void showCrashReports();          //!< Ask whether to send crash reports
   void showPowersystem();           //!< Show the network editor
   void showSSAnalysis();            //!< Show the Steady State Analysis editor
   void showScenarios();             //!< Show the scenarios editor

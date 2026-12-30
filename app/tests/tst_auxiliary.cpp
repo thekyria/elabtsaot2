@@ -98,10 +98,13 @@ void TestAuxiliary::crashReportsNeedAgreement() {
   QTemporaryDir const dir;
   QVERIFY(dir.isValid());
   QSettings settings(dir.filePath("settings.ini"), QSettings::IniFormat);
+  QVERIFY(!crashreporter::userAnswered(settings));
   QVERIFY(!crashreporter::userAgreed(settings));
-  settings.setValue("crashReports/enabled", true);
+  crashreporter::storeAnswer(settings, true);
+  QVERIFY(crashreporter::userAnswered(settings));
   QVERIFY(crashreporter::userAgreed(settings));
-  settings.setValue("crashReports/enabled", false);
+  crashreporter::storeAnswer(settings, false);
+  QVERIFY(crashreporter::userAnswered(settings));
   QVERIFY(!crashreporter::userAgreed(settings));
 }
 
