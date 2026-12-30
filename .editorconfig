@@ -5,6 +5,7 @@ root = true
 # Settings that apply to all languages / files
 [*]
 charset = utf-8
+end_of_line = lf
 indent_size = 4
 indent_style = space
 insert_final_newline = true
@@ -28,3 +29,9 @@ indent_size = 2
 
 [{CMakeLists.txt,*.cmake}]
 indent_size = 2
+
+# Kept byte for byte (see .gitattributes)
+[{third_party/**,app/tests/data/**.res}]
+end_of_line = unset
+insert_final_newline = unset
+trim_trailing_whitespace = unset
