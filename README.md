@@ -20,6 +20,10 @@ for how to run the checks locally.
 Windows package (`elab-tsaot2-vX.Y.Z-windows-x64.zip`): unzip it and run
 `elab-tsaot2.exe`. [CHANGELOG.md](CHANGELOG.md) lists what changed.
 
+If it crashes, the application can send a report to the developer. It asks
+first, and sends nothing without your agreement; see
+[Crash reports](#crash-reports-sentry).
+
 The package lists the third-party software it contains, with versions and
 licenses, in `THIRD-PARTY-NOTICES.txt`, and as a software bill of materials
 (CycloneDX) in `sbom.cdx.json`, which the release page also has
@@ -109,9 +113,11 @@ cmake -S app -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
 cmake --build build
 ```
 
-These are the steps the Windows job in [CI](.github/workflows/app.yml) runs
-on every pull request that touches the application, and on `master`; it builds
-the application, checks that it starts, runs the tests and packages it.
+[CI](.github/workflows/app.yml) runs these steps on every pull request that
+touches the application, and on `master`: it builds the application, checks
+that it starts and runs the tests. It does the same with Clang, in the CLANG64
+environment; that is the build that is released, as only it can send
+[crash reports](#crash-reports-sentry).
 
 For Qt 5, install `qt5-base`, `qt5-svg` and `qwt-qt5` instead and add
 `-DELABTSAOT2_QT_VERSION=5`. CI builds and tests with both Qt 5 and Qt 6, on
@@ -162,10 +168,10 @@ built by the `cyusb` workflow (its Win32 artifacts), but no CI job builds a
 
 ### Crash reports (Sentry)
 
-The application can report its crashes to [Sentry](https://sentry.io/), but
-no released package does so yet. It is off by default, and needs Windows and
-MSYS2's CLANG64 environment, as the Sentry SDK does not support MinGW's GCC.
-With the CLANG64 packages of the list above (`clang`, `lld` and `llvm-tools`
+The released Windows package can report its crashes to
+[Sentry](https://sentry.io/), if the user agrees. Other builds cannot, unless
+built for it. That needs Windows and MSYS2's CLANG64 environment, as the Sentry
+SDK does not support MinGW's GCC. With the CLANG64 packages of the list above (`clang`, `lld` and `llvm-tools`
 instead of `gcc`) and `unzip`:
 
 ```
@@ -175,11 +181,11 @@ cmake -S app -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \
 cmake --build build
 ```
 
-`-DELABTSAOT2_SENTRY_DSN=...` sets the Sentry project key; without it nothing
-is sent, and crash dumps stay on the computer.
+`-DELABTSAOT2_SENTRY_DSN=...` sets the Sentry project key. Only the Release
+workflow sets this project's; without a key, the application does not ask for
+crash reports and cannot send them.
 
-Even then, nothing is recorded or sent unless the user agreed. The
-application asks when it starts, until it has an answer, and **Help > Crash
+Nothing is recorded or sent unless the user agreed. The application asks when it starts, until it has an answer, and **Help > Crash
 reports** changes the answer. After a no, nothing more is sent, and reports not
 sent yet are deleted. Crash dumps are kept in
 `%LOCALAPPDATA%\ELAB EPFL\elab-tsaot\crashes` until they are sent, for up to
@@ -189,8 +195,13 @@ A crash dump contains parts of the application's memory. It also contains its
 environment variables, so with crash reports on, the application first removes
 those that it does not need, as they can hold passwords. Sentry also gets a
 random number that identifies the installation and, like any server, the IP
-address, from which it derives an approximate location. To try it out, set
-`ELABTSAOT2_TEST_CRASH=1`: the application then crashes right after it starts.
+address, from which it derives an approximate location.
+
+To try it out, set `ELABTSAOT2_TEST_CRASH=1`: with crash reports on, the
+application then crashes right after it starts. In a build without a key, turn
+them on by setting the value `enabled` of the registry key
+`HKEY_CURRENT_USER\Software\ELAB EPFL\elab-tsaot\crashReports` to `true`; the
+crash dump stays on the computer.
 
 ## Tests
 

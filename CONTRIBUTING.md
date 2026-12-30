@@ -248,6 +248,14 @@ maintainer.
    the GitHub Release, with that changelog section as the notes and the
    Windows package and its SHA-256 checksum attached.
 
+The released package can send crash reports to Sentry. For that, the
+repository has the Actions variable `SENTRY_DSN` (the project key, which is
+public, as it is in every package) and the secret `SENTRY_AUTH_TOKEN` (an
+organization token), with which the workflow gives Sentry the package's debug
+symbols before it publishes the release. If the upload fails, there is no
+release; run the workflow's failed jobs again. A fork without the variable
+releases a package that does not ask for crash reports and cannot send them.
+
 Add user-facing changes to the `[Unreleased]` section of `CHANGELOG.md` as
 you make them.
 

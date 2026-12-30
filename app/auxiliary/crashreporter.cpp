@@ -133,7 +133,7 @@ bool startSdk(){
 } // namespace
 
 // not-constexpr: tells builds with and without the SDK apart
-bool crashreporter::available(){ return true; }
+bool crashreporter::available(){ return !std::string(ELABTSAOT2_SENTRY_DSN).empty(); }
 
 bool crashreporter::reporting(){ return sending; }
 

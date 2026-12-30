@@ -9,7 +9,12 @@ name: Release
 # under branch protection.
 #
 # Running it by hand when the version is already released rebuilds the
-# package from the tag and replaces the release's assets.
+# package from the tag and replaces the release's assets. Choose the tag as the
+# branch to run it from, so that the workflow fits the sources.
+#
+# The package can send crash reports to Sentry if the repository has the
+# variable SENTRY_DSN (the project key). Its debug symbols then go to Sentry,
+# with the secret SENTRY_AUTH_TOKEN, as the reports cannot be read without.
 
 on:
   push:
@@ -82,6 +87,7 @@ jobs:
     uses: ./.github/workflows/app.yml
     with:
       ref: ${{ needs.check.outputs.tagged == 'true' && needs.check.outputs.tag || github.sha }}
+      official: true
 
   release:
     name: Publish
@@ -96,6 +102,33 @@ jobs:
         with:
           name: elab-tsaot2-windows-x64
           path: ${{ runner.temp }}/dist
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: elab-tsaot2-windows-x64-symbols
+          path: ${{ runner.temp }}/symbols
+
+      - name: Upload the debug symbols to Sentry
+        # Before the release, so that no released package lacks them. The
+        # package's DLLs go too: they say how to follow the calls through them.
+        env:
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+          SENTRY_DSN: ${{ vars.SENTRY_DSN }}
+          SENTRY_CLI_VERSION: 4.9.0
+        run: |
+          if [[ -z "${SENTRY_DSN}" ]]; then
+            echo "::notice::The variable SENTRY_DSN is not set: the package sends no crash reports."
+            exit 0
+          fi
+          if [[ -z "${SENTRY_AUTH_TOKEN}" ]]; then
+            echo "::error::The secret SENTRY_AUTH_TOKEN is not set: crash reports of this release could not be read."
+            exit 1
+          fi
+          python3 -m venv "${RUNNER_TEMP}/venv"
+          "${RUNNER_TEMP}/venv/bin/pip" install --quiet "sentry-cli==${SENTRY_CLI_VERSION}"
+          "${RUNNER_TEMP}/venv/bin/sentry" debug-files upload --wait \
+            theodoros-kyriakidis/elab-tsaot2 \
+            "${RUNNER_TEMP}/symbols" "${RUNNER_TEMP}/dist/elab-tsaot2"
 
       - name: Zip the Windows package
         # The SBOM is in the package, and also published next to it

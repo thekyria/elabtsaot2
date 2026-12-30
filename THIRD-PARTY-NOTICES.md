@@ -16,7 +16,7 @@ the package itself:
 [`scripts/package-sbom.py`](scripts/package-sbom.py) writes both when CI
 builds the package, from what MSYS2's `pacman` says installed each file.
 Besides the libraries below, the package has their own dependencies from
-MSYS2, such as the GCC runtime and ICU.
+MSYS2, such as the LLVM runtime and ICU.
 
 ## Libraries
 
@@ -33,6 +33,13 @@ Windows package ships them as DLLs (Boost is header-only and compiled in).
 
 The libraries are linked dynamically, so each can be replaced by another
 build of it.
+
+The Windows package also has the
+[Sentry SDK](https://github.com/getsentry/sentry-native) (MIT) with its crash
+handler [Crashpad](https://github.com/getsentry/crashpad) (Apache-2.0), for
+crash reports. It is not from MSYS2:
+[`scripts/build-sentry-sdk.sh`](scripts/build-sentry-sdk.sh) builds it from
+source.
 
 ## In this repository
 
