@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
-"""Check that a crash dump of the crash probe can be read with its symbols.
+"""Check that a crash dump can be read with the symbols of its program.
 
-  python3 scripts/crash-probe/check-minidump.py DATABASE_FOLDER PROBE_EXE
+  python3 scripts/crash-probe/check-minidump.py DATABASE_FOLDER EXE
+    --expect FUNCTION@FILE... [--absent TEXT...]
 
-DATABASE_FOLDER is the one the probe ran with; it must hold exactly one crash
-dump (*.dmp). The script finds where in PROBE_EXE the crashed thread was, asks
+DATABASE_FOLDER is the Sentry SDK's; it must hold exactly one crash dump
+(*.dmp). The script finds where in EXE the crashed thread was, asks
 llvm-symbolizer (which reads the PDB that the executable names) for the
-functions and lines, and prints them. It fails unless the functions of
-EXPECTED are among them, with a line in crash-probe.cpp.
+functions and lines, and prints those in the files of --expect. It fails
+unless every expected function is among them, with a line in its file, and
+if the crash dump contains a text of --absent, such as a secret.
 
 This is a check of the toolchain, not a real stack walk: it looks at every
 address on the stack that points into the executable, so it can print
@@ -20,9 +22,6 @@ import pathlib
 import struct
 import subprocess
 import sys
-
-EXPECTED = ['crashNow', 'probeCaller', 'main']
-SOURCE = 'crash-probe.cpp'
 
 # Of the minidump format (minidumpapiset.h) and the x64 CONTEXT (winnt.h)
 THREAD_LIST, MODULE_LIST, EXCEPTION = 3, 4, 6
@@ -90,12 +89,20 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     parser.add_argument('database', type=pathlib.Path)
     parser.add_argument('exe', type=pathlib.Path)
+    parser.add_argument('--expect', action='append', required=True, metavar='FUNCTION@FILE',
+                        help='a function the crashed thread was in (repeatable)')
+    parser.add_argument('--absent', action='append', default=[], metavar='TEXT',
+                        help='a text that must not be in the crash dump (repeatable)')
     args = parser.parse_args()
+    expected = [tuple(e.split('@')) for e in args.expect]
 
     dumps = sorted(args.database.rglob('*.dmp'))
     if len(dumps) != 1:
         sys.exit('check-minidump: %d crash dumps in %s, expected 1' % (len(dumps), args.database))
     dump = Minidump(dumps[0].read_bytes())
+    for text in args.absent:
+        if text.encode() in dump.data or text.encode('utf-16-le') in dump.data:
+            sys.exit('check-minidump: the crash dump contains "%s"' % text)
     base, size = dump.module(args.exe.name)
     code, thread, rip, rsp = dump.crash()
     print('%s: exception 0x%08X' % (dumps[0].name, code))
@@ -108,11 +115,12 @@ def main():
 
     found = set()
     for function, path, line in symbolize(args.exe, [a - base for a in inside]):
-        if not path.endswith(SOURCE) or line == 0:
-            continue  # the C++ library, the start-up code, or data
-        print('  %s at %s:%d' % (function, SOURCE, line))
-        found.update(name for name in EXPECTED if name in function)
-    missing = [name for name in EXPECTED if name not in found]
+        file = path.replace('\\', '/').rsplit('/', 1)[-1]
+        if line == 0 or file not in [f for _, f in expected]:
+            continue  # another file, a library, or not code
+        print('  %s at %s:%d' % (function, file, line))
+        found.update(e for e in expected if e[0] in function and e[1] == file)
+    missing = ['@'.join(e) for e in expected if e not in found]
     if missing:
         sys.exit('check-minidump: not found with a line number: ' + ', '.join(missing))
 

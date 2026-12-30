@@ -22,6 +22,7 @@ on:
       - 'scripts/package-sbom.py'
       - 'scripts/check-sbom.py'
       - 'scripts/crash-probe/**'
+      - 'scripts/build-sentry-sdk.sh'
       - 'whitelizard.txt'
       - '.github/workflows/app.yml'
   pull_request:
@@ -39,6 +40,7 @@ on:
       - 'scripts/package-sbom.py'
       - 'scripts/check-sbom.py'
       - 'scripts/crash-probe/**'
+      - 'scripts/build-sentry-sdk.sh'
       - 'whitelizard.txt'
       - '.github/workflows/app.yml'
   workflow_dispatch:
@@ -488,8 +490,11 @@ jobs:
         with:
           msystem: ${{ matrix.msystem }}
           update: true
-          # MSYS2's own Python, which reads MSYS2 paths, for the SBOM script
-          install: python
+          # MSYS2's own Python, which reads MSYS2 paths, for the SBOM script;
+          # unzip for the Sentry SDK
+          install: >-
+            python
+            unzip
           pacboy: >-
             ${{ matrix.compiler }}
             ccache:p
@@ -648,19 +653,74 @@ jobs:
           path: symbols/
           if-no-files-found: error
 
+      # From here on, a build with crash reports. It comes after the package,
+      # which does not have them yet, and compiles only one file again.
+      - name: Build with crash reports
+        if: matrix.msystem == 'CLANG64'
+        run: |
+          scripts/build-sentry-sdk.sh sentry-sdk
+          cmake -S app -B build -DELABTSAOT2_SENTRY=ON \
+            -DCMAKE_PREFIX_PATH="$(cygpath -m "$PWD/sentry-sdk")"
+          cmake --build build
+          llvm-objcopy --strip-debug build/elab-tsaot2.exe
+          ctest --test-dir build --output-on-failure
+
+      - name: No crash reports without the user's agreement
+        # Asked to crash, the application must not, as it does not report
+        # crashes, and must leave nothing behind
+        if: matrix.msystem == 'CLANG64'
+        env:
+          QT_QPA_PLATFORM: offscreen
+          ELABTSAOT2_TEST_CRASH: 1
+          ELABTSAOT2_QUIT_AFTER_MS: 2000
+        run: |
+          timeout 60 build/elab-tsaot2.exe
+          reports="$(cygpath "$LOCALAPPDATA")/ELAB EPFL/elab-tsaot/crashes"
+          if [ -e "$reports" ]; then
+            echo "::error::The application started crash reports without agreement"
+            exit 1
+          fi
+
+      - name: Agree to crash reports
+        if: matrix.msystem == 'CLANG64'
+        shell: pwsh
+        run: |
+          $key = 'HKCU:\Software\ELAB EPFL\elab-tsaot\crashReports'
+          New-Item -Path $key -Force | Out-Null
+          Set-ItemProperty -Path $key -Name enabled -Value 'true'
+
+      - name: Crash the application and read the crash dump
+        # Without a project key nothing is sent, and the crash dump stays.
+        # Environment variables that may be secret must not be in it.
+        if: matrix.msystem == 'CLANG64'
+        env:
+          QT_QPA_PLATFORM: offscreen
+          ELABTSAOT2_TEST_CRASH: 1
+          NOT_REALLY_A_SECRET: canary-in-the-environment
+        run: |
+          code=0
+          timeout 60 build/elab-tsaot2.exe || code=$?
+          echo "exit code $code"
+          if [ "$code" -eq 0 ] || [ "$code" -eq 124 ]; then
+            echo "::error::The application did not crash"
+            exit 1
+          fi
+          python3 scripts/crash-probe/check-minidump.py \
+            "$(cygpath "$LOCALAPPDATA")/ELAB EPFL/elab-tsaot/crashes" build/elab-tsaot2.exe \
+            --expect testCrash@crashreporter.cpp --expect main@main.cpp \
+            --absent canary-in-the-environment
+
   crash-probe:
     # Checks that crash reporting with the Sentry SDK works with the CLANG64
     # toolchain: a program crashes on purpose (scripts/crash-probe), and the
-    # crash dump has to show where, by function and line. The application
-    # does not use the SDK yet.
+    # crash dump has to show where, by function and line. The msys2 job does
+    # the same with the application.
     name: Crash reports (MSYS2 CLANG64)
     runs-on: windows-latest
     defaults:
       run:
         shell: msys2 {0}
     env:
-      SDK_VERSION: 0.17.8
-      SDK_SHA256: 3040e052b657edbb69401b00b21b31d381d7fbfce33576bd22f3e32f58d89401
       SENTRY_CLI_VERSION: 4.9.0
     steps:
       - uses: actions/checkout@v7
@@ -681,22 +741,7 @@ jobs:
             python:p
 
       - name: Build the Sentry SDK
-        # From source, as MSYS2 has no package of it. llvm-ml assembles
-        # Crashpad's few MASM files.
-        run: |
-          curl -sSfL --retry 3 -o sentry-native.zip \
-            "https://github.com/getsentry/sentry-native/releases/download/${SDK_VERSION}/sentry-native.zip"
-          echo "${SDK_SHA256}  sentry-native.zip" | sha256sum -c -
-          unzip -q sentry-native.zip -d sentry-native
-          cmake -S sentry-native -B sentry-build -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo \
-            -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ \
-            -DCMAKE_ASM_MASM_COMPILER="$(cygpath -m "$(command -v llvm-ml)")" \
-            -DCMAKE_ASM_MASM_FLAGS=-m64 \
-            -DSENTRY_BACKEND=crashpad -DCRASHPAD_ZLIB_SYSTEM=OFF \
-            -DSENTRY_BUILD_TESTS=OFF -DSENTRY_BUILD_EXAMPLES=OFF \
-            -DCMAKE_INSTALL_PREFIX="$(cygpath -m "$PWD/sentry-sdk")"
-          cmake --build sentry-build
-          cmake --install sentry-build
+        run: scripts/build-sentry-sdk.sh sentry-sdk
 
       - name: Build the crash probe
         run: |
@@ -719,7 +764,9 @@ jobs:
               echo "::error::The probe did not crash ($kind)"
               exit 1
             fi
-            python scripts/crash-probe/check-minidump.py "db-$kind" probe/crash-probe.exe
+            python scripts/crash-probe/check-minidump.py "db-$kind" probe/crash-probe.exe \
+              --expect crashNow@crash-probe.cpp --expect probeCaller@crash-probe.cpp \
+              --expect main@crash-probe.cpp
           done
 
       - name: Check that Sentry can use the symbols

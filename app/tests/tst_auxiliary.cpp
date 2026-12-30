@@ -1,12 +1,17 @@
-// Helper functions: binary digits, SHA-1 digests, and names and units.
+// Helper functions: binary digits, SHA-1 digests, and names and units. Also
+// what decides whether crashes are reported, and with what.
 
 #include "auxiliary.h"
+#include "crashreporter.h"
 #include "physics.h"
 #include "tdresultsidentifier.h"
 
 #include <QtTest> // IWYU pragma: keep
 #include <QChar>
 #include <QObject>
+#include <QSettings>
+#include <QString>
+#include <QTemporaryDir>
 
 #include <cstdint>
 #include <string>
@@ -36,6 +41,8 @@ class TestAuxiliary : public QObject {
   void sha1Digest_data();
   void sha1Digest();
   void sha1DigestStopsAtNull();
+  void crashReportsNeedAgreement();
+  void crashReportsKeepOnlyKnownVariables();
 };
 
 void TestAuxiliary::dec2binDigits() {
@@ -84,6 +91,27 @@ void TestAuxiliary::sha1Digest() {
 void TestAuxiliary::sha1DigestStopsAtNull() {
   std::string const withNull("abc\0def", 7);
   QCOMPARE(auxiliary::sha1Digest(withNull), auxiliary::sha1Digest("abc"));
+}
+
+// No answer means no
+void TestAuxiliary::crashReportsNeedAgreement() {
+  QTemporaryDir const dir;
+  QVERIFY(dir.isValid());
+  QSettings settings(dir.filePath("settings.ini"), QSettings::IniFormat);
+  QVERIFY(!crashreporter::userAgreed(settings));
+  settings.setValue("crashReports/enabled", true);
+  QVERIFY(crashreporter::userAgreed(settings));
+  settings.setValue("crashReports/enabled", false);
+  QVERIFY(!crashreporter::userAgreed(settings));
+}
+
+// A crash dump contains the environment, so secrets must not be left in it
+void TestAuxiliary::crashReportsKeepOnlyKnownVariables() {
+  for (char const* name : {"Path", "SystemRoot", "TEMP", "QT_QPA_PLATFORM", "ELABTSAOT2_TEST_CRASH"})
+    QVERIFY2(crashreporter::keepsVariable(name), name);
+  for (char const* name : {"AWS_SECRET_ACCESS_KEY", "GITHUB_TOKEN", "HTTPS_PROXY", "USERNAME",
+                           "PATH_TOKEN", "MY_QT_KEY", ""})
+    QVERIFY2(!crashreporter::keepsVariable(name), name);
 }
 
 QTEST_GUILESS_MAIN(TestAuxiliary)

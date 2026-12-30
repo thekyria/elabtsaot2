@@ -20,8 +20,10 @@ and versions follow [Semantic Versioning](https://semver.org/).
 - CI also builds, tests and packages the application with Clang (MSYS2
   CLANG64), with its debug symbols as a PDB file, and checks that a crash
   report made with the Sentry SDK shows where a program crashed
-  (`scripts/crash-probe/`). This prepares for crash reports; the application
-  does not use the SDK, and the released package is still built with GCC.
+  (`scripts/crash-probe/`). The released package is still built with GCC.
+- The application can report its crashes to Sentry, in a build with
+  `-DELABTSAOT2_SENTRY=ON` and only if the user agreed. The released package
+  is built without it.
 
 ## [2.2.0] - 2026-12-27
 
