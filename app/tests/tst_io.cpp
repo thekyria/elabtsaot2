@@ -10,6 +10,7 @@
 #include "event.h"
 #include "generator.h"
 #include "importerexporter.h"
+#include "load.h"
 #include "moteurlapack.h"
 #include "powersystem.h"
 #include "pwsmappermodel.h"
@@ -80,6 +81,9 @@ class TestIo : public QObject {
  private slots:
   void powersystemXmlRoundTrip();
   void powersystemXmlRejectsInvalidFile();
+  void powersystemXmlWrongIds_data();
+  void powersystemXmlWrongIds();
+  void powersystemXmlWithoutElements();
   void xmlStreamHandlerEvents();
   void schematicXmlRoundTrip();
   void mappingXmlRoundTrip();
@@ -195,6 +199,75 @@ void TestIo::powersystemXmlRejectsInvalidFile() {
 
   QCOMPARE(io::validateSchema(":/xml_schemas/powersystem.xsd",
                               dir.filePath("none.xml").toStdString()), 1);
+}
+
+void TestIo::powersystemXmlWrongIds_data() {
+  QTest::addColumn<QByteArray>("element");
+  QTest::addColumn<QByteArray>("field");
+  QTest::addColumn<QByteArray>("id");
+  QTest::addColumn<int>("result");
+  // An element on a bus that the file does not have
+  QTest::newRow("branch from") << QByteArray("<branch>") << QByteArray("fromBusExtId")
+                               << QByteArray("99") << 3;
+  QTest::newRow("branch to") << QByteArray("<branch>") << QByteArray("toBusExtId")
+                             << QByteArray("99") << 3;
+  QTest::newRow("generator") << QByteArray("<generator>") << QByteArray("busExtId")
+                             << QByteArray("99") << 3;
+  QTest::newRow("load") << QByteArray("<load>") << QByteArray("busExtId")
+                        << QByteArray("99") << 3;
+  // Ids that do not fit an unsigned int are read as 0
+  QTest::newRow("negative id") << QByteArray("<branch>") << QByteArray("extId")
+                               << QByteArray("-1") << 0;
+  QTest::newRow("huge id") << QByteArray("<branch>") << QByteArray("extId")
+                           << QByteArray("99999999999999999999") << 0;
+}
+
+// The schema allows these files. Found by fuzzing (app/fuzz/).
+void TestIo::powersystemXmlWrongIds() {
+  QFETCH(QByteArray const, element);
+  QFETCH(QByteArray const, field);
+  QFETCH(QByteArray const, id);
+  QFETCH(int const, result);
+
+  Powersystem pws = threeBusSystem();
+  Load load;
+  load.extId = 1;
+  load.busExtId = 3;
+  pws.addLoad(load);
+  QTemporaryDir const dir;
+  QVERIFY(dir.isValid());
+  QString const path = dir.filePath("pws.xml");
+  QCOMPARE(io::exportPowersystem(path.toStdString(), &pws), 0);
+
+  // Change the field in the first such element
+  QByteArray xml = readAll(path);
+  QByteArray const startTag = "<" + field + ">";
+  auto const begin = xml.indexOf(startTag, xml.indexOf(element)) + startTag.size();
+  auto const end = xml.indexOf("</" + field + ">", begin);
+  QVERIFY(begin > startTag.size() && end > begin);
+  xml.replace(begin, end - begin, id);
+  QFile file(path);
+  QVERIFY(file.open(QIODevice::WriteOnly | QIODevice::Truncate));
+  file.write(xml);
+  file.close();
+
+  Powersystem back("unchanged", 1, 1);
+  QCOMPARE(io::importPowersystem(path.toStdString(), &back), result);
+  if (result == 0)
+    QCOMPARE(back.getBr_extId(0), 0U);
+  else
+    QCOMPARE(back.name, std::string("unchanged"));
+}
+
+void TestIo::powersystemXmlWithoutElements() {
+  QTemporaryDir const dir;
+  QVERIFY(dir.isValid());
+  std::string const path = dir.filePath("pws.xml").toStdString();
+  Powersystem const pws("nothing in it", 100, 50);
+  QCOMPARE(io::exportPowersystem(path, &pws), 0);
+  Powersystem back = threeBusSystem();
+  QCOMPARE(io::importPowersystem(path, &back), 0);
+  QCOMPARE(back.getBusCount(), size_t(0));
 }
 
 void TestIo::xmlStreamHandlerEvents() {

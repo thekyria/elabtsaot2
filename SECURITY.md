@@ -53,6 +53,7 @@ On pull requests and on `master`, CI runs:
 - CodeQL on the C++, Python and workflow files, also weekly
 - zizmor and actionlint on the workflow files
 - ruff and shellcheck on the Python and shell scripts
+- a fuzzer on the import of power system files, also weekly
 
 Every week, Grype also looks up the libraries of the latest release in
 vulnerability databases.

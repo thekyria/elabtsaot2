@@ -15,6 +15,12 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 - CI runs actionlint, ruff and shellcheck, and reports test coverage.
 - A weekly scan of the latest release's SBOM for known vulnerabilities.
+- CI fuzzes the import of power system files.
+
+### Fixed
+
+- Opening a power system file in which a branch, generator or load names a bus
+  that does not exist closed the application. The file is now rejected.
 
 ## [2.3.0] - 2026-12-30
 

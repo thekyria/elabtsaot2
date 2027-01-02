@@ -1,0 +1,77 @@
+name: Fuzz
+
+# Gives the importers broken and unusual files and looks for a crash; see
+# CONTRIBUTING.md. Short on a pull request, longer every week.
+on:
+  pull_request:
+    paths:
+      - 'app/fuzz/**'
+      - 'app/importer_exporter/**'
+      - 'app/powersystem/**'
+      - 'app/auxiliary/graph.cpp'
+      - 'app/resources/xml/**'
+      - 'app/CMakeLists.txt'
+      - '.github/workflows/fuzz.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '23 5 * * 1'
+
+permissions:
+  contents: read
+
+# A new commit on a pull request cancels the run for the previous one. Every
+# other run is in a group of its own, so it is never cancelled.
+concurrency:
+  group: fuzz-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || format('run-{0}', github.run_id) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  fuzz:
+    name: Fuzz (${{ matrix.format }})
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        format: [powersystem]
+    env:
+      FORMAT: ${{ matrix.format }}
+      SECONDS_TO_RUN: ${{ github.event_name == 'pull_request' && 120 || 1800 }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            qtbase5-dev libqt5svg5-dev libqt5opengl5-dev libqwt-qt5-dev \
+            libboost-dev liblapack-dev libblas-dev \
+            libxml2-dev pkg-config ninja-build clang llvm libclang-rt-18-dev
+
+      - name: Limit address randomization
+        # For ASan, as in the sanitizer job of app.yml
+        run: sudo sysctl vm.mmap_rnd_bits=28
+
+      - name: Build
+        run: |
+          cmake -S app -B build -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+            -DELABTSAOT2_QT_VERSION=5 -DCMAKE_CXX_COMPILER=clang++ -DELABTSAOT2_WERROR=ON \
+            -DELABTSAOT2_SANITIZE=ON -DELABTSAOT2_FUZZ=ON -DBUILD_TESTING=OFF
+          cmake --build build --target "fuzz_$FORMAT"
+
+      - name: Fuzz
+        # Stops at the first crash, memory error or undefined behaviour, and at
+        # an input that takes over 10 seconds
+        run: |
+          mkdir corpus crashes
+          "build/fuzz_$FORMAT" -fork="$(nproc)" -max_total_time="$SECONDS_TO_RUN" -timeout=10 \
+            -max_len=20000 -artifact_prefix=crashes/ corpus "app/fuzz/corpus/$FORMAT"
+
+      - uses: actions/upload-artifact@v7
+        # The file that caused it: run the fuzzer on it to see the error again
+        if: ${{ failure() }}
+        with:
+          name: crash-${{ matrix.format }}
+          path: crashes/
+          if-no-files-found: ignore

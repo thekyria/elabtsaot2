@@ -24,6 +24,8 @@ option(BUILD_TESTING "Build the tests in tests/" ON)
 option(ELABTSAOT2_WERROR "Treat compiler warnings as errors (CI turns this on)" OFF)
 option(ELABTSAOT2_SANITIZE
   "Build with AddressSanitizer and UndefinedBehaviorSanitizer (GCC or Clang, not MinGW)" OFF)
+option(ELABTSAOT2_FUZZ
+  "Build the fuzzers in fuzz/, with the sanitizers (Clang on Linux)" OFF)
 option(ELABTSAOT2_SENTRY
   "Report crashes to Sentry, if the user agrees (Windows with Clang or MSVC)" OFF)
 set(ELABTSAOT2_SENTRY_DSN "" CACHE STRING
@@ -359,6 +361,17 @@ if(ELABTSAOT2_SANITIZE)
   target_compile_options(elabtsaot2_core PUBLIC ${ELABTSAOT2_SANITIZE_FLAGS})
   target_link_options(elabtsaot2_core PUBLIC ${ELABTSAOT2_SANITIZE_FLAGS})
 endif()
+# The fuzzers need the core to record which code an input reaches
+if(ELABTSAOT2_FUZZ)
+  if(NOT CMAKE_CXX_COMPILER_ID STREQUAL "Clang" OR NOT CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    message(FATAL_ERROR "ELABTSAOT2_FUZZ needs Clang on Linux.")
+  endif()
+  if(NOT ELABTSAOT2_SANITIZE)
+    message(FATAL_ERROR "ELABTSAOT2_FUZZ needs ELABTSAOT2_SANITIZE=ON.")
+  endif()
+  target_compile_options(elabtsaot2_core PUBLIC -fsanitize=fuzzer-no-link)
+  target_link_options(elabtsaot2_core PUBLIC -fsanitize=fuzzer-no-link)
+endif()
 # Clang warns about Boost uBLAS's use of the deprecated std::iterator; this
 # header turns that warning off for uBLAS only (see the header)
 target_compile_options(elabtsaot2_core PUBLIC
@@ -464,4 +477,14 @@ if(BUILD_TESTING)
   # platform plugin when the tests are built with the sanitizers
   set_tests_properties(tst_gui PROPERTIES ENVIRONMENT
     "QT_QPA_PLATFORM=offscreen;LSAN_OPTIONS=suppressions=${CMAKE_CURRENT_SOURCE_DIR}/tests/lsan.supp")
+endif()
+
+#------------------ Fuzzers ------------------
+if(ELABTSAOT2_FUZZ)
+  # One program per file format; see CONTRIBUTING.md
+  foreach(format powersystem)
+    add_executable(fuzz_${format} fuzz/fuzz_${format}.cpp fuzz/xmlmutator.cpp)
+    target_link_libraries(fuzz_${format} PRIVATE elabtsaot2_core)
+    target_link_options(fuzz_${format} PRIVATE -fsanitize=fuzzer)
+  endforeach()
 endif()

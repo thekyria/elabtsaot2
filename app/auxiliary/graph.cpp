@@ -386,7 +386,7 @@ int graph::countIslands( Powersystem const& pws ){
       component(num_vertices(Gr));
   vector< boost::graph_traits<graph>::vertices_size_type >::value_type
       connectedComponents = 0;
-  connectedComponents = boost::connected_components(Gr, &component[0]);
+  connectedComponents = boost::connected_components(Gr, component.data());
 
   return static_cast<int>(connectedComponents);
 

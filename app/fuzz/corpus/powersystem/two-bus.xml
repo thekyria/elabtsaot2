@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<powersystem>
+<info>
+	<name>seed</name>
+	<baseMVA>100</baseMVA>
+	<baseFreq>50</baseFreq>
+</info>
+<buses>
+	<bus>
+		<extId>1</extId>
+		<name>b1</name>
+		<type>3</type>
+		<Gsh>0</Gsh>
+		<Bsh>0</Bsh>
+		<baseKV>100</baseKV>
+		<P>0.5</P>
+		<Q>0.1</Q>
+		<V>1</V>
+		<theta>0</theta>
+	</bus>
+	<bus>
+		<extId>2</extId>
+		<name>b2</name>
+		<type>1</type>
+		<Gsh>0</Gsh>
+		<Bsh>0</Bsh>
+		<baseKV>100</baseKV>
+		<P>0.5</P>
+		<Q>0.1</Q>
+		<V>1</V>
+		<theta>0</theta>
+	</bus>
+</buses>
+<branches>
+	<branch>
+		<extId>1</extId>
+		<status>1</status>
+		<fromBusExtId>1</fromBusExtId>
+		<toBusExtId>2</toBusExtId>
+		<R>0.01</R>
+		<X>0.1</X>
+		<Bfrom>0</Bfrom>
+		<Bto>0</Bto>
+		<Gfrom>0</Gfrom>
+		<Gto>0</Gto>
+		<Xratio>0</Xratio>
+		<Xshift>0</Xshift>
+	</branch>
+</branches>
+<generators>
+	<generator>
+		<extId>1</extId>
+		<status>1</status>
+		<name>g1</name>
+		<busExtId>1</busExtId>
+		<Pgen>0.5</Pgen>
+		<Qgen>0</Qgen>
+		<Vss_real>1</Vss_real>
+		<Vss_imag>0</Vss_imag>
+		<model>2</model>
+		<xl>0</xl>
+		<ra>0</ra>
+		<xd>1</xd>
+		<xd_1>0.3</xd_1>
+		<xd_2>0</xd_2>
+		<Td0_1>6</Td0_1>
+		<Td0_2>0</Td0_2>
+		<xq>1</xq>
+		<xq_1>0.3</xq_1>
+		<xq_2>0</xq_2>
+		<Tq0_1>1</Tq0_1>
+		<Tq0_2>0</Tq0_2>
+		<M>0.1</M>
+		<D>0</D>
+	</generator>
+</generators>
+<loads>
+	<load>
+		<extId>1</extId>
+		<busExtId>2</busExtId>
+		<Pdemand>0.5</Pdemand>
+		<Qdemand>0.1</Qdemand>
+		<Vss_real>1</Vss_real>
+		<Vss_imag>0</Vss_imag>
+		<Vexpa>0</Vexpa>
+		<Vexpb>0</Vexpb>
+		<kpf>0</kpf>
+		<kqf>0</kqf>
+	</load>
+</loads>
+</powersystem>

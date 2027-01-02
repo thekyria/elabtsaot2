@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<powersystem>
+<info>
+	<name>seed</name>
+	<baseMVA>100</baseMVA>
+	<baseFreq>50</baseFreq>
+</info>
+<buses>
+</buses>
+<branches>
+</branches>
+<generators>
+</generators>
+<loads>
+</loads>
+</powersystem>

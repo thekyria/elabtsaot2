@@ -224,6 +224,32 @@ cmake --build build-san
 ctest --test-dir build-san --output-on-failure
 ```
 
+### Fuzzing
+
+The fuzzers in `app/fuzz/` give the importers broken and unusual files and
+look for a crash, with the sanitizers above. Each is for one file format; so
+far that is the power system XML (`fuzz_powersystem.cpp`). They need Clang on
+Linux (on Ubuntu, the packages `clang`, `llvm` and `libclang-rt-18-dev`):
+
+```bash
+cmake -S app -B build-fuzz -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+  -DCMAKE_CXX_COMPILER=clang++ -DELABTSAOT2_SANITIZE=ON -DELABTSAOT2_FUZZ=ON
+cmake --build build-fuzz --target fuzz_powersystem
+mkdir -p corpus
+build-fuzz/fuzz_powersystem -fork=4 -max_total_time=300 corpus \
+  app/fuzz/corpus/powersystem
+```
+
+It keeps the files that reach new code in `corpus/`. On a crash it stops and
+writes the file that caused it to `crash-...`; `build-fuzz/fuzz_powersystem
+crash-...` runs only that file. Fix the cause and add a test for it. CI
+(`fuzz.yml`) fuzzes for two minutes on a pull request that changes an importer
+or the power system, and for half an hour every week.
+
+To add a format, write `app/fuzz/fuzz_<format>.cpp`, add it to the list at the
+end of `app/CMakeLists.txt` and to the matrix in `fuzz.yml`, and put one or
+more small valid files in `app/fuzz/corpus/<format>/`.
+
 ## Code style
 
 - C++ uses 2-space indents; `.editorconfig` has the details.

@@ -58,7 +58,7 @@ bool PowersystemXMLHandler::characters(QString const& ch){
   // --------------- Branch ---------------
   } else if(_p_br){
     if (_tags.last()=="extId")
-      _p_br->extId = static_cast<unsigned int>(value.toDouble());
+      _p_br->extId = value.toUInt();
     if (_tags.last()=="status")
       _p_br->status = static_cast<bool>(value.toInt());
     if (_tags.last()=="fromBusExtId")

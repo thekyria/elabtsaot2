@@ -537,34 +537,37 @@ void Powersystem::_rebuildLoadIdBimap(){
   }
 }
 
+// The maps leave out an element whose bus does not exist, as in an imported
+// file with a wrong bus id: validate() then reports it
 void Powersystem::_rebuildBusBrMap(){
   _busBrMap.clear();
   _busBrMap.resize(_busSet.size());
-  size_t fromBusIntId = 0, toBusIntId = 0;
   for ( size_t k = 0 ; k != _brSet.size() ; ++k ){
     // Add branch to _busBrMap for fromBus
-    fromBusIntId = _busIdBimap.left.at( _brSet[k].fromBusExtId );
-    _busBrMap[fromBusIntId].insert(k);
+    int const fromBusIntId = getBus_intId( _brSet[k].fromBusExtId );
+    if ( fromBusIntId != -1 )
+      _busBrMap[static_cast<size_t>(fromBusIntId)].insert(k);
     // Add branch to _busBrMap for toBus
-    toBusIntId = _busIdBimap.left.at( _brSet[k].toBusExtId );
-    _busBrMap[toBusIntId].insert(k);
+    int const toBusIntId = getBus_intId( _brSet[k].toBusExtId );
+    if ( toBusIntId != -1 )
+      _busBrMap[static_cast<size_t>(toBusIntId)].insert(k);
   }
 }
 void Powersystem::_rebuildBusGenMap(){
   _busGenMap.clear();
   _busGenMap.resize(_busSet.size());
-  size_t busIntId = 0;
   for ( size_t k = 0 ; k != _genSet.size() ; ++k ){
-    busIntId = _busIdBimap.left.at( _genSet[k].busExtId );
-    _busGenMap[busIntId].insert(k);
+    int const busIntId = getBus_intId( _genSet[k].busExtId );
+    if ( busIntId != -1 )
+      _busGenMap[static_cast<size_t>(busIntId)].insert(k);
   }
 }
 void Powersystem::_rebuildBusLoadMap(){
   _busLoadMap.clear();
   _busLoadMap.resize(_busSet.size());
-  size_t busIntId = 0;
   for ( size_t k = 0 ; k != _loadSet.size() ; ++k ){
-    busIntId = _busIdBimap.left.at( _loadSet[k].busExtId );
-    _busLoadMap[busIntId].insert(k);
+    int const busIntId = getBus_intId( _loadSet[k].busExtId );
+    if ( busIntId != -1 )
+      _busLoadMap[static_cast<size_t>(busIntId)].insert(k);
   }
 }
