@@ -14,6 +14,7 @@ and versions follow [Semantic Versioning](https://semver.org/).
 ### Added
 
 - CI runs actionlint, ruff and shellcheck, and reports test coverage.
+- A weekly scan of the latest release's SBOM for known vulnerabilities.
 
 ## [2.3.0] - 2026-12-30
 

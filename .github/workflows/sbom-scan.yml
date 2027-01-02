@@ -1,0 +1,58 @@
+name: SBOM scan
+
+# Looks up the third-party libraries of the latest release's Windows package in
+# vulnerability databases, with Grype. The findings are on the run's page. The
+# run fails only on a critical one; findings that do not apply go in .grype.yaml.
+on:
+  pull_request:
+    paths:
+      - 'scripts/sbom-cpes.py'
+      - '.grype.yaml'
+      - '.github/workflows/sbom-scan.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '37 4 * * 1'
+
+permissions:
+  contents: read
+
+env:
+  GRYPE_VERSION: '0.124.0'
+  # SHA-256 of grype_${GRYPE_VERSION}_linux_amd64.tar.gz, from the release's
+  # checksums file
+  GRYPE_SHA256: 'eac3d7bfde660dcf286c32da3e470e1dd957fe5fe31bf4b32967587b35fb28fe'
+
+jobs:
+  scan:
+    name: Vulnerability scan
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install Grype
+        run: |
+          tarball="grype_${GRYPE_VERSION}_linux_amd64.tar.gz"
+          curl -sSfLO --retry 3 "https://github.com/anchore/grype/releases/download/v${GRYPE_VERSION}/${tarball}"
+          echo "${GRYPE_SHA256}  ${tarball}" | sha256sum -c -
+          tar xzf "${tarball}" grype
+
+      - name: Download the latest release's SBOM
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download --pattern '*.cdx.json' --output sbom.cdx.json
+
+      - name: Scan
+        run: |
+          python3 scripts/sbom-cpes.py sbom.cdx.json > scan.cdx.json
+          code=0
+          ./grype sbom:scan.cdx.json --fail-on critical > findings.txt || code=$?
+          cat findings.txt
+          {
+            echo "### Vulnerabilities in the latest release's package"
+            echo '```'
+            cat findings.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$code"

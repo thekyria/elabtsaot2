@@ -1,0 +1,4 @@
+# Findings of the SBOM scan (sbom-scan.yml) that do not apply. Give the reason.
+ignore:
+  # About Laravel Boost, a PHP package, not the Boost C++ libraries
+  - vulnerability: CVE-2026-158277

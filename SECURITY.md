@@ -53,6 +53,9 @@ On pull requests and on `master`, CI runs:
 - CodeQL on the C++, Python and workflow files, also weekly
 - zizmor and actionlint on the workflow files
 - ruff and shellcheck on the Python and shell scripts
+
+Every week, Grype also looks up the libraries of the latest release in
+vulnerability databases.
 - the application's tests on Linux and Windows
 
 Dependabot keeps the GitHub Actions up to date. Actions other than GitHub's

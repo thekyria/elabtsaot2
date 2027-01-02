@@ -21,6 +21,7 @@ on:
       - 'scripts/check-unused-functions.py'
       - 'scripts/package-sbom.py'
       - 'scripts/check-sbom.py'
+      - 'scripts/sbom-cpes.py'
       - 'scripts/crash-probe/**'
       - 'scripts/build-sentry-sdk.sh'
       - 'whitelizard.txt'
@@ -39,19 +40,18 @@ on:
       - 'scripts/check-unused-functions.py'
       - 'scripts/package-sbom.py'
       - 'scripts/check-sbom.py'
+      - 'scripts/sbom-cpes.py'
       - 'scripts/crash-probe/**'
       - 'scripts/build-sentry-sdk.sh'
       - 'whitelizard.txt'
       - '.github/workflows/app.yml'
   workflow_dispatch:
   # The Release workflow runs this whole workflow and attaches the Windows
-  # package it builds to the release.
+  # package it builds to the release. There is no input for what to build: it is
+  # always the commit the run is for. Building another one would let its code
+  # write to the caches of the branch the run is on (cache poisoning).
   workflow_call:
     inputs:
-      ref:
-        description: Commit or tag to build; empty for the triggering commit
-        type: string
-        default: ''
       official:
         description: >-
           Whether this is for a release: the Windows package then gets the
@@ -79,7 +79,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ inputs.ref }}
           persist-credentials: false
 
       - name: Install dependencies
@@ -119,7 +118,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ inputs.ref }}
           persist-credentials: false
 
       - name: Install dependencies
@@ -152,7 +150,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ inputs.ref }}
           persist-credentials: false
 
       - name: Install dependencies
@@ -203,7 +200,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ inputs.ref }}
           persist-credentials: false
 
       - name: Install dependencies
@@ -250,7 +246,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ inputs.ref }}
           persist-credentials: false
 
       - name: Install dependencies
@@ -323,7 +318,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ inputs.ref }}
           persist-credentials: false
 
       - name: Install dependencies
@@ -388,7 +382,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ inputs.ref }}
           persist-credentials: false
 
       - name: Install clang-tidy and MinGW-w64 headers
@@ -419,7 +412,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ inputs.ref }}
           persist-credentials: false
 
       - name: Install cppcheck
@@ -465,7 +457,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ inputs.ref }}
           persist-credentials: false
 
       - name: Install lizard
@@ -537,7 +528,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ inputs.ref }}
           persist-credentials: false
 
       - name: Build CyUSB (64-bit, MSVC)
@@ -829,7 +819,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ inputs.ref }}
           persist-credentials: false
 
       - uses: msys2/setup-msys2@44f5200f40cc9c28b5d3fdc83540783f92d61f5e # v2.35.0
@@ -926,7 +915,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ inputs.ref }}
           persist-credentials: false
 
       - uses: actions/download-artifact@v8
@@ -941,6 +929,10 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/venv"
           "$RUNNER_TEMP/venv/bin/pip" install --quiet "cyclonedx-python-lib[json-validation]==11.*"
           "$RUNNER_TEMP/venv/bin/python" scripts/check-sbom.py dist/elab-tsaot2
+
+      - name: Check that every MSYS2 package can be scanned
+        # Each needs its CPE name for the SBOM scan (sbom-scan.yml)
+        run: python3 scripts/sbom-cpes.py dist/elab-tsaot2/sbom.cdx.json > /dev/null
 
   msys2-qt5:
     # Builds and tests on Qt 5; the Windows package above uses Qt 6
@@ -959,7 +951,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ inputs.ref }}
           persist-credentials: false
 
       - uses: msys2/setup-msys2@44f5200f40cc9c28b5d3fdc83540783f92d61f5e # v2.35.0
@@ -1047,7 +1038,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ inputs.ref }}
           persist-credentials: false
 
       - name: Set up MSVC

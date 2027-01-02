@@ -8,9 +8,10 @@ name: Release
 # with the Windows package attached. It never pushes to master, so it works
 # under branch protection.
 #
-# Running it by hand when the version is already released rebuilds the
-# package from the tag and replaces the release's assets. Choose the tag as the
-# branch to run it from, so that the workflow fits the sources.
+# Running it by hand from the tag of a release ("Use workflow from" > Tags)
+# rebuilds the package and replaces the release's assets. From anywhere else it
+# fails if the version is already released, as it builds only the commit it
+# runs from.
 #
 # The package can send crash reports to Sentry if the repository has the
 # variable SENTRY_DSN (the project key). Its debug symbols then go to Sentry,
@@ -66,6 +67,10 @@ jobs:
           TAG: ${{ steps.version.outputs.tag }}
         run: |
           if git ls-remote --exit-code --tags origin "refs/tags/${TAG}" >/dev/null; then
+            if [[ "${GITHUB_EVENT_NAME}" == workflow_dispatch && "${GITHUB_REF}" != "refs/tags/${TAG}" ]]; then
+              echo "::error::${TAG} is already released. To rebuild its package, run this workflow from the tag ${TAG}."
+              exit 1
+            fi
             echo "release=false" >> "$GITHUB_OUTPUT"
             echo "tagged=true" >> "$GITHUB_OUTPUT"
             echo "${TAG} already exists; nothing to release."
@@ -79,7 +84,8 @@ jobs:
           fi
 
   # The full App workflow: Linux and Windows builds, tests, clang-tidy, and
-  # the Windows package, from the commit being released (or the existing tag).
+  # the Windows package, from the commit this runs from: the one being released,
+  # or the tag of an existing release.
   build:
     name: Build
     needs: check
@@ -88,7 +94,6 @@ jobs:
       (github.event_name == 'workflow_dispatch' && needs.check.outputs.tagged == 'true')
     uses: ./.github/workflows/app.yml
     with:
-      ref: ${{ needs.check.outputs.tagged == 'true' && needs.check.outputs.tag || github.sha }}
       official: true
 
   release:
