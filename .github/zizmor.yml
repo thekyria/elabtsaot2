@@ -1,0 +1,16 @@
+# zizmor checks the workflows for security problems (the pre-commit hook).
+rules:
+  unpinned-uses:
+    config:
+      policies:
+        # GitHub's own actions may use a version tag; all others need a
+        # commit SHA, as a tag or branch can be moved.
+        actions/*: ref-pin
+        github/*: ref-pin
+        '*': hash-pin
+  # Style advice, not a security problem: Qwt is built with cmd on purpose (see
+  # app.yml), and ./ calls this repository's own workflow.
+  misfeature:
+    disable: true
+  self-repository:
+    disable: true

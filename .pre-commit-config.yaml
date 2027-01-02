@@ -32,6 +32,15 @@ repos:
     hooks:
       - id: gitleaks
 
+  # Insecure workflows. Settings in .github/zizmor.yml. --offline: the same
+  # result with and without a GitHub token.
+  - repo: https://github.com/zizmorcore/zizmor-pre-commit
+    rev: v1.34.0
+    hooks:
+      - id: zizmor
+        args: ['--offline']
+        files: ^\.github/(workflows/[^/]+|dependabot)\.ya?ml$
+
   # Commented-out includes and using-declarations: delete them instead
   # (unused ones are found by scripts/check-includes.py and clang-tidy).
   - repo: local
