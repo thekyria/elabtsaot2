@@ -52,8 +52,10 @@ pre-commit install
 ```
 
 The hooks then run on the files of each commit: whitespace, line endings,
-YAML and JSON syntax, large files, merge markers, gitleaks, codespell, and
-commented-out `#include` or `using` lines (delete those instead).
+YAML and JSON syntax, large files, merge markers, gitleaks, codespell, zizmor
+(insecure workflows), and commented-out `#include` or `using` lines (delete
+those instead). zizmor requires actions other than GitHub's own to be pinned to
+a commit SHA.
 `pre-commit run --all-files` runs them on everything. If codespell flags a
 word that must stay as it is, such as a name in a file format, add it to
 `.codespellrc` rather than skipping the hook.

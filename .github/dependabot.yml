@@ -7,6 +7,9 @@ updates:
     schedule:
       interval: "weekly"
       day: "monday"
+    # Wait before taking a new release, in case it is a bad one.
+    cooldown:
+      default-days: 7
     labels:
       - "dependencies"
     # One pull request for all Actions bumps.

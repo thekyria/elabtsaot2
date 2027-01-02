@@ -7,6 +7,10 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Security
+
+- CI runs CodeQL and zizmor. Third-party GitHub Actions are pinned to a commit.
+
 ## [2.3.0] - 2026-12-30
 
 ### Added

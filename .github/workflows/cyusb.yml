@@ -51,6 +51,8 @@ jobs:
         config: [Release, Debug]
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Configure
         run: cmake -S . -B build -A ${{ matrix.arch }} -DCYUSB_WARNINGS_AS_ERRORS=ON
@@ -73,6 +75,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Install MinGW-w64
         run: |
@@ -95,6 +99,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Install cppcheck
         run: |
@@ -121,6 +127,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Install lizard
         # jinja2 is for the HTML report
@@ -153,6 +161,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Install clang-tidy and MinGW-w64 headers
         run: |
@@ -203,9 +213,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       # Exclusions (third-party files) are in cyusb/.editorconfig-checker.json.
-      - uses: editorconfig-checker/action-editorconfig-checker@main
+      - uses: editorconfig-checker/action-editorconfig-checker@218695d32e7720371f01c5bf059bacef818b3cf7 # main
 
       - name: Run editorconfig-checker
         run: editorconfig-checker
@@ -215,6 +227,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       # CyUSB is built from source; anything that looks like build output
       # fails the job.
