@@ -34,6 +34,7 @@ class TDResultsBank;
 
 class SidePane;
 class Console;
+class UsageStats;
 class PowersystemEditor;
 class SSAnalysisEditor;
 class ScenarioEditor;
@@ -67,11 +68,13 @@ class MainWindow : public QMainWindow{
   MainWindow& operator=(MainWindow const&) = delete;
 
   ScenarioEditor* sce();
+  UsageStats* usageStats();
 
  public slots:
 
   void showSplash();                //!< Show the splash screen
   void showCrashReports();          //!< Ask whether to send crash reports
+  void showUsageStats();            //!< Tell about the usage statistics
   void showPowersystem();           //!< Show the network editor
   void showSSAnalysis();            //!< Show the Steady State Analysis editor
   void showScenarios();             //!< Show the scenarios editor
@@ -113,6 +116,10 @@ class MainWindow : public QMainWindow{
   void importMapping( QString const& filename );
   void importScenarioSet( QString const& filename );
   void importCalibrationValues( QString const& filename );
+
+  void showView(int index, char const* name); //!< Show and count a view
+
+  UsageStats* _usage;         //!< counts which views are opened
 
   //! Pointers to frontend classes
   QStackedWidget* topStack;

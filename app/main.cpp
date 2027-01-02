@@ -17,6 +17,7 @@
 
 #include "mainwindow.h"
 #include "crashreporter.h"
+#include "usagestats.h"
 #include "versioninfo.h"
 using namespace elabtsaot;
 
@@ -90,7 +91,14 @@ int main(int argc, char *argv[]){
                                         tde, tde_hwe, tde_swe, scs, trb));
   mainWindow->show();
 
-  // Ask about crash reports until the user answers
+  // The notice about usage statistics until the user has closed it once
+  UsageStats* const usage = mainWindow->usageStats();
+  if (usage->available() && !usage->answered())
+    mainWindow->showUsageStats();
+  usage->record("app_started"); // does nothing before the notice is closed
+  usage->flush();               // what earlier runs left waiting
+
+  // Ask about crash reports until the user answers. Opened last, so on top
   if (crashreporter::available() && !crashreporter::userAnswered(QSettings()))
     mainWindow->showCrashReports();
 

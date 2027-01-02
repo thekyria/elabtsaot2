@@ -7,6 +7,14 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- Usage statistics: the released Windows package counts when it starts and
+  which views are opened, and sends that to [PostHog](https://posthog.com/)
+  in the European Union. This is on unless turned off. It says so when it
+  first starts and sends nothing before that; "Help > Usage statistics" turns
+  it off.
+
 ## [2.3.0] - 2026-12-30
 
 ### Added

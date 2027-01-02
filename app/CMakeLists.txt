@@ -28,6 +28,8 @@ option(ELABTSAOT2_SENTRY
   "Report crashes to Sentry, if the user agrees (Windows with Clang or MSVC)" OFF)
 set(ELABTSAOT2_SENTRY_DSN "" CACHE STRING
   "Sentry project key (DSN) to send crash reports to; empty sends nothing")
+set(ELABTSAOT2_POSTHOG_KEY "" CACHE STRING
+  "PostHog project key to send usage statistics to; empty sends nothing")
 set(CYUSB_PATH "${CMAKE_CURRENT_SOURCE_DIR}/../cyusb" CACHE PATH
   "Folder with include/ and lib/ of CyUSB (with ELABTSAOT2_CYUSB)")
 set(QWT_PATH "" CACHE PATH "Qwt installed from source (include/, lib/)")
@@ -43,7 +45,7 @@ endif()
 if(QT_VERSION_MAJOR EQUAL 5 AND QT_VERSION VERSION_LESS 5.15)
   message(FATAL_ERROR "elab-tsaot2 needs Qt 5.15 or later.")
 endif()
-find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Core Gui Widgets Xml Svg)
+find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Core Gui Widgets Network Xml Svg)
 find_package(Qwt REQUIRED)
 # Qwt before 6.2 declares '~QwtSeriesStore<T>()', which C++20 forbids. GCC 14
 # only warns about it (and not in system headers), Clang accepts it, but
@@ -68,6 +70,7 @@ set(ELABTSAOT2_SOURCES
   auxiliary/propertyholder.cpp
   auxiliary/versioninfo.cpp
   auxiliary/crashreporter.cpp
+  auxiliary/usagestats.cpp
   powersystem/powersystem.cpp
   powersystem/load.cpp
   powersystem/generator.cpp
@@ -120,6 +123,7 @@ set(ELABTSAOT2_SOURCES
   gui/crashreportsdialog.cpp
   gui/mainwindow.cpp
   gui/sidepane.cpp
+  gui/usagestatsdialog.cpp
   gui/auxiliary/guiauxiliary.cpp
   gui/auxiliary/propertydialog.cpp
   gui/console/console.cpp
@@ -185,6 +189,7 @@ set(ELABTSAOT2_HEADERS
   auxiliary/ublascompat.h
   auxiliary/versioninfo.h
   auxiliary/crashreporter.h
+  auxiliary/usagestats.h
   powersystem/powersystem.h
   powersystem/load.h
   powersystem/generator.h
@@ -238,6 +243,7 @@ set(ELABTSAOT2_HEADERS
   gui/crashreportsdialog.h
   gui/mainwindow.h
   gui/sidepane.h
+  gui/usagestatsdialog.h
   gui/auxiliary/guiauxiliary.h
   gui/auxiliary/qtcompat.h
   gui/auxiliary/qwtcompat.h
@@ -295,6 +301,10 @@ set(ELABTSAOT2_HEADERS
 set_source_files_properties(auxiliary/versioninfo.cpp PROPERTIES
   COMPILE_DEFINITIONS "ELABTSAOT2_VERSION=\"${PROJECT_VERSION}\"")
 
+# The same for the usage statistics
+set_source_files_properties(auxiliary/usagestats.cpp PROPERTIES
+  COMPILE_DEFINITIONS "ELABTSAOT2_POSTHOG_KEY=\"${ELABTSAOT2_POSTHOG_KEY}\"")
+
 #------------------ Core ------------------
 # Everything but main.cpp, shared by the application and the tests. An
 # object library, so that the compiled-in resources are kept.
@@ -329,6 +339,7 @@ target_link_libraries(elabtsaot2_core PUBLIC
   Qt${QT_VERSION_MAJOR}::Core
   Qt${QT_VERSION_MAJOR}::Gui
   Qt${QT_VERSION_MAJOR}::Widgets
+  Qt${QT_VERSION_MAJOR}::Network
   Qt${QT_VERSION_MAJOR}::Xml
   Qt${QT_VERSION_MAJOR}::Svg
   Qwt::Qwt
@@ -444,7 +455,8 @@ if(BUILD_TESTING)
   find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Test)
   # One test program per area of the core, each with the helpers they share
   set(ELABTSAOT2_TEST_AREAS
-    auxiliary emulator examples gui io powerflow scenario simulator)
+    auxiliary emulator examples gui io powerflow scenario simulator
+    usagestats)
   if(ELABTSAOT2_SENTRY)
     list(APPEND ELABTSAOT2_TEST_AREAS crashreporter)
   endif()
@@ -462,6 +474,6 @@ if(BUILD_TESTING)
   endforeach()
   # Widgets without a display; the suppressions hide leaks in Qt's offscreen
   # platform plugin when the tests are built with the sanitizers
-  set_tests_properties(tst_gui PROPERTIES ENVIRONMENT
+  set_tests_properties(tst_gui tst_usagestats PROPERTIES ENVIRONMENT
     "QT_QPA_PLATFORM=offscreen;LSAN_OPTIONS=suppressions=${CMAKE_CURRENT_SOURCE_DIR}/tests/lsan.supp")
 endif()

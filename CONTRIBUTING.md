@@ -25,7 +25,8 @@ ctest --test-dir build --output-on-failure
 
 When you change behaviour in the application's core, add or update a test in
 the test program of its area, `app/tests/tst_<area>.cpp`: `powerflow`, `io`,
-`scenario`, `simulator`, `emulator`, `gui`, `examples` or `auxiliary`.
+`scenario`, `simulator`, `emulator`, `gui`, `examples`, `auxiliary` or
+`usagestats`.
 Helpers that more than one of them uses go in
 `app/tests/testsupport.{h,cpp}`. A new area is a new file, added to the list
 in `app/CMakeLists.txt`. To run one program, or one of its tests:
@@ -255,6 +256,11 @@ organization token), with which the workflow gives Sentry the package's debug
 symbols before it publishes the release. If the upload fails, there is no
 release; run the workflow's failed jobs again. A fork without the variable
 releases a package that does not ask for crash reports and cannot send them.
+
+For usage statistics, it has the Actions variable `POSTHOG_KEY` (the project
+key of a PostHog project in the EU cloud, which is public, as it is in every
+package). In that project, turn on "Discard client IP data". Without the
+variable, the package counts nothing.
 
 Add user-facing changes to the `[Unreleased]` section of `CHANGELOG.md` as
 you make them.

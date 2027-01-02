@@ -56,7 +56,9 @@ on:
         description: >-
           Whether this is for a release: the Windows package then gets the
           Sentry project key (the variable SENTRY_DSN), and can send crash
-          reports if the user agrees
+          reports if the user agrees, and the PostHog project key (the
+          variable POSTHOG_KEY), and sends usage statistics unless the user
+          turns them off
         type: boolean
         default: false
 
@@ -598,17 +600,18 @@ jobs:
           cp LICENSE README.md "$PKG/"
           cp -r app/examples "$PKG/examples"
           # Qwt is not a Qt module, so name the Qt modules it uses as well.
-          # The app does not use Qt's network classes (the Sentry SDK sends
-          # crash reports with Windows's own): the "generic" plugin (TUIO
-          # touch input) would bring in Qt6Network, and with it the tls and
-          # networkinformation plugins.
+          # The usage statistics go over HTTPS with Qt's network classes,
+          # which need a tls plugin: Windows's own (schannel). The OpenSSL one
+          # would bring in OpenSSL, so it is removed. The "generic" plugin
+          # (TUIO touch input) and networkinformation are not used.
           WINDEPLOYQT=$(command -v windeployqt6 || command -v windeployqt-qt6)
           "$WINDEPLOYQT" --release --no-translations --no-system-d3d-compiler \
             --no-opengl-sw --printsupport --opengl --openglwidgets --svg \
-            --skip-plugin-types generic,networkinformation,tls \
+            --skip-plugin-types generic,networkinformation \
             "$PKG/elab-tsaot2.exe"
-          if [ -e "$PKG/Qt6Network.dll" ]; then
-            echo "Qt6Network.dll is in the package, but the app does not use it"
+          rm -f "$PKG/tls/qopensslbackend.dll"
+          if [ ! -e "$PKG/tls/qschannelbackend.dll" ]; then
+            echo "No TLS plugin in the package: usage statistics could not be sent"
             exit 1
           fi
           # Copy the remaining MSYS2 DLLs, repeating until none is missing
@@ -705,6 +708,23 @@ jobs:
           llvm-objcopy --strip-debug build/elab-tsaot2.exe
           cp build/elab-tsaot2.exe dist/elab-tsaot2/
           grep -qF "$SENTRY_DSN" dist/elab-tsaot2/elab-tsaot2.exe
+
+      - name: Add the PostHog project key
+        # As above, for the usage statistics. Without the variable, the
+        # package counts nothing and does not mention it.
+        if: matrix.msystem == 'CLANG64' && inputs.official
+        env:
+          POSTHOG_KEY: ${{ vars.POSTHOG_KEY }}
+        run: |
+          if [ -z "$POSTHOG_KEY" ]; then
+            echo "::notice::The variable POSTHOG_KEY is not set: the package sends no usage statistics."
+            exit 0
+          fi
+          cmake -S app -B build -DELABTSAOT2_POSTHOG_KEY="$POSTHOG_KEY"
+          cmake --build build --target elab-tsaot2
+          llvm-objcopy --strip-debug build/elab-tsaot2.exe
+          cp build/elab-tsaot2.exe dist/elab-tsaot2/
+          grep -qF "$POSTHOG_KEY" dist/elab-tsaot2/elab-tsaot2.exe
 
       - name: Collect the debug symbols
         # Not in the package. The release workflow gives them to Sentry.

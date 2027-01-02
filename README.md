@@ -21,8 +21,11 @@ Windows package (`elab-tsaot2-vX.Y.Z-windows-x64.zip`): unzip it and run
 `elab-tsaot2.exe`. [CHANGELOG.md](CHANGELOG.md) lists what changed.
 
 If it crashes, the application can send a report to the developer. It asks
-first, and sends nothing without your agreement; see
+first, and sends no report without your agreement; see
 [Crash reports](#crash-reports-sentry).
+
+It also counts which of its views are opened. This is on unless you turn it
+off; see [Usage statistics](#usage-statistics-posthog).
 
 The package lists the third-party software it contains, with versions and
 licenses, in `THIRD-PARTY-NOTICES.txt`, and as a software bill of materials
@@ -61,7 +64,7 @@ application's first XML format (before October 2013) can be converted with
 The application is C++20, built with CMake 3.19 or later, and needs:
 
 - A C++20 compiler, GCC or Clang (with Qwt 6.1, GCC 14 or later; see below)
-- Qt 5.15 or Qt 6, with the Widgets, Xml and Svg modules
+- Qt 5.15 or Qt 6, with the Widgets, Network, Xml and Svg modules
 - Qwt built for the same Qt version: 6.1 or later for Qt 5, 6.2 or later
   for Qt 6
 - Boost 1.70 or later (headers only)
@@ -185,7 +188,7 @@ cmake --build build
 workflow sets this project's; without a key, the application does not ask for
 crash reports and cannot send them.
 
-Nothing is recorded or sent unless the user agreed. The application asks when it starts, until it has an answer, and **Help > Crash
+No crash is recorded or sent unless the user agreed. The application asks when it starts, until it has an answer, and **Help > Crash
 reports** changes the answer. After a no, nothing more is sent, and reports not
 sent yet are deleted. Crash dumps are kept in
 `%LOCALAPPDATA%\ELAB EPFL\elab-tsaot\crashes` until they are sent, for up to
@@ -202,6 +205,24 @@ application then crashes right after it starts. In a build without a key, turn
 them on by setting the value `enabled` of the registry key
 `HKEY_CURRENT_USER\Software\ELAB EPFL\elab-tsaot\crashReports` to `true`; the
 crash dump stays on the computer.
+
+### Usage statistics (PostHog)
+
+The released Windows package counts, with [PostHog](https://posthog.com/) in
+the European Union, when the application starts and which views are opened.
+Each event has the date and time, the versions of the application and of the
+operating system, and a random number that identifies the installation. No
+files, names or data of yours are sent. PostHog sees the IP address, as any
+server does.
+
+It is on unless turned off. The application says so when it first starts, and
+nothing is recorded or sent before that window is closed. **Help > Usage
+statistics** changes the setting; turning it off deletes what was not sent
+yet. Without a network, up to 1000 events wait in
+`%LOCALAPPDATA%\ELAB EPFL\elab-tsaot\usage` and are sent later.
+
+Other builds count nothing, unless configured with
+`-DELABTSAOT2_POSTHOG_KEY=...`.
 
 ## Tests
 

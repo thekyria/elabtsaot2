@@ -16,6 +16,8 @@ using namespace elabtsaot;
 #include "crashreportsdialog.h"
 #include "guiauxiliary.h"
 #include "sidepane.h"
+#include "usagestats.h"
+#include "usagestatsdialog.h"
 #include "console.h"
 #include "powersystemeditor.h"
   #include "pwsschematicmodel.h"
@@ -77,6 +79,7 @@ MainWindow::MainWindow(Powersystem*& pws,
     _scs(scs){
 
   // ----- Initialize the components -----
+  _usage = UsageStats::forApplication(this);
   _con = new Console(this);    // required for calls to 'cout<<'
   tde_hwe->setLogger( _con ); // redirect Logger of tde_hwe to _con
   tde_swe->setLogger( _con );  // redirect Logger of tde_swe to _con
@@ -195,6 +198,12 @@ MainWindow::MainWindow(Powersystem*& pws,
     connect(crashReportsAct, &QAction::triggered,
             this, &MainWindow::showCrashReports);
   }
+  if (_usage->available()) {
+    auto* usageStatsAct = new QAction( "Usage statistics", this );
+    helpMenu->addAction( usageStatsAct );
+    connect(usageStatsAct, &QAction::triggered,
+            this, &MainWindow::showUsageStats);
+  }
 
 
   // ----- Initialize graphical layout -----
@@ -253,6 +262,22 @@ MainWindow::MainWindow(Powersystem*& pws,
 MainWindow::~MainWindow() = default;
 
 ScenarioEditor* MainWindow::sce(){ return _sce; }
+UsageStats* MainWindow::usageStats(){ return _usage; }
+
+void MainWindow::showUsageStats(){
+
+  // open() instead of exec(), so that the application goes on starting
+  auto* dialog = new UsageStatsDialog(_usage->enabled(), this);
+  dialog->setAttribute(Qt::WA_DeleteOnClose);
+  connect(dialog, &UsageStatsDialog::answered, this, [this](bool on){
+    bool const first = !_usage->answered();
+    _usage->setEnabled(on);
+    // The start that showed the notice counts too
+    if (first) _usage->record("app_started");
+    _usage->flush();
+  });
+  dialog->open();
+}
 
 void MainWindow::showCrashReports(){
 
@@ -270,16 +295,21 @@ void MainWindow::showCrashReports(){
 }
 
 void MainWindow::showSplash(){ topStack->setCurrentIndex(MWSHOW_SPLASH); }
-void MainWindow::showPowersystem(){ topStack->setCurrentIndex(MWSHOW_NET); }
-void MainWindow::showSSAnalysis(){ topStack->setCurrentIndex(MWSHOW_SSANL); }
-void MainWindow::showScenarios(){ topStack->setCurrentIndex(MWSHOW_SCE); }
-void MainWindow::showTDAnalysis(){ topStack->setCurrentIndex(MWSHOW_TDANL); }
+void MainWindow::showPowersystem(){ showView(MWSHOW_NET, "powersystem"); }
+void MainWindow::showSSAnalysis(){ showView(MWSHOW_SSANL, "ss_analysis"); }
+void MainWindow::showScenarios(){ showView(MWSHOW_SCE, "scenarios"); }
+void MainWindow::showTDAnalysis(){ showView(MWSHOW_TDANL, "td_analysis"); }
 
-void MainWindow::showCommunication(){ topStack->setCurrentIndex(MWSHOW_COM); }
-void MainWindow::showCalibration(){ topStack->setCurrentIndex(MWSHOW_CAL); }
-void MainWindow::showMapper(){ topStack->setCurrentIndex(MWSHOW_MAP); }
-void MainWindow::showFitter(){ topStack->setCurrentIndex(MWSHOW_FIT); }
-void MainWindow::showAuxiliary(){ topStack->setCurrentIndex(MWSHOW_AUX); }
+void MainWindow::showCommunication(){ showView(MWSHOW_COM, "communication"); }
+void MainWindow::showCalibration(){ showView(MWSHOW_CAL, "calibration"); }
+void MainWindow::showMapper(){ showView(MWSHOW_MAP, "mapper"); }
+void MainWindow::showFitter(){ showView(MWSHOW_FIT, "fitter"); }
+void MainWindow::showAuxiliary(){ showView(MWSHOW_AUX, "auxiliary"); }
+
+void MainWindow::showView(int index, char const* name){
+  topStack->setCurrentIndex(index);
+  _usage->record("view_opened", name);
+}
 
 void MainWindow::loadSlot(){
 
