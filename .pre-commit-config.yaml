@@ -39,7 +39,7 @@ repos:
     hooks:
       - id: zizmor
         args: ['--offline']
-        files: ^\.github/
+        files: ^\.github/(workflows/[^/]+|dependabot)\.ya?ml$
 
   # Commented-out includes and using-declarations: delete them instead
   # (unused ones are found by scripts/check-includes.py and clang-tidy).
