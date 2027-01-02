@@ -53,7 +53,8 @@ pre-commit install
 
 The hooks then run on the files of each commit: whitespace, line endings,
 YAML and JSON syntax, large files, merge markers, gitleaks, codespell, zizmor
-(insecure workflows), and commented-out `#include` or `using` lines (delete
+(insecure workflows), actionlint (workflow syntax), ruff and shellcheck (bugs
+in the Python and shell scripts; ruff's rules are in `ruff.toml`), and commented-out `#include` or `using` lines (delete
 those instead). zizmor requires actions other than GitHub's own to be pinned to
 a commit SHA.
 `pre-commit run --all-files` runs them on everything. If codespell flags a

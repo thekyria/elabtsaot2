@@ -41,6 +41,24 @@ repos:
         args: ['--offline']
         files: ^\.github/(workflows/[^/]+|dependabot)\.ya?ml$
 
+  # Workflow syntax and expressions; it also runs shellcheck on the run: steps
+  # if shellcheck is installed, as it is on GitHub's runners.
+  - repo: https://github.com/rhysd/actionlint
+    rev: v1.7.12
+    hooks:
+      - id: actionlint
+
+  # Bugs in the Python and shell scripts
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.8
+    hooks:
+      - id: ruff-check
+
+  - repo: https://github.com/shellcheck-py/shellcheck-py
+    rev: v0.12.0.1
+    hooks:
+      - id: shellcheck
+
   # Commented-out includes and using-declarations: delete them instead
   # (unused ones are found by scripts/check-includes.py and clang-tidy).
   - repo: local

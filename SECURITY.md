@@ -51,7 +51,8 @@ On pull requests and on `master`, CI runs:
   `cyusb/`
 - gitleaks on the new commits, plus a weekly scan of the whole history
 - CodeQL on the C++, Python and workflow files, also weekly
-- zizmor on the workflow files
+- zizmor and actionlint on the workflow files
+- ruff and shellcheck on the Python and shell scripts
 - the application's tests on Linux and Windows
 
 Dependabot keeps the GitHub Actions up to date. Actions other than GitHub's
