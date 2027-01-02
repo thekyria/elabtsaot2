@@ -11,7 +11,7 @@ The v2 of Elab-TSAOT, a Power System Transient Stability Analysis &amp; Optimiza
 
 Each part has its own CI workflow in `.github/workflows/`: `app.yml` and
 `cyusb.yml`. `pre-commit.yml`, `gitleaks.yml` and `codeql.yml` check the whole
-repository, and `release.yml` publishes releases. See [CONTRIBUTING.md](CONTRIBUTING.md)
+repository, `sbom-scan.yml` checks the released libraries, and `release.yml` publishes releases. See [CONTRIBUTING.md](CONTRIBUTING.md)
 for how to run the checks locally.
 
 ## Download

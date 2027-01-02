@@ -21,6 +21,7 @@ on:
       - 'scripts/check-unused-functions.py'
       - 'scripts/package-sbom.py'
       - 'scripts/check-sbom.py'
+      - 'scripts/sbom-cpes.py'
       - 'scripts/crash-probe/**'
       - 'scripts/build-sentry-sdk.sh'
       - 'whitelizard.txt'
@@ -39,6 +40,7 @@ on:
       - 'scripts/check-unused-functions.py'
       - 'scripts/package-sbom.py'
       - 'scripts/check-sbom.py'
+      - 'scripts/sbom-cpes.py'
       - 'scripts/crash-probe/**'
       - 'scripts/build-sentry-sdk.sh'
       - 'whitelizard.txt'
@@ -941,6 +943,10 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/venv"
           "$RUNNER_TEMP/venv/bin/pip" install --quiet "cyclonedx-python-lib[json-validation]==11.*"
           "$RUNNER_TEMP/venv/bin/python" scripts/check-sbom.py dist/elab-tsaot2
+
+      - name: Check that every MSYS2 package can be scanned
+        # Each needs its CPE name for the SBOM scan (sbom-scan.yml)
+        run: python3 scripts/sbom-cpes.py dist/elab-tsaot2/sbom.cdx.json > /dev/null
 
   msys2-qt5:
     # Builds and tests on Qt 5; the Windows package above uses Qt 6
