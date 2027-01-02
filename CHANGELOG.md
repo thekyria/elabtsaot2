@@ -11,6 +11,10 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 - CI runs CodeQL and zizmor. Third-party GitHub Actions are pinned to a commit.
 
+### Added
+
+- CI runs actionlint, ruff and shellcheck, and reports test coverage.
+
 ## [2.3.0] - 2026-12-30
 
 ### Added

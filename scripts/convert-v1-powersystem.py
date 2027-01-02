@@ -159,7 +159,7 @@ def convert(old_path, name=None):
             raise ValueError(f"generator {i} has an unknown model {model}")
         out += ["\t<generator>",
                 f"\t\t<extId> {i} </extId>",
-                f"\t\t<status>1</status>",
+                "\t\t<status>1</status>",
                 f"\t\t<name> {text(g, 'name', f'gen{i}')} </name>",
                 f"\t\t<busExtId> {bus} </busExtId>",
                 f"\t\t<Pgen> {fmt(number(g, 'generation/pgen'))} </Pgen>",
