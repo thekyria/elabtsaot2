@@ -47,13 +47,11 @@ on:
       - '.github/workflows/app.yml'
   workflow_dispatch:
   # The Release workflow runs this whole workflow and attaches the Windows
-  # package it builds to the release.
+  # package it builds to the release. There is no input for what to build: it is
+  # always the commit the run is for. Building another one would let its code
+  # write to the caches of the branch the run is on (cache poisoning).
   workflow_call:
     inputs:
-      ref:
-        description: Commit or tag to build; empty for the triggering commit
-        type: string
-        default: ''
       official:
         description: >-
           Whether this is for a release: the Windows package then gets the
@@ -81,7 +79,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ inputs.ref }}
           persist-credentials: false
 
       - name: Install dependencies
@@ -121,7 +118,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ inputs.ref }}
           persist-credentials: false
 
       - name: Install dependencies
@@ -154,7 +150,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ inputs.ref }}
           persist-credentials: false
 
       - name: Install dependencies
@@ -205,7 +200,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ inputs.ref }}
           persist-credentials: false
 
       - name: Install dependencies
@@ -252,7 +246,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ inputs.ref }}
           persist-credentials: false
 
       - name: Install dependencies
@@ -325,7 +318,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ inputs.ref }}
           persist-credentials: false
 
       - name: Install dependencies
@@ -390,7 +382,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ inputs.ref }}
           persist-credentials: false
 
       - name: Install clang-tidy and MinGW-w64 headers
@@ -421,7 +412,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ inputs.ref }}
           persist-credentials: false
 
       - name: Install cppcheck
@@ -467,7 +457,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ inputs.ref }}
           persist-credentials: false
 
       - name: Install lizard
@@ -539,7 +528,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ inputs.ref }}
           persist-credentials: false
 
       - name: Build CyUSB (64-bit, MSVC)
@@ -831,7 +819,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ inputs.ref }}
           persist-credentials: false
 
       - uses: msys2/setup-msys2@44f5200f40cc9c28b5d3fdc83540783f92d61f5e # v2.35.0
@@ -928,7 +915,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ inputs.ref }}
           persist-credentials: false
 
       - uses: actions/download-artifact@v8
@@ -965,7 +951,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ inputs.ref }}
           persist-credentials: false
 
       - uses: msys2/setup-msys2@44f5200f40cc9c28b5d3fdc83540783f92d61f5e # v2.35.0
@@ -1053,7 +1038,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ inputs.ref }}
           persist-credentials: false
 
       - name: Set up MSVC
